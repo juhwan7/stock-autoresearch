@@ -1,11 +1,12 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-02T15:42:07.455627+09:00",
+  "generated_at": "2026-12-02T15:52:12.474404+09:00",
   "purpose": "10분 비AI 시장·뉴스 단서 센서. :00/:30 A/B Supervisor의 탐색 힌트이며 사실 확정 엔진이 아님.",
   "source_status": {
     "google_news:kr_market_broad": {
-      "status": "error",
-      "error": "HTTPError"
+      "status": "empty",
+      "count": 0,
+      "auto_repair": "retry_without_when_filter"
     },
     "google_news:kr_market_flow": {
       "status": "ok",
@@ -19,17 +20,17 @@
     },
     "google_news:kr_policy_economy": {
       "status": "ok",
-      "count": 16,
+      "count": 17,
       "auto_repair": null
     },
     "google_news:kr_diplomacy_summit": {
       "status": "ok",
-      "count": 25,
+      "count": 23,
       "auto_repair": null
     },
     "google_news:kr_semiconductor_ai": {
       "status": "ok",
-      "count": 20,
+      "count": 21,
       "auto_repair": null
     },
     "google_news:kr_energy_power": {
@@ -49,7 +50,7 @@
     },
     "google_news:global_market": {
       "status": "ok",
-      "count": 27,
+      "count": 28,
       "auto_repair": null
     },
     "google_news:global_diplomacy_summit": {
@@ -104,13 +105,18 @@
     },
     "google_news:dynamic:트럼프": {
       "status": "ok",
-      "count": 4,
+      "count": 3,
       "term": "트럼프"
     },
     "google_news:dynamic:김정은": {
       "status": "ok",
-      "count": 4,
+      "count": 5,
       "term": "김정은"
+    },
+    "google_news:dynamic:국빈": {
+      "status": "error",
+      "error": "HTTPError",
+      "term": "국빈"
     },
     "google_news:dynamic:수출": {
       "status": "ok",
@@ -121,11 +127,6 @@
       "status": "ok",
       "count": 20,
       "term": "정상회담"
-    },
-    "google_news:dynamic:국빈": {
-      "status": "ok",
-      "count": 20,
-      "term": "국빈"
     },
     "google_news:dynamic:달러": {
       "status": "ok",
@@ -153,9 +154,9 @@
     }
   },
   "source_summary": {
-    "ok_or_partial": 20,
+    "ok_or_partial": 19,
     "failed": 1,
-    "degraded": 6
+    "degraded": 7
   },
   "naver_indices": {
     "KOSPI": "5,348.86",
@@ -165,12 +166,12 @@
   "topic_counts": {
     "kr_market_flow": 6,
     "kr_corporate_events": 1,
-    "kr_policy_economy": 16,
-    "kr_diplomacy_summit": 25,
-    "kr_semiconductor_ai": 20,
+    "kr_policy_economy": 17,
+    "kr_diplomacy_summit": 23,
+    "kr_semiconductor_ai": 21,
     "kr_energy_power": 2,
     "kr_bio_health": 1,
-    "global_market": 27,
+    "global_market": 28,
     "global_diplomacy_summit": 29,
     "global_energy_middle_east": 5,
     "japan_boj_fx": 1,
@@ -180,20 +181,19 @@
     "dynamic:김정은": 3,
     "dynamic:수출": 13,
     "dynamic:정상회담": 16,
-    "dynamic:국빈": 15,
-    "dynamic:달러": 3
+    "dynamic:달러": 2
   },
   "trending_terms": [
     {
       "term": "반도체",
-      "count": 33,
-      "publisher_count": 28,
-      "independent_story_count_estimate": 32,
-      "syndication_ratio_estimate": 0.03,
+      "count": 34,
+      "publisher_count": 29,
+      "independent_story_count_estimate": 33,
+      "syndication_ratio_estimate": 0.029,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 34,
-      "delta": -1,
-      "score": 94,
+      "previous_count": 33,
+      "delta": 1,
+      "score": 98,
       "examples": [
         "[e마켓클로징] 외국인 1兆 ‘사자’···코스피 5280선, 반도체 견인 |",
         "반도체 수출 630억 달러 돌파···AI 메모리 호황에 한국 수출 성장 견인",
@@ -207,13 +207,13 @@
       "independent_story_count_estimate": 25,
       "syndication_ratio_estimate": 0.219,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 33,
-      "delta": -1,
+      "previous_count": 32,
+      "delta": 0,
       "score": 93,
       "examples": [
         "美민주당, 트럼프 관세 일부 철폐 추진…핵심 산업 보호 관세는 유지 검토",
         "트럼프 “관세 없었다면 미국은 세계의 웃음거리···한·중·일과 달리 미국서 생산하면 무관세”",
-        "트럼프 \"관세 없인 美 웃음거리…한중일서 생산시 엄청난 관세\""
+        "트럼프 \"외국기업, 美서 공장 가동하면 관세 없을 것\""
       ]
     },
     {
@@ -233,47 +233,15 @@
       ]
     },
     {
-      "term": "김정은",
-      "count": 33,
-      "publisher_count": 18,
-      "independent_story_count_estimate": 26,
-      "syndication_ratio_estimate": 0.212,
-      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 31,
-      "delta": 2,
-      "score": 86,
-      "examples": [
-        "靑 \"김정은 중국 국빈 방문 주목...한반도 평화·안정 기여 기대\"",
-        "[사사건건] 김정은 국빈 방중…북중 정상회담 의제는?",
-        "[뉴스특보] 김정은 첫 국빈 방중…6개월만에 마주 앉은 북중"
-      ]
-    },
-    {
-      "term": "국빈",
-      "count": 27,
-      "publisher_count": 17,
-      "independent_story_count_estimate": 20,
-      "syndication_ratio_estimate": 0.259,
-      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 20,
-      "delta": 7,
-      "score": 78,
-      "examples": [
-        "靑 \"김정은 중국 국빈 방문 주목...한반도 평화·안정 기여 기대\"",
-        "[사사건건] 김정은 국빈 방중…북중 정상회담 의제는?",
-        "[뉴스특보] 김정은 첫 국빈 방중…6개월만에 마주 앉은 북중"
-      ]
-    },
-    {
       "term": "수출",
-      "count": 25,
-      "publisher_count": 22,
-      "independent_story_count_estimate": 25,
+      "count": 27,
+      "publisher_count": 24,
+      "independent_story_count_estimate": 27,
       "syndication_ratio_estimate": 0.0,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 26,
-      "delta": -1,
-      "score": 72,
+      "previous_count": 25,
+      "delta": 2,
+      "score": 80,
       "examples": [
         "[AI로 읽는 경제] 중국 겨냥한 'EU 수입 규제'…한국차 수출 제동 걸리나",
         "[출근길 브리핑-12월 2일] 시진핑-김정은 정상회담·민생대전환위원회 구성·'가석방 없는 무기형' 추진·국민의힘 '언론 4법' 저지 총력·11월 수출 역대 최대",
@@ -282,14 +250,14 @@
     },
     {
       "term": "정상회담",
-      "count": 23,
+      "count": 21,
       "publisher_count": 11,
-      "independent_story_count_estimate": 20,
-      "syndication_ratio_estimate": 0.13,
+      "independent_story_count_estimate": 18,
+      "syndication_ratio_estimate": 0.143,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 24,
-      "delta": -1,
-      "score": 57,
+      "previous_count": 23,
+      "delta": -2,
+      "score": 53,
       "examples": [
         "재외공관장들, 李대통령에 주재국과 정상회담·예산증액 등 건의",
         "[사사건건] 김정은 국빈 방중…북중 정상회담 의제는?",
@@ -300,8 +268,8 @@
       "term": "달러",
       "count": 16,
       "publisher_count": 15,
-      "independent_story_count_estimate": 16,
-      "syndication_ratio_estimate": 0.0,
+      "independent_story_count_estimate": 15,
+      "syndication_ratio_estimate": 0.062,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
       "previous_count": 16,
       "delta": 0,
@@ -314,14 +282,14 @@
     },
     {
       "term": "웃음거리",
-      "count": 14,
-      "publisher_count": 14,
-      "independent_story_count_estimate": 9,
-      "syndication_ratio_estimate": 0.357,
+      "count": 15,
+      "publisher_count": 15,
+      "independent_story_count_estimate": 10,
+      "syndication_ratio_estimate": 0.333,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 15,
-      "delta": -1,
-      "score": 42,
+      "previous_count": 14,
+      "delta": 1,
+      "score": 46,
       "examples": [
         "트럼프 “관세 없었다면 미국은 세계의 웃음거리···한·중·일과 달리 미국서 생산하면 무관세”",
         "트럼프 \"관세 없인 美 웃음거리…한중일서 생산시 엄청난 관세\"",
@@ -329,47 +297,31 @@
       ]
     },
     {
-      "term": "방중",
-      "count": 14,
-      "publisher_count": 10,
-      "independent_story_count_estimate": 9,
-      "syndication_ratio_estimate": 0.357,
+      "term": "김정은",
+      "count": 16,
+      "publisher_count": 11,
+      "independent_story_count_estimate": 14,
+      "syndication_ratio_estimate": 0.125,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 13,
-      "delta": 1,
-      "score": 39,
+      "previous_count": 33,
+      "delta": -17,
+      "score": 43,
       "examples": [
+        "靑 \"김정은 중국 국빈 방문 주목...한반도 평화·안정 기여 기대\"",
         "[사사건건] 김정은 국빈 방중…북중 정상회담 의제는?",
-        "[뉴스특보] 김정은 첫 국빈 방중…6개월만에 마주 앉은 북중",
-        "[외통수다] 北 김정은 ‘첫 국빈 방중’...핵탄두 수만큼 강화된 위상"
-      ]
-    },
-    {
-      "term": "시진핑",
-      "count": 11,
-      "publisher_count": 9,
-      "independent_story_count_estimate": 10,
-      "syndication_ratio_estimate": 0.091,
-      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 9,
-      "delta": 2,
-      "score": 33,
-      "examples": [
-        "트럼프 만남 앞두고 늘 시진핑 먼저 찾은 김정은…북미 정상회담 재개 신호일까?",
-        "아버지도 못 받아본 ‘예우’…시진핑 ‘국빈 김정은’ 파격 의전",
-        "미 전문가 “시진핑, 북·미관계 영향력 재확인…‘국빈’ 김정은, 국제무대 입지 강화”"
+        "[뉴스특보] 김정은 첫 국빈 방중…6개월만에 마주 앉은 북중"
       ]
     },
     {
       "term": "최대",
-      "count": 10,
-      "publisher_count": 10,
-      "independent_story_count_estimate": 10,
+      "count": 11,
+      "publisher_count": 11,
+      "independent_story_count_estimate": 11,
       "syndication_ratio_estimate": 0.0,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 11,
-      "delta": -1,
-      "score": 30,
+      "previous_count": 10,
+      "delta": 1,
+      "score": 34,
       "examples": [
         "[출근길 브리핑-12월 2일] 시진핑-김정은 정상회담·민생대전환위원회 구성·'가석방 없는 무기형' 추진·국민의힘 '언론 4법' 저지 총력·11월 수출 역대 최대",
         "반도체 수출 630억달러 역대 최대·엔비디아 4% 반등…코스피 5300선 재도전하나",
@@ -377,19 +329,51 @@
       ]
     },
     {
-      "term": "방문",
-      "count": 9,
-      "publisher_count": 9,
-      "independent_story_count_estimate": 7,
-      "syndication_ratio_estimate": 0.222,
+      "term": "규제",
+      "count": 8,
+      "publisher_count": 8,
+      "independent_story_count_estimate": 8,
+      "syndication_ratio_estimate": 0.0,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 8,
-      "delta": 1,
-      "score": 28,
+      "previous_count": 0,
+      "delta": 8,
+      "score": 32,
+      "examples": [
+        "한국인터넷기업협회, 거래소 대주주 지분 제한 반대…\"과도한 규제 철회해야\"",
+        "[기획]美 통상·EU 규제·中 공급과잉…K-산업 대외 불확실성 확대",
+        "“과징금 상한 올리기 전에 기준부터”…전문가들, 플랫폼 규제 강화에 쓴소리"
+      ]
+    },
+    {
+      "term": "국빈",
+      "count": 11,
+      "publisher_count": 9,
+      "independent_story_count_estimate": 9,
+      "syndication_ratio_estimate": 0.182,
+      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+      "previous_count": 27,
+      "delta": -16,
+      "score": 31,
       "examples": [
         "靑 \"김정은 중국 국빈 방문 주목...한반도 평화·안정 기여 기대\"",
-        "44년 만의 '국빈 방문'하는 김정은, 기차로 중국 도착",
-        "인민일보, 북·중 정상회담 1면에···‘첫 국빈 방문’ 예우"
+        "[사사건건] 김정은 국빈 방중…북중 정상회담 의제는?",
+        "[뉴스특보] 김정은 첫 국빈 방중…6개월만에 마주 앉은 북중"
+      ]
+    },
+    {
+      "term": "북중",
+      "count": 8,
+      "publisher_count": 6,
+      "independent_story_count_estimate": 7,
+      "syndication_ratio_estimate": 0.125,
+      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+      "previous_count": 0,
+      "delta": 8,
+      "score": 30,
+      "examples": [
+        "[사사건건] 김정은 국빈 방중…북중 정상회담 의제는?",
+        "[뉴스특보] 김정은 첫 국빈 방중…6개월만에 마주 앉은 북중",
+        "[뉴스초점] 北, 북중 정상회담 보도…’투자 달인’ 버핏 별세"
       ]
     },
     {
@@ -404,56 +388,8 @@
       "score": 28,
       "examples": [
         "트럼프 \"관세 없인 美 웃음거리…한중일서 생산시 엄청난 관세\"",
-        "트럼프 \"관세 없었다면 미국 웃음거리…한중일서 생산시 엄청난 관세\"",
-        "“한국서 생산하면 엄청난 관세”⋯ 트럼프, 상시 관세압박에 韓기업 부담 지속"
-      ]
-    },
-    {
-      "term": "AI",
-      "count": 7,
-      "publisher_count": 7,
-      "independent_story_count_estimate": 7,
-      "syndication_ratio_estimate": 0.0,
-      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 0,
-      "delta": 7,
-      "score": 28,
-      "examples": [
-        "박정희의 '중화학공업' 산업정책으로 본 이재명 정부 'AI 메가프로젝트' 전망",
-        "반도체 수출 630억 달러 돌파···AI 메모리 호황에 한국 수출 성장 견인",
-        "GPU만 잘 팔리는 게 아니다…HD현대일렉트릭·GST로 번지는 AI 투자 효과"
-      ]
-    },
-    {
-      "term": "11월",
-      "count": 7,
-      "publisher_count": 7,
-      "independent_story_count_estimate": 7,
-      "syndication_ratio_estimate": 0.0,
-      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 0,
-      "delta": 7,
-      "score": 28,
-      "examples": [
-        "[출근길 브리핑-12월 2일] 시진핑-김정은 정상회담·민생대전환위원회 구성·'가석방 없는 무기형' 추진·국민의힘 '언론 4법' 저지 총력·11월 수출 역대 최대",
-        "11월 수출 역대 최대…반도체 쏠림에 AI 투자 영향 커져",
-        "반도체가 쏘아올린 'K-수출 기적'‥11월 1216.4억달러 '역대 최대' 신기록에 전대미문 '1조 달러 시대' 새 역사"
-      ]
-    },
-    {
-      "term": "예우",
-      "count": 7,
-      "publisher_count": 6,
-      "independent_story_count_estimate": 3,
-      "syndication_ratio_estimate": 0.571,
-      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 0,
-      "delta": 7,
-      "score": 27,
-      "examples": [
-        "아버지도 못 받아본 ‘예우’…시진핑 ‘국빈 김정은’ 파격 의전",
-        "아버지도 못 받아본 예우…시진핑 ‘국빈 김정은’ 맞이",
-        "인민일보, 북·중 정상회담 1면에···‘첫 국빈 방문’ 예우"
+        "“한국서 생산하면 엄청난 관세”⋯ 트럼프, 상시 관세압박에 韓기업 부담 지속",
+        "트럼프 \"관세 없었다면 미국 웃음거리…한중일서 생산시 엄청난 관세\""
       ]
     },
     {
@@ -473,23 +409,23 @@
       ]
     },
     {
-      "term": "환율",
+      "term": "품목",
       "count": 6,
       "publisher_count": 6,
-      "independent_story_count_estimate": 6,
-      "syndication_ratio_estimate": 0.0,
+      "independent_story_count_estimate": 3,
+      "syndication_ratio_estimate": 0.5,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
       "previous_count": 0,
       "delta": 6,
       "score": 24,
       "examples": [
-        "코스피, 4거래일 연속 '상승'…원엔 환율 19년 만에 '최저'",
-        "엔·달러 환율 160엔대 후반까지 올라...\"필요 시 단호 조치\"",
-        "[환율 전망] 원화 펀더멘털을 읽는 성장률 독해법"
+        "반도체·이차전지부터 설탕·커피…88개 품목 관세 낮춘다",
+        "반도체·이차전지부터 설탕까지‥내년 88개 품목 관세 낮춘다",
+        "정부, 내년 할당관세 88개 품목 9300억원 지원"
       ]
     },
     {
-      "term": "생산하면",
+      "term": "주목",
       "count": 6,
       "publisher_count": 6,
       "independent_story_count_estimate": 6,
@@ -499,9 +435,73 @@
       "delta": 6,
       "score": 24,
       "examples": [
-        "트럼프 “관세 없었다면 미국은 세계의 웃음거리···한·중·일과 달리 미국서 생산하면 무관세”",
-        "“한국서 생산하면 엄청난 관세”⋯ 트럼프, 상시 관세압박에 韓기업 부담 지속",
-        "트럼프 “관세 없인 미국 웃음거리…한국·중국·일본서 생산하면 엄청난 관세”"
+        "靑 \"김정은 중국 국빈 방문 주목...한반도 평화·안정 기여 기대\"",
+        "전작권 환수 협상 변곡점 G20…李대통령-트럼프 '톱다운 협의' 주목",
+        "중국 반도체 수출 통제 다시 변수…SK하이닉스·삼성전자 주목"
+      ]
+    },
+    {
+      "term": "없으면",
+      "count": 6,
+      "publisher_count": 6,
+      "independent_story_count_estimate": 4,
+      "syndication_ratio_estimate": 0.333,
+      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+      "previous_count": 0,
+      "delta": 6,
+      "score": 24,
+      "examples": [
+        "트럼프 \"관세 없으면 美 웃음거리\" … 韓·日·中 겨냥 압박 지속",
+        "트럼프 \"관세 없으면 웃음거리…한중일 생산시 엄청난 관세\"",
+        "트럼프 \"관세 없으면 미국 웃음거리…한중일서 생산하면 고율 부과\""
+      ]
+    },
+    {
+      "term": "88개",
+      "count": 6,
+      "publisher_count": 6,
+      "independent_story_count_estimate": 3,
+      "syndication_ratio_estimate": 0.5,
+      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+      "previous_count": 0,
+      "delta": 6,
+      "score": 24,
+      "examples": [
+        "반도체·이차전지부터 설탕·커피…88개 품목 관세 낮춘다",
+        "내년 88개 품목에 할당관세 9천278억원…부정행위 땐 최대 3년 배제 |",
+        "반도체·이차전지부터 설탕까지‥내년 88개 품목 관세 낮춘다"
+      ]
+    },
+    {
+      "term": "지원",
+      "count": 6,
+      "publisher_count": 5,
+      "independent_story_count_estimate": 3,
+      "syndication_ratio_estimate": 0.5,
+      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+      "previous_count": 0,
+      "delta": 6,
+      "score": 23,
+      "examples": [
+        "국내 원전 산업에 전폭적인 세제 지원 길 열렸다",
+        "내년 설탕 저율관세 물량 25% 확대…반도체·자동차 원자재 관세 지원 강화",
+        "정부, 내년 할당관세 88개 품목 9300억원 지원"
+      ]
+    },
+    {
+      "term": "돌파",
+      "count": 6,
+      "publisher_count": 5,
+      "independent_story_count_estimate": 5,
+      "syndication_ratio_estimate": 0.167,
+      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+      "previous_count": 0,
+      "delta": 6,
+      "score": 23,
+      "examples": [
+        "반도체 수출 630억 달러 돌파···AI 메모리 호황에 한국 수출 성장 견인",
+        "앤트로픽, 상장 첫날 시초가 장중 돌파...나스닥100 편입 전망",
+        "수출 1조달러 돌파…일본 넘어 4대 무역강국"
       ]
     }
   ],
@@ -510,12 +510,12 @@
   "official_web_candidates": [],
   "public_batch_market": {
     "available": true,
-    "generated_at": "2026-12-02T15:41:14.916822+09:00",
+    "generated_at": "2026-12-02T15:51:14.834614+09:00",
     "status": "warming_or_gap",
     "provider": "naver_public",
     "exact_1m_bars": false,
     "amount_method": "cumulative_trading_value_delta",
-    "elapsed_minutes_from_previous": 10.049979583333334,
+    "elapsed_minutes_from_previous": 9.998629866666667,
     "interval_leaders": [],
     "one_minute_samples_available": false,
     "minute_amount_exact": false,
@@ -542,169 +542,161 @@
     "minute_burst_leaders": [],
     "top10_share": null
   },
-  "item_count": 214,
+  "item_count": 199,
   "news_scan_target": 500,
   "query_group_count": 18,
-  "new_item_count": 21,
+  "new_item_count": 19,
   "new_items": [
     {
       "topic": "kr_policy_economy",
-      "title": "“과징금 상한 올리기 전에 기준부터”…전문가들, 플랫폼 규제 강화에 쓴소리",
-      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5jZE5JUFBSbkMtcjNOd3RYdWF2T0lRdk5XaENIOUZJaGpjWE83ZEcxTnQ1b3pNcERpd1otRmgzUG5DT3o1NS1tUG1EVGJvLWJy?oc=5",
-      "published_at": "Wed, 02 Dec 2026 06:36:18 GMT",
-      "publisher": "문화일보",
+      "title": "한경협, 디지털자산기본법에 우려…“과도한 규제, 글로벌 경쟁력 저해”",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBJOXd5OWxmSmNXc1hRTjBQTlplOVJlWG1ZbVBYZmhPQXM5SS1GWlhZWlpDREZHUG9SemQ5SVcyUEVRc2h5NHhqeERQbGx2eFg2NnN1cFNkUVM5QTR5d1loelMtODNNQl9r?oc=5",
+      "published_at": "Tue, 01 Dec 2026 08:53:45 GMT",
+      "publisher": "CBC뉴스",
       "discovery_source": "google_news_rss"
     },
     {
       "topic": "kr_policy_economy",
-      "title": "\"15%는 조건부 세율\"…美, 韓에 '25% 카드' 쥐고 산업정책 겨냥",
-      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPYUF3VXNDOUVVbWFRQklneG1HWDVpSUFyeGdmRUNqVnpnekNQN0xfZzlpUFNPYTlsd1NJZ3lLRXQ4bnB3TEtsOFZPRFVldi1neE1ucWNpV2wteU1FZTYxMEluRHhDVmpSYVg3NTlSQm9CZHV3em5OVjMzSjhFdlBTVw?oc=5",
-      "published_at": "Tue, 01 Dec 2026 06:50:01 GMT",
-      "publisher": "이데일리",
+      "title": "식약처, WHO 세계 최초 규제역량 협력센터 지정",
+      "url": "https://news.google.com/rss/articles/CBMiQEFVX3lxTFBXbDVSenhHRmdMTHNQZ1Z2YUNsSHJtR2MzVFQ2eUFYdzBYdmNsclU1YlVpYVhDVzVpXzNkcjN6Q2k?oc=5",
+      "published_at": "Tue, 01 Dec 2026 07:23:00 GMT",
+      "publisher": "식약일보",
       "discovery_source": "google_news_rss"
     },
     {
       "topic": "kr_diplomacy_summit",
-      "title": "北비핵화 한마디도 안한 이 대통령… “외교 제1목적은 국익”",
-      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9Sa0VWdjl5N29SSE5WNjlhRG5ENFh2bGpQTXJzclJfYldXRHVCVUZWUnd2bEZmRXBZbG1VckxsYTJnemNMUk80SUhOTVZqR2JH?oc=5",
-      "published_at": "Wed, 02 Dec 2026 03:15:34 GMT",
-      "publisher": "문화일보",
+      "title": "美·中·北 정상 외교전 속 사라진 韓 … 美 전문가 \"한국 생각엔 아무도 관심 없어\"",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPSGV6YkRoRldsNWNPcDdsb2lCVllTOGZxWkVLQU16MTBWa0N2Z3otcGJ1eUNtX3pnNjZmOS1EaHF0Ykd1TndJUV9MMUs4bWxmRVh0YmNRQng0Y2RBZUw3bnRnQ0dySWUwcW9ycDlrR2ZzcWdZcFJqUFlaYno2bmN3edIBgAFBVV95cUxPSGV6YkRoRldsNWNPcDdsb2lCVllTOGZxWkVLQU16MTBWa0N2Z3otcGJ1eUNtX3pnNjZmOS1EaHF0Ykd1TndJUV9MMUs4bWxmRVh0YmNRQng0Y2RBZUw3bnRnQ0dySWUwcW9ycDlrR2ZzcWdZcFJqUFlaYno2bmN3eQ?oc=5",
+      "published_at": "Wed, 02 Dec 2026 04:10:00 GMT",
+      "publisher": "뉴데일리",
       "discovery_source": "google_news_rss"
     },
     {
       "topic": "kr_diplomacy_summit",
-      "title": "장동혁 \"李대통령, G20서 북핵 논의 테이블 끼지 못할 것\" |",
-      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5SN1BYa1k5c0psRU9LVmdHUGNGV1J5bXFrLVJzSHU4WXk1TXUyWk1Kb1VjN201ZzBNWjlFSHpVV002SWlVeGxpckRKaV84VzVFNmdnLVduNmFheDZieXQtdEJ3aEM0U2p1a2hva2kzYjVMZw?oc=5",
-      "published_at": "Wed, 02 Dec 2026 02:05:57 GMT",
-      "publisher": "경인종합일보",
+      "title": "김정은 방중 이틀째…첫 ‘국빈’ 예우",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9UUUJxVldnbTBIeWRvZHJkOE5OVVdDZ3YxVkdVUFc3WHVSWG1tSVFLQlhFQlFEMVRxTGgwT3lVOFR2cklQbGl3bkJwa3d1aWlJcElUMmY3VTNFeGdYNnBxNVd5QdIBY0FVX3lxTE9UUUJxVldnbTBIeWRvZHJkOE5OVVdDZ3YxVkdVUFc3WHVSWG1tSVFLQlhFQlFEMVRxTGgwT3lVOFR2cklQbGl3bkJwa3d1aWlJcElUMmY3VTNFeGdYNnBxNVd5QQ?oc=5",
+      "published_at": "Wed, 02 Dec 2026 03:47:00 GMT",
+      "publisher": "채널A",
       "discovery_source": "google_news_rss"
     },
     {
-      "topic": "kr_diplomacy_summit",
-      "title": "대구에서 시장 찾은 이재명 대통령",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE95ZGFabENiVGNLbzU4Mmxsb0JzdHRUS0NCUjB2X2RfVUZQYU9iV3B6eDg3aUJKalo3X3hydFJocVVCbGNSSXZvdzlCSUg0VFcydGNKRHBuand5a19sNzhWatIBYEFVX3lxTE95ZGFabENiVGNLbzU4Mmxsb0JzdHRUS0NCUjB2X2RfVUZQYU9iV3B6eDg3aUJKalo3X3hydFJocVVCbGNSSXZvdzlCSUg0VFcydGNKRHBuand5a19sNzhWag?oc=5",
-      "published_at": "Tue, 01 Dec 2026 12:15:34 GMT",
-      "publisher": "연합뉴스",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "kr_diplomacy_summit",
-      "title": "아버지도 못 받아본 ‘예우’…시진핑 ‘국빈 김정은’ 파격 의전",
-      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE51MFJETFFla0VmWlFYcEpCOGVwOHowY2Q2ajBsY3ZjcmczOUJkZ1dwT3lkUGx0WFlMMllxaUxrZEVGUDVJQUUtYWNNb3pfMmY5QXU4UQ?oc=5",
-      "published_at": "Tue, 01 Dec 2026 09:59:00 GMT",
-      "publisher": "JTBC",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "kr_diplomacy_summit",
-      "title": "미 전문가 “시진핑, 북·미관계 영향력 재확인…‘국빈’ 김정은, 국제무대 입지 강화”",
-      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFB0UktQVXRyOUlnU0M0Q1oyQTAwRGdvYjI2WmJkRkI0SUlpUjM3R1lxRHNaak1OZWVjOTE0eUs0VFRrM2hDNkdMMEtNcmZSMzlyMlJGSW12WlhwR2VGZThV0gFfQVVfeXFMUHRSS1BVdHI5SWdTQzRDWjJBMDBEZ29iMjZaYmRGQjRJSWlSMzdHWXFEc1pqTU5lZWM5MTR5SzRUVGszaEM2R0wwS01yZlIzOXIyUkZJbXZaWHBHZUZlOFU?oc=5",
-      "published_at": "Tue, 01 Dec 2026 12:39:00 GMT",
-      "publisher": "경향신문",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "kr_diplomacy_summit",
-      "title": "44년 만의 '국빈 방문'하는 김정은, 기차로 중국 도착",
-      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE11NFlSTktzRWxTZ29iSjdENEszZWNIVzZYNXF4TjhhNnNaNV9acl8tZGhQVjM0NWhObXlSVGpDd0lEZWliWDdrTU92QWtSVjV0UEh1OUlHR2Z6UnBtTmZiTGlCSdIBY0FVX3lxTE11NFlSTktzRWxTZ29iSjdENEszZWNIVzZYNXF4TjhhNnNaNV9acl8tZGhQVjM0NWhObXlSVGpDd0lEZWliWDdrTU92QWtSVjV0UEh1OUlHR2Z6UnBtTmZiTGlCSQ?oc=5",
-      "published_at": "Tue, 01 Dec 2026 06:46:00 GMT",
-      "publisher": "BBC",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "kr_diplomacy_summit",
-      "title": "장동혁 \"李대통령, G20서 '북핵 최후 방어용' 동조할까 걱정\"",
-      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE05NXNQUWJoNzdKN2xCd0FSTThkZS1BNGxOWUV6UGRLUFJKV0JVOFVzQzhGdmpCdkF4YTVFUzhQdXB2d3FOOWgtVTBWYy1XYUJuLUVfZ0p4WmZZUQ?oc=5",
-      "published_at": "Wed, 02 Dec 2026 01:21:04 GMT",
-      "publisher": "뉴스1",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "kr_diplomacy_summit",
-      "title": "아버지도 못 받아본 예우…시진핑 ‘국빈 김정은’ 맞이",
-      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFAzb1JLRmxxREJZQ2Q2Ty1mWGMxT2FjSVBkekRkWE1PZm5qVThhZnZ3Sm1pcGV5SFBhcWE2bHJHck1WMWRnZE5NV3VZX3NZLXhNS3c?oc=5",
-      "published_at": "Tue, 01 Dec 2026 09:59:52 GMT",
-      "publisher": "JTBC",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "kr_diplomacy_summit",
-      "title": "[외통수다] 北 김정은 ‘첫 국빈 방중’...핵탄두 수만큼 강화된 위상",
-      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFA0WUZxTGxrd09NMVNLVy12QnRTSHlZUUhjMW9HMmRrT2h2QkVQaWhrR1R3Wm1CZDgyWVBSZGpjY0JlSXhuMGZYNmFUYzNrUHRKUWFZendFWEZHdUxNeUViNU53dDIyOXFCZFJB?oc=5",
-      "published_at": "Tue, 01 Dec 2026 09:30:00 GMT",
-      "publisher": "BBS불교방송",
+      "topic": "kr_semiconductor_ai",
+      "title": "미중 반도체 경쟁 속 한국의 과제…중국 생산기지와 공급망 안정 사이",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5hNFEyUkVDZGlZV285eXEtZzBucXZBVXBpeWE2T0FnUGpVNTR2Z1QwTVdrRUJMOFhsRmdmUjNwbWhxSGRGcXhGWjZRN0dwelE?oc=5",
+      "published_at": "Tue, 01 Dec 2026 09:00:59 GMT",
+      "publisher": "https://www.didimkorea.net/",
       "discovery_source": "google_news_rss"
     },
     {
       "topic": "global_market",
-      "title": "원/달러 환율, 0.1원 오른 1326.2원 마감",
-      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE00RTVwb3VoSlRsbVZXT3NjSmxaemJMdW1IQkV4SXVndlBrb2pka0p6czVoNkdSOG1vaGlqU0VxYWtUbjhHckU4Z05rQ2FJdGplYmYtX1NzTWw0T0hKMkZWeG15T0l5blMyWUtJ0gFwQVVfeXFMUHFEaUNlUEFCWXFjMlZuN0ZEOFY1SHZZRlZQRzhwRmxCUm81WXdtZG9zaE1jUzNSWHd1Z0M4TXNYSnUtM0dLVHBwNFBXSWJBX21UZTh2dmExc3VaUnBmMEtpN2JiVS1LU0ZPbWFMN2paSQ?oc=5",
-      "published_at": "Wed, 02 Dec 2026 06:36:47 GMT",
-      "publisher": "머니투데이",
+      "title": "한국 수출 1조달러 돌파의 헌정도서",
+      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9IaUlqNllmRDJEcFJLQktpZllBNnU1bWI4dFZ2Q3VWUG5aTlhGMDBfM0lia3VXOEp6VjNBYlgyUmN2NTJobUtUdTBNVGJuRXB3TjJWbEctUmRjb2dCYzg3UjBKT1ZuVnpyLTljd2VB0gFuQVVfeXFMT0hpSWo2WWZEMkRwUktCS2lmWUE2dTVtYjh0VnZDdVZQblpOWEYwMF8zSWJrdVc4SnpWM0FiWDJSY3Y1MmhtS1R1ME1UYm5FcHdOMlZsRy1SZGNvZ0JjODdSMEpPVm5WenItOWN3ZUE?oc=5",
+      "published_at": "Wed, 02 Dec 2026 04:56:28 GMT",
+      "publisher": "피렌체의식탁",
       "discovery_source": "google_news_rss"
     },
     {
-      "topic": "global_diplomacy_summit",
-      "title": "'버핏 별세' 침묵 트럼프, 관세비판 뒤끝?…자기자랑만 올렸다",
-      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE84Q1QtYjY5Y1hRLU8zTlhSRG80NjdqbGlTV1hkSGNwTzd4VzJTMy1GWXQ2cnFrV1N5Qm41S3RmU0pQZ2E3WWpsQlpSTW5kc2hxdVhYMmVvUWg1NzJVbTA2YzV6ajduVE120gFuQVVfeXFMTTBDSTBGOVZLdVNueTRDZEV2T3ZTdVdNVGFKbzdmaGRlRk9WS0xrdEZFZkdfOWRjWmU5RXZ3MFNCVzBVeGs0UDBXMm9NSWFMam05dXpLbkt4ZTBHX2VVZTJIR05WZkZyV3hDcW5CeHc?oc=5",
-      "published_at": "Wed, 02 Dec 2026 06:38:36 GMT",
-      "publisher": "머니투데이",
+      "topic": "global_market",
+      "title": "S&P500 선물, 숨고르기에 약보합…美국채금리↑ |",
+      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE52TVNfTjdLYllmajlrR1NjM05tOThycmRvcXhEM1ZhZ3l5NUtoa0w3ZWdqc0Rremp6V0dGMHpJZmZmeXpCbmJ3eE5KWjhfQ2dSaUhHSndHVFpYTGFrYnJuVE1FenU0c3VzMVRZdGEtNnRoMGZL?oc=5",
+      "published_at": "Wed, 02 Dec 2026 02:27:28 GMT",
+      "publisher": "연합인포맥스",
       "discovery_source": "google_news_rss"
     },
     {
-      "topic": "dynamic:반도체",
-      "title": "곽동신 한미반도체 회장, 회사 주식 100억원 추가 매수…지분율 33.68%",
-      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQbVJQajAwZFFfendfOGttb2ZTZ3RwZ1lxVWItbXN5SGRrT0Z5MjdXcHRuRDRuNFlUSVNrYUV5MFd5YUk1RmI2Qm0tWUliaWFpd0xYaE4wbGVrdXdWVXYtTnJxVlpDM0oxREctS0padUlmT0ZlRDJJS2JpOU8zdFZjQlJn0gGWAUFVX3lxTE1GblZoVG5zOFBlQVRMQktsYWFWRTg2eDc5T2luVlViUHJlVnpCWUlxME40ZXFEYTU1X0NEMkVONnNseEpsdDVjaW12QjNyWjhYYWlacW5LTmxXSHI3dmhFRTBCektFVGRJZjhJT2ZOb1IxZ2g2dXZJaVU0V0EtQmpHZFFoZTZJY2s3eW1XbGRJeHlucTZKZw?oc=5",
-      "published_at": "Wed, 02 Dec 2026 06:28:00 GMT",
-      "publisher": "Chosunbiz",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:관세",
-      "title": "베트남서 싸게 만들어도…美 관세에 달라지는 셈법",
-      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE0xLUNhT1JoY0Z6S2RUODZuR3J6VW1qWkpHLTNlRVpsdTBicEtvOEV3cUk4UERIcnpiNk5wRVBwRHJBeE5WNTB4YzRoOGtNemdiRkxXTE0xUmN3QUdodTRwNW01aEE?oc=5",
-      "published_at": "Wed, 02 Dec 2026 06:32:01 GMT",
-      "publisher": "택스워치",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:국빈",
-      "title": "김정은, ‘국빈 방중’ 이틀째…추가 정상회담·경제 시찰 가능성",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE41ZkZXVFJCdHAxRmotMWNCYTRkZWtURUQyUWFnZE9Jel82SzBTbHVpUURGbWdZbzExX1BVT0s1SXV3b2I1cXdDQWVINWRzMXlkWGxjZUpDREZUc0U?oc=5",
-      "published_at": "Wed, 02 Dec 2026 03:54:00 GMT",
-      "publisher": "KBS 뉴스",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:국빈",
-      "title": "김정은 첫 중국 국빈 방문…시진핑, 최고 수준 예우로 맞이",
-      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBPbUZnMng3ZHRxWllvMTk5aG84TTFTeDFmVF9UcWlSSjMwZXRoM2pwYmd1aTN4ZVp1WjNrQmNQdjZDcjNidXdBc3A1MFFDeHlwQzZkZHVB?oc=5",
-      "published_at": "Wed, 02 Dec 2026 03:53:28 GMT",
-      "publisher": "뉴스21 통신",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:국빈",
-      "title": "靑, 김정은 국빈 방중에 \"한반도 평화·안정 기여 기대\"",
-      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOMms4NGttZHByaUZYVFZDNHJBSXhDdW9ZYzdmTnFfVlFjeF9peU5wcFdVQmhLNjNhQ0pIVTZjd2VyQzdlbjlROUN4YzlJdE8zYXhrcDJBdXBfWjNqVVVsYjhYR0lnNFpyTGt0UGh4dlRBM0pqX2d5d2VaVVhLdmZtZGR5cTFsQlhyeFRqSy1icEo?oc=5",
-      "published_at": "Wed, 02 Dec 2026 05:24:00 GMT",
-      "publisher": "조선일보",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:국빈",
-      "title": "치솟은 몸값에 '국빈 대우' 받은 김정은...잠은 왜 북한대사관에서? [Y녹취록]",
-      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE50WG9Wc2xyRGxNTzV3LW1TRWJYQ2x2eG4tWkkxS3B1U3RmVkhSUmtoUHdydlFPQ1l3WFNTWF9vWTkxazVnQVZyN1VibFJEbmY3ejJIbk1UT09lNjd5Z1E?oc=5",
-      "published_at": "Wed, 02 Dec 2026 01:30:00 GMT",
+      "topic": "global_market",
+      "title": "엔·달러 환율 160엔대 후반까지 올라...\"필요 시 단호 조치\"",
+      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9xbU1YSl93eWNTdWNSS2FoR21ZNHFRT29hVjVjV3RlRFBxY185eGtzLVotNldNZnlqUzJldjZMX1c4NFcyLS1tY2hQbUlQdEtwX0szNi1sUXh6MjUtU3FBdkdzc003MVBjUEZ4d09TRFJ4Q0hrSGc?oc=5",
+      "published_at": "Wed, 02 Dec 2026 02:01:00 GMT",
       "publisher": "YTN",
       "discovery_source": "google_news_rss"
     },
     {
-      "topic": "dynamic:국빈",
-      "title": "[뉴스룸 오프닝] 사상 첫 ‘국빈’ 방문 / 중학교서 흉기 난동 / ‘재판관 미임명’ 3년형",
-      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBxUWhNTjdGQ1RZdHExMGJHZkJ4YzRIYWdrdEhmOTd4SEg3bTRQeUl5RUszUmNtNHYwcXd6WXJTUVA4Q0YwS3JjZ2F2ZHhtQ1c4OFE?oc=5",
-      "published_at": "Wed, 02 Dec 2026 01:41:13 GMT",
-      "publisher": "JTBC",
+      "topic": "global_market",
+      "title": "[속보] 원·달러 환율, 0.1원 오른 1326.2원",
+      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPdnJVQVNkZDJKU2ZiUF9IR1hfYnA1bEJUdnk4MjBSbWk0cXYxVVhLc0EyVXF4S2JxRWF3MEJ4M2l0TWNTU2tXQTRSNWxzWUxHUU1nclp1U0dEZXFtdEozb0tBYlpIdFRwTzFsNkhQY2E1NVVqbFZfMVlrVWFGQ1k4Q04xMVBXZ9IBmgFBVV95cUxNdk9ubTNIcWRSMzhST0Raa1pKNWxFNXJmZHVSYWQ1cjgwcFRIR2kwTjRndlVHcHZZeTI3cVJObC1IR1ZTelg3RHR3TzIyV1dsSUxrNHVSbXh1SmdGREV5WEo5R2lIVkZBekRYS2dqRTVJVng2WUlGV0FqYmFONmxuWHdFYm1PWU9WQ0R5YzFGeXBFUXR1cmJLS0xn?oc=5",
+      "published_at": "Wed, 02 Dec 2026 06:35:00 GMT",
+      "publisher": "Chosunbiz",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "global_market",
+      "title": "대만 국회, 증시안정기금 최대 80조원 규모로 확대 검토",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1IY2NndjlWUVhlQmVGZDNSMVVhd0FWbmU0eFBVMVZQNEZLS1RKS2hDeFRxaWxnTEY2Vm03QjFmWmlEb0VXbE1nQVk4VTAtVHRudUxwS1gzWXNYbWlOcEdkRdIBYEFVX3lxTE1IY2NndjlWUVhlQmVGZDNSMVVhd0FWbmU0eFBVMVZQNEZLS1RKS2hDeFRxaWxnTEY2Vm03QjFmWmlEb0VXbE1nQVk4VTAtVHRudUxwS1gzWXNYbWlOcEdkRQ?oc=5",
+      "published_at": "Wed, 02 Dec 2026 05:24:06 GMT",
+      "publisher": "연합뉴스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "global_diplomacy_summit",
+      "title": "트럼프 관세 없었다면 美는 웃음거리…예상보다 효과 좋아",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFA2NjFTWVVENmpQLTNyTWpYZ0hYMDVER2JtaTdPMFR3SVktQ2tHdXdJWU1QRlNqbWJuYUJvN2d4dkt6MndfRTRtMWtBZ3RBM1RjRVBFTXdhX2ZwZ9IBWEFVX3lxTFA5NFZuQXV3bjFia3lBdU8xUC0wM3hCem9tbHlNdW5UZXU2bjdMZXg0bnZlMUV4a25PcldjT0VPRTM5UE9PeEJJSENIeHY5LU9LQ0RTZnpobjU?oc=5",
+      "published_at": "Tue, 01 Dec 2026 21:39:13 GMT",
+      "publisher": "아주경제",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:반도체",
+      "title": "혁신당 전남광주시당 \"민주당 의회독식. 반도체 협력 외면\"",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE42RGRadzBaR2xmbmJERExyemMxVm1MTzBXdGtBQjdZcFFMcFZuZzZkT05wLTQxdHpoeU9rSFVORS1XWkhJREV2X0k4dERTbFN5dXhkOG9kMUJYQVXSAWBBVV95cUxQVGJiSXV4VGxpQ1hCbWZvYlNMNHA4SENuSjM5WTF6bl82amd0eVprRjBCZVlrYTZsYmZHXzBVQ3pxeVk5MWROWms0Ynp4Nk9VMlR2X1pwTVYtNkRyb0dmWDg?oc=5",
+      "published_at": "Wed, 02 Dec 2026 05:25:35 GMT",
+      "publisher": "연합뉴스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:반도체",
+      "title": "백석대, 하나마이크론과 인공지능·반도체 전문인력 양성 협약",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE0zZDRkSGFaNHZPOUgydWdiVkw5UTNfUS1tZC1PWG9IUjdxUURnV0o4TTk0bUZ2NUlXTHFRV0d2bkpkNkNRRDUtMGNicGwxcUdKWjZQMGRKckstUE3SAWBBVV95cUxNWlFEdVRvT0VnaUxKbjYyMVAzUmduMnR1Qnc4Sl8xZllsUFdSTlBzTTB5eDA3UjVVQndFWVBZTnBxbzBZdHRJbE1hMU1lNUFjS1BSeDR6NElPam5pZWw2aFc?oc=5",
+      "published_at": "Wed, 02 Dec 2026 05:19:38 GMT",
+      "publisher": "연합뉴스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:관세",
+      "title": "먹거리·에너지 물가 잡는다…할당관세 악용 업체 최대 3년 배제",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9BODVTc2xzdUVQUEozYm9RTEk3UnFyeHJpNEppT3lDS3J1emdVbDJiVjZKbm1nQ0tFRUJxOUZ0YmhwMlVnVzdEVTUzRzJ4QjExYVR0alo3MndyQy1FODBYUHJ5VQ?oc=5",
+      "published_at": "Wed, 02 Dec 2026 04:05:48 GMT",
+      "publisher": "쿠키뉴스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:수출",
+      "title": "인천 시스템반도체·의약품 수출 국내 1위··· 25년간 연평균 8.7% 성장",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE40dGRKRmI0TGpUSFRkTUY5RDEwSFF6YTQ3VDdVenl4YjVWLVN4UFB4ZFltSXlyaXRHUmQ5OHI3RDVwNjI3SnlIM1BFWE9HaFdZYlhhLUN6NDBqZzAwc1BfWTFtWW5SWGt0WDFEWW1RMnA?oc=5",
+      "published_at": "Wed, 02 Dec 2026 06:40:50 GMT",
+      "publisher": "인천투데이",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:수출",
+      "title": "이형일 \"올해 수출 첫 1조1000억달러 전망...'세계 4강' 기대\"",
+      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE55SnhhUjhybG1zUDQzRzFtWG1ka29vZUZ4LVJBSWNiV21HTFJSTFhBMGZucG5HMU5UV2lrNHZ5SUhjMUhYMnA2TzF0blpCTHcxTEZELU9IRWdib3Iz?oc=5",
+      "published_at": "Wed, 02 Dec 2026 00:21:00 GMT",
+      "publisher": "뉴스핌",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:정상회담",
+      "title": "위상 높아진 김여정, 외국과 정상회담 테이블에도 첫 등장",
+      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFB3OUhBLU1EMTVHbWtVb25Ud1pSRUZ2TmVtU1g4OEhrUHdwaVBDMmpTa04zaUZpUGg0YWVVNFlySlFHVHIzTmdXdHJlU3laX2Y0VmJpZHktaGJKdko2VlZ2WmFSRFhKQ2FoNWg1WWxneVhuQ1NKTDJSUNIBeEFVX3lxTE93RXNHUFZNX3ZRYkMxdXRlMjBmSzlJdlNWbTgxaUtvdWl2akYyMDRPZmJ3N2JrR0loY1FCMWJQX2poRnhlbEVaUjJMdkh6Vzh5M3EzTTFJM1p0RU1vVmV0VmUwMl9kTEQ2MmlwcFZqeG1yT2pyZEdHRA?oc=5",
+      "published_at": "Wed, 02 Dec 2026 04:04:53 GMT",
+      "publisher": "MBC 뉴스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:정상회담",
+      "title": "위상 높아진 김여정, 외국과 정상회담 테이블에도 첫 등장",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1xY09WdHQ2V1paTkxSd0pmMko1d1drU3poT2hTMEVtTUdpR0hfLWw2SWdTRG04NTRpazJGQjJ3ZTV1a1g3UU9RQ0t1Q0NGZXB5ek9rNkpieW8tTTMtTHF6U9IBYEFVX3lxTE1xY09WdHQ2V1paTkxSd0pmMko1d1drU3poT2hTMEVtTUdpR0hfLWw2SWdTRG04NTRpazJGQjJ3ZTV1a1g3UU9RQ0t1Q0NGZXB5ek9rNkpieW8tTTMtTHF6Uw?oc=5",
+      "published_at": "Wed, 02 Dec 2026 03:06:58 GMT",
+      "publisher": "연합뉴스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:달러",
+      "title": "[도쿄환시] 달러-엔, 160엔대 후반 보합권 등락",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFAtOFEyR25aZXVuNnNBTDhqeU1YLXdpQ3ZRM1N6QlpnSEFZNkVORDJkeUpPbEllYVd0MWlHRHZQcnNZSHNsbjZtSHNVc2JfMGVCdnExV0JoUU9MSWNSRDRIajhHTkE0OXM0STc2dUt2ZDA?oc=5",
+      "published_at": "Wed, 02 Dec 2026 06:37:47 GMT",
+      "publisher": "연합인포맥스",
       "discovery_source": "google_news_rss"
     }
   ],
@@ -775,18 +767,10 @@
     },
     {
       "topic": "kr_policy_economy",
-      "title": "[기획]美 통상·EU 규제·中 공급과잉…K-산업 대외 불확실성 확대",
-      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9IT0hEUS15NVpLNlJPNGNmZ09lbVU2SnNIVk0yZzhTME9sUWpHSWdLLWZrR2J4NEkzaThVaEtyR1VtTnhqbW5sVW1DamFqc3ZCdmE2YzNGc1RDWlctREs4MzdZaHY?oc=5",
-      "published_at": "Wed, 02 Dec 2026 04:31:59 GMT",
-      "publisher": "매일일보",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "kr_policy_economy",
-      "title": "“과징금 상한 올리기 전에 기준부터”…전문가들, 플랫폼 규제 강화에 쓴소리",
-      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5jZE5JUFBSbkMtcjNOd3RYdWF2T0lRdk5XaENIOUZJaGpjWE83ZEcxTnQ1b3pNcERpd1otRmgzUG5DT3o1NS1tUG1EVGJvLWJy?oc=5",
-      "published_at": "Wed, 02 Dec 2026 06:36:18 GMT",
-      "publisher": "문화일보",
+      "title": "주택연금 늘면 대출 줄어든다?…규제의 역설 [심형석의 부동산정석]",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9yamUtRWhlWWhVTFljS0liVzhOcWI0VldfT2FPcW9GQkFXc2pNU01sODZycWcyMHYyY3FUUTlNa3NHX3l4aEhKQkxBenlNU1N0WUxWMUVmaVdOUQ?oc=5",
+      "published_at": "Tue, 01 Dec 2026 21:30:01 GMT",
+      "publisher": "한국경제",
       "discovery_source": "google_news_rss"
     },
     {
@@ -807,10 +791,18 @@
     },
     {
       "topic": "kr_policy_economy",
-      "title": "주택연금 늘면 대출 줄어든다?…규제의 역설 [심형석의 부동산정석]",
-      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9yamUtRWhlWWhVTFljS0liVzhOcWI0VldfT2FPcW9GQkFXc2pNU01sODZycWcyMHYyY3FUUTlNa3NHX3l4aEhKQkxBenlNU1N0WUxWMUVmaVdOUQ?oc=5",
-      "published_at": "Tue, 01 Dec 2026 21:30:01 GMT",
-      "publisher": "한국경제",
+      "title": "[기획]美 통상·EU 규제·中 공급과잉…K-산업 대외 불확실성 확대",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9IT0hEUS15NVpLNlJPNGNmZ09lbVU2SnNIVk0yZzhTME9sUWpHSWdLLWZrR2J4NEkzaThVaEtyR1VtTnhqbW5sVW1DamFqc3ZCdmE2YzNGc1RDWlctREs4MzdZaHY?oc=5",
+      "published_at": "Wed, 02 Dec 2026 04:31:59 GMT",
+      "publisher": "매일일보",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_policy_economy",
+      "title": "“과징금 상한 올리기 전에 기준부터”…전문가들, 플랫폼 규제 강화에 쓴소리",
+      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5jZE5JUFBSbkMtcjNOd3RYdWF2T0lRdk5XaENIOUZJaGpjWE83ZEcxTnQ1b3pNcERpd1otRmgzUG5DT3o1NS1tUG1EVGJvLWJy?oc=5",
+      "published_at": "Wed, 02 Dec 2026 06:36:18 GMT",
+      "publisher": "문화일보",
       "discovery_source": "google_news_rss"
     },
     {
@@ -887,10 +879,18 @@
     },
     {
       "topic": "kr_policy_economy",
-      "title": "\"15%는 조건부 세율\"…美, 韓에 '25% 카드' 쥐고 산업정책 겨냥",
-      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPYUF3VXNDOUVVbWFRQklneG1HWDVpSUFyeGdmRUNqVnpnekNQN0xfZzlpUFNPYTlsd1NJZ3lLRXQ4bnB3TEtsOFZPRFVldi1neE1ucWNpV2wteU1FZTYxMEluRHhDVmpSYVg3NTlSQm9CZHV3em5OVjMzSjhFdlBTVw?oc=5",
-      "published_at": "Tue, 01 Dec 2026 06:50:01 GMT",
-      "publisher": "이데일리",
+      "title": "한경협, 디지털자산기본법에 우려…“과도한 규제, 글로벌 경쟁력 저해”",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBJOXd5OWxmSmNXc1hRTjBQTlplOVJlWG1ZbVBYZmhPQXM5SS1GWlhZWlpDREZHUG9SemQ5SVcyUEVRc2h5NHhqeERQbGx2eFg2NnN1cFNkUVM5QTR5d1loelMtODNNQl9r?oc=5",
+      "published_at": "Tue, 01 Dec 2026 08:53:45 GMT",
+      "publisher": "CBC뉴스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_policy_economy",
+      "title": "식약처, WHO 세계 최초 규제역량 협력센터 지정",
+      "url": "https://news.google.com/rss/articles/CBMiQEFVX3lxTFBXbDVSenhHRmdMTHNQZ1Z2YUNsSHJtR2MzVFQ2eUFYdzBYdmNsclU1YlVpYVhDVzVpXzNkcjN6Q2k?oc=5",
+      "published_at": "Tue, 01 Dec 2026 07:23:00 GMT",
+      "publisher": "식약일보",
       "discovery_source": "google_news_rss"
     },
     {
@@ -951,26 +951,10 @@
     },
     {
       "topic": "kr_diplomacy_summit",
-      "title": "[사사건건] 김정은 국빈 방중…북중 정상회담 의제는?",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5tTFZzWFgyWkZia0U5Z0VMeURwSHRWcjhDRHMzd0lxeFhySHd4N1JIZ3l0YmUwZkl0SnpGWDZiQ3ZsUWFYOVk1eGRkMVNYSVRCVjVYalQ1SHJOV28?oc=5",
-      "published_at": "Tue, 01 Dec 2026 09:02:00 GMT",
-      "publisher": "KBS 뉴스",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "kr_diplomacy_summit",
       "title": "윤상현 \"이재명 대통령께 공개토론 제안\"…북핵 대응 촉구",
       "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9ZWmhmRlVDMUNZaW1JMkhDN1Q4akc4YnZoR1dWbVpNQkgxcWRkSGxXMGZEWkJFbnh4eDU0Rm8wQ2ExMktnNUpuNWhCcURIQkphQUQ3QjIwWUFrX2hFUUR2OHp1a3NwQQ?oc=5",
       "published_at": "Wed, 02 Dec 2026 06:25:07 GMT",
       "publisher": "데일리메이커",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "kr_diplomacy_summit",
-      "title": "[뉴스특보] 김정은 첫 국빈 방중…6개월만에 마주 앉은 북중",
-      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFAyZWNZbEQ2WnlYdVpZN29qR0IzR1BiNHVyRmNnbWk3TXZNVjgzVk15dTVWR1ZRUlR6TmJjc0gxVWtIRkN4TlRmbENKV253UjNmVWl0X1VTbThIS0s2ZnJxX1NhcV9kRzMzZ0VKVXFsRWVDNVRl?oc=5",
-      "published_at": "Tue, 01 Dec 2026 13:31:32 GMT",
-      "publisher": "연합뉴스 한민족센터",
       "discovery_source": "google_news_rss"
     },
     {
@@ -983,6 +967,14 @@
     },
     {
       "topic": "kr_diplomacy_summit",
+      "title": "[사사건건] 김정은 국빈 방중…북중 정상회담 의제는?",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5tTFZzWFgyWkZia0U5Z0VMeURwSHRWcjhDRHMzd0lxeFhySHd4N1JIZ3l0YmUwZkl0SnpGWDZiQ3ZsUWFYOVk1eGRkMVNYSVRCVjVYalQ1SHJOV28?oc=5",
+      "published_at": "Tue, 01 Dec 2026 09:02:00 GMT",
+      "publisher": "KBS 뉴스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_diplomacy_summit",
       "title": "R]\"처음 본 아름다운 불꽃\"..안동 한일정상회담 계기 관광 재도약",
       "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1seXpwMzRrMkRHa2RiNVdKbEJHd1BpS2MxWXI4d3hpZDRaOEJSckwzNEN3TWZfVE1VR2FweEJXeHBNYVVOMzluWjFBUHg0UFAyVjdnOW1RYmw?oc=5",
       "published_at": "Tue, 01 Dec 2026 11:38:05 GMT",
@@ -991,18 +983,10 @@
     },
     {
       "topic": "kr_diplomacy_summit",
-      "title": "장동혁 \"李대통령, G20서 북핵 논의 테이블 끼지 못할 것\" |",
-      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5SN1BYa1k5c0psRU9LVmdHUGNGV1J5bXFrLVJzSHU4WXk1TXUyWk1Kb1VjN201ZzBNWjlFSHpVV002SWlVeGxpckRKaV84VzVFNmdnLVduNmFheDZieXQtdEJ3aEM0U2p1a2hva2kzYjVMZw?oc=5",
-      "published_at": "Wed, 02 Dec 2026 02:05:57 GMT",
-      "publisher": "경인종합일보",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "kr_diplomacy_summit",
-      "title": "트럼프 만남 앞두고 늘 시진핑 먼저 찾은 김정은…북미 정상회담 재개 신호일까?",
-      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9WTE1JLXAzUnpPZEg0ZHZsY01EMHQ4VTVrVWFGMHdiUFMzU1VVUzlkUHF2OHR0NUY1dXBkOF84UElGT3RUQk9xaGZZV2tXTm9ZVXRQQnVuX0pOWHVCVVHSAWNBVV95cUxOX0daYXJNZl9FUmJ4WGIyRFFQaWRzd2p1RmdicVBsZk1heUQxSkNXbUpkTndxUGJXSURFVWJtNkdHREZlLTljNDZ2U3k2anZBRDhPa2RJSTE3dTBjTjg2QjBaUlU?oc=5",
-      "published_at": "Tue, 01 Dec 2026 09:30:03 GMT",
-      "publisher": "BBC",
+      "title": "[뉴스특보] 김정은 첫 국빈 방중…6개월만에 마주 앉은 북중",
+      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFAyZWNZbEQ2WnlYdVpZN29qR0IzR1BiNHVyRmNnbWk3TXZNVjgzVk15dTVWR1ZRUlR6TmJjc0gxVWtIRkN4TlRmbENKV253UjNmVWl0X1VTbThIS0s2ZnJxX1NhcV9kRzMzZ0VKVXFsRWVDNVRl?oc=5",
+      "published_at": "Tue, 01 Dec 2026 13:31:32 GMT",
+      "publisher": "연합뉴스 한민족센터",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1015,6 +999,14 @@
     },
     {
       "topic": "kr_diplomacy_summit",
+      "title": "트럼프 만남 앞두고 늘 시진핑 먼저 찾은 김정은…북미 정상회담 재개 신호일까?",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9WTE1JLXAzUnpPZEg0ZHZsY01EMHQ4VTVrVWFGMHdiUFMzU1VVUzlkUHF2OHR0NUY1dXBkOF84UElGT3RUQk9xaGZZV2tXTm9ZVXRQQnVuX0pOWHVCVVHSAWNBVV95cUxOX0daYXJNZl9FUmJ4WGIyRFFQaWRzd2p1RmdicVBsZk1heUQxSkNXbUpkTndxUGJXSURFVWJtNkdHREZlLTljNDZ2U3k2anZBRDhPa2RJSTE3dTBjTjg2QjBaUlU?oc=5",
+      "published_at": "Tue, 01 Dec 2026 09:30:03 GMT",
+      "publisher": "BBC",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_diplomacy_summit",
       "title": "[게시판] 국민연금, 베트남·프랑스서 재외국민 사회보장협정 설명회",
       "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBUMTJpTm9HaDZHSG1lcmotTEZJNGF4ZVRJOVdGZ1FyX1EyYUxRNEpSeWtJcERkcEluWWdDTmlRTGh0NHZ0TDZVdGdzNEI1b002VDZzYXhjZkFObXPSAWBBVV95cUxObjFvSEZzWi1XNTQyT0JhTHRqMjU5NV85cWxMdHJmVWlxOFBOd3c1TTZVcnlXeDgzMUpodXVBd3JCR2JFM2xVV0ItNU1GXzFUOUxsSzlmaENtY2t6cDRhNHc?oc=5",
       "published_at": "Wed, 02 Dec 2026 01:20:21 GMT",
@@ -1023,10 +1015,10 @@
     },
     {
       "topic": "kr_diplomacy_summit",
-      "title": "아버지도 못 받아본 ‘예우’…시진핑 ‘국빈 김정은’ 파격 의전",
-      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE51MFJETFFla0VmWlFYcEpCOGVwOHowY2Q2ajBsY3ZjcmczOUJkZ1dwT3lkUGx0WFlMMllxaUxrZEVGUDVJQUUtYWNNb3pfMmY5QXU4UQ?oc=5",
-      "published_at": "Tue, 01 Dec 2026 09:59:00 GMT",
-      "publisher": "JTBC",
+      "title": "장동혁 \"李대통령, G20서 북핵 논의 테이블 끼지 못할 것\" |",
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5SN1BYa1k5c0psRU9LVmdHUGNGV1J5bXFrLVJzSHU4WXk1TXUyWk1Kb1VjN201ZzBNWjlFSHpVV002SWlVeGxpckRKaV84VzVFNmdnLVduNmFheDZieXQtdEJ3aEM0U2p1a2hva2kzYjVMZw?oc=5",
+      "published_at": "Wed, 02 Dec 2026 02:05:57 GMT",
+      "publisher": "경인종합일보",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1039,26 +1031,18 @@
     },
     {
       "topic": "kr_diplomacy_summit",
-      "title": "미 전문가 “시진핑, 북·미관계 영향력 재확인…‘국빈’ 김정은, 국제무대 입지 강화”",
-      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFB0UktQVXRyOUlnU0M0Q1oyQTAwRGdvYjI2WmJkRkI0SUlpUjM3R1lxRHNaak1OZWVjOTE0eUs0VFRrM2hDNkdMMEtNcmZSMzlyMlJGSW12WlhwR2VGZThV0gFfQVVfeXFMUHRSS1BVdHI5SWdTQzRDWjJBMDBEZ29iMjZaYmRGQjRJSWlSMzdHWXFEc1pqTU5lZWM5MTR5SzRUVGszaEM2R0wwS01yZlIzOXIyUkZJbXZaWHBHZUZlOFU?oc=5",
-      "published_at": "Tue, 01 Dec 2026 12:39:00 GMT",
-      "publisher": "경향신문",
+      "title": "美·中·北 정상 외교전 속 사라진 韓 … 美 전문가 \"한국 생각엔 아무도 관심 없어\"",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPSGV6YkRoRldsNWNPcDdsb2lCVllTOGZxWkVLQU16MTBWa0N2Z3otcGJ1eUNtX3pnNjZmOS1EaHF0Ykd1TndJUV9MMUs4bWxmRVh0YmNRQng0Y2RBZUw3bnRnQ0dySWUwcW9ycDlrR2ZzcWdZcFJqUFlaYno2bmN3edIBgAFBVV95cUxPSGV6YkRoRldsNWNPcDdsb2lCVllTOGZxWkVLQU16MTBWa0N2Z3otcGJ1eUNtX3pnNjZmOS1EaHF0Ykd1TndJUV9MMUs4bWxmRVh0YmNRQng0Y2RBZUw3bnRnQ0dySWUwcW9ycDlrR2ZzcWdZcFJqUFlaYno2bmN3eQ?oc=5",
+      "published_at": "Wed, 02 Dec 2026 04:10:00 GMT",
+      "publisher": "뉴데일리",
       "discovery_source": "google_news_rss"
     },
     {
       "topic": "kr_diplomacy_summit",
-      "title": "44년 만의 '국빈 방문'하는 김정은, 기차로 중국 도착",
-      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE11NFlSTktzRWxTZ29iSjdENEszZWNIVzZYNXF4TjhhNnNaNV9acl8tZGhQVjM0NWhObXlSVGpDd0lEZWliWDdrTU92QWtSVjV0UEh1OUlHR2Z6UnBtTmZiTGlCSdIBY0FVX3lxTE11NFlSTktzRWxTZ29iSjdENEszZWNIVzZYNXF4TjhhNnNaNV9acl8tZGhQVjM0NWhObXlSVGpDd0lEZWliWDdrTU92QWtSVjV0UEh1OUlHR2Z6UnBtTmZiTGlCSQ?oc=5",
-      "published_at": "Tue, 01 Dec 2026 06:46:00 GMT",
-      "publisher": "BBC",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "kr_diplomacy_summit",
-      "title": "김정은 첫 국빈 환영식…어린이 수십 명 꽃다발",
-      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE43cGlNYU5EOXVNWVpZXzZ0ZFJFNjRkd09iQmxNNW5BVmRpWDlhMU1fdzc4T0ZGMFpXc1VYVlg0Z2xkWm1DdjBaR1dzRU5SOVl6OW5sZzd4M2NmQU8wWDhDMUxua9IBY0FVX3lxTE43cGlNYU5EOXVNWVpZXzZ0ZFJFNjRkd09iQmxNNW5BVmRpWDlhMU1fdzc4T0ZGMFpXc1VYVlg0Z2xkWm1DdjBaR1dzRU5SOVl6OW5sZzd4M2NmQU8wWDhDMUxuaw?oc=5",
-      "published_at": "Tue, 01 Dec 2026 10:03:00 GMT",
-      "publisher": "채널A",
+      "title": "아버지도 못 받아본 ‘예우’…시진핑 ‘국빈 김정은’ 파격 의전",
+      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE51MFJETFFla0VmWlFYcEpCOGVwOHowY2Q2ajBsY3ZjcmczOUJkZ1dwT3lkUGx0WFlMMllxaUxrZEVGUDVJQUUtYWNNb3pfMmY5QXU4UQ?oc=5",
+      "published_at": "Tue, 01 Dec 2026 09:59:00 GMT",
+      "publisher": "JTBC",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1071,26 +1055,26 @@
     },
     {
       "topic": "kr_diplomacy_summit",
+      "title": "김정은 방중 이틀째…첫 ‘국빈’ 예우",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9UUUJxVldnbTBIeWRvZHJkOE5OVVdDZ3YxVkdVUFc3WHVSWG1tSVFLQlhFQlFEMVRxTGgwT3lVOFR2cklQbGl3bkJwa3d1aWlJcElUMmY3VTNFeGdYNnBxNVd5QdIBY0FVX3lxTE9UUUJxVldnbTBIeWRvZHJkOE5OVVdDZ3YxVkdVUFc3WHVSWG1tSVFLQlhFQlFEMVRxTGgwT3lVOFR2cklQbGl3bkJwa3d1aWlJcElUMmY3VTNFeGdYNnBxNVd5QQ?oc=5",
+      "published_at": "Wed, 02 Dec 2026 03:47:00 GMT",
+      "publisher": "채널A",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_diplomacy_summit",
+      "title": "김정은 첫 국빈 환영식…어린이 수십 명 꽃다발",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE43cGlNYU5EOXVNWVpZXzZ0ZFJFNjRkd09iQmxNNW5BVmRpWDlhMU1fdzc4T0ZGMFpXc1VYVlg0Z2xkWm1DdjBaR1dzRU5SOVl6OW5sZzd4M2NmQU8wWDhDMUxua9IBY0FVX3lxTE43cGlNYU5EOXVNWVpZXzZ0ZFJFNjRkd09iQmxNNW5BVmRpWDlhMU1fdzc4T0ZGMFpXc1VYVlg0Z2xkWm1DdjBaR1dzRU5SOVl6OW5sZzd4M2NmQU8wWDhDMUxuaw?oc=5",
+      "published_at": "Tue, 01 Dec 2026 10:03:00 GMT",
+      "publisher": "채널A",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_diplomacy_summit",
       "title": "[속보] 시진핑, 김정은 환영식 후 정상회담 돌입 [CCTV]",
       "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1hTzdVeHp2V0R2Tm5TNFo3REo3M1c4YWtCY24xTmhwYUNBdy1hMHlIRndyaUEwRV9LMVIxTDRtZUhySEZJVUZIX3RIVkFKZTVOTzJaLVNFaFYxUQ?oc=5",
       "published_at": "Tue, 01 Dec 2026 09:24:23 GMT",
       "publisher": "한국경제",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "kr_diplomacy_summit",
-      "title": "아버지도 못 받아본 예우…시진핑 ‘국빈 김정은’ 맞이",
-      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFAzb1JLRmxxREJZQ2Q2Ty1mWGMxT2FjSVBkekRkWE1PZm5qVThhZnZ3Sm1pcGV5SFBhcWE2bHJHck1WMWRnZE5NV3VZX3NZLXhNS3c?oc=5",
-      "published_at": "Tue, 01 Dec 2026 09:59:52 GMT",
-      "publisher": "JTBC",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "kr_diplomacy_summit",
-      "title": "[외통수다] 北 김정은 ‘첫 국빈 방중’...핵탄두 수만큼 강화된 위상",
-      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFA0WUZxTGxrd09NMVNLVy12QnRTSHlZUUhjMW9HMmRrT2h2QkVQaWhrR1R3Wm1CZDgyWVBSZGpjY0JlSXhuMGZYNmFUYzNrUHRKUWFZendFWEZHdUxNeUViNU53dDIyOXFCZFJB?oc=5",
-      "published_at": "Tue, 01 Dec 2026 09:30:00 GMT",
-      "publisher": "BBS불교방송",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1135,14 +1119,6 @@
     },
     {
       "topic": "kr_semiconductor_ai",
-      "title": "[해설] 삼전닉스 초호황에도 K반도체 위기론…무엇이 문제인가",
-      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5COFNwVVRKdUUzNzRjYzA0WG9UZ0xXZUhNMV9aajdhQk5nSm0wWmp1WTFGZVl1T3NNSUVTV05YcXpGUlh6YzBFUlIxT3RwZF8xWkMyNGg2c1AtWGI1b0V6RU1nNmlZa3FKQk9Z?oc=5",
-      "published_at": "Wed, 02 Dec 2026 00:00:00 GMT",
-      "publisher": "솔루션뉴스",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "kr_semiconductor_ai",
       "title": "반도체 수출 630억달러 역대 최대·엔비디아 4% 반등…코스피 5300선 재도전하나",
       "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5rRDd0MUNTTGM1aEFxVFdIM09jSmZxYTZDbWZiX3JYZ1ZmNGEzUHZqQ3BEY0dpeWlFYl83Tk9sRU5QZGxMTXI0Y0NEazNTMFVPb0NwUVYwTi1QdTlaRjNISGtiRk03aWRE?oc=5",
       "published_at": "Tue, 01 Dec 2026 16:46:05 GMT",
@@ -1155,6 +1131,22 @@
       "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNVGY2SXBFNUktQm0td2JNSTR1SUxwQV9EaXhXeGk5R1hvbXZSeUJ6Y1lwOFJPTXVTSUp3U3M1LVhiVlNGZnpOYjgwWElMcWEwWG5ra1dRdEYwZjNjYW9RMTBuWlFCdjkxeFJsVWFRT3dyeS1hZmRUbktTV28wSUFYeDNPcVVYTkcwY0E2cmdZQQ?oc=5",
       "published_at": "Tue, 01 Dec 2026 13:52:48 GMT",
       "publisher": "Naver Blog",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_semiconductor_ai",
+      "title": "[해설] 삼전닉스 초호황에도 K반도체 위기론…무엇이 문제인가",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5COFNwVVRKdUUzNzRjYzA0WG9UZ0xXZUhNMV9aajdhQk5nSm0wWmp1WTFGZVl1T3NNSUVTV05YcXpGUlh6YzBFUlIxT3RwZF8xWkMyNGg2c1AtWGI1b0V6RU1nNmlZa3FKQk9Z?oc=5",
+      "published_at": "Wed, 02 Dec 2026 00:00:00 GMT",
+      "publisher": "솔루션뉴스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_semiconductor_ai",
+      "title": "KB증권 \"반도체 조정 끝…공급 제약에 2028년까지 상승세\"",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9DamktZkItdldjRzN3a09UOFlNRHcxeUt5S0d2Um5uNldLZnVNb0xqSzBOTTZLU283aEUtMldWWGc3X2tteTFKQVVlNEtRSnZlQi1aeHZGeTF0V3dOVFMycURud3Z4TW4xWF9XTnk0NmVJY00?oc=5",
+      "published_at": "Wed, 02 Dec 2026 01:52:30 GMT",
+      "publisher": "데이터투자",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1207,18 +1199,18 @@
     },
     {
       "topic": "kr_semiconductor_ai",
-      "title": "코스피, 반도체 수출 호조에 나흘째 상승...5284.58 마감 [마감시황]",
-      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9ISlNzWGRXTTVwdlpmQkZ3MXV3NHd2NGpWU3FRb19tVmszWV9KTDFtd21PeEtGZW1vY1FYVjQ5VWJSbkpkTUxUdzQxRFJNUF9reFNydkRDa2tYMU44RGliTFRzYnk?oc=5",
-      "published_at": "Tue, 01 Dec 2026 07:00:57 GMT",
-      "publisher": "매일일보",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "kr_semiconductor_ai",
       "title": "中 데이터센터 H100·블랙웰 서버 가동…한미반도체·LS ELECTRIC 공급망 재부각",
       "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9lT2UzU2hZcm1FTVpzZXpMX3lfN2hpNTI3amVhSGJKaXh1dTVfT2hmWVNPSlhIbEFuRWxvVlJpRjllOE5wU2wtMWF4emNDV3h2NFRKcVJfVXRzSGNTd25pWVlOWFM2MDRHWXR2ai1xRl9KcWfSAXdBVV95cUxQMHlrUU1fNlZINjNsLTFuNDgtaHJWSTRuWHJUbUFwMHV0V1pRaDZ6cEk0VENadl9UZEE5MUxGNkNnU1dxb0xPdFE4R2ZPc0w4MXBFNk5ZalRnOUQ2MkV6SERVcFRnM25RZUllTkE5OUJPZGhqSTd4Yw?oc=5",
       "published_at": "Wed, 02 Dec 2026 01:17:09 GMT",
       "publisher": "핀포인트뉴스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_semiconductor_ai",
+      "title": "코스피, 반도체 수출 호조에 나흘째 상승...5284.58 마감 [마감시황]",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9ISlNzWGRXTTVwdlpmQkZ3MXV3NHd2NGpWU3FRb19tVmszWV9KTDFtd21PeEtGZW1vY1FYVjQ5VWJSbkpkTUxUdzQxRFJNUF9reFNydkRDa2tYMU44RGliTFRzYnk?oc=5",
+      "published_at": "Tue, 01 Dec 2026 07:00:57 GMT",
+      "publisher": "매일일보",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1239,10 +1231,10 @@
     },
     {
       "topic": "kr_semiconductor_ai",
-      "title": "KB증권 \"반도체 조정 끝…공급 제약에 2028년까지 상승세\"",
-      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9DamktZkItdldjRzN3a09UOFlNRHcxeUt5S0d2Um5uNldLZnVNb0xqSzBOTTZLU283aEUtMldWWGc3X2tteTFKQVVlNEtRSnZlQi1aeHZGeTF0V3dOVFMycURud3Z4TW4xWF9XTnk0NmVJY00?oc=5",
-      "published_at": "Wed, 02 Dec 2026 01:52:30 GMT",
-      "publisher": "데이터투자",
+      "title": "미중 반도체 경쟁 속 한국의 과제…중국 생산기지와 공급망 안정 사이",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE5hNFEyUkVDZGlZV285eXEtZzBucXZBVXBpeWE2T0FnUGpVNTR2Z1QwTVdrRUJMOFhsRmdmUjNwbWhxSGRGcXhGWjZRN0dwelE?oc=5",
+      "published_at": "Tue, 01 Dec 2026 09:00:59 GMT",
+      "publisher": "https://www.didimkorea.net/",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1303,10 +1295,10 @@
     },
     {
       "topic": "global_market",
-      "title": "[도쿄환시] 달러-엔, 160엔대 후반 보합권 등락",
-      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE94ZjFQbC1HcmFuczNlRXRtdDRELTZjYVBBX1htX0VzRGVQZWRfT2RHNEFEa2xEckJzZzYzQVNmVVltZUFGWTZvbWtIaG1HVUF4a19IakJkR3QzOElHZGVYUElPbWdEdUd4dzAyOWxvUFVQdw?oc=5",
-      "published_at": "Wed, 02 Dec 2026 04:37:46 GMT",
-      "publisher": "KB Think",
+      "title": "엔달러 환율 160엔대 후반으로 상승…日당국 \"필요시 단호 조치\"",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9ETi1HSkFZaHV3WldIWEl2SDBxa21oNkVSRjY3VFdPWEptNVN4eHRFaHBhbkVmcXltSVByWXBPWUY3b2czNk03aUd2Y0p4Q3NQeFJqS011aHFmTDTSAWBBVV95cUxQZTFSZXlGS21Gc2N2WnR6TmZ0cVNVQm5GOUM4Q0dyZzFXell2WDA2S1gwbHJVZjdNQWFCTUpoa1I5LTZLd0pFVDdGZVd5WE1ROXBncWY5V3UzTGx1UXE1eFM?oc=5",
+      "published_at": "Wed, 02 Dec 2026 01:37:03 GMT",
+      "publisher": "연합뉴스",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1319,10 +1311,10 @@
     },
     {
       "topic": "global_market",
-      "title": "엔·달러 환율 160엔대 후반까지 올라...\"필요 시 단호 조치\"",
-      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5fUEF6eERZSWg4d0xYUFJkQ1A2VFRxNTR4N3VBZXZGZ3JJYUVFemRkdEo4Q3dRczQ2TFpjVXBONEk1NzZXZ256UDB3Y29qenhkVEtXMTdVM2J3RU1KLXc?oc=5",
-      "published_at": "Wed, 02 Dec 2026 02:01:00 GMT",
-      "publisher": "YTN",
+      "title": "[도쿄환시] 달러-엔, 160엔대 후반 보합권 등락",
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE94ZjFQbC1HcmFuczNlRXRtdDRELTZjYVBBX1htX0VzRGVQZWRfT2RHNEFEa2xEckJzZzYzQVNmVVltZUFGWTZvbWtIaG1HVUF4a19IakJkR3QzOElHZGVYUElPbWdEdUd4dzAyOWxvUFVQdw?oc=5",
+      "published_at": "Wed, 02 Dec 2026 04:37:46 GMT",
+      "publisher": "KB Think",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1351,10 +1343,18 @@
     },
     {
       "topic": "global_market",
-      "title": "베트남, 섬유·의류 수출 안정적 성장세…10월 기준 400억 달러 육박",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE4xbXhUQXdMdGd1VkM3RC1pNVB4OXNWTmVmUWNZMjdoczdXMklKSVVMMU9obmg2d1Eta25wSGxFMDl3ZlVUeHM2LVowRlpoVVNVRS14TzVrNkhUQXE2TDljMjVmal8yVDdzSnp2ag?oc=5",
-      "published_at": "Wed, 02 Dec 2026 05:42:55 GMT",
-      "publisher": "인사이드비나",
+      "title": "한국 수출 1조달러 돌파의 헌정도서",
+      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9IaUlqNllmRDJEcFJLQktpZllBNnU1bWI4dFZ2Q3VWUG5aTlhGMDBfM0lia3VXOEp6VjNBYlgyUmN2NTJobUtUdTBNVGJuRXB3TjJWbEctUmRjb2dCYzg3UjBKT1ZuVnpyLTljd2VB0gFuQVVfeXFMT0hpSWo2WWZEMkRwUktCS2lmWUE2dTVtYjh0VnZDdVZQblpOWEYwMF8zSWJrdVc4SnpWM0FiWDJSY3Y1MmhtS1R1ME1UYm5FcHdOMlZsRy1SZGNvZ0JjODdSMEpPVm5WenItOWN3ZUE?oc=5",
+      "published_at": "Wed, 02 Dec 2026 04:56:28 GMT",
+      "publisher": "피렌체의식탁",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "global_market",
+      "title": "S&P500 선물, 숨고르기에 약보합…美국채금리↑ |",
+      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE52TVNfTjdLYllmajlrR1NjM05tOThycmRvcXhEM1ZhZ3l5NUtoa0w3ZWdqc0Rremp6V0dGMHpJZmZmeXpCbmJ3eE5KWjhfQ2dSaUhHSndHVFpYTGFrYnJuVE1FenU0c3VzMVRZdGEtNnRoMGZL?oc=5",
+      "published_at": "Wed, 02 Dec 2026 02:27:28 GMT",
+      "publisher": "연합인포맥스",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1367,10 +1367,10 @@
     },
     {
       "topic": "global_market",
-      "title": "S&P500 선물, 숨고르기에 약보합…美국채금리↑",
-      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1oMk5ZdU5vSWliOXlYUTJCbUFpRC1aMnVZMlJySHJMZGVTV2VQQ1lkUXdsSEFxOUdsa29NY010ZUd2REpfMWZhX1ZnaVk5MUpiWUVzR2FtOXlzLTAzWExKcVBITk0tWFhldng2WmdXbFg?oc=5",
-      "published_at": "Wed, 02 Dec 2026 02:24:10 GMT",
-      "publisher": "연합인포맥스",
+      "title": "엔·달러 환율 160엔대 후반까지 올라...\"필요 시 단호 조치\"",
+      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9xbU1YSl93eWNTdWNSS2FoR21ZNHFRT29hVjVjV3RlRFBxY185eGtzLVotNldNZnlqUzJldjZMX1c4NFcyLS1tY2hQbUlQdEtwX0szNi1sUXh6MjUtU3FBdkdzc003MVBjUEZ4d09TRFJ4Q0hrSGc?oc=5",
+      "published_at": "Wed, 02 Dec 2026 02:01:00 GMT",
+      "publisher": "YTN",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1378,14 +1378,6 @@
       "title": "환시에도 산타 올까…달러-원, 12월마다 어디로 향했나",
       "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5vcFd2dzVWQ3VjYVZ1WS0ySll1UUl4LUVsUlpHVk11c3lvTHRSc2Nmck9vdGNDaU1iNnBLek9NVU1GLTVaaGh2bHl5bHBxR09INTQwelJlZTBFU0g4NVZ2Q3JndEdfVHdFM2xXdzhxX0E?oc=5",
       "published_at": "Wed, 02 Dec 2026 01:28:27 GMT",
-      "publisher": "연합인포맥스",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "global_market",
-      "title": "외국인 사흘째 조단위 주식 순매수…연말 달러-원 하락 힘싣나 |",
-      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE43NmxzUC1OZUhRUU9sdFRyQ1liN0hPaXVocTQ0enZNUzZFTFNUNUJNYW12ZDZIbzNBeEI3Zjd4RDVmX21LZGRFTTFXd2tfWkxEOHFlUjRMbE44SWowTXppWkR0b2hHY1c5UmYyV0I0UXFCN2Rv?oc=5",
-      "published_at": "Wed, 02 Dec 2026 01:53:23 GMT",
       "publisher": "연합인포맥스",
       "discovery_source": "google_news_rss"
     },
@@ -1399,10 +1391,34 @@
     },
     {
       "topic": "global_market",
+      "title": "외국인 사흘째 조단위 주식 순매수…연말 달러-원 하락 힘싣나 |",
+      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE43NmxzUC1OZUhRUU9sdFRyQ1liN0hPaXVocTQ0enZNUzZFTFNUNUJNYW12ZDZIbzNBeEI3Zjd4RDVmX21LZGRFTTFXd2tfWkxEOHFlUjRMbE44SWowTXppWkR0b2hHY1c5UmYyV0I0UXFCN2Rv?oc=5",
+      "published_at": "Wed, 02 Dec 2026 01:53:23 GMT",
+      "publisher": "연합인포맥스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "global_market",
       "title": "[외환] 美 빅스텝 우려 속에 1,320원대 후반…달러-엔 160엔 돌파",
       "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9McWhkZ09NMUZCbFptT09FVlQySnFZWnNPMTBjV0RwUS0tNF9lNDA5VWxrNlFMclcxVzdROHlIc2pTY1AyMUZyRUprQ3JVZnBvcG5qOTFQSjY4eXpIVmFMeGFDWjhoamhET09xRlprYnQ?oc=5",
       "published_at": "Wed, 02 Dec 2026 00:17:03 GMT",
       "publisher": "연합인포맥스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "global_market",
+      "title": "베트남, 섬유·의류 수출 안정적 성장세…10월 기준 400억 달러 육박",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE4xbXhUQXdMdGd1VkM3RC1pNVB4OXNWTmVmUWNZMjdoczdXMklKSVVMMU9obmg2d1Eta25wSGxFMDl3ZlVUeHM2LVowRlpoVVNVRS14TzVrNkhUQXE2TDljMjVmal8yVDdzSnp2ag?oc=5",
+      "published_at": "Wed, 02 Dec 2026 05:42:55 GMT",
+      "publisher": "인사이드비나",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "global_market",
+      "title": "[속보] 원·달러 환율, 0.1원 오른 1326.2원",
+      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPdnJVQVNkZDJKU2ZiUF9IR1hfYnA1bEJUdnk4MjBSbWk0cXYxVVhLc0EyVXF4S2JxRWF3MEJ4M2l0TWNTU2tXQTRSNWxzWUxHUU1nclp1U0dEZXFtdEozb0tBYlpIdFRwTzFsNkhQY2E1NVVqbFZfMVlrVWFGQ1k4Q04xMVBXZ9IBmgFBVV95cUxNdk9ubTNIcWRSMzhST0Raa1pKNWxFNXJmZHVSYWQ1cjgwcFRIR2kwTjRndlVHcHZZeTI3cVJObC1IR1ZTelg3RHR3TzIyV1dsSUxrNHVSbXh1SmdGREV5WEo5R2lIVkZBekRYS2dqRTVJVng2WUlGV0FqYmFONmxuWHdFYm1PWU9WQ0R5YzFGeXBFUXR1cmJLS0xn?oc=5",
+      "published_at": "Wed, 02 Dec 2026 06:35:00 GMT",
+      "publisher": "Chosunbiz",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1423,14 +1439,6 @@
     },
     {
       "topic": "global_market",
-      "title": "강원 의료기기 기업들, 인도네시아서 109만 달러 수출 상담 성과",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5FSkJOVXZQRlhhc3NMYTdEalA5S1dqTXJadlB3SGdILWZwamQ0THVIZHNlM0EzUzZ5SkQxdmItUkV4UUJmNmV3N0k1SFlSMmlXR2RnbTdsQk1ueFk?oc=5",
-      "published_at": "Wed, 02 Dec 2026 05:57:31 GMT",
-      "publisher": "강원일보",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "global_market",
       "title": "11월 수출 1,216억 달러 '사상 최대'...반도체도 신기록",
       "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5KSjhpR3FiYWpxTWMzVTc0TVFLbmFpb0VFeE90NDVPVzJSS1g2cVZXZWFlTmRvd1YweENKZmFoRzRBaGlfa2FQQTRrY1ZsbEFsV0RrOXpaRTQtcFBfOXJxRWNHbGhHdVhlZVYtM1RvSnpWa3BITExiT3JQQXlCbWM?oc=5",
       "published_at": "Wed, 02 Dec 2026 02:10:25 GMT",
@@ -1447,6 +1455,14 @@
     },
     {
       "topic": "global_market",
+      "title": "강원 의료기기 기업들, 인도네시아서 109만 달러 수출 상담 성과",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5FSkJOVXZQRlhhc3NMYTdEalA5S1dqTXJadlB3SGdILWZwamQ0THVIZHNlM0EzUzZ5SkQxdmItUkV4UUJmNmV3N0k1SFlSMmlXR2RnbTdsQk1ueFk?oc=5",
+      "published_at": "Wed, 02 Dec 2026 05:57:31 GMT",
+      "publisher": "강원일보",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "global_market",
       "title": "무협인천, 수출 1조 달러 시대...인천 시스템반도체·의약품 수출 전국 1위",
       "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9WejBhWnBWcFBoNWhqYXF5MEFXbm9hYU16TWNOOTVZSnFKcEpxN0E4R3VKaHEwSkFOQVlodjZNY2JZNGh2N0tiVnNYY1ViaXNXbjM3d2Zjdi1HeFNoVU5KcURBeWwwNlNJVHhxdVUxUQ?oc=5",
       "published_at": "Wed, 02 Dec 2026 06:09:58 GMT",
@@ -1455,34 +1471,10 @@
     },
     {
       "topic": "global_market",
-      "title": "원/달러 환율, 0.1원 오른 1326.2원 마감",
-      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE00RTVwb3VoSlRsbVZXT3NjSmxaemJMdW1IQkV4SXVndlBrb2pka0p6czVoNkdSOG1vaGlqU0VxYWtUbjhHckU4Z05rQ2FJdGplYmYtX1NzTWw0T0hKMkZWeG15T0l5blMyWUtJ0gFwQVVfeXFMUHFEaUNlUEFCWXFjMlZuN0ZEOFY1SHZZRlZQRzhwRmxCUm81WXdtZG9zaE1jUzNSWHd1Z0M4TXNYSnUtM0dLVHBwNFBXSWJBX21UZTh2dmExc3VaUnBmMEtpN2JiVS1LU0ZPbWFMN2paSQ?oc=5",
-      "published_at": "Wed, 02 Dec 2026 06:36:47 GMT",
-      "publisher": "머니투데이",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "global_market",
-      "title": "빅테크 ‘AI 디바이스’ 경쟁 막 올랐다… 메타, 299달러 ‘뮤즈 참’ 출시",
-      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQb1BVT0dYeTNvdlI3RTM5SDZFY0NwVktTQ2hUemVNakRHNGRuMnVXSWZxRXdlUnlaZ2RMc1hzV1NTVFQyWl9FeFpyUE5VTlp1WThfdlV5aGpmemlDckZ5eEVDbEpRcFZxVkV2cHBtSEZTTzFFdTBTZ0p0aDQ0Q1FaX2NnYw?oc=5",
-      "published_at": "Wed, 02 Dec 2026 02:01:00 GMT",
-      "publisher": "조선일보",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "global_market",
-      "title": "대만, 증시안정기금 최대 4배 확대 검토…80조원 규모",
-      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFA1aVE5aTVBNGJ1a1Bva2NYcW9Ia1Y4STBiVmNVOXdnLVpFMGdWZlhSRWoxSEk4dVpQU1FsUE4yMW1ZcFV3eFZvZ3F4VnEteDgyNmtjdFoyU2k2clc3QTZadFh0QThmNkVPS2FRYzgzRGQxQQ?oc=5",
-      "published_at": "Wed, 02 Dec 2026 05:50:16 GMT",
-      "publisher": "KB Think",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "global_market",
-      "title": "[심층 보도] 대기오염·기후변화 동시 대응⋯1달러 투자로 15달러 경제효과",
-      "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE1iN2FPX3NDVXRxcElmMTNLM1ZuVkV4V2Q5OEJyeXlmNXFudHJ4WGczaDc2ZGh5bnlnWFVueFk3QUFDU0dVS2JpLQ?oc=5",
-      "published_at": "Wed, 02 Dec 2026 04:36:39 GMT",
-      "publisher": "포커스온경제",
+      "title": "대만 국회, 증시안정기금 최대 80조원 규모로 확대 검토",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1IY2NndjlWUVhlQmVGZDNSMVVhd0FWbmU0eFBVMVZQNEZLS1RKS2hDeFRxaWxnTEY2Vm03QjFmWmlEb0VXbE1nQVk4VTAtVHRudUxwS1gzWXNYbWlOcEdkRdIBYEFVX3lxTE1IY2NndjlWUVhlQmVGZDNSMVVhd0FWbmU0eFBVMVZQNEZLS1RKS2hDeFRxaWxnTEY2Vm03QjFmWmlEb0VXbE1nQVk4VTAtVHRudUxwS1gzWXNYbWlOcEdkRQ?oc=5",
+      "published_at": "Wed, 02 Dec 2026 05:24:06 GMT",
+      "publisher": "연합뉴스",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1491,6 +1483,14 @@
       "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQb0g3MVg5eXdFZnZjUEZROXJjcVAyYWpySkVVTTFUUVVFd1ZmRkp2WnpoX3NyYXZJd3dmQmVkd0xyY2N4Q0xrX1RiRHQtX2U5WXdmdHZIbTU5c0FoRnRNX1B4OHBVeU10VkVhWl9kS240ZjRQVjRjaFRBdVppRXV0UNIBlAFBVV95cUxQTEFGdGtCNjFoWWhybmtPVmNaejNoeXVQZVBGaG1SVllaeDFTdC10YU5VeUc2T1FtN25teGJaUkZnZnU2aUNaUmhSUjBzaHE1ZUoxRF9xdDBoSk9hYkU4LXBUMC1qNW5Dd3lBQmt5Nmp1NjlseUItV3VBcnFLQ0RJaW1sQ00yZmg3RXlqTDhrV1pPUXJp?oc=5",
       "published_at": "Tue, 01 Dec 2026 23:50:00 GMT",
       "publisher": "Chosunbiz",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "global_market",
+      "title": "원/달러 환율, 0.1원 오른 1326.2원 마감",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE00RTVwb3VoSlRsbVZXT3NjSmxaemJMdW1IQkV4SXVndlBrb2pka0p6czVoNkdSOG1vaGlqU0VxYWtUbjhHckU4Z05rQ2FJdGplYmYtX1NzTWw0T0hKMkZWeG15T0l5blMyWUtJ0gFwQVVfeXFMUHFEaUNlUEFCWXFjMlZuN0ZEOFY1SHZZRlZQRzhwRmxCUm81WXdtZG9zaE1jUzNSWHd1Z0M4TXNYSnUtM0dLVHBwNFBXSWJBX21UZTh2dmExc3VaUnBmMEtpN2JiVS1LU0ZPbWFMN2paSQ?oc=5",
+      "published_at": "Wed, 02 Dec 2026 06:36:47 GMT",
+      "publisher": "머니투데이",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1503,18 +1503,18 @@
     },
     {
       "topic": "global_diplomacy_summit",
-      "title": "[뉴스초점] 北, 북중 정상회담 보도…’투자 달인’ 버핏 별세",
-      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9DN1gycFBNTmh6SjBENGFvek1TcWNkWGVOX3JqdWhDckhURG9VNXV2WjdNOWYwVi1OQWZnQTVudHVKYURZYUd6dGNOU3JReW4yUVRWLUdKQWlzM1VpSkg1cGhRTmJJSEk?oc=5",
-      "published_at": "Wed, 02 Dec 2026 04:11:00 GMT",
-      "publisher": "연합뉴스TV",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "global_diplomacy_summit",
       "title": "'버핏 별세' 침묵 트럼프, 관세비판 뒤끝?…자기자랑만 올렸다",
       "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE84Q1QtYjY5Y1hRLU8zTlhSRG80NjdqbGlTV1hkSGNwTzd4VzJTMy1GWXQ2cnFrV1N5Qm41S3RmU0pQZ2E3WWpsQlpSTW5kc2hxdVhYMmVvUWg1NzJVbTA2YzV6ajduVE120gFuQVVfeXFMTTBDSTBGOVZLdVNueTRDZEV2T3ZTdVdNVGFKbzdmaGRlRk9WS0xrdEZFZkdfOWRjWmU5RXZ3MFNCVzBVeGs0UDBXMm9NSWFMam05dXpLbkt4ZTBHX2VVZTJIR05WZkZyV3hDcW5CeHc?oc=5",
       "published_at": "Wed, 02 Dec 2026 06:38:36 GMT",
       "publisher": "머니투데이",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "global_diplomacy_summit",
+      "title": "[뉴스초점] 北, 북중 정상회담 보도…’투자 달인’ 버핏 별세",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9DN1gycFBNTmh6SjBENGFvek1TcWNkWGVOX3JqdWhDckhURG9VNXV2WjdNOWYwVi1OQWZnQTVudHVKYURZYUd6dGNOU3JReW4yUVRWLUdKQWlzM1VpSkg1cGhRTmJJSEk?oc=5",
+      "published_at": "Wed, 02 Dec 2026 04:11:00 GMT",
+      "publisher": "연합뉴스TV",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1527,18 +1527,18 @@
     },
     {
       "topic": "global_diplomacy_summit",
-      "title": "트럼프 \"관세 없인 美 웃음거리…한중일서 생산시 엄청난 관세\"",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1qdFV3eHRLaWtIUGJTeE1paXZQUjR4eUhvTTB0YTU5UHVXRzNkN3VKS2YwR29KR0xFbEpJdHpjSTFrOWJ3VGxWdThFLUR2WXpPRmx6T0RNcHN3U2PSAWBBVV95cUxQMVBYZzVFNURvZEpJd3E2Z2pPb1c4RGF5bks2blpNeDd6MFhTSUhtRFhYcU9OcC1OV1ZsbjVRNldONzlHZzhET3NhS3UtR1NhRzZoU1RQR2lfQmpLNm94SHg?oc=5",
-      "published_at": "Tue, 01 Dec 2026 19:58:15 GMT",
-      "publisher": "연합뉴스",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "global_diplomacy_summit",
       "title": "트럼프 \"외국기업, 美서 공장 가동하면 관세 없을 것\"",
       "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5jZ21QcERrVkM5V3N0eW9LMGpmczBGdElqOWVHcmhrSjdTYm1MME11LUg5bDJock10UVBHX2x0SVYtTVVqeEw1cm5KRnc3S0ZycndLWU0xaTFDbnF4WmZRbmYydWE2c0pmTDNpRGxOd2RvUQ?oc=5",
       "published_at": "Wed, 02 Dec 2026 05:01:51 GMT",
       "publisher": "KB Think",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "global_diplomacy_summit",
+      "title": "트럼프 \"관세 없인 美 웃음거리…한중일서 생산시 엄청난 관세\"",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1qdFV3eHRLaWtIUGJTeE1paXZQUjR4eUhvTTB0YTU5UHVXRzNkN3VKS2YwR29KR0xFbEpJdHpjSTFrOWJ3VGxWdThFLUR2WXpPRmx6T0RNcHN3U2PSAWBBVV95cUxQMVBYZzVFNURvZEpJd3E2Z2pPb1c4RGF5bks2blpNeDd6MFhTSUhtRFhYcU9OcC1OV1ZsbjVRNldONzlHZzhET3NhS3UtR1NhRzZoU1RQR2lfQmpLNm94SHg?oc=5",
+      "published_at": "Tue, 01 Dec 2026 19:58:15 GMT",
+      "publisher": "연합뉴스",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1575,18 +1575,18 @@
     },
     {
       "topic": "global_diplomacy_summit",
-      "title": "트럼프 \"관세 없었다면 미국 웃음거리…한중일서 생산시 엄청난 관세\"",
-      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5QZE9rMWhaeVd1NmFkYkZnakpHQnpDUUgyZE4xdWJfR1A2aXhNOWNQekV4ZjJrZllrYkU2cF9od1pCajhWQkROS1dPRWNOc3FTb0swalRyZVp6UVpF?oc=5",
-      "published_at": "Tue, 01 Dec 2026 23:26:00 GMT",
-      "publisher": "뉴스핌",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "global_diplomacy_summit",
       "title": "“한국서 생산하면 엄청난 관세”⋯ 트럼프, 상시 관세압박에 韓기업 부담 지속",
       "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBIbTlLNHc3TkFNWVJ4b1ZHczNPY3N6YlU3MU1rd3NHSW9ZSEdWTDhtU1hfQkd1NkZQWk04YldEeGJPdXBJZkl5M1JzS1dGQS1oVnNZb09EbjdvQQ?oc=5",
       "published_at": "Wed, 02 Dec 2026 05:26:00 GMT",
       "publisher": "브릿지경제",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "global_diplomacy_summit",
+      "title": "트럼프 \"관세 없었다면 미국 웃음거리…한중일서 생산시 엄청난 관세\"",
+      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE5QZE9rMWhaeVd1NmFkYkZnakpHQnpDUUgyZE4xdWJfR1A2aXhNOWNQekV4ZjJrZllrYkU2cF9od1pCajhWQkROS1dPRWNOc3FTb0swalRyZVp6UVpF?oc=5",
+      "published_at": "Tue, 01 Dec 2026 23:26:00 GMT",
+      "publisher": "뉴스핌",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1663,6 +1663,14 @@
     },
     {
       "topic": "global_diplomacy_summit",
+      "title": "[오늘 트럼프는]\"韓中日서 생산하면 엄청난 관세…美에 공장 지어야\"",
+      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9TcjJ4M1BwZFRDYkJON2UzRzMyR21GTWRBek9uUDFlWXhKZDlKRjlYWjJkRndtblB3Ymx1dzc2NF9ZWG1DMjE5UU5ZVEY3U2hfTnlvbEQyU0I?oc=5",
+      "published_at": "Wed, 02 Dec 2026 02:40:58 GMT",
+      "publisher": "뉴스1",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "global_diplomacy_summit",
       "title": "트럼프 \"관세 없는 미국은 웃음거리…한중일서 생산 시 엄청난 관세\"",
       "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE0tZnJCZjJPdy00NHJhRGt3QWFvS3ZoS1pjSER1SjA4UTVBTnZwSm1xRXRKNVB6cXpSUjU0OXN0WS1ZcUxnbFRGZ2s2eDNYNmtkT3dhc0pYemtwVnFzdkVaS2VMUV9nd9IBZkFVX3lxTE0tZnJCZjJPdy00NHJhRGt3QWFvS3ZoS1pjSER1SjA4UTVBTnZwSm1xRXRKNVB6cXpSUjU0OXN0WS1ZcUxnbFRGZ2s2eDNYNmtkT3dhc0pYemtwVnFzdkVaS2VMUV9ndw?oc=5",
       "published_at": "Tue, 01 Dec 2026 22:34:00 GMT",
@@ -1671,10 +1679,10 @@
     },
     {
       "topic": "global_diplomacy_summit",
-      "title": "[오늘 트럼프는]\"韓中日서 생산하면 엄청난 관세…美에 공장 지어야\"",
-      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9TcjJ4M1BwZFRDYkJON2UzRzMyR21GTWRBek9uUDFlWXhKZDlKRjlYWjJkRndtblB3Ymx1dzc2NF9ZWG1DMjE5UU5ZVEY3U2hfTnlvbEQyU0I?oc=5",
-      "published_at": "Wed, 02 Dec 2026 02:40:58 GMT",
-      "publisher": "뉴스1",
+      "title": "‘관세 없인 못살아’ 트럼프 “한국 같은 곳에선…” 또 자화자찬",
+      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE4tV2hNcjBrWk1vOUNvTVFlQUhYajhKcDMwczF0WURiRDlvczhreEJDVlFOdnA4QXgyNWZLdnJVeVEwczRTNHRNZkEzbWpES1RIdk9FRVNhejdDSHA4NFZmdjBCblBuZmxWZ05Yc1czWlBxaVVZX3hV?oc=5",
+      "published_at": "Wed, 02 Dec 2026 05:19:01 GMT",
+      "publisher": "서울신문",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1695,22 +1703,6 @@
     },
     {
       "topic": "global_diplomacy_summit",
-      "title": "‘관세 없인 못살아’ 트럼프 “한국 같은 곳에선…” 또 자화자찬",
-      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE4tV2hNcjBrWk1vOUNvTVFlQUhYajhKcDMwczF0WURiRDlvczhreEJDVlFOdnA4QXgyNWZLdnJVeVEwczRTNHRNZkEzbWpES1RIdk9FRVNhejdDSHA4NFZmdjBCblBuZmxWZ05Yc1czWlBxaVVZX3hV?oc=5",
-      "published_at": "Wed, 02 Dec 2026 05:19:01 GMT",
-      "publisher": "서울신문",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "global_diplomacy_summit",
-      "title": "[로드뷰] 트럼프, 중간선거 참패에도 \"관세가 미국 살려\"…경제적 역설은 외면 |",
-      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBTUVZiOFp4bmZqeHByVGRmMVNLcE80OGNNYnNoa3UzYVVoT250ell5c1FOSlhUdm92TnM1SXZibEpaal9fVWR5WGN4amdQeTVaMXFwYVVHN080a1I3NjJ2RlM5TGtBRWc2QTYzWGhGcw?oc=5",
-      "published_at": "Tue, 01 Dec 2026 23:53:11 GMT",
-      "publisher": "뉴스로드",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "global_diplomacy_summit",
       "title": "트럼프 일가, 가상자산 투자 평가액 6억5000만달러 증발…WLFI 폭락 여파",
       "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5Sa0V0MDhEczBFYk1tekNObWZaNWg5NlRHMDF1NHY4Q2xmU1BMb2tRWTJJWDhtdDVxVnZJZzZwbUE3Mk50V25tQzZqd19aYnpH?oc=5",
       "published_at": "Wed, 02 Dec 2026 01:10:31 GMT",
@@ -1723,6 +1715,14 @@
       "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE85a09pd3NkeEUyTTNYb25oOTBKOEFvcVU0YjVSNE1OZGQ5ZENsbTJjZG1xcDFQdWVLQW56bkNadE5Xcl94SG82WVBCNDJnanBYaTExelhYNWU4ZWVPa1k4SVNxU3JDUWRfaDRybw?oc=5",
       "published_at": "Tue, 01 Dec 2026 21:17:00 GMT",
       "publisher": "뉴시안",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "global_diplomacy_summit",
+      "title": "트럼프 관세 없었다면 美는 웃음거리…예상보다 효과 좋아",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFA2NjFTWVVENmpQLTNyTWpYZ0hYMDVER2JtaTdPMFR3SVktQ2tHdXdJWU1QRlNqbWJuYUJvN2d4dkt6MndfRTRtMWtBZ3RBM1RjRVBFTXdhX2ZwZ9IBWEFVX3lxTFA5NFZuQXV3bjFia3lBdU8xUC0wM3hCem9tbHlNdW5UZXU2bjdMZXg0bnZlMUV4a25PcldjT0VPRTM5UE9PeEJJSENIeHY5LU9LQ0RTZnpobjU?oc=5",
+      "published_at": "Tue, 01 Dec 2026 21:39:13 GMT",
+      "publisher": "아주경제",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1807,10 +1807,18 @@
     },
     {
       "topic": "dynamic:반도체",
-      "title": "백석대, 하나마이크론과 인공지능·반도체 전문인력 양성 협약",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1aUUR1VG9PRWdpTEpuNjIxUDNSZ24ydHVCdzhKXzFmWWxQV1JOUHNNMHl4MDdSNVVCd0VZUFlOcHFvMFl0dElsTWExTWU1QWNLUFJ4NHo0SU9qbmllbDZoV9IBYEFVX3lxTE1aUUR1VG9PRWdpTEpuNjIxUDNSZ24ydHVCdzhKXzFmWWxQV1JOUHNNMHl4MDdSNVVCd0VZUFlOcHFvMFl0dElsTWExTWU1QWNLUFJ4NHo0SU9qbmllbDZoVw?oc=5",
-      "published_at": "Wed, 02 Dec 2026 05:19:38 GMT",
+      "title": "OCI, SK실트론에 반도체용 폴리실리콘 8천억 규모 장기공급",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9VVjdMeWxhRzdNN0g3Q0NJSnJYRVQ1eHduV3d0bVgxczQ3U3d3S0xjc3MxVU5FV3JYaGRMTmxER2N0cnp6NHRGRVNLR0NRTVNjYWxKb1FWa3NUWVHSAWBBVV95cUxQSHZKUDc1c1pOUnVKZEwxeEQzbndJTDNneVhzMnhBWHVKeXNYWTRUazJjSmZNX3d4NU9GbzBib0FId01JWGZxdjBTaEJVcGpfcmVfQ3F0aFpDU2RXYTVpYjY?oc=5",
+      "published_at": "Wed, 02 Dec 2026 05:26:54 GMT",
       "publisher": "연합뉴스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:반도체",
+      "title": "한국·대만 '반도체 동맹' 기대…양국 경제협력위원회 개최",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5XWl9zTmpCSG1OSE9kVk8yNncySmtQblQ1UVVuWk5NSlViNE02T0RkMktKU3JPVWZRUV90amNrR0I3MXlpTEhOMm5XMGN6eFpwc2JneGsyY3Z2LURnYkt6WWpFSGFRZkNmSGJQQkIwYTQ?oc=5",
+      "published_at": "Wed, 02 Dec 2026 06:19:20 GMT",
+      "publisher": "연합인포맥스",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1839,14 +1847,6 @@
     },
     {
       "topic": "dynamic:반도체",
-      "title": "한국·대만 '반도체 동맹' 기대…양국 경제협력위원회 개최",
-      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5XWl9zTmpCSG1OSE9kVk8yNncySmtQblQ1UVVuWk5NSlViNE02T0RkMktKU3JPVWZRUV90amNrR0I3MXlpTEhOMm5XMGN6eFpwc2JneGsyY3Z2LURnYkt6WWpFSGFRZkNmSGJQQkIwYTQ?oc=5",
-      "published_at": "Wed, 02 Dec 2026 06:19:20 GMT",
-      "publisher": "연합인포맥스",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:반도체",
       "title": "잠재성장률 2.4%로 반등…반도체 생산성이 기초체력 끌어올려",
       "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9Jc3pLNDlFZWIza0M2TWtweG5jT0NuYkJEX09fZ0VzZ2dlVE56NDhpcVAySVd2NXRLcXV1QjJwcjN6dE1DMGhnNzZpMEtsYnNSM0twbmNXWTV0TzdQOWxVY1luTGpqNjBSVHRuTy1RSkJ4dw?oc=5",
       "published_at": "Wed, 02 Dec 2026 04:23:00 GMT",
@@ -1871,9 +1871,9 @@
     },
     {
       "topic": "dynamic:반도체",
-      "title": "OCI, SK실트론에 반도체용 폴리실리콘 8천억 규모 장기공급",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9VVjdMeWxhRzdNN0g3Q0NJSnJYRVQ1eHduV3d0bVgxczQ3U3d3S0xjc3MxVU5FV3JYaGRMTmxER2N0cnp6NHRGRVNLR0NRTVNjYWxKb1FWa3NUWVHSAWBBVV95cUxQSHZKUDc1c1pOUnVKZEwxeEQzbndJTDNneVhzMnhBWHVKeXNYWTRUazJjSmZNX3d4NU9GbzBib0FId01JWGZxdjBTaEJVcGpfcmVfQ3F0aFpDU2RXYTVpYjY?oc=5",
-      "published_at": "Wed, 02 Dec 2026 05:26:54 GMT",
+      "title": "혁신당 전남광주시당 \"민주당 의회독식. 반도체 협력 외면\"",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE42RGRadzBaR2xmbmJERExyemMxVm1MTzBXdGtBQjdZcFFMcFZuZzZkT05wLTQxdHpoeU9rSFVORS1XWkhJREV2X0k4dERTbFN5dXhkOG9kMUJYQVXSAWBBVV95cUxQVGJiSXV4VGxpQ1hCbWZvYlNMNHA4SENuSjM5WTF6bl82amd0eVprRjBCZVlrYTZsYmZHXzBVQ3pxeVk5MWROWms0Ynp4Nk9VMlR2X1pwTVYtNkRyb0dmWDg?oc=5",
+      "published_at": "Wed, 02 Dec 2026 05:25:35 GMT",
       "publisher": "연합뉴스",
       "discovery_source": "google_news_rss"
     },
@@ -1895,9 +1895,17 @@
     },
     {
       "topic": "dynamic:반도체",
-      "title": "혁신당 전남광주시당 \"민주당 의회독식. 반도체 협력 외면\"",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBUYmJJdXhUbGlDWEJtZm9iU0w0cDhIQ25KMzlZMXpuXzZqZ3R5WmtGMEJlWWthNmxiZkdfMFVDenF5WTkxZE5aazRieng2T1UyVHZfWnBNVi02RHJvR2ZYONIBYEFVX3lxTFBUYmJJdXhUbGlDWEJtZm9iU0w0cDhIQ25KMzlZMXpuXzZqZ3R5WmtGMEJlWWthNmxiZkdfMFVDenF5WTkxZE5aazRieng2T1UyVHZfWnBNVi02RHJvR2ZYOA?oc=5",
-      "published_at": "Wed, 02 Dec 2026 05:25:35 GMT",
+      "title": "곽동신 한미반도체 회장, 회사 주식 100억원 추가 매수…지분율 33.68%",
+      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQbVJQajAwZFFfendfOGttb2ZTZ3RwZ1lxVWItbXN5SGRrT0Z5MjdXcHRuRDRuNFlUSVNrYUV5MFd5YUk1RmI2Qm0tWUliaWFpd0xYaE4wbGVrdXdWVXYtTnJxVlpDM0oxREctS0padUlmT0ZlRDJJS2JpOU8zdFZjQlJn0gGWAUFVX3lxTE1GblZoVG5zOFBlQVRMQktsYWFWRTg2eDc5T2luVlViUHJlVnpCWUlxME40ZXFEYTU1X0NEMkVONnNseEpsdDVjaW12QjNyWjhYYWlacW5LTmxXSHI3dmhFRTBCektFVGRJZjhJT2ZOb1IxZ2g2dXZJaVU0V0EtQmpHZFFoZTZJY2s3eW1XbGRJeHlucTZKZw?oc=5",
+      "published_at": "Wed, 02 Dec 2026 06:28:00 GMT",
+      "publisher": "Chosunbiz",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:반도체",
+      "title": "백석대, 하나마이크론과 인공지능·반도체 전문인력 양성 협약",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE0zZDRkSGFaNHZPOUgydWdiVkw5UTNfUS1tZC1PWG9IUjdxUURnV0o4TTk0bUZ2NUlXTHFRV0d2bkpkNkNRRDUtMGNicGwxcUdKWjZQMGRKckstUE3SAWBBVV95cUxNWlFEdVRvT0VnaUxKbjYyMVAzUmduMnR1Qnc4Sl8xZllsUFdSTlBzTTB5eDA3UjVVQndFWVBZTnBxbzBZdHRJbE1hMU1lNUFjS1BSeDR6NElPam5pZWw2aFc?oc=5",
+      "published_at": "Wed, 02 Dec 2026 05:19:38 GMT",
       "publisher": "연합뉴스",
       "discovery_source": "google_news_rss"
     },
@@ -1907,14 +1915,6 @@
       "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOTzJTQXE0VmhZSjZDYXc2eGJJd2JQdXJpTGpqZjVValRNVG5rekhVTXFuUnBHc2ZrQ0N0NGpuOXpGLU9aS3RGQ284QmpieGZ3ckRkNHVYNXRyN3JJbC0tVTh4MFQzMmRfcVR3bE8zdUpDajNMTlJUS0dXSWtRdWExejdiSmw3QWxIbWpvbkln?oc=5",
       "published_at": "Wed, 02 Dec 2026 03:05:54 GMT",
       "publisher": "조선일보",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:반도체",
-      "title": "곽동신 한미반도체 회장, 회사 주식 100억원 추가 매수…지분율 33.68%",
-      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQbVJQajAwZFFfendfOGttb2ZTZ3RwZ1lxVWItbXN5SGRrT0Z5MjdXcHRuRDRuNFlUSVNrYUV5MFd5YUk1RmI2Qm0tWUliaWFpd0xYaE4wbGVrdXdWVXYtTnJxVlpDM0oxREctS0padUlmT0ZlRDJJS2JpOU8zdFZjQlJn0gGWAUFVX3lxTE1GblZoVG5zOFBlQVRMQktsYWFWRTg2eDc5T2luVlViUHJlVnpCWUlxME40ZXFEYTU1X0NEMkVONnNseEpsdDVjaW12QjNyWjhYYWlacW5LTmxXSHI3dmhFRTBCektFVGRJZjhJT2ZOb1IxZ2g2dXZJaVU0V0EtQmpHZFFoZTZJY2s3eW1XbGRJeHlucTZKZw?oc=5",
-      "published_at": "Wed, 02 Dec 2026 06:28:00 GMT",
-      "publisher": "Chosunbiz",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1975,18 +1975,18 @@
     },
     {
       "topic": "dynamic:관세",
-      "title": "정부, 반도체 등 88개 품목 할당관세 지원…신약 허가 240일로 단축",
-      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE4wOVNPNTVjMlZfV3JaZE9CWnJ4Ym01dTQxWjJVeTNuNTVDRm00OWhxT0ozMGlaRXdob1FlaDN4ckw1cXNINzVhMVlfMGVpUQ?oc=5",
-      "published_at": "Wed, 02 Dec 2026 02:19:52 GMT",
-      "publisher": "전자신문",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:관세",
       "title": "베트남서 싸게 만들어도…美 관세에 달라지는 셈법",
       "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE0xLUNhT1JoY0Z6S2RUODZuR3J6VW1qWkpHLTNlRVpsdTBicEtvOEV3cUk4UERIcnpiNk5wRVBwRHJBeE5WNTB4YzRoOGtNemdiRkxXTE0xUmN3QUdodTRwNW01aEE?oc=5",
       "published_at": "Wed, 02 Dec 2026 06:32:01 GMT",
       "publisher": "택스워치",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:관세",
+      "title": "정부, 반도체 등 88개 품목 할당관세 지원…신약 허가 240일로 단축",
+      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE4wOVNPNTVjMlZfV3JaZE9CWnJ4Ym01dTQxWjJVeTNuNTVDRm00OWhxT0ozMGlaRXdob1FlaDN4ckw1cXNINzVhMVlfMGVpUQ?oc=5",
+      "published_at": "Wed, 02 Dec 2026 02:19:52 GMT",
+      "publisher": "전자신문",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1999,6 +1999,14 @@
     },
     {
       "topic": "dynamic:관세",
+      "title": "먹거리·에너지 물가 잡는다…할당관세 악용 업체 최대 3년 배제",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9BODVTc2xzdUVQUEozYm9RTEk3UnFyeHJpNEppT3lDS3J1emdVbDJiVjZKbm1nQ0tFRUJxOUZ0YmhwMlVnVzdEVTUzRzJ4QjExYVR0alo3MndyQy1FODBYUHJ5VQ?oc=5",
+      "published_at": "Wed, 02 Dec 2026 04:05:48 GMT",
+      "publisher": "쿠키뉴스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:관세",
       "title": "내년 LNG·설탕·반도체 등 88개 품목 할당관세…9278억 지원",
       "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOTElTbkhXdWRodDdfUjd0TEU1bVF1RjdkRFFnTDRJRlZTaW14YzRHVnNaSV9vYWtGNDVJWnJyamtuLVRHdmt1aTk5YThnNXh4endEN0cwcmVnUktYM3gweVpET3FnSGI3VC1kSm9NRzRSRnBKV0xaeUdFcXJ5OVZVV2ZuNko3Q01aSVpLcjJLOTcwY3p5MGp3RQ?oc=5",
       "published_at": "Wed, 02 Dec 2026 00:04:00 GMT",
@@ -2006,18 +2014,18 @@
       "discovery_source": "google_news_rss"
     },
     {
-      "topic": "dynamic:관세",
-      "title": "가스요금·커피값 압박 커진다…내년 관세 감면 축소",
-      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5XcTRoM1FlVXItNHRnZS1xOGNvTEEtb1ZhY0pydElWMmFUNTVLV0NEME5kRVlCV252SndPLXBwY3Eya05IOTJONnBUYWlYZGxld3dF0gFYQVVfeXFMTmRydVhLUnhnbmh3X3ZzeVlFcUZhX0lXUXFXZTVTUEpwNFFOWnZEMTlzSUlHZlBTajVqZXExRXZVN3NuYmM1YXFFOHY1Yy1DR3hzdXM3RjNyaA?oc=5",
-      "published_at": "Tue, 01 Dec 2026 23:30:00 GMT",
-      "publisher": "SBS Biz",
-      "discovery_source": "google_news_rss"
-    },
-    {
       "topic": "dynamic:트럼프",
       "title": "트럼프 코인 97% 대폭락…투자자 총손실 56억달러",
       "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQTWVSTFRPMUxPWUUzZmdJRTlleDY0bkY1Snk3X2JySnZHRXU1a001dUhNQU1XRVo5SnBLaUtLMk43Umd4dzMyajlvMGZMRzdTQ3NKb2x6TmZZWUZtUjkyWndaZUpTQ0h6XzFjNDZwWDZxRlRXNkxyZVE1alJQOXhQcXZn?oc=5",
       "published_at": "Wed, 02 Dec 2026 00:05:00 GMT",
+      "publisher": "한겨레",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:김정은",
+      "title": "“환영합니다, 김정은 총비서”…‘국빈’ 맞은 중국, 44년 만에 최고 의전",
+      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOSWhCZkNKR0U2NVEycEYwUndHcEFIVFhMTERzeFE0NDZoYVNfYzdkZHdSMENfZWYtTHRoX2k2OFp3QTk2ZE55NjdPdVBEOFlzZkZVTUk3UVUzVWZHV3R2QjhmN0ZITmx5TVZrZGV2ZG1IeWRhMG9RSVVHQ0xiYzU0aXNn?oc=5",
+      "published_at": "Wed, 02 Dec 2026 05:59:00 GMT",
       "publisher": "한겨레",
       "discovery_source": "google_news_rss"
     },
@@ -2038,19 +2046,19 @@
       "discovery_source": "google_news_rss"
     },
     {
-      "topic": "dynamic:김정은",
-      "title": "김정은·시진핑, 정상회담 이튿날 부부 동반 차담…오찬도 함께",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9udnFoRzZKVnpmTXItWTN6N3JvbFpxUUxzSUd6MDJ1UUkyTTdTMzlIakF0clJfeGlLSnFCNFlTQXlfT2luWWV4Mmw5bnB2VV9xTDM2UDRJajhmNnPSAWBBVV95cUxNWk13YjNrd0dITXp1OU5RN1NkYnZTWHhyZGFieWl4Tk52YmxqQjNROUVMeVJJVGRUYjRQNUt5QmE1d25SQVlNR1ItT0Rpc0ZJMU1SQU5kMFVNaGdmdGxtU1Q?oc=5",
-      "published_at": "Wed, 02 Dec 2026 06:06:20 GMT",
-      "publisher": "연합뉴스",
-      "discovery_source": "google_news_rss"
-    },
-    {
       "topic": "dynamic:수출",
       "title": "11월 수출 역대 최대! - 전체 | 카드/한컷 | 멀티미디어",
       "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNRklYWW9TWVhLbW40dHcxRTZpRnFONkVHeXNaNC1DVVNkaTB4Z0lxZ0pDZE9UN0VXWEtTeXNPWXBqZ0ZKdUZNdlB4Qjkyb2FpYVhoOEk4OGhmZ05QZXRUQmdvakpLSTZTMEVuVVZpSDVHZXRsYjVUc25MMWp2ZHdmaDl6cU80RHdadnNn?oc=5",
       "published_at": "Wed, 02 Dec 2026 01:56:56 GMT",
       "publisher": "대한민국 정책브리핑",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:수출",
+      "title": "인천 시스템반도체·의약품 수출 국내 1위··· 25년간 연평균 8.7% 성장",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE40dGRKRmI0TGpUSFRkTUY5RDEwSFF6YTQ3VDdVenl4YjVWLVN4UFB4ZFltSXlyaXRHUmQ5OHI3RDVwNjI3SnlIM1BFWE9HaFdZYlhhLUN6NDBqZzAwc1BfWTFtWW5SWGt0WDFEWW1RMnA?oc=5",
+      "published_at": "Wed, 02 Dec 2026 06:40:50 GMT",
+      "publisher": "인천투데이",
       "discovery_source": "google_news_rss"
     },
     {
@@ -2063,18 +2071,18 @@
     },
     {
       "topic": "dynamic:수출",
-      "title": "이노비즈 25주년…2050년 기업 5만개사·수출기업 비중 80% 목표",
-      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE9hQUZUX1Z4dUl5bnFpdXcyRFBpYS1JMWx3cDM1SUJ6bDZlTlBDNkw4UWdvOFFYLUxvNjNGZlAtbUxmckNUUDltTXowc3Z4UQ?oc=5",
-      "published_at": "Wed, 02 Dec 2026 04:21:30 GMT",
-      "publisher": "전자신문",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:수출",
       "title": "연말에도 달리는 화장품…11월 수출 역대 두 번째 |",
       "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBFanVGMEJpRklBQlRaaXVQVkt4YTJRQktjSi1BbW9kZVJHM2hCR195ZktMMmNWZ1BWZTZyT3Fsc25xWmp3a0NtQzNXbnE3bmNqS05QZjhBbDVkODVORUdIS0lrYzVwa01oWEFLdGFsWGZoQl9s?oc=5",
       "published_at": "Wed, 02 Dec 2026 01:51:27 GMT",
       "publisher": "연합인포맥스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:수출",
+      "title": "이노비즈 25주년…2050년 기업 5만개사·수출기업 비중 80% 목표",
+      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE9hQUZUX1Z4dUl5bnFpdXcyRFBpYS1JMWx3cDM1SUJ6bDZlTlBDNkw4UWdvOFFYLUxvNjNGZlAtbUxmckNUUDltTXowc3Z4UQ?oc=5",
+      "published_at": "Wed, 02 Dec 2026 04:21:30 GMT",
+      "publisher": "전자신문",
       "discovery_source": "google_news_rss"
     },
     {
@@ -2087,18 +2095,18 @@
     },
     {
       "topic": "dynamic:수출",
-      "title": "‘제주도니’ 수출 100ｔ 돌파…제주양돈농협 “도민과 기쁨 나눠요”",
-      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE56SFFld0RnVEp1UkxQaW1FTGVzYXVwRXpINDhoUS1Cb3AxeF82VGNOdE1EYVJhel9kYTVSci1XNzRfRm5BNjFlRDNvNE5EOEdNcDQtbVRxRzVtdw?oc=5",
-      "published_at": "Wed, 02 Dec 2026 04:02:00 GMT",
-      "publisher": "농민신문",
+      "title": "[EE칼럼] 수출 1조 달러, 화학산업이 떠받친다",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBncDNoRFI0U2ViLXBFLVRVZEhHVjBwLXFXd2pJSzVvbHB2eGhwX1N2MmswT3V2MWd6YWdhUHJmNzZ3RW9MZ2oxdlY2bl9vSkZNNVMwYVNSenJxdjg?oc=5",
+      "published_at": "Wed, 02 Dec 2026 01:59:00 GMT",
+      "publisher": "에너지경제신문",
       "discovery_source": "google_news_rss"
     },
     {
       "topic": "dynamic:수출",
-      "title": "농어촌공사,'K-농기자재' 시장 확장...일본·튀르키에 수출협약",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1rZ1RYSVh2bEJ1dkkzVFk2a2NCTTVTZEdxNzlrWGJaZ0RuNmlHV1BHbGZEREh1NldxOUZEdTA4V2I2WEsyOVBhNHdJUF9zUW1FRXVvQXJsMGFMcU9GMGNWWA?oc=5",
-      "published_at": "Wed, 02 Dec 2026 04:47:59 GMT",
-      "publisher": "한국농촌경제신문",
+      "title": "‘제주도니’ 수출 100ｔ 돌파…제주양돈농협 “도민과 기쁨 나눠요”",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE56SFFld0RnVEp1UkxQaW1FTGVzYXVwRXpINDhoUS1Cb3AxeF82VGNOdE1EYVJhel9kYTVSci1XNzRfRm5BNjFlRDNvNE5EOEdNcDQtbVRxRzVtdw?oc=5",
+      "published_at": "Wed, 02 Dec 2026 04:02:00 GMT",
+      "publisher": "농민신문",
       "discovery_source": "google_news_rss"
     },
     {
@@ -2111,10 +2119,10 @@
     },
     {
       "topic": "dynamic:수출",
-      "title": "[EE칼럼] 수출 1조 달러, 화학산업이 떠받친다",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBncDNoRFI0U2ViLXBFLVRVZEhHVjBwLXFXd2pJSzVvbHB2eGhwX1N2MmswT3V2MWd6YWdhUHJmNzZ3RW9MZ2oxdlY2bl9vSkZNNVMwYVNSenJxdjg?oc=5",
-      "published_at": "Wed, 02 Dec 2026 01:59:00 GMT",
-      "publisher": "에너지경제신문",
+      "title": "농어촌공사,'K-농기자재' 시장 확장...일본·튀르키에 수출협약",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1rZ1RYSVh2bEJ1dkkzVFk2a2NCTTVTZEdxNzlrWGJaZ0RuNmlHV1BHbGZEREh1NldxOUZEdTA4V2I2WEsyOVBhNHdJUF9zUW1FRXVvQXJsMGFMcU9GMGNWWA?oc=5",
+      "published_at": "Wed, 02 Dec 2026 04:47:59 GMT",
+      "publisher": "한국농촌경제신문",
       "discovery_source": "google_news_rss"
     },
     {
@@ -2122,14 +2130,6 @@
       "title": "K-전력기기 수출 5년 새 2배…\"수출가도 이어가려면 품목 다변화 필요\"",
       "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE90T0xZV2xfbjYxMVlISGRTYWh3WldEX2YxcHJCQmJNalNmRkY1TnRNbGlmYm9US0dFUXNvUUpqdDhCVThlOW1YU0x2OVVMYUhGR1VLN3dKSDljMWJrbHg5eUotOVc?oc=5",
       "published_at": "Wed, 02 Dec 2026 01:57:50 GMT",
-      "publisher": "매일일보",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:수출",
-      "title": "中 로봇 수출 통제에 국내 로봇주 강세…반사이익 기대",
-      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBWc0NfNHlqaGtIS2pOMFFqQjhDZ253bWJWSzU3X3ZDRWFnT0lTS0w3WjdyRS00ZDZPYjNBcWlEY1QwRFdGQy02dTFrMkZEMTM3eWtVSHJHSWZXaVZOWHlNX0ptOTA?oc=5",
-      "published_at": "Wed, 02 Dec 2026 06:17:25 GMT",
       "publisher": "매일일보",
       "discovery_source": "google_news_rss"
     },
@@ -2143,10 +2143,10 @@
     },
     {
       "topic": "dynamic:수출",
-      "title": "K농기자재, 일본·튀르키예서 116만달러 수출협약",
-      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBBcURkRHJfSlV4Mi1jRVJaUHVjZTFCelpWWDd4dGlBdEZsUUllS19TTzdKWjN5eUtsSVA2ZWZ2MmNvQlY5SXI0aXpVYnVsUQ?oc=5",
-      "published_at": "Wed, 02 Dec 2026 05:31:31 GMT",
-      "publisher": "전자신문",
+      "title": "이형일 \"올해 수출 첫 1조1000억달러 전망...'세계 4강' 기대\"",
+      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE55SnhhUjhybG1zUDQzRzFtWG1ka29vZUZ4LVJBSWNiV21HTFJSTFhBMGZucG5HMU5UV2lrNHZ5SUhjMUhYMnA2TzF0blpCTHcxTEZELU9IRWdib3Iz?oc=5",
+      "published_at": "Wed, 02 Dec 2026 00:21:00 GMT",
+      "publisher": "뉴스핌",
       "discovery_source": "google_news_rss"
     },
     {
@@ -2159,17 +2159,9 @@
     },
     {
       "topic": "dynamic:정상회담",
-      "title": "위상 높아진 김여정, 외국과 정상회담 테이블에도 첫 등장",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9GRG4yLWpPZVZyeVAway14TGN2TVp0RUN4UFJjMEZrem1WdzFZVWZDUzFOVlFDS1VBSVM2am1jWXJLZFRQaFJianh0dHZGVDgya2NsWGNjQjJLYVXSAWBBVV95cUxNcWNPVnR0NldaWk5MUndKZjJKNXdXa1N6aE9oUzBFbU1HaUdIXy1sNklnU0RtODU0aWsyRkIyd2U1dWtYN1FPUUNLdUNDRmVweXpPazZKYnlvLU0zLUxxelM?oc=5",
-      "published_at": "Wed, 02 Dec 2026 03:06:58 GMT",
-      "publisher": "연합뉴스",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:정상회담",
-      "title": "김정은, ‘국빈 방중’ 이틀째…추가 정상회담·경제 시찰 가능성",
-      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE03NE56OFJEMTdqenJ0MHkwOU9pREI1X0xHdm1pbi14dDdFMG1rTFRUQ3BxUkJHb3RhM2dpdy1MTmxoWXh6NS1EaDdlTHVtMHdNWUJXUUVJb29iMTZTWlBDY3dIT1RBQQ?oc=5",
-      "published_at": "Wed, 02 Dec 2026 03:54:00 GMT",
+      "title": "김정은·시진핑, 정상회담 이튿날 부부 동반 차담과 오찬 나눠",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1NRENsVXRnVXc4azEyQy1JdVJTVjZBLWhRbkhZOEVfYUxkZ0RJYlRndW51a3VOY1NPUVloa1U1ekthWlFnYldlVzVCMFZNXzBkbEs4eW5NSThzcnM?oc=5",
+      "published_at": "Wed, 02 Dec 2026 06:08:00 GMT",
       "publisher": "KBS 뉴스",
       "discovery_source": "google_news_rss"
     },
@@ -2215,6 +2207,14 @@
     },
     {
       "topic": "dynamic:정상회담",
+      "title": "김정은, ‘국빈 방중’ 이틀째…추가 정상회담·경제 시찰 가능성",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE03NE56OFJEMTdqenJ0MHkwOU9pREI1X0xHdm1pbi14dDdFMG1rTFRUQ3BxUkJHb3RhM2dpdy1MTmxoWXh6NS1EaDdlTHVtMHdNWUJXUUVJb29iMTZTWlBDY3dIT1RBQQ?oc=5",
+      "published_at": "Wed, 02 Dec 2026 03:54:00 GMT",
+      "publisher": "KBS 뉴스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:정상회담",
       "title": "북·중 정상회담…북 매체 “주권·안전 공동 수호에 견해 일치”",
       "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBJN2ZMNlh5TlpWY0o1bGpzaEZvM3JyRlgwOEFpSVZOaHE4ZUR3VFJzM3UwdVQ3aTM4UGZkNGE3ZmZLVkVpNk54dzZ2a2NwWGM1SExGNU1iVGZwRldZclVPdkM4Y2NVM19lOFVXMGZQS3FjSTNu?oc=5",
       "published_at": "Wed, 02 Dec 2026 04:26:00 GMT",
@@ -2223,10 +2223,18 @@
     },
     {
       "topic": "dynamic:정상회담",
-      "title": "청와대 “북중 정상회담, 한반도 평화와 안정에 기여하길…동향 주시 중”",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1CTUJFT1Z3eEhWR1VCYkU5ZkoydTVHSGt2LUQ0dGtFTTZsbGJvX0lvT2RhdXhfS3lKN2JTdzFkVHlJMGNrTGhHU0tjUUJKemoyNFA3djJ1M3B0ejQ?oc=5",
-      "published_at": "Wed, 02 Dec 2026 05:32:00 GMT",
-      "publisher": "KBS 뉴스",
+      "title": "위상 높아진 김여정, 외국과 정상회담 테이블에도 첫 등장",
+      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFB3OUhBLU1EMTVHbWtVb25Ud1pSRUZ2TmVtU1g4OEhrUHdwaVBDMmpTa04zaUZpUGg0YWVVNFlySlFHVHIzTmdXdHJlU3laX2Y0VmJpZHktaGJKdko2VlZ2WmFSRFhKQ2FoNWg1WWxneVhuQ1NKTDJSUNIBeEFVX3lxTE93RXNHUFZNX3ZRYkMxdXRlMjBmSzlJdlNWbTgxaUtvdWl2akYyMDRPZmJ3N2JrR0loY1FCMWJQX2poRnhlbEVaUjJMdkh6Vzh5M3EzTTFJM1p0RU1vVmV0VmUwMl9kTEQ2MmlwcFZqeG1yT2pyZEdHRA?oc=5",
+      "published_at": "Wed, 02 Dec 2026 04:04:53 GMT",
+      "publisher": "MBC 뉴스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:정상회담",
+      "title": "위상 높아진 김여정, 외국과 정상회담 테이블에도 첫 등장",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1xY09WdHQ2V1paTkxSd0pmMko1d1drU3poT2hTMEVtTUdpR0hfLWw2SWdTRG04NTRpazJGQjJ3ZTV1a1g3UU9RQ0t1Q0NGZXB5ek9rNkpieW8tTTMtTHF6U9IBYEFVX3lxTE1xY09WdHQ2V1paTkxSd0pmMko1d1drU3poT2hTMEVtTUdpR0hfLWw2SWdTRG04NTRpazJGQjJ3ZTV1a1g3UU9RQ0t1Q0NGZXB5ek9rNkpieW8tTTMtTHF6Uw?oc=5",
+      "published_at": "Wed, 02 Dec 2026 03:06:58 GMT",
+      "publisher": "연합뉴스",
       "discovery_source": "google_news_rss"
     },
     {
@@ -2239,17 +2247,9 @@
     },
     {
       "topic": "dynamic:정상회담",
-      "title": "인민일보, 북·중 정상회담 1면에···‘첫 국빈 방문’ 예우",
-      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxONFlZamdmMmw2bmNpUWxqMUVXUFZTR2lJZ192YXRvUHh4S3NxVVA3ZGpBWFNRMUZ3eEIwZ0tGTGhPVGJQRmNzTEZER2w0aklqNEdVLXFnb2w4OEZoUlloUmNvVVQ4MjFMTDJoSVJLQkhNOUNCMXdqb09FbWRiRUpKOWItVmhhQUhVbUF4U1BYY1VKSk9vZW5oMV9JZHJPejFyMWJJdDRMVVUzZ9IBX0FVX3lxTE1JVDBCbno2UHpBQVJnRGl2WkllazEzYmRDNUlCUnA0QmFucC12WWRoRU1jby1BYzdoR2JiQmZvVjB2ekU1Y0VhY29NSEVnazdVaGpOTk5vcXhxeEVLU1pz?oc=5",
-      "published_at": "Wed, 02 Dec 2026 04:27:00 GMT",
-      "publisher": "경향신문",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:정상회담",
-      "title": "김정은·시진핑, 정상회담 이튿날 부부 동반 차담과 오찬 나눠",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1NRENsVXRnVXc4azEyQy1JdVJTVjZBLWhRbkhZOEVfYUxkZ0RJYlRndW51a3VOY1NPUVloa1U1ekthWlFnYldlVzVCMFZNXzBkbEs4eW5NSThzcnM?oc=5",
-      "published_at": "Wed, 02 Dec 2026 06:08:00 GMT",
+      "title": "청와대 “북중 정상회담, 한반도 평화와 안정에 기여하길…동향 주시 중”",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1CTUJFT1Z3eEhWR1VCYkU5ZkoydTVHSGt2LUQ0dGtFTTZsbGJvX0lvT2RhdXhfS3lKN2JTdzFkVHlJMGNrTGhHU0tjUUJKemoyNFA3djJ1M3B0ejQ?oc=5",
+      "published_at": "Wed, 02 Dec 2026 05:32:00 GMT",
       "publisher": "KBS 뉴스",
       "discovery_source": "google_news_rss"
     },
@@ -2263,6 +2263,14 @@
     },
     {
       "topic": "dynamic:정상회담",
+      "title": "인민일보, 북·중 정상회담 1면에···‘첫 국빈 방문’ 예우",
+      "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxONFlZamdmMmw2bmNpUWxqMUVXUFZTR2lJZ192YXRvUHh4S3NxVVA3ZGpBWFNRMUZ3eEIwZ0tGTGhPVGJQRmNzTEZER2w0aklqNEdVLXFnb2w4OEZoUlloUmNvVVQ4MjFMTDJoSVJLQkhNOUNCMXdqb09FbWRiRUpKOWItVmhhQUhVbUF4U1BYY1VKSk9vZW5oMV9JZHJPejFyMWJJdDRMVVUzZ9IBX0FVX3lxTE1JVDBCbno2UHpBQVJnRGl2WkllazEzYmRDNUlCUnA0QmFucC12WWRoRU1jby1BYzdoR2JiQmZvVjB2ekU1Y0VhY29NSEVnazdVaGpOTk5vcXhxeEVLU1pz?oc=5",
+      "published_at": "Wed, 02 Dec 2026 04:27:00 GMT",
+      "publisher": "경향신문",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:정상회담",
       "title": "[속보] 청와대 \"김정은 국빈 방중·정상회담 주목\"",
       "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1pTlctTEZzT2FWQWZZdDBLTzhDMGdaRnp6VkdOcE9XNmV1eVp1MGFLX0piaXBXSm9kTGpTaFJ4TnNEYlpOdWRyNGFVMXFBeWtSQndFN0pkekVvX01wQ3VmN1VRX0FqUEE?oc=5",
       "published_at": "Wed, 02 Dec 2026 05:00:00 GMT",
@@ -2270,139 +2278,11 @@
       "discovery_source": "google_news_rss"
     },
     {
-      "topic": "dynamic:정상회담",
-      "title": "김정은-시진핑 정상회담…북 최고지도자 44년 만에 중국 국빈 방문",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5MMmFDMjAyUmFpMURZc01sV0czNnJYVXNVNVh4UlVudXBsZnhxQWpIdzJzODV1d0tQeUFGajh1cUhidTl4WS1VWERmN3pDbEVROHljSEpyT2Q4TmktUURkQk9aVlQwUnptN0I2Ng?oc=5",
-      "published_at": "Wed, 02 Dec 2026 00:07:00 GMT",
-      "publisher": "한겨레",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:국빈",
-      "title": "김정은, ‘국빈 방중’ 이틀째…추가 정상회담·경제 시찰 가능성",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE41ZkZXVFJCdHAxRmotMWNCYTRkZWtURUQyUWFnZE9Jel82SzBTbHVpUURGbWdZbzExX1BVT0s1SXV3b2I1cXdDQWVINWRzMXlkWGxjZUpDREZUc0U?oc=5",
-      "published_at": "Wed, 02 Dec 2026 03:54:00 GMT",
-      "publisher": "KBS 뉴스",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:국빈",
-      "title": "중국 인민일보, 김정은 방중 1면에‥'첫 국빈 방문' 예우",
-      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9MYzYwelhIN0E0VVVMazFZS0xwVnVleUU2cEFSWGFlT2xZaXQ2UThoM1hjMDBYaVBFM25xQldrSVM4YTdDZmlOTU1fekpnMVhEVTFqcFpNVVdXQmV0QXF2ckNRTEdUN1ZCeTFvYjA5dkY5ZnNx0gF0QVVfeXFMTVFyckhFcjRVRjItMEdlVnVZcG9lTm1PWGRlUjNzNTRydzNycUtwc1RoTFhvemhiT3VDbTJzNUN5c0E2alZ6ZGh0X3E2WHFBRWM4M25pTmJoSWtlNGZiaUdCV1V0WTV3LXlGcXM0dU5LTi16VXo?oc=5",
-      "published_at": "Wed, 02 Dec 2026 04:49:13 GMT",
-      "publisher": "MBC 뉴스",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:국빈",
-      "title": "김정은 첫 중국 국빈 방문…시진핑, 최고 수준 예우로 맞이",
-      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBPbUZnMng3ZHRxWllvMTk5aG84TTFTeDFmVF9UcWlSSjMwZXRoM2pwYmd1aTN4ZVp1WjNrQmNQdjZDcjNidXdBc3A1MFFDeHlwQzZkZHVB?oc=5",
-      "published_at": "Wed, 02 Dec 2026 03:53:28 GMT",
-      "publisher": "뉴스21 통신",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:국빈",
-      "title": "“환영합니다, 김정은 총비서”…‘국빈’ 맞은 중국, 44년 만에 최고 의전",
-      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOSWhCZkNKR0U2NVEycEYwUndHcEFIVFhMTERzeFE0NDZoYVNfYzdkZHdSMENfZWYtTHRoX2k2OFp3QTk2ZE55NjdPdVBEOFlzZkZVTUk3UVUzVWZHV3R2QjhmN0ZITmx5TVZrZGV2ZG1IeWRhMG9RSVVHQ0xiYzU0aXNn?oc=5",
-      "published_at": "Wed, 02 Dec 2026 00:06:00 GMT",
-      "publisher": "한겨레",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:국빈",
-      "title": "중국 인민일보 '1면'에 실린 김정은 방중…'첫 국빈 방문' 예우",
-      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5tem5pcDdZV0dtdk1OakFTREVHUzdncDhoU25ENlhuRVFZRnJZMzZldTVRNzdCbGs0T21LZEtGVnpkNnQ2WHIwTzhDNURIeXV4MUVhSFBxcXdXZw?oc=5",
-      "published_at": "Wed, 02 Dec 2026 04:21:21 GMT",
-      "publisher": "한국경제",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:국빈",
-      "title": "靑, 김정은 국빈 방중 주시…\"중국 포함 관련국들과 긴밀 소통\"",
-      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1IWmJyRmFQRlFVUGZDX1JvNm5JdTZkR1BjSUxQRW90ZVRoeG5WTmxlSFNDVnF4bC1iOTV0enktaUVOdnNEWXk2cENZdWlWQ2JFcExyeEFMSzZmYVpsNEFJZm1wWXIzYXk0ZTNTMnlPMlEyTjQ?oc=5",
-      "published_at": "Wed, 02 Dec 2026 05:49:02 GMT",
-      "publisher": "스트레이트뉴스",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:국빈",
-      "title": "靑, 김정은 국빈 방중에 \"한반도 평화·안정 기여 기대\"",
-      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOMms4NGttZHByaUZYVFZDNHJBSXhDdW9ZYzdmTnFfVlFjeF9peU5wcFdVQmhLNjNhQ0pIVTZjd2VyQzdlbjlROUN4YzlJdE8zYXhrcDJBdXBfWjNqVVVsYjhYR0lnNFpyTGt0UGh4dlRBM0pqX2d5d2VaVVhLdmZtZGR5cTFsQlhyeFRqSy1icEo?oc=5",
-      "published_at": "Wed, 02 Dec 2026 05:24:00 GMT",
-      "publisher": "조선일보",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:국빈",
-      "title": "치솟은 몸값에 '국빈 대우' 받은 김정은...잠은 왜 북한대사관에서? [Y녹취록]",
-      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE50WG9Wc2xyRGxNTzV3LW1TRWJYQ2x2eG4tWkkxS3B1U3RmVkhSUmtoUHdydlFPQ1l3WFNTWF9vWTkxazVnQVZyN1VibFJEbmY3ejJIbk1UT09lNjd5Z1E?oc=5",
-      "published_at": "Wed, 02 Dec 2026 01:30:00 GMT",
-      "publisher": "YTN",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:국빈",
-      "title": "[뉴스룸 오프닝] 사상 첫 ‘국빈’ 방문 / 중학교서 흉기 난동 / ‘재판관 미임명’ 3년형",
-      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBxUWhNTjdGQ1RZdHExMGJHZkJ4YzRIYWdrdEhmOTd4SEg3bTRQeUl5RUszUmNtNHYwcXd6WXJTUVA4Q0YwS3JjZ2F2ZHhtQ1c4OFE?oc=5",
-      "published_at": "Wed, 02 Dec 2026 01:41:13 GMT",
-      "publisher": "JTBC",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:국빈",
-      "title": "김정은 방중 이틀째…첫 ‘국빈’ 예우",
-      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE95clNrZkxwYXRoTWZ5SGZ3a1J0N3ZhT3lLUWNnQzl2LTdGeDlXQXpXbE1fdWpmUjlYdXM4YzVJcE5vRjhiUDFNWUlsZERZWXBMcEY1V2RNejd1VkVWZVHSAWNBVV95cUxPVFFCcVZXZ20wSHlkb2RyZDhOTlVXQ2d2MVZHVVBXN1h1UlhtbUlRS0JYRUJRRDFUcUxoME95VThUdnJJUGxpd25CcGt3dWlpSXBJVDJmN1UzRXhnWDZwcTVXeUE?oc=5",
-      "published_at": "Wed, 02 Dec 2026 03:47:00 GMT",
-      "publisher": "채널A",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:국빈",
-      "title": "中인민일보, 北김정은 방중 1면에…'첫 국빈 방문' 예우",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBjWTRmejVmZ0ZUMnJKcVhBckZQMVhwNjFXUE9fM25md1lxekY5VG12ZUY1VEs1RXlOS1Y1X0lkaVV1NGFIbEtHVGNBWWhCc2VDUXd5Q01QbU9uTzTSAWBBVV95cUxQdGFMUThTWjJGREJxcDdsa3VoS0gySlZfbVVZeFNvZHRoNGhuLTFOSGxXaW82WkNqRUc1UjI1Z0ZXdzJEZzYwcUdLOWZZWmswdGszVzZOV3ZKc0pRZ2tJZUc?oc=5",
-      "published_at": "Wed, 02 Dec 2026 03:01:07 GMT",
-      "publisher": "연합뉴스",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:국빈",
-      "title": "[뷰리핑] 김정은 ‘첫 국빈 방중’ 집중 분석",
-      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBLSXNxckZFQnFRLWRLZGszbGQxVkxmbXE0dHVlZTFvSS1Ya1ZyQ1puaTNlbnc5QmRVc0IwZHBUU25IOVN1VVIwRW04RkZOY09mZGZxWmZ2ZldpRFV2YkRSVXhEaksydm5fYzJZUUxIczYwVW5Y?oc=5",
-      "published_at": "Wed, 02 Dec 2026 00:15:00 GMT",
-      "publisher": "한겨레",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:국빈",
-      "title": "김정은 국빈으로 맞은 시진핑…北 핵 보유 사실상 용인",
-      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1RbWRJdHhRSDdKLVZZd0Rjd0JzT3lubTlrS1loU2VNbFhIUnQ3Z0kwOGVHXy1rQmdrMnRPTFJETzZHUm1zeldCZVpyR01yY0tURUZjNjQ2RC0ySUIwUElzbXZfNHdTeTNzSlJj?oc=5",
-      "published_at": "Wed, 02 Dec 2026 03:30:00 GMT",
-      "publisher": "주간조선",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:국빈",
-      "title": "北김정은, 국빈관 아닌 대사관 숙소로…보안·경호 고려 가능성",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE43M2U5R2RuYURtMFllSzNxbmU2RmZYeVFvUDh1c18yMHBwZTBYQ0R0NnBRZDRUeEExVjlMQ1REOFZmVTNPYTEzMUw4SGYyVnQ2MUtYZEZvQWREZTDSAWBBVV95cUxOdmM4Nzkzck9MTk9reklLLTBrX2lDRzNFNTM0RmtieFRNRGdMR0VJZkw1UHdPVVdvc3EwcG5rUzZCQWpfNGRvZ21iLVZxZGVRdDhHekY2OTF3YXN2R2xwT04?oc=5",
-      "published_at": "Wed, 02 Dec 2026 03:17:15 GMT",
-      "publisher": "연합뉴스",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:국빈",
-      "title": "[사설] 첫 ‘국빈 방중’ 김정은, 북-중 밀착 주시해야",
-      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5jQnNBZmhZc3lwRk84SlQ5TkZQbTAxWlFSU0JnSEpRdnRTcEJEeThfQldLeTZRMkxzODBVMkhQZ3I1N2RGaUd0MDRGaWltNEdvVFFSaENxMXpUVmprblFtcHhTenF3aXg3X2c?oc=5",
-      "published_at": "Tue, 01 Dec 2026 21:51:00 GMT",
-      "publisher": "한겨레",
-      "discovery_source": "google_news_rss"
-    },
-    {
       "topic": "dynamic:달러",
-      "title": "엔달러 환율 160엔대 후반으로 상승…日당국 \"필요시 단호 조치\"",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9ETi1HSkFZaHV3WldIWEl2SDBxa21oNkVSRjY3VFdPWEptNVN4eHRFaHBhbkVmcXltSVByWXBPWUY3b2czNk03aUd2Y0p4Q3NQeFJqS011aHFmTDTSAWBBVV95cUxQZTFSZXlGS21Gc2N2WnR6TmZ0cVNVQm5GOUM4Q0dyZzFXell2WDA2S1gwbHJVZjdNQWFCTUpoa1I5LTZLd0pFVDdGZVd5WE1ROXBncWY5V3UzTGx1UXE1eFM?oc=5",
-      "published_at": "Wed, 02 Dec 2026 01:37:03 GMT",
-      "publisher": "연합뉴스",
+      "title": "[도쿄환시] 달러-엔, 160엔대 후반 보합권 등락",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFAtOFEyR25aZXVuNnNBTDhqeU1YLXdpQ3ZRM1N6QlpnSEFZNkVORDJkeUpPbEllYVd0MWlHRHZQcnNZSHNsbjZtSHNVc2JfMGVCdnExV0JoUU9MSWNSRDRIajhHTkE0OXM0STc2dUt2ZDA?oc=5",
+      "published_at": "Wed, 02 Dec 2026 06:37:47 GMT",
+      "publisher": "연합인포맥스",
       "discovery_source": "google_news_rss"
     },
     {
@@ -2411,14 +2291,6 @@
       "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBaT3p4VkRXTUJNaEM5cFpEZnVnWlBkZWpOZnRnMWFWMFFXUHM5eGRFNmpoYXBFOEJVcmdtWWNWQXhKNzlEd1B4UjVvdGtMdzJVYmRaOTlVT1VSRjcxNlFCVVR0d3RvTk8tZGZlZU83LTlmN1Y3?oc=5",
       "published_at": "Wed, 02 Dec 2026 00:23:00 GMT",
       "publisher": "연합인포맥스",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:달러",
-      "title": "원·달러 환율, 9.7원 오른 1335.8원",
-      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQLTdUdGVwTm03bTA1VFV1RUE1VjhkTHlSNGVnLWdXdVgxMUVKWUpObW5OTGZ0SlRYc2FySjZEM283OXQ4dHZENlRONXlCYVFZSGt2R2x4SHJHVFlNcHk1blFiUDhSTTVNamNMTlNtbnJRVF8zeGhvd2lvRnhsUm9ITmNLZXhOUdIBmgFBVV95cUxNTjRIQVd6LWF4eV9XWVdvdmh0aGZqTjItbHI2MWNCT1ItTUxJUGFoaFFDYUhUbDQ5UnB5OWVDdzVZRUt1V1RKcExySTlBZVIyTkwwSWFvWDdNdk1xTHJGZ0Z3b29DaUs2MG9XVDV2WU5HdTQzaUtuM1pWUXA3NEZnbnMwOXdHUUNDZl9KOGZ0VzV6Y25NWlBoWmJB?oc=5",
-      "published_at": "Wed, 02 Dec 2026 00:31:00 GMT",
-      "publisher": "Chosunbiz",
       "discovery_source": "google_news_rss"
     }
   ],
@@ -2430,40 +2302,40 @@
     "반도체 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응",
     "관세 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응",
     "트럼프 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응",
-    "김정은 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응",
-    "국빈 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응",
     "수출 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응",
     "정상회담 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응",
-    "달러 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응"
+    "달러 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응",
+    "웃음거리 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응",
+    "김정은 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응"
   ],
   "dynamic_query_terms": [
     "반도체",
     "관세",
     "트럼프",
     "김정은",
+    "국빈",
     "수출",
     "정상회담",
-    "국빈",
     "달러"
   ],
   "hot_topic_candidates": [
     {
       "term": "반도체",
-      "count": 33,
-      "publisher_count": 28,
-      "independent_story_count_estimate": 32,
-      "syndication_ratio_estimate": 0.03,
+      "count": 34,
+      "publisher_count": 29,
+      "independent_story_count_estimate": 33,
+      "syndication_ratio_estimate": 0.029,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 34,
-      "delta": -1,
-      "score": 94,
+      "previous_count": 33,
+      "delta": 1,
+      "score": 98,
       "examples": [
         "[e마켓클로징] 외국인 1兆 ‘사자’···코스피 5280선, 반도체 견인 |",
         "반도체 수출 630억 달러 돌파···AI 메모리 호황에 한국 수출 성장 견인",
         "[반도체] 말레이시아로 간 한국의 메모리는 어디로 향했나"
       ],
-      "article_velocity": 0,
-      "hot_score": 185
+      "article_velocity": 1,
+      "hot_score": 195
     },
     {
       "term": "관세",
@@ -2472,13 +2344,13 @@
       "independent_story_count_estimate": 25,
       "syndication_ratio_estimate": 0.219,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 33,
-      "delta": -1,
+      "previous_count": 32,
+      "delta": 0,
       "score": 93,
       "examples": [
         "美민주당, 트럼프 관세 일부 철폐 추진…핵심 산업 보호 관세는 유지 검토",
         "트럼프 “관세 없었다면 미국은 세계의 웃음거리···한·중·일과 달리 미국서 생산하면 무관세”",
-        "트럼프 \"관세 없인 美 웃음거리…한중일서 생산시 엄청난 관세\""
+        "트럼프 \"외국기업, 美서 공장 가동하면 관세 없을 것\""
       ],
       "article_velocity": 0,
       "hot_score": 165
@@ -2502,83 +2374,47 @@
       "hot_score": 164
     },
     {
-      "term": "김정은",
-      "count": 33,
-      "publisher_count": 18,
-      "independent_story_count_estimate": 26,
-      "syndication_ratio_estimate": 0.212,
-      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 31,
-      "delta": 2,
-      "score": 86,
-      "examples": [
-        "靑 \"김정은 중국 국빈 방문 주목...한반도 평화·안정 기여 기대\"",
-        "[사사건건] 김정은 국빈 방중…북중 정상회담 의제는?",
-        "[뉴스특보] 김정은 첫 국빈 방중…6개월만에 마주 앉은 북중"
-      ],
-      "article_velocity": 2,
-      "hot_score": 155
-    },
-    {
-      "term": "국빈",
-      "count": 27,
-      "publisher_count": 17,
-      "independent_story_count_estimate": 20,
-      "syndication_ratio_estimate": 0.259,
-      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 20,
-      "delta": 7,
-      "score": 78,
-      "examples": [
-        "靑 \"김정은 중국 국빈 방문 주목...한반도 평화·안정 기여 기대\"",
-        "[사사건건] 김정은 국빈 방중…북중 정상회담 의제는?",
-        "[뉴스특보] 김정은 첫 국빈 방중…6개월만에 마주 앉은 북중"
-      ],
-      "article_velocity": 7,
-      "hot_score": 149
-    },
-    {
       "term": "수출",
-      "count": 25,
-      "publisher_count": 22,
-      "independent_story_count_estimate": 25,
+      "count": 27,
+      "publisher_count": 24,
+      "independent_story_count_estimate": 27,
       "syndication_ratio_estimate": 0.0,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 26,
-      "delta": -1,
-      "score": 72,
+      "previous_count": 25,
+      "delta": 2,
+      "score": 80,
       "examples": [
         "[AI로 읽는 경제] 중국 겨냥한 'EU 수입 규제'…한국차 수출 제동 걸리나",
         "[출근길 브리핑-12월 2일] 시진핑-김정은 정상회담·민생대전환위원회 구성·'가석방 없는 무기형' 추진·국민의힘 '언론 4법' 저지 총력·11월 수출 역대 최대",
         "반도체 수출 630억 달러 돌파···AI 메모리 호황에 한국 수출 성장 견인"
       ],
-      "article_velocity": 0,
-      "hot_score": 144
+      "article_velocity": 2,
+      "hot_score": 164
     },
     {
       "term": "정상회담",
-      "count": 23,
+      "count": 21,
       "publisher_count": 11,
-      "independent_story_count_estimate": 20,
-      "syndication_ratio_estimate": 0.13,
+      "independent_story_count_estimate": 18,
+      "syndication_ratio_estimate": 0.143,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 24,
-      "delta": -1,
-      "score": 57,
+      "previous_count": 23,
+      "delta": -2,
+      "score": 53,
       "examples": [
         "재외공관장들, 李대통령에 주재국과 정상회담·예산증액 등 건의",
         "[사사건건] 김정은 국빈 방중…북중 정상회담 의제는?",
         "트럼프 만남 앞두고 늘 시진핑 먼저 찾은 김정은…북미 정상회담 재개 신호일까?"
       ],
       "article_velocity": 0,
-      "hot_score": 105
+      "hot_score": 97
     },
     {
       "term": "달러",
       "count": 16,
       "publisher_count": 15,
-      "independent_story_count_estimate": 16,
-      "syndication_ratio_estimate": 0.0,
+      "independent_story_count_estimate": 15,
+      "syndication_ratio_estimate": 0.062,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
       "previous_count": 16,
       "delta": 0,
@@ -2589,79 +2425,115 @@
         "韓 11월 수출 1216억 달러 ‘역대 최대’…반도체 264.9% 급증"
       ],
       "article_velocity": 0,
-      "hot_score": 94
+      "hot_score": 91
     },
     {
       "term": "웃음거리",
-      "count": 14,
-      "publisher_count": 14,
-      "independent_story_count_estimate": 9,
-      "syndication_ratio_estimate": 0.357,
+      "count": 15,
+      "publisher_count": 15,
+      "independent_story_count_estimate": 10,
+      "syndication_ratio_estimate": 0.333,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 15,
-      "delta": -1,
-      "score": 42,
+      "previous_count": 14,
+      "delta": 1,
+      "score": 46,
       "examples": [
         "트럼프 “관세 없었다면 미국은 세계의 웃음거리···한·중·일과 달리 미국서 생산하면 무관세”",
         "트럼프 \"관세 없인 美 웃음거리…한중일서 생산시 엄청난 관세\"",
         "트럼프 \"관세 없으면 美 웃음거리\" … 韓·日·中 겨냥 압박 지속"
       ],
-      "article_velocity": 0,
-      "hot_score": 69
-    },
-    {
-      "term": "방중",
-      "count": 14,
-      "publisher_count": 10,
-      "independent_story_count_estimate": 9,
-      "syndication_ratio_estimate": 0.357,
-      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 13,
-      "delta": 1,
-      "score": 39,
-      "examples": [
-        "[사사건건] 김정은 국빈 방중…북중 정상회담 의제는?",
-        "[뉴스특보] 김정은 첫 국빈 방중…6개월만에 마주 앉은 북중",
-        "[외통수다] 北 김정은 ‘첫 국빈 방중’...핵탄두 수만큼 강화된 위상"
-      ],
       "article_velocity": 1,
-      "hot_score": 65
+      "hot_score": 79
     },
     {
-      "term": "시진핑",
-      "count": 11,
-      "publisher_count": 9,
-      "independent_story_count_estimate": 10,
-      "syndication_ratio_estimate": 0.091,
+      "term": "김정은",
+      "count": 16,
+      "publisher_count": 11,
+      "independent_story_count_estimate": 14,
+      "syndication_ratio_estimate": 0.125,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 9,
-      "delta": 2,
-      "score": 33,
+      "previous_count": 33,
+      "delta": -17,
+      "score": 43,
       "examples": [
-        "트럼프 만남 앞두고 늘 시진핑 먼저 찾은 김정은…북미 정상회담 재개 신호일까?",
-        "아버지도 못 받아본 ‘예우’…시진핑 ‘국빈 김정은’ 파격 의전",
-        "미 전문가 “시진핑, 북·미관계 영향력 재확인…‘국빈’ 김정은, 국제무대 입지 강화”"
+        "靑 \"김정은 중국 국빈 방문 주목...한반도 평화·안정 기여 기대\"",
+        "[사사건건] 김정은 국빈 방중…북중 정상회담 의제는?",
+        "[뉴스특보] 김정은 첫 국빈 방중…6개월만에 마주 앉은 북중"
       ],
-      "article_velocity": 2,
-      "hot_score": 67
+      "article_velocity": 0,
+      "hot_score": 80
     },
     {
       "term": "최대",
-      "count": 10,
-      "publisher_count": 10,
-      "independent_story_count_estimate": 10,
+      "count": 11,
+      "publisher_count": 11,
+      "independent_story_count_estimate": 11,
       "syndication_ratio_estimate": 0.0,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 11,
-      "delta": -1,
-      "score": 30,
+      "previous_count": 10,
+      "delta": 1,
+      "score": 34,
       "examples": [
         "[출근길 브리핑-12월 2일] 시진핑-김정은 정상회담·민생대전환위원회 구성·'가석방 없는 무기형' 추진·국민의힘 '언론 4법' 저지 총력·11월 수출 역대 최대",
         "반도체 수출 630억달러 역대 최대·엔비디아 4% 반등…코스피 5300선 재도전하나",
         "11월 수출 역대 최대…반도체 쏠림에 AI 투자 영향 커져"
       ],
+      "article_velocity": 1,
+      "hot_score": 70
+    },
+    {
+      "term": "규제",
+      "count": 8,
+      "publisher_count": 8,
+      "independent_story_count_estimate": 8,
+      "syndication_ratio_estimate": 0.0,
+      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+      "previous_count": 0,
+      "delta": 8,
+      "score": 32,
+      "examples": [
+        "한국인터넷기업협회, 거래소 대주주 지분 제한 반대…\"과도한 규제 철회해야\"",
+        "[기획]美 통상·EU 규제·中 공급과잉…K-산업 대외 불확실성 확대",
+        "“과징금 상한 올리기 전에 기준부터”…전문가들, 플랫폼 규제 강화에 쓴소리"
+      ],
+      "article_velocity": 8,
+      "hot_score": 80
+    },
+    {
+      "term": "국빈",
+      "count": 11,
+      "publisher_count": 9,
+      "independent_story_count_estimate": 9,
+      "syndication_ratio_estimate": 0.182,
+      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+      "previous_count": 27,
+      "delta": -16,
+      "score": 31,
+      "examples": [
+        "靑 \"김정은 중국 국빈 방문 주목...한반도 평화·안정 기여 기대\"",
+        "[사사건건] 김정은 국빈 방중…북중 정상회담 의제는?",
+        "[뉴스특보] 김정은 첫 국빈 방중…6개월만에 마주 앉은 북중"
+      ],
       "article_velocity": 0,
-      "hot_score": 60
+      "hot_score": 56
+    },
+    {
+      "term": "북중",
+      "count": 8,
+      "publisher_count": 6,
+      "independent_story_count_estimate": 7,
+      "syndication_ratio_estimate": 0.125,
+      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+      "previous_count": 0,
+      "delta": 8,
+      "score": 30,
+      "examples": [
+        "[사사건건] 김정은 국빈 방중…북중 정상회담 의제는?",
+        "[뉴스특보] 김정은 첫 국빈 방중…6개월만에 마주 앉은 북중",
+        "[뉴스초점] 北, 북중 정상회담 보도…’투자 달인’ 버핏 별세"
+      ],
+      "article_velocity": 8,
+      "hot_score": 73
     }
   ],
   "sector_selection": {
