@@ -27,23 +27,23 @@
 - 美 전문가들 "미중 정상회담, 무역·AI 합의에도 전략적 갈등 여전" — WATCHING
 - 美클래러티법 지연에도 규제 속도…"韓도 미래 금융 대비해야" — WATCHING
 - 삼전닉스 190조 ‘슈퍼이익’…메모리 천장에 선다 — WATCHING
-- [이원호의 경제톡] ‘값싼 엔화’의 시대가 흔들린다 — WATCHING
+- 손정의, ‘1조 달러 베팅’으로 SK하이닉스 인수 타진했었다 — WATCHING
 
 ## 현재 열린 프로젝트 문제
 - supervisor-a-result-continuity — investigating
 - issue-fast-path-live — verification_pending
-- Supervisor A 97632분 정규 결과 공백 — 단일 stale 결과만으로 사용자 조치를 요구하거나 Supervisor를 끄지 않음
-- Supervisor B 96945분 정규 결과 공백 — 단일 stale 결과만으로 사용자 조치를 요구하거나 Supervisor를 끄지 않음
-- 장기 AI 기억 갱신 지연 — 마지막 기억 갱신 96945.02257495분 전
+- Supervisor A 98039분 정규 결과 공백 — 단일 stale 결과만으로 사용자 조치를 요구하거나 Supervisor를 끄지 않음
+- Supervisor B 97352분 정규 결과 공백 — 단일 stale 결과만으로 사용자 조치를 요구하거나 Supervisor를 끄지 않음
+- 장기 AI 기억 갱신 지연 — 마지막 기억 갱신 97352.11510158333분 전
 
 ## 최근 해결
 - 없음
 
 ## 운영 품질
-- operations: investigating
+- operations: needs_user_action
 - health: NOTICE
 - open questions: 24
-- 사용자 개입 필요: 0건
+- 사용자 개입 필요: 1건
 
 ## 기억 위치
 - 현재 상태 → memory/current/
