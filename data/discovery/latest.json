@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-05T11:51:26.139432+09:00",
+  "generated_at": "2026-12-05T12:01:33.679967+09:00",
   "purpose": "10분 비AI 시장·뉴스 단서 센서. :00/:30 A/B Supervisor의 탐색 힌트이며 사실 확정 엔진이 아님.",
   "source_status": {
     "google_news:kr_market_broad": {
@@ -34,8 +34,9 @@
       "auto_repair": null
     },
     "google_news:kr_energy_power": {
-      "status": "error",
-      "error": "HTTPError"
+      "status": "empty",
+      "count": 0,
+      "auto_repair": "retry_without_when_filter"
     },
     "google_news:kr_bio_health": {
       "status": "empty",
@@ -53,13 +54,12 @@
     },
     "google_news:global_diplomacy_summit": {
       "status": "ok",
-      "count": 20,
+      "count": 19,
       "auto_repair": null
     },
     "google_news:us_macro_rates": {
-      "status": "ok",
-      "count": 1,
-      "auto_repair": null
+      "status": "error",
+      "error": "HTTPError"
     },
     "google_news:global_energy_middle_east": {
       "status": "empty",
@@ -72,8 +72,9 @@
       "auto_repair": "retry_without_when_filter"
     },
     "google_news:japan_boj_fx": {
-      "status": "error",
-      "error": "HTTPError"
+      "status": "ok",
+      "count": 1,
+      "auto_repair": null
     },
     "google_news:europe_debt_ecb": {
       "status": "empty",
@@ -86,13 +87,12 @@
       "auto_repair": "retry_without_when_filter"
     },
     "google_news:commodities_shipping_supplychain": {
-      "status": "empty",
-      "count": 0,
-      "auto_repair": "retry_without_when_filter"
+      "status": "error",
+      "error": "HTTPError"
     },
     "google_news:dynamic:트럼프": {
-      "status": "ok",
-      "count": 7,
+      "status": "error",
+      "error": "HTTPError",
       "term": "트럼프"
     },
     "google_news:dynamic:AI": {
@@ -110,14 +110,9 @@
       "count": 19,
       "term": "오픈AI"
     },
-    "google_news:dynamic:정상회담": {
-      "status": "ok",
-      "count": 17,
-      "term": "정상회담"
-    },
     "google_news:dynamic:나스닥": {
       "status": "ok",
-      "count": 18,
+      "count": 17,
       "term": "나스닥"
     },
     "google_news:dynamic:뉴욕증시": {
@@ -125,10 +120,15 @@
       "count": 19,
       "term": "뉴욕증시"
     },
-    "google_news:dynamic:달러": {
+    "google_news:dynamic:정상회담": {
+      "status": "ok",
+      "count": 17,
+      "term": "정상회담"
+    },
+    "google_news:dynamic:반도체": {
       "status": "ok",
       "count": 20,
-      "term": "달러"
+      "term": "반도체"
     },
     "naver_news_api": {
       "status": "needs_credentials"
@@ -151,8 +151,8 @@
     }
   },
   "source_summary": {
-    "ok_or_partial": 17,
-    "failed": 3,
+    "ok_or_partial": 16,
+    "failed": 4,
     "degraded": 7
   },
   "naver_indices": {
@@ -167,112 +167,95 @@
     "kr_diplomacy_summit": 21,
     "kr_semiconductor_ai": 17,
     "global_market": 30,
-    "global_diplomacy_summit": 20,
-    "us_macro_rates": 1,
-    "dynamic:트럼프": 7,
+    "global_diplomacy_summit": 18,
+    "japan_boj_fx": 1,
     "dynamic:AI": 18,
     "dynamic:엔비디아": 10,
     "dynamic:오픈AI": 12,
-    "dynamic:정상회담": 13,
-    "dynamic:나스닥": 6,
-    "dynamic:뉴욕증시": 6,
-    "dynamic:달러": 11
+    "dynamic:나스닥": 5,
+    "dynamic:뉴욕증시": 5,
+    "dynamic:정상회담": 16,
+    "dynamic:반도체": 17
   },
   "trending_terms": [
     {
-      "term": "트럼프",
-      "count": 36,
-      "publisher_count": 24,
-      "independent_story_count_estimate": 24,
-      "syndication_ratio_estimate": 0.333,
-      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 36,
-      "delta": 0,
-      "score": 96,
-      "examples": [
-        "\"트럼프 2기 미국 달러정책 변화…강달러서 외환시장 개입으로\"",
-        "“트럼프 2기 달러 정책, 강달러서 시장 개입으로”",
-        "1.5조달러 국방비 절실한 트럼프…레이건 내세워 공화결집 호소"
-      ]
-    },
-    {
       "term": "AI",
-      "count": 34,
-      "publisher_count": 27,
-      "independent_story_count_estimate": 30,
-      "syndication_ratio_estimate": 0.118,
+      "count": 35,
+      "publisher_count": 26,
+      "independent_story_count_estimate": 32,
+      "syndication_ratio_estimate": 0.086,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
       "previous_count": 34,
-      "delta": 0,
-      "score": 95,
+      "delta": 1,
+      "score": 97,
       "examples": [
         "美 반도체 수출규제 불똥, ‘AI 금융시장’으로 튀어",
         "사상 첫 수출 1조 달러 일궈낸 한국, ‘AI·전력·K컬처’로 내년 1조3000억 달러 넘본다",
-        "美 의회, 엔비디아 조사 사업 전반 확대…AI 반도체 규제 강화 추진"
+        "“AI 투자금 2028년부터 본격 회수”…삼성전자·SK하이닉스 수혜 전망"
+      ]
+    },
+    {
+      "term": "트럼프",
+      "count": 35,
+      "publisher_count": 25,
+      "independent_story_count_estimate": 25,
+      "syndication_ratio_estimate": 0.286,
+      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+      "previous_count": 36,
+      "delta": -1,
+      "score": 95,
+      "examples": [
+        "\"트럼프 2기 미국 달러정책 변화…강달러서 외환시장 개입으로\"",
+        "“트럼프 2기 달러 정책, 강달러서 시장 개입으로”",
+        "트럼프 \"TSMC, 텍사스 공장도 건설할 것\"…美 투자 확대"
       ]
     },
     {
       "term": "엔비디아",
-      "count": 30,
-      "publisher_count": 20,
-      "independent_story_count_estimate": 19,
-      "syndication_ratio_estimate": 0.367,
+      "count": 32,
+      "publisher_count": 21,
+      "independent_story_count_estimate": 21,
+      "syndication_ratio_estimate": 0.344,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 33,
-      "delta": -3,
-      "score": 80,
+      "previous_count": 30,
+      "delta": 2,
+      "score": 87,
       "examples": [
         "흔들리는 엔비디아 지배구조와 ‘젠슨 황 리스크’…K-반도체 HBM 공급망 초긴장",
-        "美 의회, 엔비디아 조사 사업 전반 확대…AI 반도체 규제 강화 추진",
-        "美 상원 청문회서 드러난 ‘젠슨 황 리스크’… 엔비디아 경영 불확실성 장기화에 韓 반도체 촉각"
+        "美 상원 청문회서 드러난 ‘젠슨 황 리스크’… 엔비디아 경영 불확실성 장기화에 韓 반도체 촉각",
+        "美 의회, 엔비디아 조사 사업 전반 확대…AI 반도체 규제 강화 추진"
+      ]
+    },
+    {
+      "term": "반도체",
+      "count": 26,
+      "publisher_count": 23,
+      "independent_story_count_estimate": 22,
+      "syndication_ratio_estimate": 0.154,
+      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+      "previous_count": 18,
+      "delta": 8,
+      "score": 83,
+      "examples": [
+        "[마감시황]코스닥, 5.92% 급락한 711.39 마감…기관 매도에 로봇·반도체·이차전지 약세",
+        "美 인프라 규제 완화…한국 전력·반도체 투자 분수령",
+        "美 반도체 수출규제 불똥, ‘AI 금융시장’으로 튀어"
       ]
     },
     {
       "term": "오픈AI",
       "count": 31,
       "publisher_count": 18,
-      "independent_story_count_estimate": 17,
-      "syndication_ratio_estimate": 0.452,
+      "independent_story_count_estimate": 18,
+      "syndication_ratio_estimate": 0.419,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
       "previous_count": 31,
       "delta": 0,
       "score": 80,
       "examples": [
         "뉴욕증시, 엔비디아·오픈AI 겹악재에 하락…나스닥 2.4%↓(종합)",
-        "뉴욕증시, 엔비디아·오픈AI 겹악재에 하락‥나스닥 2.37% ↓",
-        "엔비디아·오픈AI 겹악재에 뉴욕증시 급락…나스닥 2.4%↓"
-      ]
-    },
-    {
-      "term": "나스닥",
-      "count": 25,
-      "publisher_count": 21,
-      "independent_story_count_estimate": 13,
-      "syndication_ratio_estimate": 0.48,
-      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 23,
-      "delta": 2,
-      "score": 73,
-      "examples": [
-        "뉴욕증시, 엔비디아·오픈AI 겹악재에 하락…나스닥 2.4%↓(종합)",
-        "뉴욕증시, 엔비디아·오픈AI 겹악재에 하락‥나스닥 2.37% ↓",
-        "엔비디아·오픈AI 겹악재에 뉴욕증시 급락…나스닥 2.4%↓"
-      ]
-    },
-    {
-      "term": "뉴욕증시",
-      "count": 24,
-      "publisher_count": 20,
-      "independent_story_count_estimate": 11,
-      "syndication_ratio_estimate": 0.542,
-      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 23,
-      "delta": 1,
-      "score": 69,
-      "examples": [
-        "뉴욕증시, 엔비디아·오픈AI 겹악재에 하락…나스닥 2.4%↓(종합)",
-        "뉴욕증시, 엔비디아·오픈AI 겹악재에 하락‥나스닥 2.37% ↓",
-        "엔비디아·오픈AI 겹악재에 뉴욕증시 급락…나스닥 2.4%↓"
+        "엔비디아·오픈AI 겹악재에 뉴욕증시 급락…나스닥 2.4%↓",
+        "뉴욕증시, 엔비디아·오픈AI 겹악재에 하락‥나스닥 2.37% ↓"
       ]
     },
     {
@@ -282,8 +265,8 @@
       "independent_story_count_estimate": 15,
       "syndication_ratio_estimate": 0.375,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 26,
-      "delta": -2,
+      "previous_count": 24,
+      "delta": 0,
       "score": 68,
       "examples": [
         "일 언론 \"한일, 1월초 후쿠이 온천마을서 정상회담 조율 중\"",
@@ -292,51 +275,67 @@
       ]
     },
     {
-      "term": "반도체",
-      "count": 18,
-      "publisher_count": 16,
-      "independent_story_count_estimate": 17,
-      "syndication_ratio_estimate": 0.056,
+      "term": "나스닥",
+      "count": 23,
+      "publisher_count": 19,
+      "independent_story_count_estimate": 12,
+      "syndication_ratio_estimate": 0.478,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 17,
-      "delta": 1,
-      "score": 53,
+      "previous_count": 25,
+      "delta": -2,
+      "score": 65,
       "examples": [
-        "[마감시황]코스닥, 5.92% 급락한 711.39 마감…기관 매도에 로봇·반도체·이차전지 약세",
-        "美 인프라 규제 완화…한국 전력·반도체 투자 분수령",
-        "美 반도체 수출규제 불똥, ‘AI 금융시장’으로 튀어"
+        "뉴욕증시, 엔비디아·오픈AI 겹악재에 하락…나스닥 2.4%↓(종합)",
+        "엔비디아·오픈AI 겹악재에 뉴욕증시 급락…나스닥 2.4%↓",
+        "뉴욕증시, 엔비디아·오픈AI 겹악재에 하락‥나스닥 2.37% ↓"
+      ]
+    },
+    {
+      "term": "뉴욕증시",
+      "count": 22,
+      "publisher_count": 18,
+      "independent_story_count_estimate": 9,
+      "syndication_ratio_estimate": 0.591,
+      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+      "previous_count": 24,
+      "delta": -2,
+      "score": 62,
+      "examples": [
+        "뉴욕증시, 엔비디아·오픈AI 겹악재에 하락…나스닥 2.4%↓(종합)",
+        "엔비디아·오픈AI 겹악재에 뉴욕증시 급락…나스닥 2.4%↓",
+        "뉴욕증시, 엔비디아·오픈AI 겹악재에 하락‥나스닥 2.37% ↓"
       ]
     },
     {
       "term": "달러",
-      "count": 18,
-      "publisher_count": 14,
-      "independent_story_count_estimate": 15,
-      "syndication_ratio_estimate": 0.167,
+      "count": 12,
+      "publisher_count": 9,
+      "independent_story_count_estimate": 12,
+      "syndication_ratio_estimate": 0.0,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 20,
-      "delta": -2,
-      "score": 50,
+      "previous_count": 18,
+      "delta": -6,
+      "score": 33,
       "examples": [
         "사상 첫 수출 1조 달러 일궈낸 한국, ‘AI·전력·K컬처’로 내년 1조3000억 달러 넘본다",
-        "삼성전자 '2천억 달러 수출의 탑', SK하이닉스는 '700억 달러 수출 탑' 수상",
-        "비트코인 급락에도 달러-원 연저점…'달러 현금화'가 변수 |"
+        "비트코인 급락에도 달러-원 연저점…'달러 현금화'가 변수",
+        "AI 위협에 비트코인 5만 달러 선 붕괴...2년 4개월만"
       ]
     },
     {
-      "term": "TSMC",
-      "count": 12,
+      "term": "수출",
+      "count": 10,
       "publisher_count": 10,
       "independent_story_count_estimate": 9,
-      "syndication_ratio_estimate": 0.25,
+      "syndication_ratio_estimate": 0.1,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
       "previous_count": 8,
-      "delta": 4,
-      "score": 38,
+      "delta": 2,
+      "score": 32,
       "examples": [
-        "TSMC 외국인 지분 20년만의 최저…美 칩규제 등 영향",
-        "트럼프 \"TSMC, 텍사스 공장도 건설할 것\"…美 투자 확대",
-        "트럼프, TSMC 美공장 착공식서 “대미 투자 3650억달러”"
+        "HBM·SSD 수출 11개월째 세 자릿수 성장…고성능 반도체 경쟁력 입증",
+        "사상 첫 수출 1조 달러 일궈낸 한국, ‘AI·전력·K컬처’로 내년 1조3000억 달러 넘본다",
+        "반도체 수출 201% 폭증…韓 수출 1조달러"
       ]
     },
     {
@@ -346,13 +345,29 @@
       "independent_story_count_estimate": 8,
       "syndication_ratio_estimate": 0.2,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 8,
-      "delta": 2,
-      "score": 32,
+      "previous_count": 10,
+      "delta": 0,
+      "score": 30,
       "examples": [
         "나경원 의원 등 공동주최 '디지털 플랫폼 규제개혁 세미나'… \"플랫폼 규제, 소비자후생까지 따져야\"",
-        "한국은행, 극단적 폭염·탄소 규제 강화 겹치면 내년 GDP 2.1% 감소",
-        "美 인프라 규제 완화…한국 전력·반도체 투자 분수령"
+        "美 인프라 규제 완화…한국 전력·반도체 투자 분수령",
+        "한국은행, 극단적 폭염·탄소 규제 강화 겹치면 내년 GDP 2.1% 감소"
+      ]
+    },
+    {
+      "term": "매출",
+      "count": 8,
+      "publisher_count": 6,
+      "independent_story_count_estimate": 7,
+      "syndication_ratio_estimate": 0.125,
+      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+      "previous_count": 0,
+      "delta": 8,
+      "score": 30,
+      "examples": [
+        "오픈AI 매출 부진에 글로벌 AI주 급락…반도체·네오클라우드 직격탄",
+        "WSJ \"오픈AI 매출 두 달째 제자리…4분기 내부 목표 20% 미달\"",
+        "\"오픈AI 매출 성장 두 달째 정체…4분기 내부 목표에 20% 미달\""
       ]
     },
     {
@@ -362,17 +377,65 @@
       "independent_story_count_estimate": 5,
       "syndication_ratio_estimate": 0.5,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 11,
-      "delta": -1,
+      "previous_count": 10,
+      "delta": 0,
       "score": 29,
       "examples": [
         "'장기집권' 강조하고 비핵화엔 침묵…미중일 전문가들이 본 북중 정상회담",
-        "트럼프, 북중 정상회담 질문에 \"우리는 만날 것\"…김정은과 회동 가능성?",
-        "트럼프, ‘북중 정상회담’ 물음에 단답… “우린 만날 것”"
+        "트럼프, ‘북중 정상회담’ 물음에 단답… “우린 만날 것”",
+        "트럼프, 북중 정상회담 질문에 \"우리는 만날 것\"…김정은과 회동 가능성?"
       ]
     },
     {
-      "term": "겹치면",
+      "term": "TSMC",
+      "count": 10,
+      "publisher_count": 9,
+      "independent_story_count_estimate": 8,
+      "syndication_ratio_estimate": 0.2,
+      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+      "previous_count": 12,
+      "delta": -2,
+      "score": 29,
+      "examples": [
+        "TSMC 외국인 지분 20년만의 최저…美 칩규제 등 영향",
+        "트럼프 \"TSMC, 텍사스 공장도 건설할 것\"…美 투자 확대",
+        "트럼프·TSMC 회장 “美 투자 3650억달러”…회사 공식자료는 2650억달러"
+      ]
+    },
+    {
+      "term": "젠슨",
+      "count": 9,
+      "publisher_count": 9,
+      "independent_story_count_estimate": 9,
+      "syndication_ratio_estimate": 0.0,
+      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+      "previous_count": 8,
+      "delta": 1,
+      "score": 28,
+      "examples": [
+        "흔들리는 엔비디아 지배구조와 ‘젠슨 황 리스크’…K-반도체 HBM 공급망 초긴장",
+        "美 상원 청문회서 드러난 ‘젠슨 황 리스크’… 엔비디아 경영 불확실성 장기화에 韓 반도체 촉각",
+        "젠슨 황 청문회 종료…AI 불확실성 여전에 코스피 급락 전환"
+      ]
+    },
+    {
+      "term": "조사",
+      "count": 7,
+      "publisher_count": 7,
+      "independent_story_count_estimate": 7,
+      "syndication_ratio_estimate": 0.0,
+      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+      "previous_count": 0,
+      "delta": 7,
+      "score": 28,
+      "examples": [
+        "강경화 주미대사 \"북미대화 가능성 여전\"… 외교부 \"美, 쿠팡·디지털 규제에 무역법 301조 조사 가능성\"",
+        "“美 USTR, 韓 디지털 규제 명분 무역법 301조 조사 나설수도”",
+        "美 의회, 엔비디아 조사 사업 전반 확대…AI 반도체 규제 강화 추진"
+      ]
+    },
+    {
+      "term": "공장",
       "count": 7,
       "publisher_count": 7,
       "independent_story_count_estimate": 5,
@@ -382,9 +445,9 @@
       "delta": 7,
       "score": 28,
       "examples": [
-        "한국은행, 극단적 폭염·탄소 규제 강화 겹치면 내년 GDP 2.1% 감소",
-        "\"이상기후·탄소규제 겹치면 2028년 GDP 2.5%↓·물가 0.96%p↑\"",
-        "극한 폭염·탄소 규제 겹치면…2028년 국내총생산 2.5% 감소"
+        "트럼프, TSMC 美공장 착공식서 “대미 투자 3650억달러”",
+        "미국 공장 기공식 TSMC, 1000억달러 추가 대미투자 3650억달러로 확대",
+        "트럼프 “TSMC, 텍사스에도 공장 지을 것”…美 반도체 생산 확대 가능성"
       ]
     },
     {
@@ -394,45 +457,13 @@
       "independent_story_count_estimate": 2,
       "syndication_ratio_estimate": 0.8,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 11,
-      "delta": -1,
+      "previous_count": 10,
+      "delta": 0,
       "score": 27,
       "examples": [
         "뉴욕증시, 엔비디아·오픈AI 겹악재에 하락…나스닥 2.4%↓(종합)",
-        "뉴욕증시, 엔비디아·오픈AI 겹악재에 하락‥나스닥 2.37% ↓",
-        "엔비디아·오픈AI 겹악재에 뉴욕증시 급락…나스닥 2.4%↓"
-      ]
-    },
-    {
-      "term": "일제히",
-      "count": 7,
-      "publisher_count": 6,
-      "independent_story_count_estimate": 2,
-      "syndication_ratio_estimate": 0.714,
-      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 0,
-      "delta": 7,
-      "score": 27,
-      "examples": [
-        "뉴욕증시, 엔비디아·AI 악재에 일제히 하락… 나스닥 2.4%↓",
-        "뉴욕증시, 엔비디아·오픈AI 악재에 일제히 하락…나스닥 2.37%↓",
-        "뉴욕증시, AI 악재에 일제히 하락...나스닥 2.37% 급락"
-      ]
-    },
-    {
-      "term": "악재에",
-      "count": 7,
-      "publisher_count": 6,
-      "independent_story_count_estimate": 2,
-      "syndication_ratio_estimate": 0.714,
-      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 0,
-      "delta": 7,
-      "score": 27,
-      "examples": [
-        "뉴욕증시, 엔비디아·AI 악재에 일제히 하락… 나스닥 2.4%↓",
-        "뉴욕증시, 엔비디아·오픈AI 악재에 동반 하락…나스닥 2.37%↓",
-        "뉴욕증시, 엔비디아·오픈AI 악재에 일제히 하락…나스닥 2.37%↓"
+        "엔비디아·오픈AI 겹악재에 뉴욕증시 급락…나스닥 2.4%↓",
+        "뉴욕증시, 엔비디아·오픈AI 겹악재에 하락‥나스닥 2.37% ↓"
       ]
     },
     {
@@ -442,12 +473,12 @@
       "independent_story_count_estimate": 4,
       "syndication_ratio_estimate": 0.556,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 10,
-      "delta": -1,
+      "previous_count": 9,
+      "delta": 0,
       "score": 26,
       "examples": [
-        "트럼프, 북중 정상회담 질문에 \"우리는 만날 것\"…김정은과 회동 가능성?",
         "트럼프, ‘북중 정상회담’ 물음에 단답… “우린 만날 것”",
+        "트럼프, 북중 정상회담 질문에 \"우리는 만날 것\"…김정은과 회동 가능성?",
         "트럼프, 북중 정상회담 질문에 “우리는 만날 것”…북미 대화 신중론"
       ]
     },
@@ -466,38 +497,6 @@
         "일한 정상회담, 이르면 다음 달 상순 후쿠이현 온천지 개최 조율",
         "한일 정상, 내달초 日후쿠이 온천서 회담 조율"
       ]
-    },
-    {
-      "term": "젠슨",
-      "count": 8,
-      "publisher_count": 8,
-      "independent_story_count_estimate": 8,
-      "syndication_ratio_estimate": 0.0,
-      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 9,
-      "delta": -1,
-      "score": 24,
-      "examples": [
-        "흔들리는 엔비디아 지배구조와 ‘젠슨 황 리스크’…K-반도체 HBM 공급망 초긴장",
-        "美 상원 청문회서 드러난 ‘젠슨 황 리스크’… 엔비디아 경영 불확실성 장기화에 韓 반도체 촉각",
-        "젠슨 황 청문회 종료…AI 불확실성 여전에 코스피 급락 전환"
-      ]
-    },
-    {
-      "term": "수출",
-      "count": 8,
-      "publisher_count": 8,
-      "independent_story_count_estimate": 8,
-      "syndication_ratio_estimate": 0.0,
-      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 10,
-      "delta": -2,
-      "score": 24,
-      "examples": [
-        "HBM·SSD 수출 11개월째 세 자릿수 성장…고성능 반도체 경쟁력 입증",
-        "사상 첫 수출 1조 달러 일궈낸 한국, ‘AI·전력·K컬처’로 내년 1조3000억 달러 넘본다",
-        "반도체 수출 201% 폭증…韓 수출 1조달러"
-      ]
     }
   ],
   "dart_filings": [],
@@ -505,12 +504,12 @@
   "official_web_candidates": [],
   "public_batch_market": {
     "available": false,
-    "generated_at": "2026-12-05T11:51:20.789452+09:00",
+    "generated_at": "2026-12-05T12:01:20.004371+09:00",
     "status": "unavailable",
     "provider": "naver_public",
     "exact_1m_bars": false,
     "amount_method": "cumulative_trading_value_delta",
-    "elapsed_minutes_from_previous": 10.199579016666666,
+    "elapsed_minutes_from_previous": 9.986915316666666,
     "interval_leaders": [],
     "one_minute_samples_available": false,
     "minute_amount_exact": false,
@@ -537,169 +536,169 @@
     "minute_burst_leaders": [],
     "top10_share": null
   },
-  "item_count": 204,
+  "item_count": 202,
   "news_scan_target": 500,
   "query_group_count": 18,
-  "new_item_count": 28,
+  "new_item_count": 31,
   "new_items": [
-    {
-      "topic": "kr_corporate_events",
-      "title": "[공시 Pick] 테크윙, 삼성전자와 85억 규모 HBM 검사장비 공급계약에 1%대 상승",
-      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1ya2lBeE94dzZfd2tRYXJTRmkyYXJMWGRTTmhVODRKeV9IdUlUWVFHOTZNWHQxRGJlWXlHWk1WT0lyaEo0YTJ2Y2N2Z0QxQUxSMGtBQ2VxdEgxNzk5c3c?oc=5",
-      "published_at": "Fri, 04 Dec 2026 02:19:00 GMT",
-      "publisher": "뉴스투데이",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "kr_corporate_events",
-      "title": "인터엑스, 기술특례상장 노크…실적 회복·정부 의존 '관건'",
-      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBzSGttb3RLQjFnWEpoa2VNV1FVMG40NnpBSlc1clcza1JaWi1TXzBFUzVwM2Q5VlRjVXliZnFvREVnYlEyc3ZaZk5GN0VtNlpid1F0RjZ2NXJ4b21fRjByZGZFeDlUTzRFSlI0?oc=5",
-      "published_at": "Thu, 03 Dec 2026 01:56:31 GMT",
-      "publisher": "넘버스",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "kr_policy_economy",
-      "title": "나경원 의원 등 공동주최 '디지털 플랫폼 규제개혁 세미나'… \"플랫폼 규제, 소비자후생까지 따져야\"",
-      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5VRGV4ZXhIZEN6RXoybWE1bUtTSGxqRVJITG5fXzRxbExaZnVUMC00UnBueXpTOG1uQUJNTFpOUUltYjI3Z1UwbEdNMHJTNEhHNlQxNzU0MGRiTXdudTI0LURNNU5BTlJXa3Z3?oc=5",
-      "published_at": "Sat, 05 Dec 2026 02:39:50 GMT",
-      "publisher": "뉴스데일리",
-      "discovery_source": "google_news_rss"
-    },
     {
       "topic": "kr_policy_economy",
       "title": "나경원 \"플랫폼 규제, 소비자후생까지 따져야\"…디지털 규제개혁 세미나",
-      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE0ySUtPSjFqZUNENVQ1aFEwWWpvcENteDAxSjQ2LXZGeV9QbHpDSktoZUozQmlrY1QyMDB5RkVYWGxYbUVtVi10SWd4dHN4akxfVUYxZy0xamR3RkJBVkR2dzJqVzl2TnlN?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5KckR1bC1kS2JXUFhnSEpaQ1V0VzM0dzRQdHdFVDZQaVhyaTlYbG9Kc19RbXhwNHVIaFotU1o3aUtjN1VfSjI5cEVBNkxPN2FmQUFuZ3dGUjc2UENqZlFLWUdNYzlHcTQ?oc=5",
       "published_at": "Fri, 04 Dec 2026 22:38:36 GMT",
       "publisher": "공감신문",
       "discovery_source": "google_news_rss"
     },
     {
       "topic": "kr_policy_economy",
+      "title": "강경화 주미대사 \"북미대화 가능성 여전\"… 외교부 \"美, 쿠팡·디지털 규제에 무역법 301조 조사 가능성\"",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBfU3hxS21rTDV6QjlMNC1hc3oteGI3VE1pS1NQUDJEOXNXN283MlpTQXdlUGx1NXVoakZaNkFKM1c2b2ViRmMtS3Z3QkNPa1p2RFZIZmhBTHA0MGhaUTBIUVlqdmc0cmU3MkE?oc=5",
+      "published_at": "Fri, 04 Dec 2026 14:10:08 GMT",
+      "publisher": "https://www.sisaworld.kr/",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_policy_economy",
       "title": "\"이상기후·탄소규제 겹치면 2028년 GDP 2.5%↓·물가 0.96%p↑\"",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1oMkEwcE8tN3R5d0kzT0F1eWYwVXlxZnU5eFVKTndZWFV5dldNTU1QSEw5VENScm9KZUNldWd2SHdfb1hjdVB1czhLaG5nZGxWYjRmQWtrMmRLbmfSAWBBVV95cUxQWFdVbkVibXE0bXloSkhpRElDaVlZTGRmcEwyckFmdVk3ejNjNWZTQ1UtZ0RCSFFlZ3M4N0lCWm5na2lrenZodWYyQ253aWlKSkRMS1MxcVdfWEpXQ2Z6Uno?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBYV1VuRWJtcTRteWhKSGlESUNpWVlMZGZwTDJyQWZ1WTd6M2M1ZlNDVS1nREJIUWVnczg3SUJabmdraWt6dmh1ZjJDbndpaUpKRExLUzFxV19YSldDZnpSetIBYEFVX3lxTFBYV1VuRWJtcTRteWhKSGlESUNpWVlMZGZwTDJyQWZ1WTd6M2M1ZlNDVS1nREJIUWVnczg3SUJabmdraWt6dmh1ZjJDbndpaUpKRExLUzFxV19YSldDZnpSeg?oc=5",
       "published_at": "Fri, 04 Dec 2026 05:00:02 GMT",
       "publisher": "연합뉴스",
       "discovery_source": "google_news_rss"
     },
     {
-      "topic": "kr_policy_economy",
-      "title": "극한 폭염·탄소 규제 겹치면 금융손실 31.4조원, 한은·금감원·기상청이 손잡은 이유는? 🌡️",
-      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBxbEhMT2VlcmVVWFFxN2xEWFA1RnQ1bFZpYkM4dUwwb21EM1ktaUtNRHFPb1pJWDZ6UVV3RFJMaFZVVkVYVlhfUGxsQ0pwaEh5QjZj?oc=5",
-      "published_at": "Fri, 04 Dec 2026 08:06:16 GMT",
-      "publisher": "뉴닉",
+      "topic": "kr_diplomacy_summit",
+      "title": "韓, ‘남미 최대 경제블록’ 메르코수르와 무역협정 협상 5년 만 재개",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE41bzUwb0J5TDhQYThOcUxLUG1ET3FKeUZMSm90Y1RPOERkYnNidUw2cXBfWTduTUNtajdHZm1PblFtOGhvSF95b1VZZmFvclo5SDVudUM2LU5qQQ?oc=5",
+      "published_at": "Sat, 05 Dec 2026 02:34:00 GMT",
+      "publisher": "브릿지경제",
       "discovery_source": "google_news_rss"
     },
     {
-      "topic": "kr_diplomacy_summit",
-      "title": "윤상현, 李대통령에 외교안보 토론 제안 “형식·장소 구애받지 않겠다”",
-      "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1HZFBjX01qTzE1LV9NcjRYWk5RSHg3VXI1ZEZIdTBTVTJLY3VMSU9CemFGcVl0MlV1NHpKRDJmVkgxS2tQdUw3c0tXOHZKdFBvZ2dnR0Y0WQ?oc=5",
-      "published_at": "Fri, 04 Dec 2026 07:10:12 GMT",
-      "publisher": "헤럴드경제",
+      "topic": "kr_semiconductor_ai",
+      "title": "“AI 투자금 2028년부터 본격 회수”…삼성전자·SK하이닉스 수혜 전망",
+      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE11MDJOR29tOWttb0FFZm1fZl9HQ0NEU0FPeW45d01ydGtpNVctZWc0dUNOSWctdGVXelZoOHA0NXN4RVRWMlZFYlN0bUFPeU5CeWExREFFSllUZ2FJUnRqNm5B?oc=5",
+      "published_at": "Fri, 04 Dec 2026 04:38:13 GMT",
+      "publisher": "디지털데일리",
       "discovery_source": "google_news_rss"
     },
     {
-      "topic": "kr_diplomacy_summit",
-      "title": "조중 정상회담의 이면…트럼프의 ‘비핵화 협상판’은 완전히 엎어졌다",
-      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBtYVZtZkVqMnNrZ3J3a0FRaEdRTkRFNHRJWnhtcThoYl9tNFVDZFRIMVR1VlZKMU9XRTBDdUZIUnlRMGdSUk1vcXdvNGVjOGNJWlhWZTBoZ0RWWFM2YXUxMzNUQ2d0Y1MtRTl2Qm1n?oc=5",
-      "published_at": "Sat, 05 Dec 2026 02:43:24 GMT",
-      "publisher": "현장언론 민플러스",
+      "topic": "kr_semiconductor_ai",
+      "title": "코스피 장중 하락 전환...엔비디아 젠슨 황 \"중국 밀반입 인정\" 반도체주 향방은? : 일반",
+      "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFAybnlNZnRRNF9EaUtEVWNfWUxEVkIxMHh4R3NVQmlhenFtcldZOHRzZXU1eVZMWHdiX3hXM1oyRjhBQkphNkVBaUxEM1A5SVFMLW0wSl9iZw?oc=5",
+      "published_at": "Fri, 04 Dec 2026 04:56:21 GMT",
+      "publisher": "크리스천투데이",
       "discovery_source": "google_news_rss"
     },
     {
       "topic": "global_market",
-      "title": "\"네고에 맞서는 외국인 주식 매도…연말 달러-원 하단은 1,300원\"",
-      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9tLWxuUVJtcGpNUXB0WTNJRFp5M2NsakJHMEUxTEhVYVVreTZ0MzA3bi13aENXUEd5V1pWd3QtR090YVN0OGk0Y2t0YlJyY25INk9QQUFqdjJTNDhIOENUZFFQMmQ5V1I2TGk0c3BMRlXSAXRBVV95cUxPekI4YzE4U0RCSWRJRDlya2FHVTB5ZUgySk9ONHo5SDlpVy1KQnhXVWtyYkprRUx4djJlRE1NbHd1LUFUQm5JSVFuU0ljSTVJRTdPTzNxbVRoVF9Pd2txTzA0RUJaVXZGUzhXY3hzUVp1SWRBLQ?oc=5",
-      "published_at": "Sat, 05 Dec 2026 00:55:01 GMT",
+      "title": "비트코인 급락에도 달러-원 연저점…'달러 현금화'가 변수",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9Cc2ZZV0xVWGZuNHpvRGxMSmw5bl9EcF9RelVoQmpIV2RNMWdQTkhxdjF2NTNfMFRhT2NSNDhKRHJUQlZfRUNLUWZ2V2pHYk9uRUVucUctTmk2WkxNOVphcmpWaUhGRF9PU2E5cEVJRE0?oc=5",
+      "published_at": "Sat, 05 Dec 2026 01:11:01 GMT",
       "publisher": "연합인포맥스",
       "discovery_source": "google_news_rss"
     },
     {
       "topic": "global_market",
-      "title": "원·달러 환율, 장중 1314원대까지 하락… 2년2개월 만에 최저",
-      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBHWU81N3RndE5EVWF0ZEZFcTk5VnQwWWVHdDRWZFdZbE5TOTU1UWJLYlpwc3l4SlVPTDZlbHdYOWx6bDF3X29uZmNsNnBwSjRfOU9WMjRLYXFLZUtFSXc1S0tpbzBvNnQxZUpSYWxNbmhFT0nSAXNBVV95cUxQR1lPNTd0Z3RORFVhdGRGRXE5OVZ0MFllR3Q0VmRXWWxOUzk1NVFiS2JacHN5eEpVT0w2ZWx3WDlsemwxd19vbmZjbDZwcEo0XzlPVjI0S2FxS2VLRUl3NUtLaW8wbzZ0MWVKUmFsTW5oRU9J?oc=5",
-      "published_at": "Sat, 05 Dec 2026 01:33:53 GMT",
-      "publisher": "여성신문",
+      "title": "[지난밤 뉴욕에선] 나스닥 2.37% 하락…엔비디아·오라클 급락",
+      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBLREN1bmhISDNMMXhqVC1sWTRQVlVvdzRsZTVBODh2YlhxdkU0VUJTa3hwQjVLSjUweHlsazdJLUhPRi1fVUtFUURyc0d6QUs4ZlprSEhlamNyS0o4b2s4QmtjT200Q0ozdjk5ZWROQlk5N2NVd1M00gF3QVVfeXFMUEtEQ3VuaEhIM0wxeGpULWxZNFBWVW93NGxlNUE4OHZiWHF2RTRVQlNreHBCNUtKNTB4eWxrN0ktSE9GLV9VS0VRRHJzR3pBSzhmWmtISGVqY3JLSjhvazhCa2NPbTRDSjN2OTllZE5CWTk3Y1V3UzQ?oc=5",
+      "published_at": "Fri, 04 Dec 2026 23:23:41 GMT",
+      "publisher": "스트레이트뉴스",
       "discovery_source": "google_news_rss"
     },
     {
       "topic": "global_market",
-      "title": "'황 리스크'에 출렁…AI주 급락에도 S&P 500 주간 보합",
-      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9RdFZqLThYeHlBcEdHVlAwdVhGXzd1ZTZGN1FqLWphSUx2VF9XS0RaQXUzUDNlNDFlcW14T0xCVmprWG1kdFpQWEZJNXBydi12a0E?oc=5",
-      "published_at": "Sat, 05 Dec 2026 02:16:41 GMT",
-      "publisher": "매일경제 마켓",
+      "title": "[뉴욕마켓워치] 비트코인 5만달러 붕괴에 고용 쇼크…주가·달러↓채권↑",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE03UjRlb1hVUVFIY3Y3MmJVUTgwU1NtWEtzZjF3QjlWakpCRm9ZWVRZNWgxYXRXcjJMbGhYdmg2d0JlVG1iWjFKSkplSmtRRDBrX1BvN0FmekozM2hMN3VubklzMnhCUGZGU2NQbXFYWlU?oc=5",
+      "published_at": "Fri, 04 Dec 2026 23:40:38 GMT",
+      "publisher": "연합인포맥스",
       "discovery_source": "google_news_rss"
     },
     {
       "topic": "global_market",
-      "title": "1.5조달러 국방비 절실한 트럼프…레이건 내세워 공화결집 호소",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1FSkdrV3JYMm54M1lMWWZRcU1Tdmg1SjRyU3ZBekhjUDBGWC1ObjRZSW9Rdmljd2RkcW5kUlh0RVBfMHBURlBOaHcwNUF6X19OVHRtTHNFUFd3bkHSAWBBVV95cUxNMVZJSjNvTjRFN21QN0VVc1lsaExIeVRjMG9wN2xKanBlNmNINzFIa1BzOWZYY3NCX3IwTzZ4RkZjZUZyVGpUcXBmRzBnU0xjdW9iRmxGLTNxdTI3aEExTEw?oc=5",
-      "published_at": "Fri, 04 Dec 2026 20:03:43 GMT",
-      "publisher": "연합뉴스",
+      "title": "유가 뛰자 브라질 원유 수출 127% 급등…11월 무역 흑자 10조 원 규모 넘어",
+      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOQ0h5RDlHckNGZVBSMEhzNTNDU3RPWVJEZlFDWVQ0UTBFU3RDdGd5UkMtNktSRktQeXZUR1l1d2ZGX1RKREkyV2dVRElGSnhyTWdhTmo0REc0UXd5Rk9CYUFkN2o4M21QdjJSWEVOaUY2RnljSjdncEI4VDZ4SFpBOWNoUQ?oc=5",
+      "published_at": "Sat, 05 Dec 2026 00:42:27 GMT",
+      "publisher": "글로벌이코노믹",
       "discovery_source": "google_news_rss"
     },
     {
       "topic": "global_market",
-      "title": "뉴욕증시, AI 악재에 일제히 하락...나스닥 2.37% 급락",
-      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5YMkVjT2NGOVJ3OHNkY0hqVGpXU0wtd2VGRTNfSzRlaVFYNGNPT29fdlo2QzI2S2hSdER1UFB5Yk1xa2p6SHI4S0VZWTVETm1va3ZDdVBySnE1UG9ZYURfYUtSUmpaeW8?oc=5",
-      "published_at": "Sat, 05 Dec 2026 01:56:50 GMT",
-      "publisher": "M이코노미뉴스",
+      "title": "수출 1조 달러, 국민께서 일궈내 주셨습니다",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE40T09vd0FyX1RIRzY1TGQ5WjV2ZzA1SXpKeXpHekl4UTVmcWgzMDNsbmUyaFFqZzQ0Y0RrVmNfZHRCQjNhM1BxeHZlTlpQNnhaWUxUV2VFZjFTTG5pRlE?oc=5",
+      "published_at": "Fri, 04 Dec 2026 13:59:31 GMT",
+      "publisher": "대한민국 청와대",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "global_market",
+      "title": "[분석]미국 원유생산·재고 증가, 국제유가에 하락압력",
+      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9udXBJamdua3FndjZYbTdZby1WSndESkNJaVlVQzFFNF9jRHo4Y0w4ZnJseUpKUHJLMXp4dlNuengxbHVwdU9QZkZGN2FZZ1NmaUZUN1BMdVZJa0NGUUJKZFh6cVJFdHRpd0VQV09ER3RaVDlCR1dj?oc=5",
+      "published_at": "Fri, 04 Dec 2026 23:41:40 GMT",
+      "publisher": "www.thecommoditiesnews.com",
       "discovery_source": "google_news_rss"
     },
     {
       "topic": "global_diplomacy_summit",
-      "title": "트럼프 \"TSMC 애리조나 투자 3650억 달러로 확대\"",
-      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBSRlZOeDhrWW1fYUNkLWU1dl80bHdTVXhqWWZYR3pTV0F6NzBrUzVYU0p5LXo5c0YzS1dVNnRWMDdzUkhjeGlsU0NXUnFLZ2M1U1hKU2hXTUVXMUY2X3pCN3ZKZGFuQdIBZkFVX3lxTFBSRlZOeDhrWW1fYUNkLWU1dl80bHdTVXhqWWZYR3pTV0F6NzBrUzVYU0p5LXo5c0YzS1dVNnRWMDdzUkhjeGlsU0NXUnFLZ2M1U1hKU2hXTUVXMUY2X3pCN3ZKZGFuQQ?oc=5",
-      "published_at": "Sat, 05 Dec 2026 00:53:51 GMT",
-      "publisher": "토큰포스트",
+      "title": "트럼프 투자팀, 엔비디아와 마이크론 주식 매입과 환매 계획",
+      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE1GRDhQTzgyZ2FxR1NYS2Z3Y184VFczWVl6SE53QWhYdlEwRjZPZnAzRWsxNGFQamx2YmpOQXY3V2Z3LVdWUWFpQ2lnTmxIZw?oc=5",
+      "published_at": "Sat, 05 Dec 2026 02:49:37 GMT",
+      "publisher": "머니터링",
       "discovery_source": "google_news_rss"
     },
     {
       "topic": "global_diplomacy_summit",
-      "title": "트럼프, TSMC 애리조나 투자 3650억 달러로 확대 발표",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9NYjRCOVdPeE9xX0hFT1pTdmlTTEIzNkNRT0k3QXpjNGYzOW5JTUhNWUdEeVppdW0tQ2t5bjRjdFhhT05ZU3J5a0lFdXVtLUxoX0liaFJ3dU9Odm5xTFF1ctIBZkFVX3lxTE5HNnhBa0xzZ0VIUUFaYXhNekVGZTdpNGQ4LTJzR182Y28yLW5iVXRjek1zeVJHcGpHN241bmd1S2JVNHVBMVFKNzdweFY3bTNXUUdRV3JKQkxCTTNGd0x1LWdyMnBOZw?oc=5",
-      "published_at": "Sat, 05 Dec 2026 01:45:52 GMT",
-      "publisher": "토큰포스트",
+      "title": "젠슨황, 트럼프 옹호 주력…\"엔비디아 주식투자 논의한적 없어\"",
+      "url": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE9WVjltV1hlS2xtVU9MVGFhNGhkMlhnWEI5RzlrMHZfdmpnZlBCZHdEdVFvYTl4V2F0bFB3Zml5RmlvamVLNDM5RjB3?oc=5",
+      "published_at": "Fri, 04 Dec 2026 09:00:01 GMT",
+      "publisher": "코인리더스",
       "discovery_source": "google_news_rss"
     },
     {
-      "topic": "global_diplomacy_summit",
-      "title": "트럼프 “TSMC, 美에 2650억달러 투자”",
-      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE16VGVHQm1SS0hjNEwwLUYteWtpSXFrb3dheVBVemdnME9weEhua2praldFUnJ1RFFENVVuNDZOUk9fQ2dnMkcxRmZOYXNVWEt1emlCaU93M0MzanZvcHfSAV5BVV95cUxNelRlR0JtUktIYzRMMC1GLXlraUlxa293YXlQVXpnZzBPcHhIbmtqa2pXRVJydURRRDVVbjQ2TlJPX0NnZzJHMUZmTmFzVVhLdXppQmlPdzNDM2p2b3B3?oc=5",
-      "published_at": "Fri, 04 Dec 2026 18:42:02 GMT",
-      "publisher": "토큰포스트",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:트럼프",
-      "title": "트럼프, TSMC 美공장 기공식서 \"반도체 지배해야 미래 지배\"",
-      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5pUDh4MXJfWThacDZmLUlwWlZIVEFMcExJLWRYYXJMaVhmSEFwRnBwN3RPU2FJQVhwUjV6bXFyNVA4bm92empLa1ROeDFsS0dtNVVYWWZ3VXhWRlJNT3RLZTZGeHBQMUE?oc=5",
-      "published_at": "Sat, 05 Dec 2026 02:45:00 GMT",
-      "publisher": "연합뉴스TV",
+      "topic": "japan_boj_fx",
+      "title": "기로에 선 일본…엔화 약세에 난처해진 일본은행",
+      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNeW1WZUJFd0hUbURPY0RvbkR4SlA3eXozaUlWWkdVRXZVQ09wajdFRlFLNEszWkZ4MEowcjFzSHJudXRsWXBqQU02VGZKODlLUjZjS2M3T0tIcXo0bzFrZFJRUEUwdnFSTGdiZXpyd0lGa1pBN2tEZzhRVVpXZnBQdkFqd2ZlWUxhTnc?oc=5",
+      "published_at": "Fri, 04 Dec 2026 08:26:37 GMT",
+      "publisher": "Traders Union",
       "discovery_source": "google_news_rss"
     },
     {
       "topic": "dynamic:AI",
-      "title": "[테크톡노트] AI가 세상을 이해하고 미래를 예측한다…'월드 모델'",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9XMjEwRU0tRkNQcjBHY0ZZWDNHSElYUjdxTzZ6X1gtQ1ZNNmFCR3FLSUdmemlaeDVYeHZlMlpGNndpQTZLQ0JCZ0xuemkxekZOSnhUWE5YRjJpOFhsZXE5T9IBYEFVX3lxTE9XMjEwRU0tRkNQcjBHY0ZZWDNHSElYUjdxTzZ6X1gtQ1ZNNmFCR3FLSUdmemlaeDVYeHZlMlpGNndpQTZLQ0JCZ0xuemkxekZOSnhUWE5YRjJpOFhsZXE5Tw?oc=5",
-      "published_at": "Sat, 05 Dec 2026 00:30:00 GMT",
-      "publisher": "연합뉴스",
+      "title": "AI 조직 키우고 인재 발탁···제조업계, 전사적 AX 속도",
+      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5DdVBIVFdINlVrZHZ6UGc0M2xPUi1ETHJZdHdrb0Y3eXB5NV9sZHF4M0xlX3JISVhRZWJQZndRaGZYQVU5TDdJMEp0ZVVtbUtzTDJFcE1neE9acUtBTDBnWndNNUMyaV9PVXEyRjNUaGwzMFRHYXfSAXZBVV95cUxOQ3VQSFRXSDZVa2R2elBnNDNsT1ItRExyWXR3a29GN3lweTVfbGRxeDNMZV9ySElYUWViUGZ3UWhmWEFVOUw3STBKdGVVbW1Lc0wyRXBNZ3hPWnFLQUwwZ1p3TTVDMmlfT1VxMkYzVGhsMzBUR2F3?oc=5",
+      "published_at": "Sat, 05 Dec 2026 01:34:12 GMT",
+      "publisher": "시사저널e",
       "discovery_source": "google_news_rss"
     },
     {
       "topic": "dynamic:AI",
-      "title": "\"中 연계 해커들, AI 활용해 美 CIA·FBI 등 잇따라 해킹\"",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9paG1tYmdCa28tdU9qTHFidk5yUGxJT19fOGNQUUhpYnN3YThRYmNmTU1jNFNJRmx4aHk2UndpQUZfNTV6bHpFZ19NZFF4UFV2TkVzaERZODR5RnM?oc=5",
-      "published_at": "Fri, 04 Dec 2026 20:58:59 GMT",
+      "title": "\"머리카락에 카메라 숨겨\"…고교내신 AI부정 인증글에 경찰 조사",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5PeHdUNUZzVkV6d0duYVhYWWhoazJpa2t5YVZZemlwTE1fNldZRDdXYWV6V2RNMV9iLUxoa21EU3c3NmZNZmNpTzJKQkZGWEVDOEkyQko0cGgtSm1jQXV1bTRBVFUzS2Mxam5sT3pkT1I3R3c?oc=5",
+      "published_at": "Sat, 05 Dec 2026 01:29:47 GMT",
       "publisher": "연합뉴스",
       "discovery_source": "google_news_rss"
     },
     {
-      "topic": "dynamic:AI",
-      "title": "앤트로픽·오픈AI, 中해커에 취약…\"모델가중치 탈취 방어 미흡\"",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9ZWUhaTWtTU0p5bndSVFBOMXpxNmhBQlZtYUVXYm4zVXNJaElTbGVfU1ZRRVlRNGd6NU5aNjRSbERZdEpIbVdTbkM1MGd1Z0dod0VlTlAwV1phRmRxcjM0U9IBYEFVX3lxTE9ZWUhaTWtTU0p5bndSVFBOMXpxNmhBQlZtYUVXYm4zVXNJaElTbGVfU1ZRRVlRNGd6NU5aNjRSbERZdEpIbVdTbkM1MGd1Z0dod0VlTlAwV1phRmRxcjM0Uw?oc=5",
-      "published_at": "Fri, 04 Dec 2026 23:39:00 GMT",
+      "topic": "dynamic:반도체",
+      "title": "대전 반도체거점연구소 청신호?…'3대 메가' 연관성 강조 통했다",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9kQlJ0cnhIYnkwU05iMVczTXJwZGdtaW9nbC1JMzNBMk16TS1zTUNHRzNNMkxTSzhGYXZpZWZSaXVDeGxBcmtIZFQ0QnhBdUFJODViUkVhUUZYenfSAWBBVV95cUxPa2xZdDdrTkdDTWRURGNleEVRbXVpNTBzWEdVMDVERTNrNThlRXZQbHZYV3J0SVAxT0hxU1ZBRmZGclFkbzh4cFlNRVdsbUFIclZualBOSERkT3EwOHhLcFo?oc=5",
+      "published_at": "Fri, 04 Dec 2026 22:00:09 GMT",
       "publisher": "연합뉴스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:반도체",
+      "title": "\"중국이 제일 무서워요\"…잘나가던 K반도체에 켜진 경고등 [분석+]",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5Lbm1paFptWWU3R3BIbDZyQmN3bHBWTkhJbGNOM21JdVRJVENzaEJhZkJUWFZGampZbklPdGgwdG90RC0teGJBV1ZiWTR3VmtLam4yUWxDTFlmQQ?oc=5",
+      "published_at": "Fri, 04 Dec 2026 11:00:03 GMT",
+      "publisher": "한국경제",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:반도체",
+      "title": "트럼프 “TSMC, 텍사스에도 공장 지을 것”…美 반도체 생산 확대 가능성",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9yTG9vbElkYTN2RFFVVzlYU3JkY094MHVQZ0xhdU9pck55NVZ1eGtsVTFPemxVMFdPcHJWVnB0bTJ1ZGxXTlByMkJvOU9UaDRySE82aUxSTlhlbkY2UlUzNXJQY3E?oc=5",
+      "published_at": "Sat, 05 Dec 2026 02:57:33 GMT",
+      "publisher": "서울경제TV",
       "discovery_source": "google_news_rss"
     }
   ],
@@ -746,14 +745,6 @@
     },
     {
       "topic": "kr_policy_economy",
-      "title": "한국은행, 극단적 폭염·탄소 규제 강화 겹치면 내년 GDP 2.1% 감소",
-      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9aNlBuVXBSeW1CMWR1V1d1aFJ3NG9oSHd6VmFXaUFhVmFtQVVYS2ZJenNVaTZiZ21obkdhdkcwaHhrSVFsSElCT3A1RWxlUzdBZDE2TEI4cmxXSFVuN3ZlY2dRQzNQS0pCUWpoVW9oUjhLcm9J0gF0QVVfeXFMUFR1ekxGSHYxZUk1SUhNYjJDTFJDM216OW14UFhFVUhLRjlVLXdvYXk5VW9DWlZBRnJBUFBJcEVLb3dTMnJCY1RRWmFDeG9lYnZJcU9QcVhOSnVjd2wtM2pHZlk3aEdPTWRQVTY1ZURLY1pENHY?oc=5",
-      "published_at": "Fri, 04 Dec 2026 06:54:07 GMT",
-      "publisher": "MBC 뉴스",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "kr_policy_economy",
       "title": "美 인프라 규제 완화…한국 전력·반도체 투자 분수령",
       "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE00b0stTENNNW9vLWFlbnp2T3E4NVZGcmMzZnNMRl9jSFhZYy0tbUhlNHBjajlIcDIySlNVTWhrTTNIVENJVDRUSzlUUHdscGtJNUptbU9GODEzdFBrUWd0RVJzWUx3ZDZ6VFFBZQ?oc=5",
       "published_at": "Sat, 05 Dec 2026 01:52:16 GMT",
@@ -762,10 +753,10 @@
     },
     {
       "topic": "kr_policy_economy",
-      "title": "나경원 \"플랫폼 규제, 소비자후생까지 따져야\"…디지털 규제개혁 세미나",
-      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE0ySUtPSjFqZUNENVQ1aFEwWWpvcENteDAxSjQ2LXZGeV9QbHpDSktoZUozQmlrY1QyMDB5RkVYWGxYbUVtVi10SWd4dHN4akxfVUYxZy0xamR3RkJBVkR2dzJqVzl2TnlN?oc=5",
-      "published_at": "Fri, 04 Dec 2026 22:38:36 GMT",
-      "publisher": "공감신문",
+      "title": "한국은행, 극단적 폭염·탄소 규제 강화 겹치면 내년 GDP 2.1% 감소",
+      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9aNlBuVXBSeW1CMWR1V1d1aFJ3NG9oSHd6VmFXaUFhVmFtQVVYS2ZJenNVaTZiZ21obkdhdkcwaHhrSVFsSElCT3A1RWxlUzdBZDE2TEI4cmxXSFVuN3ZlY2dRQzNQS0pCUWpoVW9oUjhLcm9J0gF0QVVfeXFMUFR1ekxGSHYxZUk1SUhNYjJDTFJDM216OW14UFhFVUhLRjlVLXdvYXk5VW9DWlZBRnJBUFBJcEVLb3dTMnJCY1RRWmFDeG9lYnZJcU9QcVhOSnVjd2wtM2pHZlk3aEdPTWRQVTY1ZURLY1pENHY?oc=5",
+      "published_at": "Fri, 04 Dec 2026 06:54:07 GMT",
+      "publisher": "MBC 뉴스",
       "discovery_source": "google_news_rss"
     },
     {
@@ -778,26 +769,18 @@
     },
     {
       "topic": "kr_policy_economy",
+      "title": "나경원 \"플랫폼 규제, 소비자후생까지 따져야\"…디지털 규제개혁 세미나",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5KckR1bC1kS2JXUFhnSEpaQ1V0VzM0dzRQdHdFVDZQaVhyaTlYbG9Kc19RbXhwNHVIaFotU1o3aUtjN1VfSjI5cEVBNkxPN2FmQUFuZ3dGUjc2UENqZlFLWUdNYzlHcTQ?oc=5",
+      "published_at": "Fri, 04 Dec 2026 22:38:36 GMT",
+      "publisher": "공감신문",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_policy_economy",
       "title": "주사액에 락스·주방세제 섞은 방사선사…'특수상해' 구속영장 신청",
       "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBhX3hycV9JUEl6Tm5ZSnE2ZlVjMUZQMkRyQW9pckR2X250ZDEwYUFYTEZGMDdfZWFacmxpOVVSTnBjLTU4TWJ0Z3BNNmdHQ0NwemFfSVNrU1gzQQ?oc=5",
       "published_at": "Fri, 04 Dec 2026 10:07:10 GMT",
       "publisher": "한국경제",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "kr_policy_economy",
-      "title": "\"이상기후·탄소규제 겹치면 2028년 GDP 2.5%↓·물가 0.96%p↑\"",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1oMkEwcE8tN3R5d0kzT0F1eWYwVXlxZnU5eFVKTndZWFV5dldNTU1QSEw5VENScm9KZUNldWd2SHdfb1hjdVB1czhLaG5nZGxWYjRmQWtrMmRLbmfSAWBBVV95cUxQWFdVbkVibXE0bXloSkhpRElDaVlZTGRmcEwyckFmdVk3ejNjNWZTQ1UtZ0RCSFFlZ3M4N0lCWm5na2lrenZodWYyQ253aWlKSkRMS1MxcVdfWEpXQ2Z6Uno?oc=5",
-      "published_at": "Fri, 04 Dec 2026 05:00:02 GMT",
-      "publisher": "연합뉴스",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "kr_policy_economy",
-      "title": "극한 폭염·탄소 규제 겹치면…2028년 국내총생산 2.5% 감소",
-      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5sS2ljV29rOFVFV0Ffb01rWm5KOWZjdkItcTBTU0JSal9jdVFPMHlVeXZNR1JKeVotbmR3TlRCalcxcG5kdENVczNKMHRWTmRyaWI4RVAwSE0yWVJmSkdMdm41MzFYdFl0OWVHM05uS0FOUQ?oc=5",
-      "published_at": "Fri, 04 Dec 2026 05:12:00 GMT",
-      "publisher": "한겨레",
       "discovery_source": "google_news_rss"
     },
     {
@@ -810,18 +793,34 @@
     },
     {
       "topic": "kr_policy_economy",
-      "title": "환자 주사액에 ’락스·주방세제’ 섞어…의사도 모르고 투여",
-      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1VNUdDMVRfeXRCUU9OVHpQT2NITXRTU1NwX0t2ejM4M0NNYjhKREJyNk9JTkt6eTMtNmFLM1o3c2V3M01uTGl3WjhVTVVyR2U5M3Fxc1diSUFWcEpTWkwtUUFUYXVlbkU?oc=5",
-      "published_at": "Fri, 04 Dec 2026 06:17:00 GMT",
-      "publisher": "연합뉴스TV",
+      "title": "강경화 주미대사 \"북미대화 가능성 여전\"… 외교부 \"美, 쿠팡·디지털 규제에 무역법 301조 조사 가능성\"",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBfU3hxS21rTDV6QjlMNC1hc3oteGI3VE1pS1NQUDJEOXNXN283MlpTQXdlUGx1NXVoakZaNkFKM1c2b2ViRmMtS3Z3QkNPa1p2RFZIZmhBTHA0MGhaUTBIUVlqdmc0cmU3MkE?oc=5",
+      "published_at": "Fri, 04 Dec 2026 14:10:08 GMT",
+      "publisher": "https://www.sisaworld.kr/",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_policy_economy",
+      "title": "\"이상기후·탄소규제 겹치면 2028년 GDP 2.5%↓·물가 0.96%p↑\"",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBYV1VuRWJtcTRteWhKSGlESUNpWVlMZGZwTDJyQWZ1WTd6M2M1ZlNDVS1nREJIUWVnczg3SUJabmdraWt6dmh1ZjJDbndpaUpKRExLUzFxV19YSldDZnpSetIBYEFVX3lxTFBYV1VuRWJtcTRteWhKSGlESUNpWVlMZGZwTDJyQWZ1WTd6M2M1ZlNDVS1nREJIUWVnczg3SUJabmdraWt6dmh1ZjJDbndpaUpKRExLUzFxV19YSldDZnpSeg?oc=5",
+      "published_at": "Fri, 04 Dec 2026 05:00:02 GMT",
+      "publisher": "연합뉴스",
       "discovery_source": "google_news_rss"
     },
     {
       "topic": "kr_policy_economy",
       "title": "환자들 주사에 몰래…락스·주방세제 넣은 방사선사",
-      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5sYWlyMEE4aHBlOVdFTVhlRERVRjNMM0VwQUYxUnoxMTlhZ1NBOTlWNWNOOGd4VW9uWjR1ZUR1NS1BV01iQWR2SXFhYmxhQmFPYVk2Qw?oc=5",
-      "published_at": "Fri, 04 Dec 2026 02:56:00 GMT",
+      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9uUHItVGVMUWVlUHpGUlFBQ2llSHNNTHRhUWZBR2VNZy1zeXVXT1lmM0xJeGpacU5KVGJWRWZhdHhTeDJ4Uk5CQk1OcnJQR1Bqenpn?oc=5",
+      "published_at": "Fri, 04 Dec 2026 14:09:45 GMT",
       "publisher": "JTBC",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_policy_economy",
+      "title": "극한 폭염·탄소 규제 겹치면…2028년 국내총생산 2.5% 감소",
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5sS2ljV29rOFVFV0Ffb01rWm5KOWZjdkItcTBTU0JSal9jdVFPMHlVeXZNR1JKeVotbmR3TlRCalcxcG5kdENVczNKMHRWTmRyaWI4RVAwSE0yWVJmSkdMdm41MzFYdFl0OWVHM05uS0FOUQ?oc=5",
+      "published_at": "Fri, 04 Dec 2026 05:12:00 GMT",
+      "publisher": "한겨레",
       "discovery_source": "google_news_rss"
     },
     {
@@ -850,10 +849,10 @@
     },
     {
       "topic": "kr_policy_economy",
-      "title": "환자들 주사에 몰래…락스·주방세제 넣은 방사선사",
-      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9uUHItVGVMUWVlUHpGUlFBQ2llSHNNTHRhUWZBR2VNZy1zeXVXT1lmM0xJeGpacU5KVGJWRWZhdHhTeDJ4Uk5CQk1OcnJQR1Bqenpn?oc=5",
-      "published_at": "Fri, 04 Dec 2026 14:09:45 GMT",
-      "publisher": "JTBC",
+      "title": "환자 주사액에 ’락스·주방세제’ 섞어…의사도 모르고 투여",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1VNUdDMVRfeXRCUU9OVHpQT2NITXRTU1NwX0t2ejM4M0NNYjhKREJyNk9JTkt6eTMtNmFLM1o3c2V3M01uTGl3WjhVTVVyR2U5M3Fxc1diSUFWcEpTWkwtUUFUYXVlbkU?oc=5",
+      "published_at": "Fri, 04 Dec 2026 06:17:00 GMT",
+      "publisher": "연합뉴스TV",
       "discovery_source": "google_news_rss"
     },
     {
@@ -862,14 +861,6 @@
       "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9GQ2Q3bU9nNzdTelV6NDdteFdTVmlMUXQzNWNtMjF4S3hsd1hfUFE5cVVNTlB3MTh5bjhEaTZNQUhBbmxQR2tjbk9qYU1UX2lnc3BaUHVsNkY3OTh4VjhYMNIBYEFVX3lxTE9GQ2Q3bU9nNzdTelV6NDdteFdTVmlMUXQzNWNtMjF4S3hsd1hfUFE5cVVNTlB3MTh5bjhEaTZNQUhBbmxQR2tjbk9qYU1UX2lnc3BaUHVsNkY3OTh4VjhYMA?oc=5",
       "published_at": "Sat, 05 Dec 2026 00:00:02 GMT",
       "publisher": "연합뉴스",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "kr_policy_economy",
-      "title": "한국법제연구원 6대 핵심산업 도약 위한 규제혁신 방안 모색",
-      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1lbE9UWTBWX0tHdFliTjE0dzg3bkFuNHJsamZ4Z25ySFlhNFJ2RGpRWnppOHFmTzZ3c0xBbExheFZLcHBkRTdrc2oyYWJkTS16Yy1ZNUh1cU1kNFJoU0JVQjlGQi0zSWYwTmNXT1NPUFXSAXRBVV95cUxPRTJvaFNDZVRQTVpxWkJCOF9rVzNtaml4b2EtN2QtdVcwTHN4SzlWODZEUEstTnM0ZXUtdGVoMDEtMlJ4UVp5V2Ntc2NrRHA1dlV1NHRrT0xRaW9MWGlrRXpKX2xHZkJtT2tTR2ZyOG00UDhIRw?oc=5",
-      "published_at": "Fri, 04 Dec 2026 04:54:46 GMT",
-      "publisher": "뉴스클레임",
       "discovery_source": "google_news_rss"
     },
     {
@@ -886,14 +877,6 @@
       "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBFRmRob01iUS03R1pvY1ZFSWZTWVJWNFRyUUdXYjloblJmYUZOaFE5Ni1RM3NHb1hKV1oybG41WlZPTGNrLXlIb2cyS08yMTJzeFYyNlg4M1ctamdWalEtVtIBYEFVX3lxTFBFRmRob01iUS03R1pvY1ZFSWZTWVJWNFRyUUdXYjloblJmYUZOaFE5Ni1RM3NHb1hKV1oybG41WlZPTGNrLXlIb2cyS08yMTJzeFYyNlg4M1ctamdWalEtVg?oc=5",
       "published_at": "Fri, 04 Dec 2026 06:34:18 GMT",
       "publisher": "연합뉴스",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "kr_policy_economy",
-      "title": "지분제한 규제에 암호기술 무력화까지… 국내 코인업계‘설상가상’",
-      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9MelpBYjZNNmpNY3FlU0podS04amFtUF9vYzdMMGtLejJBcVc5Rl9sbVZ4enZLMEUtblp4ZjFrdGRSWERCVm5TTlRtcThCM2Rp?oc=5",
-      "published_at": "Fri, 04 Dec 2026 03:07:26 GMT",
-      "publisher": "문화일보",
       "discovery_source": "google_news_rss"
     },
     {
@@ -922,6 +905,14 @@
     },
     {
       "topic": "kr_policy_economy",
+      "title": "한국법제연구원 6대 핵심산업 도약 위한 규제혁신 방안 모색",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1lbE9UWTBWX0tHdFliTjE0dzg3bkFuNHJsamZ4Z25ySFlhNFJ2RGpRWnppOHFmTzZ3c0xBbExheFZLcHBkRTdrc2oyYWJkTS16Yy1ZNUh1cU1kNFJoU0JVQjlGQi0zSWYwTmNXT1NPUFXSAXRBVV95cUxPRTJvaFNDZVRQTVpxWkJCOF9rVzNtaml4b2EtN2QtdVcwTHN4SzlWODZEUEstTnM0ZXUtdGVoMDEtMlJ4UVp5V2Ntc2NrRHA1dlV1NHRrT0xRaW9MWGlrRXpKX2xHZkJtT2tTR2ZyOG00UDhIRw?oc=5",
+      "published_at": "Fri, 04 Dec 2026 04:54:46 GMT",
+      "publisher": "뉴스클레임",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_policy_economy",
       "title": "“美 USTR, 韓 디지털 규제 명분 무역법 301조 조사 나설수도”",
       "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBWZ2hEd1YwbTBKMHgwVWtqMENNWWdzczZ4cmcxSjVvb1luMnMwMk9Vb2tiMnRFSnlQMWxreE9Vc01IT2RpXzV3a2sta0xfQUJyTTh6b2l4Rm1QSnlDcE9KTzZVOWNRZ9IBZkFVX3lxTFBWZ2hEd1YwbTBKMHgwVWtqMENNWWdzczZ4cmcxSjVvb1luMnMwMk9Vb2tiMnRFSnlQMWxreE9Vc01IT2RpXzV3a2sta0xfQUJyTTh6b2l4Rm1QSnlDcE9KTzZVOWNRZw?oc=5",
       "published_at": "Fri, 04 Dec 2026 16:40:00 GMT",
@@ -930,10 +921,10 @@
     },
     {
       "topic": "kr_policy_economy",
-      "title": "\"폭염·폭우·탄소규제 겹치면 2028년 GDP 2.5%↓·물가 0.96%p↑\"",
-      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFA5T0tOWmNSaU9JclVDUEM5bW5rWjV3QjQ5bVNsNF9CSVkxdzZpa2o0aERUVzVhZFVQVEY3MndpZTM2WWppcmh3ak9DZHNpdEFtVlh3eTVJM0JuQQ?oc=5",
-      "published_at": "Fri, 04 Dec 2026 07:25:50 GMT",
-      "publisher": "한국경제",
+      "title": "지분제한 규제에 암호기술 무력화까지… 국내 코인업계‘설상가상’",
+      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9MelpBYjZNNmpNY3FlU0podS04amFtUF9vYzdMMGtLejJBcVc5Rl9sbVZ4enZLMEUtblp4ZjFrdGRSWERCVm5TTlRtcThCM2Rp?oc=5",
+      "published_at": "Fri, 04 Dec 2026 03:07:26 GMT",
+      "publisher": "문화일보",
       "discovery_source": "google_news_rss"
     },
     {
@@ -950,6 +941,14 @@
       "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE02UV9zeFhKYmtzTnh4N3pLQ3R1WW5OTDRQQldTZnRidTBvNWFDX1hzOHZac0dyY3o1UHJPazVEY3JTaWh3NFc4VHdobHlNdlExR2RXSk9pRmc?oc=5",
       "published_at": "Fri, 04 Dec 2026 07:35:31 GMT",
       "publisher": "포커스타임즈",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_policy_economy",
+      "title": "\"폭염·폭우·탄소규제 겹치면 2028년 GDP 2.5%↓·물가 0.96%p↑\"",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFA5T0tOWmNSaU9JclVDUEM5bW5rWjV3QjQ5bVNsNF9CSVkxdzZpa2o0aERUVzVhZFVQVEY3MndpZTM2WWppcmh3ak9DZHNpdEFtVlh3eTVJM0JuQQ?oc=5",
+      "published_at": "Fri, 04 Dec 2026 07:25:50 GMT",
+      "publisher": "한국경제",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1026,18 +1025,18 @@
     },
     {
       "topic": "kr_diplomacy_summit",
-      "title": "[청와대 密파일] “난 백(100)돌이” 이재명…역대 대통령들의 골프 성적표 살펴보니…",
-      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9ja0pROHVMYm5hdnhIaTB0Rms0YzJkT19nSjd2dFQzalJQX05WbW5VeFBUTUYyUW0tUmdZS2RFUWJJQ2NZeEZlUkNwamZ1VHJnbDJ4UXB3dkFrbk9kMEJNemZTVmNzbGExRzJZWUZITQ?oc=5",
-      "published_at": "Fri, 04 Dec 2026 08:16:32 GMT",
-      "publisher": "일요서울i",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "kr_diplomacy_summit",
       "title": "이재명 정부의 1년 6개월 외교안보평화 정책에 대한 혹독한 평가",
       "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1Ec3RQYkVFSFM1bTRBOG1OQkJSWFZTWk9WeEl2VTZwZldGNFBNWXdwMkhFSWRxU3NGRUhGeUlsTUpTcnlYemdWQ1A2UGV0bkpOUzZiU0xySnFzN3dhanRXWXlnMGdkeFhJbGZHWA?oc=5",
       "published_at": "Fri, 04 Dec 2026 12:04:48 GMT",
       "publisher": "유코리아뉴스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_diplomacy_summit",
+      "title": "[청와대 密파일] “난 백(100)돌이” 이재명…역대 대통령들의 골프 성적표 살펴보니…",
+      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9ja0pROHVMYm5hdnhIaTB0Rms0YzJkT19nSjd2dFQzalJQX05WbW5VeFBUTUYyUW0tUmdZS2RFUWJJQ2NZeEZlUkNwamZ1VHJnbDJ4UXB3dkFrbk9kMEJNemZTVmNzbGExRzJZWUZITQ?oc=5",
+      "published_at": "Fri, 04 Dec 2026 08:16:32 GMT",
+      "publisher": "일요서울i",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1050,22 +1049,6 @@
     },
     {
       "topic": "kr_diplomacy_summit",
-      "title": "日언론 “한일, 1월 초 일본 온천마을서 정상회담”",
-      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE41RENyaHEtM1hFNjdOZG1YdGxndVYzTWhmUk1zR1pRQzlNc0NScU4zTUN1NllHa092RHZzZnA5RHRXR2dlWm1rQV9RckRJS3k4S1E?oc=5",
-      "published_at": "Fri, 04 Dec 2026 05:45:29 GMT",
-      "publisher": "매일경제",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "kr_diplomacy_summit",
-      "title": "日언론 \"한일, 내년 1월 초 후쿠이 정상회담 조율…셔틀외교 3번째\"",
-      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9iS1A5am1DaDNvWTFncXVKVGJ1NXB0dmdudmFLU28tRHNkRTR0Y0VyeEFfZG9uM2NEczBvbmVGZXhSdXZZdTA3NmRUeExDLU5pUTBjeDQxV2xXSUdwbmFVOFNrc1RxUXFL?oc=5",
-      "published_at": "Fri, 04 Dec 2026 05:45:33 GMT",
-      "publisher": "공감신문",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "kr_diplomacy_summit",
       "title": "윤상현, 李대통령에 외교안보 토론 제안 “형식·장소 구애받지 않겠다”",
       "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE1HZFBjX01qTzE1LV9NcjRYWk5RSHg3VXI1ZEZIdTBTVTJLY3VMSU9CemFGcVl0MlV1NHpKRDJmVkgxS2tQdUw3c0tXOHZKdFBvZ2dnR0Y0WQ?oc=5",
       "published_at": "Fri, 04 Dec 2026 07:10:12 GMT",
@@ -1074,10 +1057,10 @@
     },
     {
       "topic": "kr_diplomacy_summit",
-      "title": "조중 정상회담의 이면…트럼프의 ‘비핵화 협상판’은 완전히 엎어졌다",
-      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBtYVZtZkVqMnNrZ3J3a0FRaEdRTkRFNHRJWnhtcThoYl9tNFVDZFRIMVR1VlZKMU9XRTBDdUZIUnlRMGdSUk1vcXdvNGVjOGNJWlhWZTBoZ0RWWFM2YXUxMzNUQ2d0Y1MtRTl2Qm1n?oc=5",
-      "published_at": "Sat, 05 Dec 2026 02:43:24 GMT",
-      "publisher": "현장언론 민플러스",
+      "title": "日언론 “한일, 1월 초 일본 온천마을서 정상회담”",
+      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE41RENyaHEtM1hFNjdOZG1YdGxndVYzTWhmUk1zR1pRQzlNc0NScU4zTUN1NllHa092RHZzZnA5RHRXR2dlWm1rQV9RckRJS3k4S1E?oc=5",
+      "published_at": "Fri, 04 Dec 2026 05:45:29 GMT",
+      "publisher": "매일경제",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1090,26 +1073,26 @@
     },
     {
       "topic": "kr_diplomacy_summit",
+      "title": "日언론 \"한일, 내년 1월 초 후쿠이 정상회담 조율…셔틀외교 3번째\"",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9iS1A5am1DaDNvWTFncXVKVGJ1NXB0dmdudmFLU28tRHNkRTR0Y0VyeEFfZG9uM2NEczBvbmVGZXhSdXZZdTA3NmRUeExDLU5pUTBjeDQxV2xXSUdwbmFVOFNrc1RxUXFL?oc=5",
+      "published_at": "Fri, 04 Dec 2026 05:45:33 GMT",
+      "publisher": "공감신문",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_diplomacy_summit",
+      "title": "韓, ‘남미 최대 경제블록’ 메르코수르와 무역협정 협상 5년 만 재개",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE41bzUwb0J5TDhQYThOcUxLUG1ET3FKeUZMSm90Y1RPOERkYnNidUw2cXBfWTduTUNtajdHZm1PblFtOGhvSF95b1VZZmFvclo5SDVudUM2LU5qQQ?oc=5",
+      "published_at": "Sat, 05 Dec 2026 02:34:00 GMT",
+      "publisher": "브릿지경제",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_diplomacy_summit",
       "title": "강경화 \"美, 외교안보라인 개편에 새 활력 기대…북미대화 가능성 여전\"",
       "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE4wYVotVnhRWm5UTnBfSWJqemZZbThJUFBhSFpjLU1tZ2dUdjdoamRicl9VdVpya1FxaVRNekFEOWpJMUYtTjVBdzJUY0RJSHB0WGs0eFJ5dlpsd3BvNEp2M3FtdTlibGhacFM4btIBckFVX3lxTE03VTZLYmFaY2lmZVdQVG04VDFfMFpLREVNQTBXQVNCTnZ3U0RGd0xRZTM5OGN5U2ZuUUI4YmZvVE8tSDg2NS1nREZQMG1oOXN2UmpMQlFqZ2RWOUE2bUFnXzJ0YjB2Q2xyVEoyWFZiTkNBQQ?oc=5",
       "published_at": "Fri, 04 Dec 2026 09:40:01 GMT",
       "publisher": "머니투데이",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "kr_diplomacy_summit",
-      "title": "李대통령 “김민석 ‘미친’ 예측, 계엄주체들에 경고 효과…대응에 큰 도움”",
-      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE80aXpwNHJEYWp2VlNwYkhJVkRhSmFTdmZYbmxHMElkOHFSU3hoQkhzZGYyNTEyclk0dHh2RHpWck9wcXMzRzhfTjBaNXNBMXNLUjRrSzQxUGRzRENfQ0FIbC1nVDVxX2JudFlKdlYxeFQ?oc=5",
-      "published_at": "Fri, 04 Dec 2026 05:22:37 GMT",
-      "publisher": "서울신문",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "kr_diplomacy_summit",
-      "title": "日 교도통신 \"1월 초, 후쿠이 '한ㆍ일 정상회담' 조율 중\"",
-      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBLb3NSOG1KNHc4Q3Bkc2Ywd1ljb2xwcUc0TkFmeVM5WU1xcVVPUUNrZ25Ob2FXYU54eXVBQzl3WllkcG1fbjJ5X0pUZzZYN1ZDRTZrNg?oc=5",
-      "published_at": "Fri, 04 Dec 2026 04:24:00 GMT",
-      "publisher": "이투데이",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1122,10 +1105,26 @@
     },
     {
       "topic": "kr_diplomacy_summit",
+      "title": "李대통령 “김민석 ‘미친’ 예측, 계엄주체들에 경고 효과…대응에 큰 도움”",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE80aXpwNHJEYWp2VlNwYkhJVkRhSmFTdmZYbmxHMElkOHFSU3hoQkhzZGYyNTEyclk0dHh2RHpWck9wcXMzRzhfTjBaNXNBMXNLUjRrSzQxUGRzRENfQ0FIbC1nVDVxX2JudFlKdlYxeFQ?oc=5",
+      "published_at": "Fri, 04 Dec 2026 05:22:37 GMT",
+      "publisher": "서울신문",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_diplomacy_summit",
       "title": "외교부 고위당국자 “한미 정보 공유 상당한 진전…머지않아 완전 정상화 기대”",
       "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE54bl9sTllxcmNhakhibjFWTXFjZG1GeEM5MDNnTE5rMVJlRjBIS0k0RDlicDRMeWdveXhRWDF4RDVZUmpiNG5UazJNZ1FlemhMX2doNlZBNDl1UjI3SXdvQzVDWjJFM0p0cG5WMGV3Zkk?oc=5",
       "published_at": "Fri, 04 Dec 2026 09:30:24 GMT",
       "publisher": "서울신문",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_diplomacy_summit",
+      "title": "日 교도통신 \"1월 초, 후쿠이 '한ㆍ일 정상회담' 조율 중\"",
+      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBLb3NSOG1KNHc4Q3Bkc2Ywd1ljb2xwcUc0TkFmeVM5WU1xcVVPUUNrZ25Ob2FXYU54eXVBQzl3WllkcG1fbjJ5X0pUZzZYN1ZDRTZrNg?oc=5",
+      "published_at": "Fri, 04 Dec 2026 04:24:00 GMT",
+      "publisher": "이투데이",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1170,14 +1169,6 @@
     },
     {
       "topic": "kr_semiconductor_ai",
-      "title": "美 의회, 엔비디아 조사 사업 전반 확대…AI 반도체 규제 강화 추진",
-      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOdElNMks2OXpFQWt1LVJmVVZSa1drWnZnM0JnV0QzYTlhMUZjZm5fbm51MEs0TTJkUjRVTXd3ckhEbjJaa3lHeUhUTlFZdU0tS0oxbmdGS0FFMzRCUDVRS3RyMVhqNnp4UEdnUnNxbElteUF2MGc4T0xncEtWR0FOUW1Taw?oc=5",
-      "published_at": "Fri, 04 Dec 2026 07:56:44 GMT",
-      "publisher": "조선일보",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "kr_semiconductor_ai",
       "title": "수출 1조弗 시대 연 삼성·SK…삼성전자 2000억弗 탑 최초 수상",
       "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE4ybk5sZXVZanViR3pfUVFFTG5rTHVSbFlMbG1BNGpYQVp5cmRaeWh1WldPbzFJVUFuMV90WnFwMURCSmxTSThBZTAzTlBsTGhnaEJaQVdTZDY?oc=5",
       "published_at": "Fri, 04 Dec 2026 07:00:53 GMT",
@@ -1187,7 +1178,7 @@
     {
       "topic": "kr_semiconductor_ai",
       "title": "“AI 투자금 2028년부터 본격 회수”…삼성전자·SK하이닉스 수혜 전망",
-      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5OVFlXM1VVeVNYUXl5S3BGcGJiMUJJS19JZjZtazRGTXhxQjhuOE5KU0NfekhQMHNXby14eGdndlU3dmxJYmxlbENPN2FubF9BMThvNVI5UUt1Wno3Qktvbm5ibjQ?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE11MDJOR29tOWttb0FFZm1fZl9HQ0NEU0FPeW45d01ydGtpNVctZWc0dUNOSWctdGVXelZoOHA0NXN4RVRWMlZFYlN0bUFPeU5CeWExREFFSllUZ2FJUnRqNm5B?oc=5",
       "published_at": "Fri, 04 Dec 2026 04:38:13 GMT",
       "publisher": "디지털데일리",
       "discovery_source": "google_news_rss"
@@ -1218,22 +1209,6 @@
     },
     {
       "topic": "kr_semiconductor_ai",
-      "title": "삼성전자 '2천억 달러 수출의 탑', SK하이닉스는 '700억 달러 수출 탑' 수상",
-      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1WRk5xSmI4OU5sazFtSXhpLTVVd0ZnU0RFSC1QSjFEOTluSGdlQmthR09hU09CLUh2Zkg4eGFldGd3UGhMOVlJNGZVbmhvd3hzVFVOS0RaM2w1dnIydjc0cDB5Vlo1dkNZb2paQ2NKeDFOdUU?oc=5",
-      "published_at": "Fri, 04 Dec 2026 02:58:19 GMT",
-      "publisher": "비즈니스포스트",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "kr_semiconductor_ai",
-      "title": "AI 반도체 ‘설계 경계’ 허물어졌다…해외 팹리스의 HBM 영토 침투 본격화",
-      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5BTy1vdzBiZEJxLXlURlFoVWkyeW5zNng0bjlJdDJUMzlVaGFiMmFtbVVpcDRIOW9RRnkyUzNCeGdkSFNTcGVoQUVabi1LemJwUklSdjd0RnR0UktZWUdDclJLUTJ3NzJCVHJR0gFvQVVfeXFMUGdOSThHVDdXZVpHak96cjVmRzZWZHVkYS1oekFYZFRhM0ozOTQ3SEppMmp1TDZrRXlOcTByQ0lzcnpRbU1HWFBhMlBLQ3J6Mk1QdHcwNGxOaDBBTmU2VFFLbW1aZjNobXp3dUdnMm1j?oc=5",
-      "published_at": "Sat, 05 Dec 2026 00:07:22 GMT",
-      "publisher": "더퍼블릭",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "kr_semiconductor_ai",
       "title": "삼성전자부터 코스맥스까지…수출 1조달러 시대 연 주역들[종합]",
       "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE5EVlVQcUUxTk1lM2pXQ0pKcVdLYkpRb0xSbnF0bl9rbEFyYU5IZDdjQk80MlBwSVVqUmdYWklkbDd3Y0tPOVJzdEFSQQ?oc=5",
       "published_at": "Fri, 04 Dec 2026 03:02:47 GMT",
@@ -1246,6 +1221,30 @@
       "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5nMjA3ZkU1U191VFZiel9sOFRycmlCbjRTWEY4dVV0clFyQUpzV2tmdGU2ZVUwVDBLR0NRTWt2Ri1VQWxxVE5KODI0TlNZTWJjTUlTNVMxdGsxME1KTFRzLXB4Umxsakh3dkduQg?oc=5",
       "published_at": "Fri, 04 Dec 2026 07:24:00 GMT",
       "publisher": "지데일리",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_semiconductor_ai",
+      "title": "美 의회, 엔비디아 조사 사업 전반 확대…AI 반도체 규제 강화 추진",
+      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOdElNMks2OXpFQWt1LVJmVVZSa1drWnZnM0JnV0QzYTlhMUZjZm5fbm51MEs0TTJkUjRVTXd3ckhEbjJaa3lHeUhUTlFZdU0tS0oxbmdGS0FFMzRCUDVRS3RyMVhqNnp4UEdnUnNxbElteUF2MGc4T0xncEtWR0FOUW1Taw?oc=5",
+      "published_at": "Fri, 04 Dec 2026 07:56:44 GMT",
+      "publisher": "조선일보",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_semiconductor_ai",
+      "title": "AI 반도체 ‘설계 경계’ 허물어졌다…해외 팹리스의 HBM 영토 침투 본격화",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5BTy1vdzBiZEJxLXlURlFoVWkyeW5zNng0bjlJdDJUMzlVaGFiMmFtbVVpcDRIOW9RRnkyUzNCeGdkSFNTcGVoQUVabi1LemJwUklSdjd0RnR0UktZWUdDclJLUTJ3NzJCVHJR0gFvQVVfeXFMUGdOSThHVDdXZVpHak96cjVmRzZWZHVkYS1oekFYZFRhM0ozOTQ3SEppMmp1TDZrRXlOcTByQ0lzcnpRbU1HWFBhMlBLQ3J6Mk1QdHcwNGxOaDBBTmU2VFFLbW1aZjNobXp3dUdnMm1j?oc=5",
+      "published_at": "Sat, 05 Dec 2026 00:07:22 GMT",
+      "publisher": "더퍼블릭",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_semiconductor_ai",
+      "title": "코스피 장중 하락 전환...엔비디아 젠슨 황 \"중국 밀반입 인정\" 반도체주 향방은? : 일반",
+      "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTFAybnlNZnRRNF9EaUtEVWNfWUxEVkIxMHh4R3NVQmlhenFtcldZOHRzZXU1eVZMWHdiX3hXM1oyRjhBQkphNkVBaUxEM1A5SVFMLW0wSl9iZw?oc=5",
+      "published_at": "Fri, 04 Dec 2026 04:56:21 GMT",
+      "publisher": "크리스천투데이",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1266,26 +1265,10 @@
     },
     {
       "topic": "global_market",
-      "title": "뉴욕증시, 엔비디아·오픈AI 겹악재에 하락…나스닥 2.4%↓(종합)",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBYQ24wZl9qZkFCNjVWSkZhMzFxbE9UQkpaQll0MDV6cmtGWS1JcTNNNDgxVWUwVjRuRUNjWGFJRnpaaThJVlFXSFg4T19veUxzUS11TVNVQkdYWVnSAWBBVV95cUxPRVRWeDAzdE5JVml2WExTVU8yNkNNWi10eGFraGE1aWtVYjlSZzd0MTJtRjZ1cUlZbHpsSWx2ckdRYjhYcXVzQUxVME1QeWhUbldZWWZqMDRWazVQTURaY0M?oc=5",
-      "published_at": "Fri, 04 Dec 2026 22:25:27 GMT",
-      "publisher": "연합뉴스",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "global_market",
-      "title": "비트코인 급락에도 달러-원 연저점…'달러 현금화'가 변수 |",
-      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5hT3dEZEFXcTQ5QXVxcnRuRU8tT253OGFHU3ZEOTZPMGV5amdkcER2bXFkUHVqSXM1dXdaS2h6R1ZYeUNiV28yN3lQazFUcUdlbnhoaEtYcmJOOWFRNW1JTGNtRHBTbEpndHVjWDlvWk42aEdv?oc=5",
-      "published_at": "Sat, 05 Dec 2026 01:20:00 GMT",
+      "title": "비트코인 급락에도 달러-원 연저점…'달러 현금화'가 변수",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9Cc2ZZV0xVWGZuNHpvRGxMSmw5bl9EcF9RelVoQmpIV2RNMWdQTkhxdjF2NTNfMFRhT2NSNDhKRHJUQlZfRUNLUWZ2V2pHYk9uRUVucUctTmk2WkxNOVphcmpWaUhGRF9PU2E5cEVJRE0?oc=5",
+      "published_at": "Sat, 05 Dec 2026 01:11:01 GMT",
       "publisher": "연합인포맥스",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "global_market",
-      "title": "\"트럼프 2기 미국 달러정책 변화…강달러서 외환시장 개입으로\"",
-      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5ncm9DR3ZIX3pFWEdwX0dabEo4NVVKNm5WN3VhdndSN1lmQTBJWm5YVWQtX21NMk9QZTZ0cEl0MmhCQzVSc1BZZHNKSk0yaHZvVEE?oc=5",
-      "published_at": "Sat, 05 Dec 2026 00:00:02 GMT",
-      "publisher": "매일경제 마켓",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1298,26 +1281,26 @@
     },
     {
       "topic": "global_market",
-      "title": "소규모 개방경제의 경이 ‘수출 1조달러’",
-      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE1yaHFlVlhzWk9SRTJmV2M2YUx1Y2ltcTdYY2xFUFFzMUp1Nkx3Qmc5OGxoWWxWUFpMb25TR1dCc3R5dG9qUmE3cDBGTUhtY3F6aV95a3hMcTlhS1JtVmsxa2VTU3lPSGlOX3MydDhMcGZFZw?oc=5",
-      "published_at": "Sat, 05 Dec 2026 00:48:00 GMT",
-      "publisher": "한겨레",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "global_market",
-      "title": "뉴욕증시, 엔비디아·오픈AI 겹악재에 하락‥나스닥 2.37% ↓",
-      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE4wd2R5SThDSE5vNm9LMzJrbFZUY05FMmVKcnViUm5ELTg0SVB5NnBQaEJscmNTY1lnazZYZXBwWTFKZWlfREZjTU5XbWRkcmNqcWhacGtPNnd5WTM5eUVlTzd3SXMzUW5MZkVLNUJkY1R5ZGh30gF0QVVfeXFMUHk2N2RmM01UcXk1V0FhRXItdndDd1AxT0o0a0thelhTM3k3emtaRl9qVE5pWUptM3NzYzc5YXpEb01FTjhNREhuT1JGQklWQ1R1aW5lbzVqOGEzbVNHQWtacHBRVW9raHVyRVhrNlc4YU04SzY?oc=5",
-      "published_at": "Fri, 04 Dec 2026 21:44:56 GMT",
-      "publisher": "MBC 뉴스",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "global_market",
       "title": "국제유가, 미국 원유재고 증가 등 영향 이틀째 하락",
       "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE90S1FUNWFCbWJiQmMxS2dvYjh3dk50SXlKeWJPOVRvdE1tS21FMWZGb21HOGR2WHZOX203NkxUV1hsQllhck01WXZ0ZW9wa2h1RU5XTHdaVThKRkJvX3NF?oc=5",
       "published_at": "Fri, 04 Dec 2026 22:47:47 GMT",
       "publisher": "포커스온경제",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "global_market",
+      "title": "\"트럼프 2기 미국 달러정책 변화…강달러서 외환시장 개입으로\"",
+      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5ncm9DR3ZIX3pFWEdwX0dabEo4NVVKNm5WN3VhdndSN1lmQTBJWm5YVWQtX21NMk9QZTZ0cEl0MmhCQzVSc1BZZHNKSk0yaHZvVEE?oc=5",
+      "published_at": "Sat, 05 Dec 2026 00:00:02 GMT",
+      "publisher": "매일경제 마켓",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "global_market",
+      "title": "뉴욕증시, 엔비디아·오픈AI 겹악재에 하락…나스닥 2.4%↓(종합)",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBYQ24wZl9qZkFCNjVWSkZhMzFxbE9UQkpaQll0MDV6cmtGWS1JcTNNNDgxVWUwVjRuRUNjWGFJRnpaaThJVlFXSFg4T19veUxzUS11TVNVQkdYWVnSAWBBVV95cUxPRVRWeDAzdE5JVml2WExTVU8yNkNNWi10eGFraGE1aWtVYjlSZzd0MTJtRjZ1cUlZbHpsSWx2ckdRYjhYcXVzQUxVME1QeWhUbldZWWZqMDRWazVQTURaY0M?oc=5",
+      "published_at": "Fri, 04 Dec 2026 22:25:27 GMT",
+      "publisher": "연합뉴스",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1338,18 +1321,34 @@
     },
     {
       "topic": "global_market",
-      "title": "뉴욕증시, AI주 급락에 나스닥 2.4% 하락",
-      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9YTVFkNXpIRFVieHdzN1NtOHhHOEJoWk9iM25DYUdzQU92RTVOU3JDT1dlRmNqM1BKZm9DbW5rN3Q0SC1YV0QzWHRHWlNwS1JOSVVkU3RPXy00T3hmT0lSdlNmd0VfR01EVXUzOWdjRFg?oc=5",
-      "published_at": "Sat, 05 Dec 2026 01:05:21 GMT",
-      "publisher": "코리아리포트",
+      "title": "소규모 개방경제의 경이 ‘수출 1조달러’",
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE1yaHFlVlhzWk9SRTJmV2M2YUx1Y2ltcTdYY2xFUFFzMUp1Nkx3Qmc5OGxoWWxWUFpMb25TR1dCc3R5dG9qUmE3cDBGTUhtY3F6aV95a3hMcTlhS1JtVmsxa2VTU3lPSGlOX3MydDhMcGZFZw?oc=5",
+      "published_at": "Sat, 05 Dec 2026 00:48:00 GMT",
+      "publisher": "한겨레",
       "discovery_source": "google_news_rss"
     },
     {
       "topic": "global_market",
-      "title": "“트럼프 2기 달러 정책, 강달러서 시장 개입으로”",
-      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFB1ZmlaUXlfUm9hT2ZzYVdkMS1xbklCVkF6Y1VQRngtRnRLMkhoU1FibGl6WHBOSndMVWtCZkJFQndxaTMwSE5oNk5LeHpabDU2SmRsZXVOWlJ4dw?oc=5",
-      "published_at": "Sat, 05 Dec 2026 00:26:00 GMT",
-      "publisher": "경북매일",
+      "title": "뉴욕증시, 엔비디아·오픈AI 겹악재에 하락‥나스닥 2.37% ↓",
+      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE4wd2R5SThDSE5vNm9LMzJrbFZUY05FMmVKcnViUm5ELTg0SVB5NnBQaEJscmNTY1lnazZYZXBwWTFKZWlfREZjTU5XbWRkcmNqcWhacGtPNnd5WTM5eUVlTzd3SXMzUW5MZkVLNUJkY1R5ZGh30gF0QVVfeXFMUHk2N2RmM01UcXk1V0FhRXItdndDd1AxT0o0a0thelhTM3k3emtaRl9qVE5pWUptM3NzYzc5YXpEb01FTjhNREhuT1JGQklWQ1R1aW5lbzVqOGEzbVNHQWtacHBRVW9raHVyRVhrNlc4YU04SzY?oc=5",
+      "published_at": "Fri, 04 Dec 2026 21:44:56 GMT",
+      "publisher": "MBC 뉴스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "global_market",
+      "title": "美 증시, 하루 23시간 거래 시대 열린다…나스닥 등 5개 거래소 참여",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5RNWstQWRXdVlwWVdYY0QtYUhuX0wtOHhGalhjZjNBS0lJY1pCeXZOSGdKcXl2S3lJc29XTlNBcFNPT2NnUmJZeThBV2tNdGZoWVJwaGM1bzdGd25RTWVTOThXS0w?oc=5",
+      "published_at": "Sat, 05 Dec 2026 02:22:58 GMT",
+      "publisher": "서울경제TV",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "global_market",
+      "title": "뉴욕증시, 엔비디아·오픈AI 악재에 일제히 하락…나스닥 2.37%↓",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBFSktmZnlaOEtzZloxdENVc29VRW5qMl9PQktibXJBWHpPUUF3VEg5enR3cUZBVmZxaVByWnd6b05QZlVLMjNFNHBSajYyeEJIdlJkN3pmZ2E3Z9IBX0FVX3lxTFBEeDB4RG9TbUN0Zk9hTGZoWFNoc2ZWYW1UTEwwMGh5RXZoX1BvQlBEVS1GMlgxVmRBVVhNNnl2bWdtSGtVQ2lycFpzUXQ3RzVWSUxWYkk4N1JsczNiV0JF?oc=5",
+      "published_at": "Fri, 04 Dec 2026 22:36:00 GMT",
+      "publisher": "경향신문",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1362,10 +1361,10 @@
     },
     {
       "topic": "global_market",
-      "title": "뉴욕증시, 엔비디아·오픈AI 겹악재에 하락…나스닥 2.4%↓",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBEUGxCaHk2bWtNVlotVHRnaGxyZThWNUJDYWhnZjdrNmJPbUZGUlhRajB5OW9DM3pxT0szRGtaQk5hb0ZtTmlwVmhpYnQ3RlVMYjl3VWR1UXNsWXPSAWBBVV95cUxNVS1fZDh2WUY2Sm8zMUdEdzVsZjJFNHBfek1NRGxCWjdyQTJZV0gzZi1BSVhOTkxpbE50ODh2dHVGbnVBZnRuX0txMDh6bmlBMHBhNlU5TjdTOUdfZ25TNU0?oc=5",
-      "published_at": "Fri, 04 Dec 2026 21:14:52 GMT",
-      "publisher": "연합뉴스",
+      "title": "뉴욕증시, 엔비디아·AI 악재에 일제히 하락… 나스닥 2.4%↓",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPVDM4ODdVdEJKWUNKVG1jaHNqQUZGbE9Uc3pVMDB3QWpDTTlaTTJoVExXZ0I1ZWFURi1oVlNqVzRrblpsdFZmdktJNkdRazl6eEFSNktvTmxTeGx6M1VqdURzOWtOUGJYRnpYM05GSFJVUnJfRGFMZkJqMGFqUGJXQ9IBlAFBVV95cUxPWWZoM09IRGtScVlrUER5QmFlOGpaYlhjdjdua3ItekVreWxmNnk4MG9ndi1RZHFzOUw4RW53YlRMTXBfV3htTmc3N1J0MFJoQUM1bzdFeHlQZFJMTjZWZFA2Y0dwTHBTNGF6R3hrdXQ0QVVwaFZqdV9aWTdUa2lINGNjN0xDbUpvU2Q0c1pkR0MwSTVu?oc=5",
+      "published_at": "Fri, 04 Dec 2026 21:57:00 GMT",
+      "publisher": "Chosunbiz",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1378,10 +1377,10 @@
     },
     {
       "topic": "global_market",
-      "title": "뉴욕증시, 엔비디아·AI 악재에 일제히 하락… 나스닥 2.4%↓",
-      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPVDM4ODdVdEJKWUNKVG1jaHNqQUZGbE9Uc3pVMDB3QWpDTTlaTTJoVExXZ0I1ZWFURi1oVlNqVzRrblpsdFZmdktJNkdRazl6eEFSNktvTmxTeGx6M1VqdURzOWtOUGJYRnpYM05GSFJVUnJfRGFMZkJqMGFqUGJXQ9IBlAFBVV95cUxPWWZoM09IRGtScVlrUER5QmFlOGpaYlhjdjdua3ItekVreWxmNnk4MG9ndi1RZHFzOUw4RW53YlRMTXBfV3htTmc3N1J0MFJoQUM1bzdFeHlQZFJMTjZWZFA2Y0dwTHBTNGF6R3hrdXQ0QVVwaFZqdV9aWTdUa2lINGNjN0xDbUpvU2Q0c1pkR0MwSTVu?oc=5",
-      "published_at": "Fri, 04 Dec 2026 21:57:00 GMT",
-      "publisher": "Chosunbiz",
+      "title": "뉴욕증시, 엔비디아·오픈AI 겹악재에 하락…나스닥 2.4%↓",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBEUGxCaHk2bWtNVlotVHRnaGxyZThWNUJDYWhnZjdrNmJPbUZGUlhRajB5OW9DM3pxT0szRGtaQk5hb0ZtTmlwVmhpYnQ3RlVMYjl3VWR1UXNsWXPSAWBBVV95cUxNVS1fZDh2WUY2Sm8zMUdEdzVsZjJFNHBfek1NRGxCWjdyQTJZV0gzZi1BSVhOTkxpbE50ODh2dHVGbnVBZnRuX0txMDh6bmlBMHBhNlU5TjdTOUdfZ25TNU0?oc=5",
+      "published_at": "Fri, 04 Dec 2026 21:14:52 GMT",
+      "publisher": "연합뉴스",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1402,34 +1401,66 @@
     },
     {
       "topic": "global_market",
-      "title": "美 증시, 하루 23시간 거래 시대 열린다…나스닥 등 5개 거래소 참여",
-      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5RNWstQWRXdVlwWVdYY0QtYUhuX0wtOHhGalhjZjNBS0lJY1pCeXZOSGdKcXl2S3lJc29XTlNBcFNPT2NnUmJZeThBV2tNdGZoWVJwaGM1bzdGd25RTWVTOThXS0w?oc=5",
-      "published_at": "Sat, 05 Dec 2026 02:22:58 GMT",
+      "title": "[뉴욕 금가격] 美 고용쇼크에 상승세로 전환…0.3%↑ |",
+      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBBRUVwYU9FUXhrWlFnWUJlZ05aT2otbEFGaERaWDgtZjZLcEw1aGxvZDRiWXZkRUo0V29fQnQtM05XeFRIbDkybXRYWWhkY2NTX2UyeGdVLW9rYlVHOGJIaXlXclVTODFuLWJ0RV9SX1FyQTh4?oc=5",
+      "published_at": "Fri, 04 Dec 2026 18:46:28 GMT",
+      "publisher": "연합인포맥스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "global_market",
+      "title": "[지난밤 뉴욕에선] 나스닥 2.37% 하락…엔비디아·오라클 급락",
+      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBLREN1bmhISDNMMXhqVC1sWTRQVlVvdzRsZTVBODh2YlhxdkU0VUJTa3hwQjVLSjUweHlsazdJLUhPRi1fVUtFUURyc0d6QUs4ZlprSEhlamNyS0o4b2s4QmtjT200Q0ozdjk5ZWROQlk5N2NVd1M00gF3QVVfeXFMUEtEQ3VuaEhIM0wxeGpULWxZNFBWVW93NGxlNUE4OHZiWHF2RTRVQlNreHBCNUtKNTB4eWxrN0ktSE9GLV9VS0VRRHJzR3pBSzhmWmtISGVqY3JLSjhvazhCa2NPbTRDSjN2OTllZE5CWTk3Y1V3UzQ?oc=5",
+      "published_at": "Fri, 04 Dec 2026 23:23:41 GMT",
+      "publisher": "스트레이트뉴스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "global_market",
+      "title": "[뉴욕마켓워치] 비트코인 5만달러 붕괴에 고용 쇼크…주가·달러↓채권↑",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE03UjRlb1hVUVFIY3Y3MmJVUTgwU1NtWEtzZjF3QjlWakpCRm9ZWVRZNWgxYXRXcjJMbGhYdmg2d0JlVG1iWjFKSkplSmtRRDBrX1BvN0FmekozM2hMN3VubklzMnhCUGZGU2NQbXFYWlU?oc=5",
+      "published_at": "Fri, 04 Dec 2026 23:40:38 GMT",
+      "publisher": "연합인포맥스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "global_market",
+      "title": "뉴욕증시, 엔비디아·오픈AI 악재에 동반 하락…나스닥 2.37%↓",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5xNWYycTdZVEZBeGVLMXA1alM4VjRmZ3dFUWVKdGx4S1R3Rlc5dW1MVktJRjV5UC02UEFEYjhTWTk0clBKS0h5ZHNfS2ZwVnBZRGRxeEtUaTZ1cHFWZTV1bHczN1o?oc=5",
+      "published_at": "Sat, 05 Dec 2026 02:28:00 GMT",
       "publisher": "서울경제TV",
       "discovery_source": "google_news_rss"
     },
     {
       "topic": "global_market",
-      "title": "원·달러 환율, 장중 1314원대까지 하락… 2년2개월 만에 최저",
-      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBHWU81N3RndE5EVWF0ZEZFcTk5VnQwWWVHdDRWZFdZbE5TOTU1UWJLYlpwc3l4SlVPTDZlbHdYOWx6bDF3X29uZmNsNnBwSjRfOU9WMjRLYXFLZUtFSXc1S0tpbzBvNnQxZUpSYWxNbmhFT0nSAXNBVV95cUxQR1lPNTd0Z3RORFVhdGRGRXE5OVZ0MFllR3Q0VmRXWWxOUzk1NVFiS2JacHN5eEpVT0w2ZWx3WDlsemwxd19vbmZjbDZwcEo0XzlPVjI0S2FxS2VLRUl3NUtLaW8wbzZ0MWVKUmFsTW5oRU9J?oc=5",
-      "published_at": "Sat, 05 Dec 2026 01:33:53 GMT",
-      "publisher": "여성신문",
+      "title": "“트럼프 2기 달러 정책, 강달러서 시장 개입으로”",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFB1ZmlaUXlfUm9hT2ZzYVdkMS1xbklCVkF6Y1VQRngtRnRLMkhoU1FibGl6WHBOSndMVWtCZkJFQndxaTMwSE5oNk5LeHpabDU2SmRsZXVOWlJ4dw?oc=5",
+      "published_at": "Sat, 05 Dec 2026 00:26:00 GMT",
+      "publisher": "경북매일",
       "discovery_source": "google_news_rss"
     },
     {
       "topic": "global_market",
-      "title": "AI발 위협에 비트코인 5만 달러 붕괴…가상시장 패닉",
-      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9sMUE3blB6RTVyeEdjVXUydnNmTDNtQ3FuLUpyZlNFZS0wUENuYXhFdXNOVTVNeUJMN3BidjVEdEpoSVhRNXpmQ0ZGQUZKeGs3?oc=5",
-      "published_at": "Fri, 04 Dec 2026 22:19:10 GMT",
-      "publisher": "문화일보",
+      "title": "뉴욕증시, 엔비디아 등 반도체 약세에 하락 마감…나스닥 2.4%↓",
+      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1lM0FSYkVuV2JIbE1zeURZcjJzSjBucUNGWFd3U3ZOQnRzb25PN014di1GTlQ3c2pnTVE1VXFMUUIyOVpwSnNqSXVpc3IzOVllTzM4aWpUWXZMV3Ff?oc=5",
+      "published_at": "Fri, 04 Dec 2026 21:53:00 GMT",
+      "publisher": "뉴스핌",
       "discovery_source": "google_news_rss"
     },
     {
       "topic": "global_market",
-      "title": "[뉴욕 금가격] 美 고용쇼크에 상승세로 전환…0.3%↑ |",
-      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBBRUVwYU9FUXhrWlFnWUJlZ05aT2otbEFGaERaWDgtZjZLcEw1aGxvZDRiWXZkRUo0V29fQnQtM05XeFRIbDkybXRYWWhkY2NTX2UyeGdVLW9rYlVHOGJIaXlXclVTODFuLWJ0RV9SX1FyQTh4?oc=5",
-      "published_at": "Fri, 04 Dec 2026 18:46:28 GMT",
-      "publisher": "연합인포맥스",
+      "title": "유가 뛰자 브라질 원유 수출 127% 급등…11월 무역 흑자 10조 원 규모 넘어",
+      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxOQ0h5RDlHckNGZVBSMEhzNTNDU3RPWVJEZlFDWVQ0UTBFU3RDdGd5UkMtNktSRktQeXZUR1l1d2ZGX1RKREkyV2dVRElGSnhyTWdhTmo0REc0UXd5Rk9CYUFkN2o4M21QdjJSWEVOaUY2RnljSjdncEI4VDZ4SFpBOWNoUQ?oc=5",
+      "published_at": "Sat, 05 Dec 2026 00:42:27 GMT",
+      "publisher": "글로벌이코노믹",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "global_market",
+      "title": "수출 1조 달러, 국민께서 일궈내 주셨습니다",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE40T09vd0FyX1RIRzY1TGQ5WjV2ZzA1SXpKeXpHekl4UTVmcWgzMDNsbmUyaFFqZzQ0Y0RrVmNfZHRCQjNhM1BxeHZlTlpQNnhaWUxUV2VFZjFTTG5pRlE?oc=5",
+      "published_at": "Fri, 04 Dec 2026 13:59:31 GMT",
+      "publisher": "대한민국 청와대",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1450,58 +1481,26 @@
     },
     {
       "topic": "global_market",
-      "title": "뉴욕증시, 엔비디아·오픈AI 악재에 동반 하락…나스닥 2.37%↓",
-      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5xNWYycTdZVEZBeGVLMXA1alM4VjRmZ3dFUWVKdGx4S1R3Rlc5dW1MVktJRjV5UC02UEFEYjhTWTk0clBKS0h5ZHNfS2ZwVnBZRGRxeEtUaTZ1cHFWZTV1bHczN1o?oc=5",
-      "published_at": "Sat, 05 Dec 2026 02:28:00 GMT",
-      "publisher": "서울경제TV",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "global_market",
-      "title": "'황 리스크'에 출렁…AI주 급락에도 S&P 500 주간 보합",
-      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE9RdFZqLThYeHlBcEdHVlAwdVhGXzd1ZTZGN1FqLWphSUx2VF9XS0RaQXUzUDNlNDFlcW14T0xCVmprWG1kdFpQWEZJNXBydi12a0E?oc=5",
-      "published_at": "Sat, 05 Dec 2026 02:16:41 GMT",
-      "publisher": "매일경제 마켓",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "global_market",
-      "title": "뉴욕증시, 엔비디아·오픈AI 악재에 일제히 하락…나스닥 2.37%↓",
-      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBFSktmZnlaOEtzZloxdENVc29VRW5qMl9PQktibXJBWHpPUUF3VEg5enR3cUZBVmZxaVByWnd6b05QZlVLMjNFNHBSajYyeEJIdlJkN3pmZ2E3Z9IBX0FVX3lxTFBEeDB4RG9TbUN0Zk9hTGZoWFNoc2ZWYW1UTEwwMGh5RXZoX1BvQlBEVS1GMlgxVmRBVVhNNnl2bWdtSGtVQ2lycFpzUXQ3RzVWSUxWYkk4N1JsczNiV0JF?oc=5",
-      "published_at": "Fri, 04 Dec 2026 22:36:00 GMT",
-      "publisher": "경향신문",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "global_market",
-      "title": "1.5조달러 국방비 절실한 트럼프…레이건 내세워 공화결집 호소",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1FSkdrV3JYMm54M1lMWWZRcU1Tdmg1SjRyU3ZBekhjUDBGWC1ObjRZSW9Rdmljd2RkcW5kUlh0RVBfMHBURlBOaHcwNUF6X19OVHRtTHNFUFd3bkHSAWBBVV95cUxNMVZJSjNvTjRFN21QN0VVc1lsaExIeVRjMG9wN2xKanBlNmNINzFIa1BzOWZYY3NCX3IwTzZ4RkZjZUZyVGpUcXBmRzBnU0xjdW9iRmxGLTNxdTI3aEExTEw?oc=5",
-      "published_at": "Fri, 04 Dec 2026 20:03:43 GMT",
-      "publisher": "연합뉴스",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "global_market",
-      "title": "뉴욕증시, AI 악재에 일제히 하락...나스닥 2.37% 급락",
-      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5YMkVjT2NGOVJ3OHNkY0hqVGpXU0wtd2VGRTNfSzRlaVFYNGNPT29fdlo2QzI2S2hSdER1UFB5Yk1xa2p6SHI4S0VZWTVETm1va3ZDdVBySnE1UG9ZYURfYUtSUmpaeW8?oc=5",
-      "published_at": "Sat, 05 Dec 2026 01:56:50 GMT",
-      "publisher": "M이코노미뉴스",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "global_market",
-      "title": "뉴욕증시, 엔비디아 등 반도체 약세에 하락 마감…나스닥 2.4%↓",
-      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1lM0FSYkVuV2JIbE1zeURZcjJzSjBucUNGWFd3U3ZOQnRzb25PN014di1GTlQ3c2pnTVE1VXFMUUIyOVpwSnNqSXVpc3IzOVllTzM4aWpUWXZMV3Ff?oc=5",
-      "published_at": "Fri, 04 Dec 2026 21:53:00 GMT",
-      "publisher": "뉴스핌",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "global_market",
       "title": "뉴욕증시, 엔비디아·오픈AI 겹악재에 하락…나스닥 2.4%↓",
       "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBocmxxaWRWRkEzZGdsZXJ1aXQyUHRtQnNvZEY1Uk90cmdxWm4xUDcwY1Bpb0t0OE5jbHg4RUptcW1jemczY1lPUmNWU1dOaE1RbEVlTVdscFpiRGJYVk43dlFUSDJkVzRfaHFieXRn?oc=5",
       "published_at": "Fri, 04 Dec 2026 21:40:00 GMT",
       "publisher": "KBS 뉴스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "global_market",
+      "title": "뉴욕증시, AI주 급락에 나스닥 2.4% 하락",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9YTVFkNXpIRFVieHdzN1NtOHhHOEJoWk9iM25DYUdzQU92RTVOU3JDT1dlRmNqM1BKZm9DbW5rN3Q0SC1YV0QzWHRHWlNwS1JOSVVkU3RPXy00T3hmT0lSdlNmd0VfR01EVXUzOWdjRFg?oc=5",
+      "published_at": "Sat, 05 Dec 2026 01:05:21 GMT",
+      "publisher": "코리아리포트",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "global_market",
+      "title": "[분석]미국 원유생산·재고 증가, 국제유가에 하락압력",
+      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9udXBJamdua3FndjZYbTdZby1WSndESkNJaVlVQzFFNF9jRHo4Y0w4ZnJseUpKUHJLMXp4dlNuengxbHVwdU9QZkZGN2FZZ1NmaUZUN1BMdVZJa0NGUUJKZFh6cVJFdHRpd0VQV09ER3RaVDlCR1dj?oc=5",
+      "published_at": "Fri, 04 Dec 2026 23:41:40 GMT",
+      "publisher": "www.thecommoditiesnews.com",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1514,14 +1513,6 @@
     },
     {
       "topic": "global_diplomacy_summit",
-      "title": "트럼프, TSMC 美공장 착공식서 “대미 투자 3650억달러”",
-      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBvSFVwTE1VdTdBNlBQcTc4T3JOUF9xZGF2M1VSV2hPU3dRUTN1Z2lHbFo2WlVMY0tpVDVtZ3JzU0ZfWktKZ29JMDdOTE5BZy1ZMDNFMXB0bVlEZw?oc=5",
-      "published_at": "Fri, 04 Dec 2026 23:10:00 GMT",
-      "publisher": "경북매일",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "global_diplomacy_summit",
       "title": "트럼프·TSMC 회장 “美 투자 3650억달러”…회사 공식자료는 2650억달러",
       "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE53ZThONlZqRzlaSHR3el93WEpJbXd2N29tNEJnM1V3UGwwR3FiS3lzMk5EdXhjcTFfZHl4YnJWWUgxNjJrb210YXVPRXBQS1k1R2hJUDUtMEZIaGdOSndsSlRTVG1MMl8tbXc?oc=5",
       "published_at": "Sat, 05 Dec 2026 01:21:57 GMT",
@@ -1530,10 +1521,18 @@
     },
     {
       "topic": "global_diplomacy_summit",
-      "title": "미국 공장 기공식 TSMC, 1000억달러 추가 대미투자 3650억달러로 확대",
-      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPZHhjREhuQlN2QjZDU1NwLVJ4VVBrZ0ZPOWxZM0dQdktUbGNVRGpWckRTWjNFcER6amRrZVlMNVlocFdjQURyRFhKVUNzcmVqbFF1TGxaWkFDcnFOdFJaTWp3Y1RyeldCdUNRbFktMjN4c1c3dGZmWF9Ed19MbF9MaXFCU25PWmdFZnJxbmJkX2tBZmNiNlRXM0toY1o?oc=5",
-      "published_at": "Fri, 04 Dec 2026 22:59:09 GMT",
-      "publisher": "아시아투데이",
+      "title": "트럼프, TSMC 美공장 착공식서 “대미 투자 3650억달러”",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBvSFVwTE1VdTdBNlBQcTc4T3JOUF9xZGF2M1VSV2hPU3dRUTN1Z2lHbFo2WlVMY0tpVDVtZ3JzU0ZfWktKZ29JMDdOTE5BZy1ZMDNFMXB0bVlEZw?oc=5",
+      "published_at": "Fri, 04 Dec 2026 23:10:00 GMT",
+      "publisher": "경북매일",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "global_diplomacy_summit",
+      "title": "트럼프 투자팀, 엔비디아와 마이크론 주식 매입과 환매 계획",
+      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE1GRDhQTzgyZ2FxR1NYS2Z3Y184VFczWVl6SE53QWhYdlEwRjZPZnAzRWsxNGFQamx2YmpOQXY3V2Z3LVdWUWFpQ2lnTmxIZw?oc=5",
+      "published_at": "Sat, 05 Dec 2026 02:49:37 GMT",
+      "publisher": "머니터링",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1546,14 +1545,6 @@
     },
     {
       "topic": "global_diplomacy_summit",
-      "title": "[임재섭의 파워게임] ‘땡큐 트럼프’, 美·中 무역갈등에 커지는 K-전력기기",
-      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE90QjFBWGRqbjNBZzd3OTUxejNIRFQzT1g5RnFmOEs0R04xQkpJM044QWJuOU9zY1RBUFBmU1N3S0lpNzVfOXZBalNlNWJVZw?oc=5",
-      "published_at": "Fri, 04 Dec 2026 21:00:01 GMT",
-      "publisher": "www.dt.co.kr",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "global_diplomacy_summit",
       "title": "TSMC \"美애리조나 반도체 공장에 1000억달러 추가 투자\"",
       "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFB1QlAxNjZnY0E2ejlHWWRVaXMwLUF1dnpiT0hpNjdKV1E5NmRKOFphSjZQc1hFU0JlQUR4R3Fqd25fUWFURm9fMWQ2UXcydEJQcUFpME8xb1U5Rnp4NDUwbNIBeEFVX3lxTFBjc3pJdloyZTU3el9ieUNmaDFQUElfcHVKVE5uX216Y2RyT29yN25ReU5HU1ZmUTZUREUwZnJ5d0t3YmlYOFo5RHJTQWVSYUtBbm1HRElKOEt4YzRJWVpxY3dYVDJlRVpZZEdGUTFzVDBWLU5HeVRzcg?oc=5",
       "published_at": "Fri, 04 Dec 2026 21:25:55 GMT",
@@ -1562,34 +1553,18 @@
     },
     {
       "topic": "global_diplomacy_summit",
-      "title": "트럼프 \"TSMC 애리조나 투자 3650억 달러로 확대\"",
-      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBSRlZOeDhrWW1fYUNkLWU1dl80bHdTVXhqWWZYR3pTV0F6NzBrUzVYU0p5LXo5c0YzS1dVNnRWMDdzUkhjeGlsU0NXUnFLZ2M1U1hKU2hXTUVXMUY2X3pCN3ZKZGFuQdIBZkFVX3lxTFBSRlZOeDhrWW1fYUNkLWU1dl80bHdTVXhqWWZYR3pTV0F6NzBrUzVYU0p5LXo5c0YzS1dVNnRWMDdzUkhjeGlsU0NXUnFLZ2M1U1hKU2hXTUVXMUY2X3pCN3ZKZGFuQQ?oc=5",
-      "published_at": "Sat, 05 Dec 2026 00:53:51 GMT",
-      "publisher": "토큰포스트",
+      "title": "미국 공장 기공식 TSMC, 1000억달러 추가 대미투자 3650억달러로 확대",
+      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPZHhjREhuQlN2QjZDU1NwLVJ4VVBrZ0ZPOWxZM0dQdktUbGNVRGpWckRTWjNFcER6amRrZVlMNVlocFdjQURyRFhKVUNzcmVqbFF1TGxaWkFDcnFOdFJaTWp3Y1RyeldCdUNRbFktMjN4c1c3dGZmWF9Ed19MbF9MaXFCU25PWmdFZnJxbmJkX2tBZmNiNlRXM0toY1o?oc=5",
+      "published_at": "Fri, 04 Dec 2026 22:59:09 GMT",
+      "publisher": "아시아투데이",
       "discovery_source": "google_news_rss"
     },
     {
       "topic": "global_diplomacy_summit",
-      "title": "트럼프도 2200조 투자 빗장 풀었다…다시 뛰는 K-전력기기",
-      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9PQ3dSWExUZjJNSWlQMlZjalJ1YndaQkIzalFSbXlmQnd5VEJEVWY5dkZpeDlEd1l2UWFXcklmQmxzRWRINlN5VDZYUXhaMjVNVm00R19SM1AwWnpVRk5COFQ3b0FRU2ZVYmVkT3lfYmZ4YXhmTGFj?oc=5",
-      "published_at": "Fri, 04 Dec 2026 12:00:00 GMT",
-      "publisher": "한국경제TV",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "global_diplomacy_summit",
-      "title": "트럼프, TSMC 애리조나 투자 3650억 달러로 확대 발표",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9NYjRCOVdPeE9xX0hFT1pTdmlTTEIzNkNRT0k3QXpjNGYzOW5JTUhNWUdEeVppdW0tQ2t5bjRjdFhhT05ZU3J5a0lFdXVtLUxoX0liaFJ3dU9Odm5xTFF1ctIBZkFVX3lxTE5HNnhBa0xzZ0VIUUFaYXhNekVGZTdpNGQ4LTJzR182Y28yLW5iVXRjek1zeVJHcGpHN241bmd1S2JVNHVBMVFKNzdweFY3bTNXUUdRV3JKQkxCTTNGd0x1LWdyMnBOZw?oc=5",
-      "published_at": "Sat, 05 Dec 2026 01:45:52 GMT",
-      "publisher": "토큰포스트",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "global_diplomacy_summit",
-      "title": "트럼프 BAAJA법 서명…韓 전력·반도체 對美 투자 시계 빨라질까",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE4xRHRyRS1Ua2FJYnJzYmxRM2kxZ0dDbXdxckNqYzZBbFdDUW9maDlRMHRNMkZma0JDRW85eTE0RmtQVUN2RlpXSE53OGJOYlMwMG01eGJIY01TQzZqUVRzR9IBeEFVX3lxTE5BaGpNVHI4WnlUX2J6dGo4c3BvRkJvNnNRYmhVUl9UMTdMeWZHaDlQM2hSN05sX0l5UXNUV3h2a0J6UWN4NHpVeHh5SnRyZzYtcWtPQzNsVkI1ZDRfTTZaaW1aUTZCSE84clpUVFR2S2tULTJMS096VA?oc=5",
-      "published_at": "Fri, 04 Dec 2026 10:28:49 GMT",
-      "publisher": "뉴시스",
+      "title": "[임재섭의 파워게임] ‘땡큐 트럼프’, 美·中 무역갈등에 커지는 K-전력기기",
+      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE90QjFBWGRqbjNBZzd3OTUxejNIRFQzT1g5RnFmOEs0R04xQkpJM044QWJuOU9zY1RBUFBmU1N3S0lpNzVfOXZBalNlNWJVZw?oc=5",
+      "published_at": "Fri, 04 Dec 2026 21:00:01 GMT",
+      "publisher": "www.dt.co.kr",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1602,10 +1577,26 @@
     },
     {
       "topic": "global_diplomacy_summit",
+      "title": "트럼프 BAAJA법 서명…韓 전력·반도체 對美 투자 시계 빨라질까",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE4xRHRyRS1Ua2FJYnJzYmxRM2kxZ0dDbXdxckNqYzZBbFdDUW9maDlRMHRNMkZma0JDRW85eTE0RmtQVUN2RlpXSE53OGJOYlMwMG01eGJIY01TQzZqUVRzR9IBeEFVX3lxTE5BaGpNVHI4WnlUX2J6dGo4c3BvRkJvNnNRYmhVUl9UMTdMeWZHaDlQM2hSN05sX0l5UXNUV3h2a0J6UWN4NHpVeHh5SnRyZzYtcWtPQzNsVkI1ZDRfTTZaaW1aUTZCSE84clpUVFR2S2tULTJMS096VA?oc=5",
+      "published_at": "Fri, 04 Dec 2026 10:28:49 GMT",
+      "publisher": "뉴시스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "global_diplomacy_summit",
       "title": "대미 대화 준비 의사 표명…봉쇄·제재 뚫으려는 이란의 조건부 협상 승부수",
       "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPRHBOTWJlbVhiRjRzYW43bGRpM0NleThHbWdlZWQ2azFRVHYtOWw1cEVCdmZPZnN1RTUyVUd1bWJ4MFd3d1lubml2ME4tU053OWpZcGpOWTN5SWlpZ0J6UUtkQS1zMktCZEVWXzJuaTdPUjJycWN0RmdzcmtwM0xJQk9nRUV0UQ?oc=5",
       "published_at": "Fri, 04 Dec 2026 22:36:38 GMT",
       "publisher": "글로벌이코노믹",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "global_diplomacy_summit",
+      "title": "트럼프도 2200조 투자 빗장 풀었다…다시 뛰는 K-전력기기",
+      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9PQ3dSWExUZjJNSWlQMlZjalJ1YndaQkIzalFSbXlmQnd5VEJEVWY5dkZpeDlEd1l2UWFXcklmQmxzRWRINlN5VDZYUXhaMjVNVm00R19SM1AwWnpVRk5COFQ3b0FRU2ZVYmVkT3lfYmZ4YXhmTGFj?oc=5",
+      "published_at": "Fri, 04 Dec 2026 12:00:00 GMT",
+      "publisher": "한국경제TV",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1618,18 +1609,18 @@
     },
     {
       "topic": "global_diplomacy_summit",
-      "title": "美트럼프 행정부 보복관세, ’310억 달러’ 환급 요구 집단소송 직면 By The Guru",
-      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9DclVLZG95THh1VlNCajhHS3FETkF4XzZLSktzV3djcEh4Y3UzcE9vMzhWS2xNbXZmX2Z4dWVCUWtleS1TUWlKSGlGaHoxdmlTLVFXYVhSaWpGc1JJaWxvQTJCREVITlEta1RsUDc2Wl8?oc=5",
-      "published_at": "Fri, 04 Dec 2026 05:10:00 GMT",
-      "publisher": "Investing.com 한국어",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "global_diplomacy_summit",
       "title": "트럼프, 논란의 ‘인프라 인허가 단축법’ 서명···대미투자엔 기대감",
       "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1RMDFCbzNPeHNtUkx1NGpmRnAwcUpQZU1ObmF3Tk13ZU1WSHdMMkFoS2NSTGlENm9LaTQyc0VyZkJmZjg4eUYxZGVyTlFrVlFMcWdYRFVVaVpOUdIBX0FVX3lxTFByWm1hZk1HbkNBMkRHdi15ZkxRMG05VTNGcHlKZFFVNkJfMkJZVS1mcGtEZnVaeWM0NDJyOEw1ZWZPQ3U4UDhhU1MyTGVBUC14YmxUdWZ2d004bHY3XzdN?oc=5",
       "published_at": "Fri, 04 Dec 2026 03:10:00 GMT",
       "publisher": "경향신문",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "global_diplomacy_summit",
+      "title": "美트럼프 행정부 보복관세, ’310억 달러’ 환급 요구 집단소송 직면 By The Guru",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9DclVLZG95THh1VlNCajhHS3FETkF4XzZLSktzV3djcEh4Y3UzcE9vMzhWS2xNbXZmX2Z4dWVCUWtleS1TUWlKSGlGaHoxdmlTLVFXYVhSaWpGc1JJaWxvQTJCREVITlEta1RsUDc2Wl8?oc=5",
+      "published_at": "Fri, 04 Dec 2026 05:10:00 GMT",
+      "publisher": "Investing.com 한국어",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1650,82 +1641,18 @@
     },
     {
       "topic": "global_diplomacy_summit",
-      "title": "TSMC, 美에 132조 추가 투자…삼성 '긴장' SK하이닉스 '기대'",
-      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQbTlETmZaRmZyQ2U2OF92NE1SUE4zZEVaSmc2SkRkYjdkRTgtYzg2ZUFFSXNOdTMwOVhCVXdrR0x6cTR4bUNmRE82eEdNMGUxcUtYM1BOdElEbU01SV9XY1RqSzJUVU5YbkVVcUdwaDRxYkZ4T0hqcXNYNUFzZ2R3QQ?oc=5",
-      "published_at": "Fri, 04 Dec 2026 20:48:28 GMT",
-      "publisher": "이데일리",
+      "title": "젠슨황, 트럼프 옹호 주력…\"엔비디아 주식투자 논의한적 없어\"",
+      "url": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE9WVjltV1hlS2xtVU9MVGFhNGhkMlhnWEI5RzlrMHZfdmpnZlBCZHdEdVFvYTl4V2F0bFB3Zml5RmlvamVLNDM5RjB3?oc=5",
+      "published_at": "Fri, 04 Dec 2026 09:00:01 GMT",
+      "publisher": "코인리더스",
       "discovery_source": "google_news_rss"
     },
     {
-      "topic": "global_diplomacy_summit",
-      "title": "트럼프 “TSMC, 美에 2650억달러 투자”",
-      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE16VGVHQm1SS0hjNEwwLUYteWtpSXFrb3dheVBVemdnME9weEhua2praldFUnJ1RFFENVVuNDZOUk9fQ2dnMkcxRmZOYXNVWEt1emlCaU93M0MzanZvcHfSAV5BVV95cUxNelRlR0JtUktIYzRMMC1GLXlraUlxa293YXlQVXpnZzBPcHhIbmtqa2pXRVJydURRRDVVbjQ2TlJPX0NnZzJHMUZmTmFzVVhLdXppQmlPdzNDM2p2b3B3?oc=5",
-      "published_at": "Fri, 04 Dec 2026 18:42:02 GMT",
-      "publisher": "토큰포스트",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "us_macro_rates",
-      "title": "[분석] 美 고용 쇼크 속 ’금리 인상’ 전망…K-반도체, 긴축 경로 촉각 By FinancialPost",
-      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5HZUdpaWNUaDYzREVyOHhPUDNhOTJlSTlZOHV5aDFLMkl1M2RMejZraUdOU3VSc0JJTmI4RUNIMWFWeFFEQlNfOGxkYnM4MXZtT18zdFk0YzN3TDZWTzNpMG5wQ1pzakszVlVOaElFc2k?oc=5",
-      "published_at": "Sat, 05 Dec 2026 01:19:00 GMT",
-      "publisher": "Investing.com 한국어",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:트럼프",
-      "title": "트럼프 \"연준, 잘못된 사고방식 바꿔야…금리 올려선 안 돼\" |",
-      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1jYktYS2Y2UXF3SUNDUGYtMGUzaFVhNkVUcTFEMzEzSHBmYkpBU0F5Yk1NSjkwWXM5OTNzbG5hZlRwR2VBNTdpNE5WN3ozYjRpek1wRlN5V1FmTUVEWnVaRzdpenRYRE5lQjBVSi1OMFItQ29I?oc=5",
-      "published_at": "Fri, 04 Dec 2026 22:41:16 GMT",
-      "publisher": "연합인포맥스",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:트럼프",
-      "title": "트럼프, 북중 정상회담 질문에 \"우리는 만날 것\"…김정은과 회동 가능성?",
-      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5XcE1WZTZaSldPRWVsWkR5a0RDSDI3ZUdjNmIzcTN0X2QyUDhOSVVmOGlvNzFUc2xDMkZkRUY1dVNQbHo1cEFTTWMybHIxYjc0alRHMHM0dlpjUWdsQ3JQbHF4eVlDb1NSNXBN?oc=5",
-      "published_at": "Fri, 04 Dec 2026 22:00:06 GMT",
-      "publisher": "SPN 서울평양뉴스",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:트럼프",
-      "title": "트럼프, TSMC 美공장 기공식서 \"반도체 지배해야 미래 지배\"",
-      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5pUDh4MXJfWThacDZmLUlwWlZIVEFMcExJLWRYYXJMaVhmSEFwRnBwN3RPU2FJQVhwUjV6bXFyNVA4bm92empLa1ROeDFsS0dtNVVYWWZ3VXhWRlJNT3RLZTZGeHBQMUE?oc=5",
-      "published_at": "Sat, 05 Dec 2026 02:45:00 GMT",
-      "publisher": "연합뉴스TV",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:트럼프",
-      "title": "트럼프, ‘북중 정상회담’ 물음에 단답… “우린 만날 것”",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5kRGEyU0dMV2wtSGN2Sm1iU0E4N0NYM1pVMGI4WTRlVkU5SGY1a1JKdThROXcybDdzRGFXVmE2WGVDRDBEenBjaTVKZ3puRXpfVERJNERFWVh5a1k?oc=5",
-      "published_at": "Fri, 04 Dec 2026 21:05:00 GMT",
-      "publisher": "KBS 뉴스",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:트럼프",
-      "title": "트럼프, TSMC 미국 공장 기공식서 “반도체 지배해야 미래 지배”",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5IOGM0QVZoVFA4eEx1ZWYyeU1tbnJJWVVxNDZ6aE1kbGJ2R09jbTQwWFZSUzVZb0RZNnJOcTZRdlBJS19SOVo0bEJ0ZXNiaHM2UjNNWHk5Nk8wVzA?oc=5",
-      "published_at": "Fri, 04 Dec 2026 22:36:00 GMT",
-      "publisher": "KBS 뉴스",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:트럼프",
-      "title": "트럼프 \"반도체 지배해야 미래 지배\"...젠슨 황 초대받지 못해",
-      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE82SU5ETXVtbzdXbjFsb0dZTjhPd3lkMU03YllIaGVsTFp4Q0lIblBDcTQwbElDMkVRa0xwZGVtTmVkdUlINlF3MFlxYUlGTkQwRDdwSXhGRGt6cEMwWTFtTEdwd05PUVNJclBEMEdXeUpsYll6VkE?oc=5",
-      "published_at": "Fri, 04 Dec 2026 23:19:00 GMT",
-      "publisher": "YTN",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:트럼프",
-      "title": "트럼프 \"연준, 금리 내려야…경제성장률 20%도 가능\"",
-      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE15dDk5eVBDMFlTcVBCdWVCRjNvaEVYZkM2NGlMR2djYmtWR1J6ZC1xM0NJUUQ3WnJVbGZDUkRqOEFMNkJkbXVhaEFnbmxWOWV0U2ZwTVRkWUxXWVlGbmh0VnpPYU1NUTg?oc=5",
-      "published_at": "Fri, 04 Dec 2026 23:59:00 GMT",
-      "publisher": "연합뉴스TV",
+      "topic": "japan_boj_fx",
+      "title": "기로에 선 일본…엔화 약세에 난처해진 일본은행",
+      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNeW1WZUJFd0hUbURPY0RvbkR4SlA3eXozaUlWWkdVRXZVQ09wajdFRlFLNEszWkZ4MEowcjFzSHJudXRsWXBqQU02VGZKODlLUjZjS2M3T0tIcXo0bzFrZFJRUEUwdnFSTGdiZXpyd0lGa1pBN2tEZzhRVVpXZnBQdkFqd2ZlWUxhTnc?oc=5",
+      "published_at": "Fri, 04 Dec 2026 08:26:37 GMT",
+      "publisher": "Traders Union",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1750,6 +1677,14 @@
       "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9XMjEwRU0tRkNQcjBHY0ZZWDNHSElYUjdxTzZ6X1gtQ1ZNNmFCR3FLSUdmemlaeDVYeHZlMlpGNndpQTZLQ0JCZ0xuemkxekZOSnhUWE5YRjJpOFhsZXE5T9IBYEFVX3lxTE9XMjEwRU0tRkNQcjBHY0ZZWDNHSElYUjdxTzZ6X1gtQ1ZNNmFCR3FLSUdmemlaeDVYeHZlMlpGNndpQTZLQ0JCZ0xuemkxekZOSnhUWE5YRjJpOFhsZXE5Tw?oc=5",
       "published_at": "Sat, 05 Dec 2026 00:30:00 GMT",
       "publisher": "연합뉴스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:AI",
+      "title": "AI 조직 키우고 인재 발탁···제조업계, 전사적 AX 속도",
+      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5DdVBIVFdINlVrZHZ6UGc0M2xPUi1ETHJZdHdrb0Y3eXB5NV9sZHF4M0xlX3JISVhRZWJQZndRaGZYQVU5TDdJMEp0ZVVtbUtzTDJFcE1neE9acUtBTDBnWndNNUMyaV9PVXEyRjNUaGwzMFRHYXfSAXZBVV95cUxOQ3VQSFRXSDZVa2R2elBnNDNsT1ItRExyWXR3a29GN3lweTVfbGRxeDNMZV9ySElYUWViUGZ3UWhmWEFVOUw3STBKdGVVbW1Lc0wyRXBNZ3hPWnFLQUwwZ1p3TTVDMmlfT1VxMkYzVGhsMzBUR2F3?oc=5",
+      "published_at": "Sat, 05 Dec 2026 01:34:12 GMT",
+      "publisher": "시사저널e",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1786,14 +1721,6 @@
     },
     {
       "topic": "dynamic:AI",
-      "title": "“AI도 질의마다 청구서”···2027년 기업 AI, 비용 관리가 핵심",
-      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1ldHloYVF4VXVxWEtEM2poak83NWJnYVQ4Q2h1Y0pHWThsdmN5OHVPMFdnNmFwWHM5MDdGVmpvZjFyaEZOSzJwWnpQY1hfcWRxQzNXdnZubWk2UWFmcGhJODN2YTd0WEJkNVJpbE1admtmczcyamfSAXZBVV95cUxNZXR5aGFReFV1cVhLRDNqaGpPNzViZ2FUOENodWNKR1k4bHZjeTh1TzBXZzZhcFhzOTA3RlZqb2YxcmhGTksycFp6UGNYX3FkcUMzV3Z2bm1pNlFhZnBoSTgzdmE3dFhCZDVSaWxNWnZrZnM3Mmpn?oc=5",
-      "published_at": "Sat, 05 Dec 2026 00:15:36 GMT",
-      "publisher": "시사저널e",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:AI",
       "title": "AI 빅테크가 '속도 조절' 외친 속내…독점 유지?",
       "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBNSTA0UzFwbjd3UEtabDlVRXNYQVVkT2JrNHQ4cno3Ny1WcTBTMVlYRG9obWZ1d3pwMER6RWkxN2ZKdVdGRHFMOVZKc0w1My0tdV9SNWl1WHpuckJ4MktZa3lOR256TTA3RmJEUDVEZ1JpcG16?oc=5",
       "published_at": "Fri, 04 Dec 2026 23:38:14 GMT",
@@ -1806,6 +1733,14 @@
       "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1uRXNHUGVRUVd6Y3ZNQ191UVhOVmN3UzlUTmE3VngtSzRWdkIyTjhfdkNTelBXWE5DdjJxV3M0ZWd0a1dOaDdzSEZKckNSRmVkMWhGdlhGYmU4ZkFJM1N1OXZ1Ym1qaDg?oc=5",
       "published_at": "Sat, 05 Dec 2026 02:13:06 GMT",
       "publisher": "인공지능신문",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:AI",
+      "title": "“AI도 질의마다 청구서”···2027년 기업 AI, 비용 관리가 핵심",
+      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1ldHloYVF4VXVxWEtEM2poak83NWJnYVQ4Q2h1Y0pHWThsdmN5OHVPMFdnNmFwWHM5MDdGVmpvZjFyaEZOSzJwWnpQY1hfcWRxQzNXdnZubWk2UWFmcGhJODN2YTd0WEJkNVJpbE1admtmczcyamfSAXZBVV95cUxNZXR5aGFReFV1cVhLRDNqaGpPNzViZ2FUOENodWNKR1k4bHZjeTh1TzBXZzZhcFhzOTA3RlZqb2YxcmhGTksycFp6UGNYX3FkcUMzV3Z2bm1pNlFhZnBoSTgzdmE3dFhCZDVSaWxNWnZrZnM3Mmpn?oc=5",
+      "published_at": "Sat, 05 Dec 2026 00:15:36 GMT",
+      "publisher": "시사저널e",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1842,6 +1777,14 @@
     },
     {
       "topic": "dynamic:AI",
+      "title": "\"머리카락에 카메라 숨겨\"…고교내신 AI부정 인증글에 경찰 조사",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5PeHdUNUZzVkV6d0duYVhYWWhoazJpa2t5YVZZemlwTE1fNldZRDdXYWV6V2RNMV9iLUxoa21EU3c3NmZNZmNpTzJKQkZGWEVDOEkyQko0cGgtSm1jQXV1bTRBVFUzS2Mxam5sT3pkT1I3R3c?oc=5",
+      "published_at": "Sat, 05 Dec 2026 01:29:47 GMT",
+      "publisher": "연합뉴스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:AI",
       "title": "앤트로픽·오픈AI, 中해커에 취약…\"모델가중치 탈취 방어 미흡\"",
       "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9ZWUhaTWtTU0p5bndSVFBOMXpxNmhBQlZtYUVXYm4zVXNJaElTbGVfU1ZRRVlRNGd6NU5aNjRSbERZdEpIbVdTbkM1MGd1Z0dod0VlTlAwV1phRmRxcjM0U9IBYEFVX3lxTE9ZWUhaTWtTU0p5bndSVFBOMXpxNmhBQlZtYUVXYm4zVXNJaElTbGVfU1ZRRVlRNGd6NU5aNjRSbERZdEpIbVdTbkM1MGd1Z0dod0VlTlAwV1phRmRxcjM0Uw?oc=5",
       "published_at": "Fri, 04 Dec 2026 23:39:00 GMT",
@@ -1854,22 +1797,6 @@
       "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNbGdMRjFRekEzNjN4czlSaDg1ckpvQjYyenp4MmNyRklSWEUxT1N1OGZXQklJTWdqS2hFV25WdGJ6UzFMUjU5V0NwRGpjMUd3T2pETldSeU5OT3hhcjVyTUVTakVwb3lPd0RpVElNODMwQ2hDT3U2VkQ5a1RjNWk5TA?oc=5",
       "published_at": "Fri, 04 Dec 2026 21:34:58 GMT",
       "publisher": "IBM",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:AI",
-      "title": "‘머리에 AI칩 심고 수능 보면 부정행위일까’…AI 창업자들에게 물었다",
-      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBjeTBpems1NzRGQUR0VkxLVHZhVEZLYUhXQTJwZmY5LVVRSXV4YW5SY0YyV200ZEQ0R0xRcVpUcWtfWDByQThTczNFZUMwbkowS0toSWlfRVRVWGJURUdLbzFn?oc=5",
-      "published_at": "Fri, 04 Dec 2026 23:03:45 GMT",
-      "publisher": "이코노미스트",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:AI",
-      "title": "\"누구나 창작자\"…부산국제AI영화제가 보여준 가능성",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5tYzJ5VHZ1c3dpOWd2UE1rOHFsbVRmT0tHeEFyNDJYWXN3cUNJREpCQWNGanhSc05HNHh0ZXJrOTBYQVhKSXhpbGxTMjZfZGlsNzF6RDBod1l3U0JDX2FwatIBYEFVX3lxTE5tYzJ5VHZ1c3dpOWd2UE1rOHFsbVRmT0tHeEFyNDJYWXN3cUNJREpCQWNGanhSc05HNHh0ZXJrOTBYQVhKSXhpbGxTMjZfZGlsNzF6RDBod1l3U0JDX2Fwag?oc=5",
-      "published_at": "Fri, 04 Dec 2026 22:01:00 GMT",
-      "publisher": "연합뉴스",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1898,14 +1825,6 @@
     },
     {
       "topic": "dynamic:엔비디아",
-      "title": "\"젠슨 황 없으면 엔비디아도 없어\"‥주가 급락",
-      "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5SYzNYLTBrVkdFc2YwdTJVUlppNU00cXA5UVdkQ1dYNTE3VUgtOHMtVlVJWkU5bEhrdlc5RFBDdDQ5NW84RTRJVnJJVjFnQVNpYzItWllyb2Y0bDNLam1qTERydkZxdWhTa1ZMUHZ5dG10SnlJQXBYNDhB0gF6QVVfeXFMTXk4bWxWSHdQcDBhT0NrbDN3R2RvbTctTUFCVm1GXzlsRjdCeHVTU2IyMkJZTG41cUFSMVFLckt6djlKVmU0cHppZENTU0F5S19tVUd5V01TM09nNHVVbE82YXJWbE9KZW5zRmRPZldiRUNwbXNyaUlXSVE?oc=5",
-      "published_at": "Fri, 04 Dec 2026 22:05:11 GMT",
-      "publisher": "MBC 뉴스",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:엔비디아",
       "title": "엔비디아 분기보고서 지연까지 겹악재…주가 7.8% 급락",
       "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5Lb2NKemFMUnZXRDRvTXpsYktwVmFtLU1DbDdUbUxBTFZOVWdIZHFpdzFvY014eEZoSm9kU3l5RFBwOGRmdG9Sb2paa2lHWnM5YXZHRzBCR0ZFRTROeTFUSlBQNEs2bHgz0gFuQVVfeXFMTnF1M0ttLWpaeXJmTGhxXzFKWVMxdXF6cE1McjIzb2FLQjZNN28ybkFORlNldnpoeW15Q3pKazlqUFlON0ZmbW02V3Nab0czcl9JXzZQOWMxX1BaUzV3YzdnOTdOQnhwbVFEMHozSUE?oc=5",
       "published_at": "Fri, 04 Dec 2026 22:17:37 GMT",
@@ -1922,9 +1841,9 @@
     },
     {
       "topic": "dynamic:엔비디아",
-      "title": "뉴욕증시, 엔비디아·오픈AI 겹악재에 하락‥나스닥 2.37% ↓",
-      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFB5NjdkZjNNVHF5NVdBYUVyLXZ3Q3dQMU9KNGtLYXpYUzN5N3prWkZfalROaVlKbTNzc2M3OWF6RG9NRU44TURIbk9SRkJJVkNUdWluZW81ajhhM21TR0FrWnBwUVVva2h1ckVYazZXOGFNOEs20gF0QVVfeXFMUHk2N2RmM01UcXk1V0FhRXItdndDd1AxT0o0a0thelhTM3k3emtaRl9qVE5pWUptM3NzYzc5YXpEb01FTjhNREhuT1JGQklWQ1R1aW5lbzVqOGEzbVNHQWtacHBRVW9raHVyRVhrNlc4YU04SzY?oc=5",
-      "published_at": "Fri, 04 Dec 2026 21:44:56 GMT",
+      "title": "\"젠슨 황 없으면 엔비디아도 없어\"‥주가 급락",
+      "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5SYzNYLTBrVkdFc2YwdTJVUlppNU00cXA5UVdkQ1dYNTE3VUgtOHMtVlVJWkU5bEhrdlc5RFBDdDQ5NW84RTRJVnJJVjFnQVNpYzItWllyb2Y0bDNLam1qTERydkZxdWhTa1ZMUHZ5dG10SnlJQXBYNDhB0gF6QVVfeXFMTXk4bWxWSHdQcDBhT0NrbDN3R2RvbTctTUFCVm1GXzlsRjdCeHVTU2IyMkJZTG41cUFSMVFLckt6djlKVmU0cHppZENTU0F5S19tVUd5V01TM09nNHVVbE82YXJWbE9KZW5zRmRPZldiRUNwbXNyaUlXSVE?oc=5",
+      "published_at": "Fri, 04 Dec 2026 22:05:11 GMT",
       "publisher": "MBC 뉴스",
       "discovery_source": "google_news_rss"
     },
@@ -1934,6 +1853,14 @@
       "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1hZm5LclhjNGpPb1VPSjZnZkZkZU9yOXNSUmpyVUVSREl5X0NYc1Z6YkdiOVJHdjNnVXBxbEFCXzJYdXRzekFvOEdEYzFGeThpblFfWjhBSFhub2vSAWBBVV95cUxPYTJvZ0ZMcHBuRElMNWZjRnRIbFUwNjRDT0ktZVBUb2p0ZHpGZUZabzNKekdlOVBKOGFhVlNLVmZUYWpUVUhvX3Q1TDdiS2EzMDNjOUE4dlZEOFJLbzFLUWQ?oc=5",
       "published_at": "Fri, 04 Dec 2026 20:00:09 GMT",
       "publisher": "연합뉴스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:엔비디아",
+      "title": "뉴욕증시, 엔비디아·오픈AI 겹악재에 하락‥나스닥 2.37% ↓",
+      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFB5NjdkZjNNVHF5NVdBYUVyLXZ3Q3dQMU9KNGtLYXpYUzN5N3prWkZfalROaVlKbTNzc2M3OWF6RG9NRU44TURIbk9SRkJJVkNUdWluZW81ajhhM21TR0FrWnBwUVVva2h1ckVYazZXOGFNOEs20gF0QVVfeXFMUHk2N2RmM01UcXk1V0FhRXItdndDd1AxT0o0a0thelhTM3k3emtaRl9qVE5pWUptM3NzYzc5YXpEb01FTjhNREhuT1JGQklWQ1R1aW5lbzVqOGEzbVNHQWtacHBRVW9raHVyRVhrNlc4YU04SzY?oc=5",
+      "published_at": "Fri, 04 Dec 2026 21:44:56 GMT",
+      "publisher": "MBC 뉴스",
       "discovery_source": "google_news_rss"
     },
     {
@@ -2049,110 +1976,6 @@
       "discovery_source": "google_news_rss"
     },
     {
-      "topic": "dynamic:정상회담",
-      "title": "트럼프 \"푸틴 G20 안 올 듯\"…미중러 정상회담 재개최 불발",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9GZ3dSdzJZUFNrUDFWWFcyUlVGaFVZd0hod2cyb0hhYzV0b2tuWVY3S2JNUWlFOFpNRDJnZktBU3FqRGY5cXc4aHF6Z3R6bklCQWpucnZ4WXNBeHPSAWBBVV95cUxNSVZVSWNHaUIzcmlWYnRDNE5pNThVbGhvWHEybjdObHVhNDg2WGYyLTIxZmFGNmg3U1NNb3J0cF9aREVuNzZscXZrd1VPanViaUF3R29wV0dQcXlIc0E2WEQ?oc=5",
-      "published_at": "Fri, 04 Dec 2026 16:02:28 GMT",
-      "publisher": "연합뉴스",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:정상회담",
-      "title": "\"미중, 정상회담 앞 군사위기관리MOU 조율…美내부 이견에 난항\"",
-      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOaEtOM18zRE9yZm1rMkhrb2dOZ0ExRXFuZzNLYnUtb2NuU1dmOGMtV2VwTzRDbXhvWnpoTHNlOVlxb2FvX0tYWl9jV1dQQ3cwUmoxS2Z6Z3d4NkNUQXVobmZsSFVUaWstOUYxTkxTUmgxRUxkN2dTZ0lhSWNNUk9ndXJNdXkzM19TWGRNXw?oc=5",
-      "published_at": "Sat, 05 Dec 2026 00:50:21 GMT",
-      "publisher": "한국무역협회-KITA.NET",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:정상회담",
-      "title": "[VOA 인터뷰] 스나이더 소장 “북한 대미 협상 목표 높아져…미북 정상회담 의제 달라질 수도”",
-      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1FWGZULThEWnI4NnRqSjI5NTBYVFd6TFRJMVE4OG9JdUx5bkt0bkpieW8wQ2MxWllXdlVVYWppdnZfSFBtVE1FVjlJbHl6VFgwcEV3U2RMb1RzSWl2c2RwNkRzUDDSAWRBVV95cUxNRVhmVC04RFpyODZ0akoyOTUwWFRXekxUSTFRODhvSXVMeW5LdG5KYnlvMENjMVpZV3ZVVWFqaXZ2X0hQbVRNRVY5SWx5elRYMHBFd1NkTG9Uc0lpdnNkcDZEc1Aw?oc=5",
-      "published_at": "Fri, 04 Dec 2026 21:37:26 GMT",
-      "publisher": "VOA 한국어 홈페이지",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:정상회담",
-      "title": "트럼프, 북중 정상회담 질문에 “우리는 만날 것”…북미 대화 신중론",
-      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBMbGlEbFhhenVTSklRcmFTR1A3RVpzZ0FpMWFIXzFpZGt2YjI4Zm44NDRMYS1IMlloVXZjQU56dTBRUHNJaDExTmhaMF96OUNPMUp5ZGdsWW0yb0E5a1J3TmVSQ1ZiakRrUDlv?oc=5",
-      "published_at": "Fri, 04 Dec 2026 23:45:32 GMT",
-      "publisher": "BBS 불교방송",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:정상회담",
-      "title": "트럼프, 북중 정상회담 질문에 짧게 \"우린 만날 것\"",
-      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5xamUzeURRN0RfZXNBc1huSDBGc1JjdGMwY0ZaeDRqMzVtTGFwQk9oNnU3SzFZeWN6NWxER093NXVnSzUxMWVoOHFHR1JKZU9GRDdULUYxbjl1VEZIR2c?oc=5",
-      "published_at": "Fri, 04 Dec 2026 17:09:00 GMT",
-      "publisher": "YTN",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:정상회담",
-      "title": "북중 정상회담 묻자 질문 자른 트럼프…\"우린 만날 것\" 짤막 대답",
-      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9EZ0hSLTAwazJzNE11SUR2VVlGTm9hUTBiT3hQY2tkaVY4U0xhUWhzRi1aREFjSExCQlZxejVabDRjSTl6cHQ0NC1RbTFlRGFkejhzM3FCaUNwSVpHcnpuclZsbmdvaTZB0gFuQVVfeXFMTzlnZHltLUJGeU1nSUN1b1JmNDZCSVFYWmpYVVNIeU9qNUhibkk4MFJFSy1OXzdxbmtsYkZ5N2c0cTkxazFpUVdZeVhFWmJPTF8zRF8wMXVBVmRzR0ItWktPZmRacFd2aERxTW5KLWc?oc=5",
-      "published_at": "Fri, 04 Dec 2026 16:38:35 GMT",
-      "publisher": "머니투데이",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:정상회담",
-      "title": "트럼프, 북중 정상회담 질문에 “우리는 만날 것”",
-      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBzbWNtbGdxU1RzS3hqMWV6NnZGMHlpdjY2a2FDT1hMdWJnNEY1Q0JEZU5zXzJsbnBKRUZPUXpXakpqYjRtTEFmTmlDZ0I2eW1NREc5bzdEWnZWUnFsSUpXSEd0ZEQ0VElDQnc?oc=5",
-      "published_at": "Fri, 04 Dec 2026 22:27:31 GMT",
-      "publisher": "천지일보",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:정상회담",
-      "title": "트럼프 “푸틴 G20 안 올 듯”…미중러 2차 정상회담 불발",
-      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE41a1RENU42b1NsRjJFeHVLZmVVREFiQlVWY1FBSEVTODVyNlJJRkVHUUtMTUhmRlBzc3lSMVFGWHZTZ2k3Zzh5M2UyOUN1c1hxcEdxbk93?oc=5",
-      "published_at": "Fri, 04 Dec 2026 16:51:44 GMT",
-      "publisher": "중앙일보",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:정상회담",
-      "title": "트럼프, 북중 정상회담 질문에 단답…\"우리는 만날 것\"",
-      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBaanFVTmcwa3RHNTNhclpRMXRxeHo1cFhPYWVFSkRpMnQzdC1Zc3Zfc0syR054MFFub0lqZUJkNW82ZWlvRHp5ZkdaUjg3UkV4c19ySkE0aEZXdw?oc=5",
-      "published_at": "Fri, 04 Dec 2026 23:20:14 GMT",
-      "publisher": "파이낸셜뉴스",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:정상회담",
-      "title": "트럼프, ‘북중 정상회담’ 물음에 “우린 만날 것”…추가 언급은 없어",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9YMEZqdDMwUFZnRnVadGVFNDdkemRGeFpHUEQ4QUgzX3RQd2RjQllWUUIzMWFLNHVScmVua200Wl9PaG5DUjJ5OWs3Sjl3QlRneXZNRDVnRUlTYzg?oc=5",
-      "published_at": "Fri, 04 Dec 2026 17:54:00 GMT",
-      "publisher": "KBS 뉴스",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:정상회담",
-      "title": "트럼프 \"푸틴 G20 안 올 듯\"...미중러 2차 정상회담 불발",
-      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE80RGRmbFlBLTJwLWxwZzFZLURMWkM3WjEyelJtaVd1UUpGQXpheHJ2RmZBZnJDd0VwV0k0YlM5NmJPSGttN2dqUE9rT2xlRkw0LXlUN1VzXzdiOTUwU3haT1lGSzBnWDVNenNDVW41VFVvYjdydkE?oc=5",
-      "published_at": "Fri, 04 Dec 2026 16:36:00 GMT",
-      "publisher": "YTN",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:정상회담",
-      "title": "트럼프 \"푸틴, G20 불참할 듯\"…마이애미 미중러 정상회담 무산",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1hZXAzTm9qQXY0WS1XMHRCS3dYV1k1R0RNUGxwM052cjZRRzVUYU9CRVktdUNJZlpCcUczXzRuSDJkenpkbEpjWktydlJUVzBHOVFlX1VYVXlIZFlXTDRCeA?oc=5",
-      "published_at": "Sat, 05 Dec 2026 01:04:04 GMT",
-      "publisher": "아시아경제",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:정상회담",
-      "title": "트럼프, 북중 정상회담 질문에 \"우리는 만날 것\"",
-      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBpZmJFcHJJQTJ4bDFxRDd5UnU3eHBlQ3hZNzAzNkR0SWRyVTdyZFdEdXlRcTdhcm96OExQVkNRbjRqZmF3c2k3WDNMTEpTX1c5RTNqNTNHeDZrdUxZ?oc=5",
-      "published_at": "Fri, 04 Dec 2026 15:48:00 GMT",
-      "publisher": "뉴스핌",
-      "discovery_source": "google_news_rss"
-    },
-    {
       "topic": "dynamic:나스닥",
       "title": "AI 악재에 뉴욕증시 일제히 하락…나스닥 2.37% 급락",
       "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9UMzk5RzZmcGowT01sdkQyNkNHZzM5NUJGYm9aMW81ZUV0Snl1cjRCQm53MDJROVlGWi0xa2taSUdxaTRZc0hkVTBBZnpFNDltR2xUWWlqVmg3VkVqbklJTVFaLUdfcHRmX2ZZ?oc=5",
@@ -2170,6 +1993,14 @@
     },
     {
       "topic": "dynamic:나스닥",
+      "title": "[해외시황] 뉴욕증시, AI 성장·수익성 우려에 '하락'…나스닥 2.37%↓",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5weDZWZEwzZEQzN2hOWWh3dnpQZWd5QUxkWGRNTy1BRWZJWmV6cWdSNjJRS1FEY0hQeXg3OF9JYUI3dnljV0FIUXI5clFuNm83Nk10WlhLUmZMcGdfYVZrLQ?oc=5",
+      "published_at": "Sat, 05 Dec 2026 01:54:32 GMT",
+      "publisher": "프라임경제",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:나스닥",
       "title": "[마켓펄스] AI 불안 다시 덮친 월가...엔비디아 7.8% 급락에 나스닥 2%대↓",
       "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE56MVE4NUxHMUlPQ3NYOUx2QlFTZ0ZsWjVnQ0llem9WVVBYTTBjcThseVNWcDFtczJhRk1fM3VpeHI0OGhzbV9rNzU0T2luRjM2Tkt4THhad19EVTdvZWJURXItZ0RxemRPUE1v0gFvQVVfeXFMT2ZYT2VnWEVvbXJVZHIwWWQ3M1BhMUpvY0FlekNuRXNrR2g5ZnZSc3hnQ0lfX2NuRllKVDAxbGxKMWJiV25HVWxWM1h2NVVnMWxmMW5oR1ZKUnBDcUdBNl95VUZPNV82YkJkU2l5amJZ?oc=5",
       "published_at": "Sat, 05 Dec 2026 00:59:20 GMT",
@@ -2178,26 +2009,10 @@
     },
     {
       "topic": "dynamic:나스닥",
-      "title": "엔비디아·오픈AI 겹악재…나스닥 2.37% 급락",
-      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5PS3podklmSjcwWHAwR0JESEs1VGdxZHVKM1pYM3QyV1ZFNWxPMEhiQ09DUEwyWW5QLUR6S3ZDWWRSemZFbm8xNFlrTldjT0VYaWRGS2hkZF84Zw?oc=5",
-      "published_at": "Fri, 04 Dec 2026 21:27:00 GMT",
-      "publisher": "경북매일",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:나스닥",
-      "title": "[속보] 뉴욕증시, 하락⋯나스닥 2.37% ↓",
-      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFBtakFuRFp6cm03U1M5SzRONnloSzkzcTRaVWVYZTZiQXVWSzcxUFFuUE1US3dYWmpDbklUakFfZ0x0UjZsRklVdFJhTFoza1lFc0NmaA?oc=5",
-      "published_at": "Fri, 04 Dec 2026 21:10:00 GMT",
-      "publisher": "이투데이",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:나스닥",
-      "title": "[해외시황] 뉴욕증시, AI 성장·수익성 우려에 '하락'…나스닥 2.37%↓",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5weDZWZEwzZEQzN2hOWWh3dnpQZWd5QUxkWGRNTy1BRWZJWmV6cWdSNjJRS1FEY0hQeXg3OF9JYUI3dnljV0FIUXI5clFuNm83Nk10WlhLUmZMcGdfYVZrLQ?oc=5",
-      "published_at": "Sat, 05 Dec 2026 01:54:32 GMT",
-      "publisher": "프라임경제",
+      "title": "뉴욕증시, AI 악재에 일제히 하락…나스닥 2.37% 급락",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBmN3htMGc5MGhQdGt6N2tDNlBFc3ZpbjF3WlFVS1NtQXJwby1oUmR1bkRUQ2FmS3V0S0xZRFQ0bjNnSkFpbXV4aUtSdlgxMTduV1B6N0hiUFYxSEI2a2twX2VrZmE0UkM0LVh1eWZfdDbSAXRBVV95cUxNVzFnZGdhU3o1dmhLT0w0dktodWJ3bVN1cDFORUpjR1hfY0xmeW4xR3VwdDNVY0lyQVA5TVhZNEUybnd0akpUclM0ZUZlYnlheDF5MUEzNkMzdjlobnE3N0RWT2pLcWJ1S0k0RWg2OTg0RlBjcg?oc=5",
+      "published_at": "Sat, 05 Dec 2026 00:08:13 GMT",
+      "publisher": "산경투데이",
       "discovery_source": "google_news_rss"
     },
     {
@@ -2234,14 +2049,6 @@
     },
     {
       "topic": "dynamic:뉴욕증시",
-      "title": "뉴욕증시, AI 악재에 일제히 하락…나스닥 2.37% 급락",
-      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBmN3htMGc5MGhQdGt6N2tDNlBFc3ZpbjF3WlFVS1NtQXJwby1oUmR1bkRUQ2FmS3V0S0xZRFQ0bjNnSkFpbXV4aUtSdlgxMTduV1B6N0hiUFYxSEI2a2twX2VrZmE0UkM0LVh1eWZfdDbSAXRBVV95cUxNVzFnZGdhU3o1dmhLT0w0dktodWJ3bVN1cDFORUpjR1hfY0xmeW4xR3VwdDNVY0lyQVA5TVhZNEUybnd0akpUclM0ZUZlYnlheDF5MUEzNkMzdjlobnE3N0RWT2pLcWJ1S0k0RWg2OTg0RlBjcg?oc=5",
-      "published_at": "Sat, 05 Dec 2026 00:08:13 GMT",
-      "publisher": "산경투데이",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:뉴욕증시",
       "title": "[오늘의 글로벌마켓] 뉴욕증시, 엔비디아·오픈AI 악재 속 3대지수 일제히 하락",
       "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5QTExVQkZaZHZORG42M3hRc3AwQWJmOHdNS0g2OE15d3ByaGZqQ29aS2taRFEwNFZ3anYyUklDaGRRUlJUaGlXSTVOTnY4UzktNjZlVnBJNFVueGk2Y0lfWDVXVmdtNXplLTVXaTNENUdqQQ?oc=5",
       "published_at": "Fri, 04 Dec 2026 22:17:37 GMT",
@@ -2249,91 +2056,267 @@
       "discovery_source": "google_news_rss"
     },
     {
-      "topic": "dynamic:달러",
-      "title": "[외환] 美 고용 쇼크에 떨어진 달러…1,310원대로 하락",
-      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE01MXVsR2FBNjdNSmJpSkFRamkzdUhZOUNhWHVPR3lKaEdiTnFBb3BmUWsybnNkQU1HUFQtZ2VWdzlWZVVRb1pNSmNUV2lYbGhJeXQzM014UEJvM2M2aFdIdUcxeGtaaVVfd1YzTzhEQUpqQ3hC0gF0QVVfeXFMTTUxdWxHYUE2N01KYmlKQVFqaTN1SFk5Q2FYdU9HeUpoR2JOcUFvcGZRazJuc2RBTUdQVC1nZVZ3OVZlVVFvWk1KY1RXaVhsaEl5dDMzTXhQQm8zYzZoV0h1RzF4a1ppVV93VjNPOERBSmpDeEI?oc=5",
-      "published_at": "Sat, 05 Dec 2026 00:41:46 GMT",
-      "publisher": "연합인포맥스",
+      "topic": "dynamic:정상회담",
+      "title": "트럼프, ‘북중 정상회담’ 물음에 단답… “우린 만날 것”",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5kRGEyU0dMV2wtSGN2Sm1iU0E4N0NYM1pVMGI4WTRlVkU5SGY1a1JKdThROXcybDdzRGFXVmE2WGVDRDBEenBjaTVKZ3puRXpfVERJNERFWVh5a1k?oc=5",
+      "published_at": "Fri, 04 Dec 2026 21:05:00 GMT",
+      "publisher": "KBS 뉴스",
       "discovery_source": "google_news_rss"
     },
     {
-      "topic": "dynamic:달러",
-      "title": "수출 1조 달러 달성 기념! 역대급 규모 드론쇼 (Feat. 뚝섬한강공원) - 영상 | 멀티미디어",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE16TmpCQlVBN1UtcUtPWk9HcEJkSWNFUnhVVGZBWUJWN00zVndvTHVzdGp0c1RpWUlVdmpDY3ZsTjJQOGdVckx6Y1VPYVFYbHZNSkhzX2RSUkk3RF9ycGFSTXphRWZkU1dnVVIzNQ?oc=5",
-      "published_at": "Fri, 04 Dec 2026 21:19:05 GMT",
-      "publisher": "대한민국 정책브리핑",
+      "topic": "dynamic:정상회담",
+      "title": "트럼프, 북중 정상회담 질문에 \"우리는 만날 것\"…김정은과 회동 가능성?",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5XcE1WZTZaSldPRWVsWkR5a0RDSDI3ZUdjNmIzcTN0X2QyUDhOSVVmOGlvNzFUc2xDMkZkRUY1dVNQbHo1cEFTTWMybHIxYjc0alRHMHM0dlpjUWdsQ3JQbHF4eVlDb1NSNXBN?oc=5",
+      "published_at": "Fri, 04 Dec 2026 22:00:06 GMT",
+      "publisher": "SPN 서울평양뉴스",
       "discovery_source": "google_news_rss"
     },
     {
-      "topic": "dynamic:달러",
-      "title": "AI 암호위협에 비트코인 5만 달러 깨져‥2년 4개월 만에 처음",
-      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9GVlUwRGZVNkg5OHNydVVYYlJvcmJwbktXVGR0M0FKSklkV0t4TW1xT29MTlZSWGJVTlZoSG5kRmNiSDJBRklnYlhGbTJydWFteW1VR19hVGpWZXRNZktfWVlQdW9JZl9ncjM5amx6NTI5cE5W0gF0QVVfeXFMTVpabjMzVmZTRnJXVG82UE5uZjhEMVpfakUwMmM2clJkTGhHNHlUY1ZabHBNRlRCTFNmUmlSYkVJNHJwUFRkbURLYUlWVzQteWc0ZEVGSXUyWGZLUExaRG9Vc0Y0dWV4anJfWE9LTWQzWlBUZkE?oc=5",
-      "published_at": "Fri, 04 Dec 2026 21:33:32 GMT",
-      "publisher": "MBC 뉴스",
+      "topic": "dynamic:정상회담",
+      "title": "\"미중, 정상회담 앞 군사위기관리MOU 조율…美내부 이견에 난항\"",
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxOaEtOM18zRE9yZm1rMkhrb2dOZ0ExRXFuZzNLYnUtb2NuU1dmOGMtV2VwTzRDbXhvWnpoTHNlOVlxb2FvX0tYWl9jV1dQQ3cwUmoxS2Z6Z3d4NkNUQXVobmZsSFVUaWstOUYxTkxTUmgxRUxkN2dTZ0lhSWNNUk9ndXJNdXkzM19TWGRNXw?oc=5",
+      "published_at": "Sat, 05 Dec 2026 00:50:21 GMT",
+      "publisher": "한국무역협회-KITA.NET",
       "discovery_source": "google_news_rss"
     },
     {
-      "topic": "dynamic:달러",
-      "title": "비트코인, 2년 4개월 만에 5만 달러선 붕괴…AI발 암호체계 무력화 우려에 급락",
-      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE80RFZSeUlMQnFNOHRnYzJRMXhiYWIycldWdC1QQ0lpQmdOUlJvbnUtWG9sY3VnSUJpQkZrUVhfdlpRTWZuSlhFaWMxQUlXVXdFX0IzZkMtQk1ycWNfYXFfZDI4REpkZ2NaM1pVN3RFZFJRbjjSAWZBVV95cUxNV2NUTng4ejN5YVVjeHMtaHpQMkZ6cmh2UTVoX1FtWWlfbTd1T1JvdFoxWnA5LVNxeDRKOTBiNlJZTEs5WlRJZndveFpSejJMamF5aF93V2FCZ3NfN2RKbFhyUHpUUWc?oc=5",
-      "published_at": "Sat, 05 Dec 2026 01:00:47 GMT",
-      "publisher": "동아일보",
+      "topic": "dynamic:정상회담",
+      "title": "[VOA 인터뷰] 스나이더 소장 “북한 대미 협상 목표 높아져…미북 정상회담 의제 달라질 수도”",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1FWGZULThEWnI4NnRqSjI5NTBYVFd6TFRJMVE4OG9JdUx5bkt0bkpieW8wQ2MxWllXdlVVYWppdnZfSFBtVE1FVjlJbHl6VFgwcEV3U2RMb1RzSWl2c2RwNkRzUDDSAWRBVV95cUxNRVhmVC04RFpyODZ0akoyOTUwWFRXekxUSTFRODhvSXVMeW5LdG5KYnlvMENjMVpZV3ZVVWFqaXZ2X0hQbVRNRVY5SWx5elRYMHBFd1NkTG9Uc0lpdnNkcDZEc1Aw?oc=5",
+      "published_at": "Fri, 04 Dec 2026 21:37:26 GMT",
+      "publisher": "VOA 한국어 홈페이지",
       "discovery_source": "google_news_rss"
     },
     {
-      "topic": "dynamic:달러",
-      "title": "\"네고에 맞서는 외국인 주식 매도…연말 달러-원 하단은 1,300원\"",
-      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE96QjhjMThTREJJZElEOXJrYUdVMHllSDJKT040ejlIOWlXLUpCeFdVa3JiSmtFTHh2MmVETU1sd3UtQVRCbklJUW5TSWNJNUlFN09PM3FtVGhUX093a3FPMDRFQlpVdkZTOFdjeHNRWnVJZEEt0gF0QVVfeXFMT3pCOGMxOFNEQklkSUQ5cmthR1UweWVIMkpPTjR6OUg5aVctSkJ4V1VrcmJKa0VMeHYyZURNTWx3dS1BVEJuSUlRblNJY0k1SUU3T08zcW1UaFRfT3drcU8wNEVCWlV2RlM4V2N4c1FadUlkQS0?oc=5",
-      "published_at": "Sat, 05 Dec 2026 01:02:05 GMT",
-      "publisher": "연합인포맥스",
+      "topic": "dynamic:정상회담",
+      "title": "조중 정상회담의 이면…트럼프의 ‘비핵화 협상판’은 완전히 엎어졌다",
+      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBtYVZtZkVqMnNrZ3J3a0FRaEdRTkRFNHRJWnhtcThoYl9tNFVDZFRIMVR1VlZKMU9XRTBDdUZIUnlRMGdSUk1vcXdvNGVjOGNJWlhWZTBoZ0RWWFM2YXUxMzNUQ2d0Y1MtRTl2Qm1n?oc=5",
+      "published_at": "Sat, 05 Dec 2026 02:43:24 GMT",
+      "publisher": "현장언론 민플러스",
       "discovery_source": "google_news_rss"
     },
     {
-      "topic": "dynamic:달러",
-      "title": "달러-원, 뉴욕장서 1,320원 초반대 거래 |",
-      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5ZNDVkZXdYTmVieDhSYmV3TDcxX1Mwb0RMT1k1am94RkZ3UkJ6VmtVRllxYlpBSlhaRUt3S3MyQ3VSdXlPejM3NzEtMS0yWE5FMUVaWENzN0V1bFF3RDFRQzlPNmJpVGplZDgzWHFyVnBYbERR?oc=5",
-      "published_at": "Fri, 04 Dec 2026 14:18:42 GMT",
-      "publisher": "연합인포맥스",
+      "topic": "dynamic:정상회담",
+      "title": "트럼프, 북중 정상회담 질문에 “우리는 만날 것”…북미 대화 신중론",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBMbGlEbFhhenVTSklRcmFTR1A3RVpzZ0FpMWFIXzFpZGt2YjI4Zm44NDRMYS1IMlloVXZjQU56dTBRUHNJaDExTmhaMF96OUNPMUp5ZGdsWW0yb0E5a1J3TmVSQ1ZiakRrUDlv?oc=5",
+      "published_at": "Fri, 04 Dec 2026 23:45:32 GMT",
+      "publisher": "BBS 불교방송",
       "discovery_source": "google_news_rss"
     },
     {
-      "topic": "dynamic:달러",
-      "title": "반도체가 벌어온 달러에 원화값 1320원대로…내년 1200원대 전망도",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBJTHJPTnI3RHFldmdZOHRUbkV2eXVJUmp2Y2ZWdG9GZ1JYZnN4NE1kMExYamRBd2s4RjZXYjN0WGNrTExEcVNyVVQteXd1WVc4dTEwTWpTU1lxa0gzSFRIRNIBeEFVX3lxTFBhTzVTN3lyenBMaGlENjM2UExrbGFYQlBSd2RkVExzYllBOWEwRnFWN3dMTkZGdXhCcXh6X3FWS0FPdzhWUDYwbXp3OG1iN1hTcXh3azhBdHljR0daLTExaGpxcXhuRnJWb092dzlsWkxfYi00T1gzeA?oc=5",
-      "published_at": "Fri, 04 Dec 2026 22:00:00 GMT",
-      "publisher": "뉴시스",
+      "topic": "dynamic:정상회담",
+      "title": "트럼프, 북중 정상회담 질문에 짧게 \"우린 만날 것\"",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5xamUzeURRN0RfZXNBc1huSDBGc1JjdGMwY0ZaeDRqMzVtTGFwQk9oNnU3SzFZeWN6NWxER093NXVnSzUxMWVoOHFHR1JKZU9GRDdULUYxbjl1VEZIR2c?oc=5",
+      "published_at": "Fri, 04 Dec 2026 17:09:00 GMT",
+      "publisher": "YTN",
       "discovery_source": "google_news_rss"
     },
     {
-      "topic": "dynamic:달러",
-      "title": "‘4만 달러’ 시대에도 상가는 텅텅 “다들 월세도 못 낸대요…아, 눈물 나요”",
-      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBGQWV3dnl2aFNpM1AtcjFoWnFDWnVxX1ZOSHFrUUw3TzNoQU1XNFA5elJTejdHMlVYdUpucDZpSUI4NkUxLURYV0JzbkE2TVRHZmUxV1h3?oc=5",
-      "published_at": "Fri, 04 Dec 2026 16:38:48 GMT",
+      "topic": "dynamic:정상회담",
+      "title": "트럼프 “푸틴 G20 안 올 듯”…미중러 2차 정상회담 불발",
+      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE41a1RENU42b1NsRjJFeHVLZmVVREFiQlVWY1FBSEVTODVyNlJJRkVHUUtMTUhmRlBzc3lSMVFGWHZTZ2k3Zzh5M2UyOUN1c1hxcEdxbk93?oc=5",
+      "published_at": "Fri, 04 Dec 2026 16:51:44 GMT",
       "publisher": "중앙일보",
       "discovery_source": "google_news_rss"
     },
     {
-      "topic": "dynamic:달러",
-      "title": "[다음주 환율전망] 강달러에도 원화 강세…반도체發 환율 하락 이어지나",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1JVmdmbWFhX00wd1hCQlowRG5MRFhMOFRydVI5ZXZMSUtxVDViRUkwTkJBeTVuR1piRXJVTjVicGpCc1VuWXhaNEJrbmw4OWxtNmM0cTBUVWkwU1dCaHJGYVlic2hZYmt4eEJnRA?oc=5",
-      "published_at": "Fri, 04 Dec 2026 22:00:00 GMT",
-      "publisher": "굿모닝경제",
+      "topic": "dynamic:정상회담",
+      "title": "트럼프 \"푸틴 G20 안 올 듯\"…미중러 정상회담 재개최 불발",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9GZ3dSdzJZUFNrUDFWWFcyUlVGaFVZd0hod2cyb0hhYzV0b2tuWVY3S2JNUWlFOFpNRDJnZktBU3FqRGY5cXc4aHF6Z3R6bklCQWpucnZ4WXNBeHPSAWBBVV95cUxNSVZVSWNHaUIzcmlWYnRDNE5pNThVbGhvWHEybjdObHVhNDg2WGYyLTIxZmFGNmg3U1NNb3J0cF9aREVuNzZscXZrd1VPanViaUF3R29wV0dQcXlIc0E2WEQ?oc=5",
+      "published_at": "Fri, 04 Dec 2026 16:02:28 GMT",
+      "publisher": "연합뉴스",
       "discovery_source": "google_news_rss"
     },
     {
-      "topic": "dynamic:달러",
-      "title": "트럼프 2기, 강달러 기조 흔들고 외환시장 개입 확대…'통화 행동주의' 부상",
-      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE05WVdxeC1DajE3YUt4QmF1LTlsdGJwTXBNMnpLdVd0ZWZGUWZzaHNFWUZMcm40aVJPMldPUnY3NWlCaVd1bWhDbWNsVl9pY2U3S1dSLUZiUGthM1ZHaVlGLVFzY0NGbFE?oc=5",
-      "published_at": "Sat, 05 Dec 2026 00:27:00 GMT",
-      "publisher": "매일경제TV",
+      "topic": "dynamic:정상회담",
+      "title": "북중 정상회담 묻자 질문 자른 트럼프…\"우린 만날 것\" 짤막 대답",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9EZ0hSLTAwazJzNE11SUR2VVlGTm9hUTBiT3hQY2tkaVY4U0xhUWhzRi1aREFjSExCQlZxejVabDRjSTl6cHQ0NC1RbTFlRGFkejhzM3FCaUNwSVpHcnpuclZsbmdvaTZB0gFuQVVfeXFMTzlnZHltLUJGeU1nSUN1b1JmNDZCSVFYWmpYVVNIeU9qNUhibkk4MFJFSy1OXzdxbmtsYkZ5N2c0cTkxazFpUVdZeVhFWmJPTF8zRF8wMXVBVmRzR0ItWktPZmRacFd2aERxTW5KLWc?oc=5",
+      "published_at": "Fri, 04 Dec 2026 16:38:35 GMT",
+      "publisher": "머니투데이",
       "discovery_source": "google_news_rss"
     },
     {
-      "topic": "dynamic:달러",
-      "title": "미국 트럼프 2기, 달러 정책 강세 유지에서 외환시장 적극 개입으로 전환",
-      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5jR2JIOHNRX2J0SjdLZTNfdEh4ck56djM4WHo5VUp0TE51OERPZUpMeVNxNDBzZTFEcFBRcV9aRnFqamtrMWtZaVFqVXhmSGVUSFVha0JTeXRxeWo3dU1fTnR0ZUZtTFBob1h0RlBUWmVfU0ZfcGhGTA?oc=5",
-      "published_at": "Sat, 05 Dec 2026 00:30:00 GMT",
-      "publisher": "로이슈",
+      "topic": "dynamic:정상회담",
+      "title": "트럼프, 북중 정상회담 질문에 “우리는 만날 것”",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBzbWNtbGdxU1RzS3hqMWV6NnZGMHlpdjY2a2FDT1hMdWJnNEY1Q0JEZU5zXzJsbnBKRUZPUXpXakpqYjRtTEFmTmlDZ0I2eW1NREc5bzdEWnZWUnFsSUpXSEd0ZEQ0VElDQnc?oc=5",
+      "published_at": "Fri, 04 Dec 2026 22:27:31 GMT",
+      "publisher": "천지일보",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:정상회담",
+      "title": "트럼프, ‘북중 정상회담’ 물음에 “우린 만날 것”…추가 언급은 없어",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9YMEZqdDMwUFZnRnVadGVFNDdkemRGeFpHUEQ4QUgzX3RQd2RjQllWUUIzMWFLNHVScmVua200Wl9PaG5DUjJ5OWs3Sjl3QlRneXZNRDVnRUlTYzg?oc=5",
+      "published_at": "Fri, 04 Dec 2026 17:54:00 GMT",
+      "publisher": "KBS 뉴스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:정상회담",
+      "title": "트럼프 \"푸틴 G20 안 올 듯\"...미중러 2차 정상회담 불발",
+      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE80RGRmbFlBLTJwLWxwZzFZLURMWkM3WjEyelJtaVd1UUpGQXpheHJ2RmZBZnJDd0VwV0k0YlM5NmJPSGttN2dqUE9rT2xlRkw0LXlUN1VzXzdiOTUwU3haT1lGSzBnWDVNenNDVW41VFVvYjdydkE?oc=5",
+      "published_at": "Fri, 04 Dec 2026 16:36:00 GMT",
+      "publisher": "YTN",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:정상회담",
+      "title": "트럼프, 북중 정상회담 질문에 \"우리는 만날 것\"",
+      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBpZmJFcHJJQTJ4bDFxRDd5UnU3eHBlQ3hZNzAzNkR0SWRyVTdyZFdEdXlRcTdhcm96OExQVkNRbjRqZmF3c2k3WDNMTEpTX1c5RTNqNTNHeDZrdUxZ?oc=5",
+      "published_at": "Fri, 04 Dec 2026 15:48:00 GMT",
+      "publisher": "뉴스핌",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:정상회담",
+      "title": "트럼프, 북중 정상회담 질문에 단답…\"우리는 만날 것\"",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBaanFVTmcwa3RHNTNhclpRMXRxeHo1cFhPYWVFSkRpMnQzdC1Zc3Zfc0syR054MFFub0lqZUJkNW82ZWlvRHp5ZkdaUjg3UkV4c19ySkE0aEZXdw?oc=5",
+      "published_at": "Fri, 04 Dec 2026 23:20:14 GMT",
+      "publisher": "파이낸셜뉴스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:정상회담",
+      "title": "트럼프 \"푸틴, G20 불참할 듯\"…마이애미 미중러 정상회담 무산",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1hZXAzTm9qQXY0WS1XMHRCS3dYV1k1R0RNUGxwM052cjZRRzVUYU9CRVktdUNJZlpCcUczXzRuSDJkenpkbEpjWktydlJUVzBHOVFlX1VYVXlIZFlXTDRCeA?oc=5",
+      "published_at": "Sat, 05 Dec 2026 01:04:04 GMT",
+      "publisher": "아시아경제",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:반도체",
+      "title": "대전 반도체거점연구소 청신호?…'3대 메가' 연관성 강조 통했다",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9kQlJ0cnhIYnkwU05iMVczTXJwZGdtaW9nbC1JMzNBMk16TS1zTUNHRzNNMkxTSzhGYXZpZWZSaXVDeGxBcmtIZFQ0QnhBdUFJODViUkVhUUZYenfSAWBBVV95cUxPa2xZdDdrTkdDTWRURGNleEVRbXVpNTBzWEdVMDVERTNrNThlRXZQbHZYV3J0SVAxT0hxU1ZBRmZGclFkbzh4cFlNRVdsbUFIclZualBOSERkT3EwOHhLcFo?oc=5",
+      "published_at": "Fri, 04 Dec 2026 22:00:09 GMT",
+      "publisher": "연합뉴스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:반도체",
+      "title": "\"중국이 제일 무서워요\"…잘나가던 K반도체에 켜진 경고등 [분석+]",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5Lbm1paFptWWU3R3BIbDZyQmN3bHBWTkhJbGNOM21JdVRJVENzaEJhZkJUWFZGampZbklPdGgwdG90RC0teGJBV1ZiWTR3VmtLam4yUWxDTFlmQQ?oc=5",
+      "published_at": "Fri, 04 Dec 2026 11:00:03 GMT",
+      "publisher": "한국경제",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:반도체",
+      "title": "트럼프 “TSMC, 텍사스에도 공장 지을 것”…美 반도체 생산 확대 가능성",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9yTG9vbElkYTN2RFFVVzlYU3JkY094MHVQZ0xhdU9pck55NVZ1eGtsVTFPemxVMFdPcHJWVnB0bTJ1ZGxXTlByMkJvOU9UaDRySE82aUxSTlhlbkY2UlUzNXJQY3E?oc=5",
+      "published_at": "Sat, 05 Dec 2026 02:57:33 GMT",
+      "publisher": "서울경제TV",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:반도체",
+      "title": "AI·반도체 붐에 부산 특성화고 입학 경쟁률 '쑥쑥'",
+      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE95dzVkVmpTNGYwNzFScnZHREpyZGhDTGZndkhaZFVqZC1kdFBMYUtqZVdsQXNZX0JPRV9BbUV2ZGVieDQyMGR0YTJ3N2ctQnh1a1E?oc=5",
+      "published_at": "Fri, 04 Dec 2026 23:05:01 GMT",
+      "publisher": "매일경제 마켓",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:반도체",
+      "title": "'KRX 반도체' 거래증거금률 2.8%p 인상…전 기초자산 중 최대폭 상향",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9EUkc4YjlFbTlXZUVmUnpCZmZfd3E0VnpCT0M3THJwLTJsTHYxYmkxSHVoVXNJQzVManNORHNSZlZNS3lzVmNrUDR0NF9oOTd3R0trMmNlVzdqUkx6elhHMlN1Mm1VdDR5Slk3TnFRcTE?oc=5",
+      "published_at": "Fri, 04 Dec 2026 23:05:04 GMT",
+      "publisher": "연합인포맥스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:반도체",
+      "title": "트럼프 \"반도체 지배해야 미래 지배\"...젠슨 황 초대받지 못해",
+      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE82SU5ETXVtbzdXbjFsb0dZTjhPd3lkMU03YllIaGVsTFp4Q0lIblBDcTQwbElDMkVRa0xwZGVtTmVkdUlINlF3MFlxYUlGTkQwRDdwSXhGRGt6cEMwWTFtTEdwd05PUVNJclBEMEdXeUpsYll6VkE?oc=5",
+      "published_at": "Fri, 04 Dec 2026 23:19:00 GMT",
+      "publisher": "YTN",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:반도체",
+      "title": "트럼프 \"젠슨황 물러나면 반도체도 없어\"",
+      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBPU1A2QzZIalY2VVkwMC1wdG9veUxjdzBSMXZscEliNUN0MnpaSFZjV0tWYW9kWUxQMnJyNzlWT004UU1aaGdOcmMxUndSQkplSWJWcEpsbDZEcWQ0OUFQX3UtZGU3WUN5a2RHenZLWkR2ZXV4?oc=5",
+      "published_at": "Sat, 05 Dec 2026 00:42:06 GMT",
+      "publisher": "연합뉴스 한민족센터",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:반도체",
+      "title": "트럼프, TSMC 미국 공장 기공식서 “반도체 지배해야 미래 지배”",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5IOGM0QVZoVFA4eEx1ZWYyeU1tbnJJWVVxNDZ6aE1kbGJ2R09jbTQwWFZSUzVZb0RZNnJOcTZRdlBJS19SOVo0bEJ0ZXNiaHM2UjNNWHk5Nk8wVzA?oc=5",
+      "published_at": "Fri, 04 Dec 2026 22:36:00 GMT",
+      "publisher": "KBS 뉴스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:반도체",
+      "title": "트럼프, TSMC 美공장 기공식서 \"반도체 지배해야 미래 지배\"",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5pUDh4MXJfWThacDZmLUlwWlZIVEFMcExJLWRYYXJMaVhmSEFwRnBwN3RPU2FJQVhwUjV6bXFyNVA4bm92empLa1ROeDFsS0dtNVVYWWZ3VXhWRlJNT3RLZTZGeHBQMUE?oc=5",
+      "published_at": "Sat, 05 Dec 2026 02:45:00 GMT",
+      "publisher": "연합뉴스TV",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:반도체",
+      "title": "오픈AI 성장 둔화 우려에 AI 인프라주 급락… 반도체도 휘청",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9zN3N2OHdUc2JaS1hrTXNjU1lqTzhKbDZJWkIzZ3RmRlM3QW5wWnBtT3lYeTlzRElFMDJzbVNtYTNTbVNYaXFGekllUzhSRVpQbFBoUy10RGlSUWJRMkQwVThycDhCUUxrQlE?oc=5",
+      "published_at": "Fri, 04 Dec 2026 23:37:00 GMT",
+      "publisher": "천지일보",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:반도체",
+      "title": "트럼프 \"반도체 기술 지배하는 자가 미래를 지배\"",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1vQ1g5cGZyWkM5T1VESy0zOTIzTnp2WkloLU1DVzRMX3B2cXlIRnBkYzA3V2R5Zi03YTZkU0FQZWRSaE10cXhETnVYQnExaVRpSXdsYlNWeXhNSTJIdmx5eEVJd3NwS0RB0gFuQVVfeXFMT1RPUFJmS1Fjb3AtUU5uMW8zZGpQZ1RGQUFhVV9EeDRaMnBYZ0wxcDdZSkN4QTkwZkJCSk1TX280eGQwcnhFRVgwek1VQWIwVzlWa2dzazYwQ1dQOVdzQ1htMndwWXFXMWo2MEUyeFE?oc=5",
+      "published_at": "Sat, 05 Dec 2026 00:00:19 GMT",
+      "publisher": "머니투데이",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:반도체",
+      "title": "트럼프 “반도체 기술이 미래 지배”…미국 중심 생산체제 강조",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFB6YmV5ZUR5Y19ZWWp1Zm5oUGxqUXRnQ3RSYmxZNldUMUk3dzRnUE5qUks2QzBBVlkwb3laTkktam1mZjByUWY4ZFR1Z1Fiam5qTC1oRjdYUEJGY1ZKS3BnUjJQUnAxS1NNZ2RoV1dZdHo?oc=5",
+      "published_at": "Fri, 04 Dec 2026 23:41:44 GMT",
+      "publisher": "신아일보",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:반도체",
+      "title": "시민들과 안성시는 생각은 완전히 달랐다, “반도체 공장 방류수는 어쩔 수 없으니 하나라도 더 얻어내자”VS “반도체 공장보다 사람과 환경, 농업이 먼저다”",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9hTG5DYkc1Sk9iSzZUTEw3MllpYjRfeVZ1RWtwbVdGRmVjVGFJenFIa0wwNE84ZlYxRUxHTGt2aGMyUHhZcXdlQ1g5YzQxTURFNGNNWFBoc3V6Uk5kTG9HbDZvckJDX3ZUenY3WA?oc=5",
+      "published_at": "Fri, 04 Dec 2026 21:50:00 GMT",
+      "publisher": "시사안성",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:반도체",
+      "title": "AI·반도체 붐에 부산 특성화고 입학 경쟁률 '쑥쑥'",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE40QXhSREJPNGR5anZoYVNvMjNWYVBudmhqa0JTaEVfSFYtSGpCNlpQTHliU28tWmlXOXA1ZHJfT19TX0NzSXlQb3l4ZklKb0ZMVV9XMmlFQ3dEYkhsVXBpcdIBYEFVX3lxTE40QXhSREJPNGR5anZoYVNvMjNWYVBudmhqa0JTaEVfSFYtSGpCNlpQTHliU28tWmlXOXA1ZHJfT19TX0NzSXlQb3l4ZklKb0ZMVV9XMmlFQ3dEYkhsVXBpcQ?oc=5",
+      "published_at": "Fri, 04 Dec 2026 23:05:01 GMT",
+      "publisher": "연합뉴스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:반도체",
+      "title": "트럼프, TSMC 美공장 기공식서 \"반도체 지배해야 미래 지배\"",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE54SFNuN0FZaXVSTE5IMk9USDcxLXFvOC1RRXEtc3VwdjhxajZ1Z1RQWlNxSU83ZWo4NC1qd2hKMFlBX2JRcVJzM0lMdU5wMFVfVk5iTjFXMXllNmZOcm8tb9IBYEFVX3lxTE54SFNuN0FZaXVSTE5IMk9USDcxLXFvOC1RRXEtc3VwdjhxajZ1Z1RQWlNxSU83ZWo4NC1qd2hKMFlBX2JRcVJzM0lMdU5wMFVfVk5iTjFXMXllNmZOcm8tbw?oc=5",
+      "published_at": "Fri, 04 Dec 2026 21:59:43 GMT",
+      "publisher": "연합뉴스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:반도체",
+      "title": "HBM·SSD 수출 11개월 연속 세 자릿수 성장...고성능 반도체가 수출 견인",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBXT3l4emxvQmRfQW1LQXlsblFpV0xNeVlQSFRuLTctYkx2eVBGaWhYU1BvNlY3V3hQRkYzNHFhc1BXQWhhZkx4VHRTZzgzNUJWYzczSlN6MkFhX0hlUElvTWIwYkQwZEU?oc=5",
+      "published_at": "Sat, 05 Dec 2026 02:31:07 GMT",
+      "publisher": "M이코노미뉴스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:반도체",
+      "title": "반도체 업고 수출 '1조달러' 시대 개막…내년 우상향 '청신호'",
+      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBEMEtLbzE4Z2dlU1VfQ2ZWa2RiVmlPQkp6YU9hLXhCZE42eXFMMlNDNE5FM21xbERDUU4xcTFFbVVVNzlkeEdIazV1bHdrbE1WQzBOeHVwTGFYbUwyblc0SGVsdmljQlVmc3hlTWtaQdIBc0FVX3lxTE5oYTlkTE1KT2VPS1UyR1JBOHc5UmI0NkpBWDV6SHVPYmdJOUVIN09YWmNfNzM5TFdFQVFLanlRS2dzemlXNkNNY3Y5aUplTFg4eDR0WjFUajBvd2cyWkVOS2RKeUxrcjhISEI5dFdOT09pSW8?oc=5",
+      "published_at": "Fri, 04 Dec 2026 23:00:00 GMT",
+      "publisher": "뉴스웍스",
       "discovery_source": "google_news_rss"
     }
   ],
@@ -2342,133 +2325,115 @@
     "코스피 코스닥 거래대금 상위 상승률 상위 공시 뉴스",
     "한국 증시 오늘 새 공시 수주 계약 정책 변화",
     "미국 증시 금리 환율 원자재 변화 한국 증시 영향",
-    "트럼프 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응",
     "AI 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응",
+    "트럼프 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응",
     "엔비디아 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응",
+    "반도체 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응",
     "오픈AI 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응",
-    "나스닥 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응",
-    "뉴욕증시 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응",
     "정상회담 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응",
-    "반도체 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응"
+    "나스닥 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응",
+    "뉴욕증시 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응"
   ],
   "dynamic_query_terms": [
     "트럼프",
     "AI",
     "엔비디아",
     "오픈AI",
-    "정상회담",
     "나스닥",
     "뉴욕증시",
-    "달러"
+    "정상회담",
+    "반도체"
   ],
   "hot_topic_candidates": [
     {
-      "term": "트럼프",
-      "count": 36,
-      "publisher_count": 24,
-      "independent_story_count_estimate": 24,
-      "syndication_ratio_estimate": 0.333,
-      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 36,
-      "delta": 0,
-      "score": 96,
-      "examples": [
-        "\"트럼프 2기 미국 달러정책 변화…강달러서 외환시장 개입으로\"",
-        "“트럼프 2기 달러 정책, 강달러서 시장 개입으로”",
-        "1.5조달러 국방비 절실한 트럼프…레이건 내세워 공화결집 호소"
-      ],
-      "article_velocity": 0,
-      "hot_score": 156
-    },
-    {
       "term": "AI",
-      "count": 34,
-      "publisher_count": 27,
-      "independent_story_count_estimate": 30,
-      "syndication_ratio_estimate": 0.118,
+      "count": 35,
+      "publisher_count": 26,
+      "independent_story_count_estimate": 32,
+      "syndication_ratio_estimate": 0.086,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
       "previous_count": 34,
-      "delta": 0,
-      "score": 95,
+      "delta": 1,
+      "score": 97,
       "examples": [
         "美 반도체 수출규제 불똥, ‘AI 금융시장’으로 튀어",
         "사상 첫 수출 1조 달러 일궈낸 한국, ‘AI·전력·K컬처’로 내년 1조3000억 달러 넘본다",
-        "美 의회, 엔비디아 조사 사업 전반 확대…AI 반도체 규제 강화 추진"
+        "“AI 투자금 2028년부터 본격 회수”…삼성전자·SK하이닉스 수혜 전망"
+      ],
+      "article_velocity": 1,
+      "hot_score": 187
+    },
+    {
+      "term": "트럼프",
+      "count": 35,
+      "publisher_count": 25,
+      "independent_story_count_estimate": 25,
+      "syndication_ratio_estimate": 0.286,
+      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+      "previous_count": 36,
+      "delta": -1,
+      "score": 95,
+      "examples": [
+        "\"트럼프 2기 미국 달러정책 변화…강달러서 외환시장 개입으로\"",
+        "“트럼프 2기 달러 정책, 강달러서 시장 개입으로”",
+        "트럼프 \"TSMC, 텍사스 공장도 건설할 것\"…美 투자 확대"
       ],
       "article_velocity": 0,
-      "hot_score": 178
+      "hot_score": 160
     },
     {
       "term": "엔비디아",
-      "count": 30,
-      "publisher_count": 20,
-      "independent_story_count_estimate": 19,
-      "syndication_ratio_estimate": 0.367,
+      "count": 32,
+      "publisher_count": 21,
+      "independent_story_count_estimate": 21,
+      "syndication_ratio_estimate": 0.344,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 33,
-      "delta": -3,
-      "score": 80,
+      "previous_count": 30,
+      "delta": 2,
+      "score": 87,
       "examples": [
         "흔들리는 엔비디아 지배구조와 ‘젠슨 황 리스크’…K-반도체 HBM 공급망 초긴장",
-        "美 의회, 엔비디아 조사 사업 전반 확대…AI 반도체 규제 강화 추진",
-        "美 상원 청문회서 드러난 ‘젠슨 황 리스크’… 엔비디아 경영 불확실성 장기화에 韓 반도체 촉각"
+        "美 상원 청문회서 드러난 ‘젠슨 황 리스크’… 엔비디아 경영 불확실성 장기화에 韓 반도체 촉각",
+        "美 의회, 엔비디아 조사 사업 전반 확대…AI 반도체 규제 강화 추진"
       ],
-      "article_velocity": 0,
-      "hot_score": 127
+      "article_velocity": 2,
+      "hot_score": 145
+    },
+    {
+      "term": "반도체",
+      "count": 26,
+      "publisher_count": 23,
+      "independent_story_count_estimate": 22,
+      "syndication_ratio_estimate": 0.154,
+      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+      "previous_count": 18,
+      "delta": 8,
+      "score": 83,
+      "examples": [
+        "[마감시황]코스닥, 5.92% 급락한 711.39 마감…기관 매도에 로봇·반도체·이차전지 약세",
+        "美 인프라 규제 완화…한국 전력·반도체 투자 분수령",
+        "美 반도체 수출규제 불똥, ‘AI 금융시장’으로 튀어"
+      ],
+      "article_velocity": 8,
+      "hot_score": 170
     },
     {
       "term": "오픈AI",
       "count": 31,
       "publisher_count": 18,
-      "independent_story_count_estimate": 17,
-      "syndication_ratio_estimate": 0.452,
+      "independent_story_count_estimate": 18,
+      "syndication_ratio_estimate": 0.419,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
       "previous_count": 31,
       "delta": 0,
       "score": 80,
       "examples": [
         "뉴욕증시, 엔비디아·오픈AI 겹악재에 하락…나스닥 2.4%↓(종합)",
-        "뉴욕증시, 엔비디아·오픈AI 겹악재에 하락‥나스닥 2.37% ↓",
-        "엔비디아·오픈AI 겹악재에 뉴욕증시 급락…나스닥 2.4%↓"
+        "엔비디아·오픈AI 겹악재에 뉴욕증시 급락…나스닥 2.4%↓",
+        "뉴욕증시, 엔비디아·오픈AI 겹악재에 하락‥나스닥 2.37% ↓"
       ],
       "article_velocity": 0,
-      "hot_score": 118
-    },
-    {
-      "term": "나스닥",
-      "count": 25,
-      "publisher_count": 21,
-      "independent_story_count_estimate": 13,
-      "syndication_ratio_estimate": 0.48,
-      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 23,
-      "delta": 2,
-      "score": 73,
-      "examples": [
-        "뉴욕증시, 엔비디아·오픈AI 겹악재에 하락…나스닥 2.4%↓(종합)",
-        "뉴욕증시, 엔비디아·오픈AI 겹악재에 하락‥나스닥 2.37% ↓",
-        "엔비디아·오픈AI 겹악재에 뉴욕증시 급락…나스닥 2.4%↓"
-      ],
-      "article_velocity": 2,
-      "hot_score": 114
-    },
-    {
-      "term": "뉴욕증시",
-      "count": 24,
-      "publisher_count": 20,
-      "independent_story_count_estimate": 11,
-      "syndication_ratio_estimate": 0.542,
-      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 23,
-      "delta": 1,
-      "score": 69,
-      "examples": [
-        "뉴욕증시, 엔비디아·오픈AI 겹악재에 하락…나스닥 2.4%↓(종합)",
-        "뉴욕증시, 엔비디아·오픈AI 겹악재에 하락‥나스닥 2.37% ↓",
-        "엔비디아·오픈AI 겹악재에 뉴욕증시 급락…나스닥 2.4%↓"
-      ],
-      "article_velocity": 1,
-      "hot_score": 101
+      "hot_score": 121
     },
     {
       "term": "정상회담",
@@ -2477,8 +2442,8 @@
       "independent_story_count_estimate": 15,
       "syndication_ratio_estimate": 0.375,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 26,
-      "delta": -2,
+      "previous_count": 24,
+      "delta": 0,
       "score": 68,
       "examples": [
         "일 언론 \"한일, 1월초 후쿠이 온천마을서 정상회담 조율 중\"",
@@ -2489,58 +2454,76 @@
       "hot_score": 109
     },
     {
-      "term": "반도체",
-      "count": 18,
-      "publisher_count": 16,
-      "independent_story_count_estimate": 17,
-      "syndication_ratio_estimate": 0.056,
+      "term": "나스닥",
+      "count": 23,
+      "publisher_count": 19,
+      "independent_story_count_estimate": 12,
+      "syndication_ratio_estimate": 0.478,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 17,
-      "delta": 1,
-      "score": 53,
+      "previous_count": 25,
+      "delta": -2,
+      "score": 65,
       "examples": [
-        "[마감시황]코스닥, 5.92% 급락한 711.39 마감…기관 매도에 로봇·반도체·이차전지 약세",
-        "美 인프라 규제 완화…한국 전력·반도체 투자 분수령",
-        "美 반도체 수출규제 불똥, ‘AI 금융시장’으로 튀어"
+        "뉴욕증시, 엔비디아·오픈AI 겹악재에 하락…나스닥 2.4%↓(종합)",
+        "엔비디아·오픈AI 겹악재에 뉴욕증시 급락…나스닥 2.4%↓",
+        "뉴욕증시, 엔비디아·오픈AI 겹악재에 하락‥나스닥 2.37% ↓"
       ],
-      "article_velocity": 1,
-      "hot_score": 105
+      "article_velocity": 0,
+      "hot_score": 97
+    },
+    {
+      "term": "뉴욕증시",
+      "count": 22,
+      "publisher_count": 18,
+      "independent_story_count_estimate": 9,
+      "syndication_ratio_estimate": 0.591,
+      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+      "previous_count": 24,
+      "delta": -2,
+      "score": 62,
+      "examples": [
+        "뉴욕증시, 엔비디아·오픈AI 겹악재에 하락…나스닥 2.4%↓(종합)",
+        "엔비디아·오픈AI 겹악재에 뉴욕증시 급락…나스닥 2.4%↓",
+        "뉴욕증시, 엔비디아·오픈AI 겹악재에 하락‥나스닥 2.37% ↓"
+      ],
+      "article_velocity": 0,
+      "hot_score": 85
     },
     {
       "term": "달러",
-      "count": 18,
-      "publisher_count": 14,
-      "independent_story_count_estimate": 15,
-      "syndication_ratio_estimate": 0.167,
+      "count": 12,
+      "publisher_count": 9,
+      "independent_story_count_estimate": 12,
+      "syndication_ratio_estimate": 0.0,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 20,
-      "delta": -2,
-      "score": 50,
+      "previous_count": 18,
+      "delta": -6,
+      "score": 33,
       "examples": [
         "사상 첫 수출 1조 달러 일궈낸 한국, ‘AI·전력·K컬처’로 내년 1조3000억 달러 넘본다",
-        "삼성전자 '2천억 달러 수출의 탑', SK하이닉스는 '700억 달러 수출 탑' 수상",
-        "비트코인 급락에도 달러-원 연저점…'달러 현금화'가 변수 |"
+        "비트코인 급락에도 달러-원 연저점…'달러 현금화'가 변수",
+        "AI 위협에 비트코인 5만 달러 선 붕괴...2년 4개월만"
       ],
       "article_velocity": 0,
-      "hot_score": 91
+      "hot_score": 66
     },
     {
-      "term": "TSMC",
-      "count": 12,
+      "term": "수출",
+      "count": 10,
       "publisher_count": 10,
       "independent_story_count_estimate": 9,
-      "syndication_ratio_estimate": 0.25,
+      "syndication_ratio_estimate": 0.1,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
       "previous_count": 8,
-      "delta": 4,
-      "score": 38,
+      "delta": 2,
+      "score": 32,
       "examples": [
-        "TSMC 외국인 지분 20년만의 최저…美 칩규제 등 영향",
-        "트럼프 \"TSMC, 텍사스 공장도 건설할 것\"…美 투자 확대",
-        "트럼프, TSMC 美공장 착공식서 “대미 투자 3650억달러”"
+        "HBM·SSD 수출 11개월째 세 자릿수 성장…고성능 반도체 경쟁력 입증",
+        "사상 첫 수출 1조 달러 일궈낸 한국, ‘AI·전력·K컬처’로 내년 1조3000억 달러 넘본다",
+        "반도체 수출 201% 폭증…韓 수출 1조달러"
       ],
-      "article_velocity": 4,
-      "hot_score": 75
+      "article_velocity": 2,
+      "hot_score": 65
     },
     {
       "term": "규제",
@@ -2549,34 +2532,34 @@
       "independent_story_count_estimate": 8,
       "syndication_ratio_estimate": 0.2,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 8,
-      "delta": 2,
-      "score": 32,
+      "previous_count": 10,
+      "delta": 0,
+      "score": 30,
       "examples": [
         "나경원 의원 등 공동주최 '디지털 플랫폼 규제개혁 세미나'… \"플랫폼 규제, 소비자후생까지 따져야\"",
-        "한국은행, 극단적 폭염·탄소 규제 강화 겹치면 내년 GDP 2.1% 감소",
-        "美 인프라 규제 완화…한국 전력·반도체 투자 분수령"
-      ],
-      "article_velocity": 2,
-      "hot_score": 62
-    },
-    {
-      "term": "북중",
-      "count": 10,
-      "publisher_count": 9,
-      "independent_story_count_estimate": 5,
-      "syndication_ratio_estimate": 0.5,
-      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 11,
-      "delta": -1,
-      "score": 29,
-      "examples": [
-        "'장기집권' 강조하고 비핵화엔 침묵…미중일 전문가들이 본 북중 정상회담",
-        "트럼프, 북중 정상회담 질문에 \"우리는 만날 것\"…김정은과 회동 가능성?",
-        "트럼프, ‘북중 정상회담’ 물음에 단답… “우린 만날 것”"
+        "美 인프라 규제 완화…한국 전력·반도체 투자 분수령",
+        "한국은행, 극단적 폭염·탄소 규제 강화 겹치면 내년 GDP 2.1% 감소"
       ],
       "article_velocity": 0,
-      "hot_score": 43
+      "hot_score": 54
+    },
+    {
+      "term": "매출",
+      "count": 8,
+      "publisher_count": 6,
+      "independent_story_count_estimate": 7,
+      "syndication_ratio_estimate": 0.125,
+      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+      "previous_count": 0,
+      "delta": 8,
+      "score": 30,
+      "examples": [
+        "오픈AI 매출 부진에 글로벌 AI주 급락…반도체·네오클라우드 직격탄",
+        "WSJ \"오픈AI 매출 두 달째 제자리…4분기 내부 목표 20% 미달\"",
+        "\"오픈AI 매출 성장 두 달째 정체…4분기 내부 목표에 20% 미달\""
+      ],
+      "article_velocity": 8,
+      "hot_score": 73
     }
   ],
   "sector_selection": {
