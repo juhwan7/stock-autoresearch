@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-07T04:51:19.808702+09:00",
+  "generated_at": "2026-12-07T05:01:17.421653+09:00",
   "purpose": "10분 비AI 시장·뉴스 단서 센서. :00/:30 A/B Supervisor의 탐색 힌트이며 사실 확정 엔진이 아님.",
   "source_status": {
     "google_news:kr_market_broad": {
@@ -14,9 +14,8 @@
       "auto_repair": "retry_without_when_filter"
     },
     "google_news:kr_corporate_events": {
-      "status": "ok",
-      "count": 1,
-      "auto_repair": "retry_without_when_filter"
+      "status": "error",
+      "error": "HTTPError"
     },
     "google_news:kr_policy_economy": {
       "status": "ok",
@@ -49,8 +48,9 @@
       "auto_repair": "retry_without_when_filter"
     },
     "google_news:global_market": {
-      "status": "error",
-      "error": "HTTPError"
+      "status": "ok",
+      "count": 24,
+      "auto_repair": null
     },
     "google_news:global_diplomacy_summit": {
       "status": "ok",
@@ -68,9 +68,8 @@
       "auto_repair": "retry_without_when_filter"
     },
     "google_news:us_china_trade_ai": {
-      "status": "ok",
-      "count": 4,
-      "auto_repair": null
+      "status": "error",
+      "error": "HTTPError"
     },
     "google_news:japan_boj_fx": {
       "status": "ok",
@@ -87,9 +86,8 @@
       "auto_repair": "retry_without_when_filter"
     },
     "google_news:commodities_shipping_supplychain": {
-      "status": "empty",
-      "count": 0,
-      "auto_repair": "retry_without_when_filter"
+      "status": "error",
+      "error": "HTTPError"
     },
     "google_news:dynamic:반도체": {
       "status": "ok",
@@ -101,6 +99,11 @@
       "error": "HTTPError",
       "term": "수출"
     },
+    "google_news:dynamic:AI": {
+      "status": "error",
+      "error": "HTTPError",
+      "term": "AI"
+    },
     "google_news:dynamic:트럼프": {
       "status": "ok",
       "count": 10,
@@ -110,11 +113,6 @@
       "status": "ok",
       "count": 20,
       "term": "관세"
-    },
-    "google_news:dynamic:AI": {
-      "status": "ok",
-      "count": 20,
-      "term": "AI"
     },
     "google_news:dynamic:무협": {
       "status": "ok",
@@ -127,8 +125,8 @@
       "term": "금리"
     },
     "google_news:dynamic:달러": {
-      "status": "ok",
-      "count": 19,
+      "status": "error",
+      "error": "HTTPError",
       "term": "달러"
     },
     "naver_news_api": {
@@ -152,9 +150,9 @@
     }
   },
   "source_summary": {
-    "ok_or_partial": 18,
-    "failed": 3,
-    "degraded": 6
+    "ok_or_partial": 15,
+    "failed": 7,
+    "degraded": 5
   },
   "naver_indices": {
     "KOSPI": "5,241.55",
@@ -162,35 +160,32 @@
     "KOSPI200": "812.65"
   },
   "topic_counts": {
-    "kr_corporate_events": 1,
     "kr_policy_economy": 25,
     "kr_diplomacy_summit": 11,
     "kr_semiconductor_ai": 8,
     "kr_energy_power": 1,
     "kr_bio_health": 1,
+    "global_market": 23,
     "global_diplomacy_summit": 21,
     "us_macro_rates": 2,
-    "us_china_trade_ai": 2,
     "japan_boj_fx": 2,
     "dynamic:반도체": 20,
-    "dynamic:트럼프": 7,
+    "dynamic:트럼프": 8,
     "dynamic:관세": 12,
-    "dynamic:AI": 20,
-    "dynamic:무협": 19,
-    "dynamic:금리": 15,
-    "dynamic:달러": 15
+    "dynamic:무협": 18,
+    "dynamic:금리": 15
   },
   "trending_terms": [
     {
       "term": "반도체",
-      "count": 39,
-      "publisher_count": 30,
+      "count": 38,
+      "publisher_count": 31,
       "independent_story_count_estimate": 27,
-      "syndication_ratio_estimate": 0.308,
+      "syndication_ratio_estimate": 0.289,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 37,
-      "delta": 2,
-      "score": 110,
+      "previous_count": 39,
+      "delta": -1,
+      "score": 107,
       "examples": [
         "\"반도체, 축복이자 리스크… 노동시장·서비스업 규제 풀어야\"['반도체만 호황' 韓 경제의 앞날]",
         "반도체 수출 7000억달러 시대…삼성전자·SK하이닉스 실적 기대 커진다",
@@ -199,14 +194,14 @@
     },
     {
       "term": "수출",
-      "count": 28,
-      "publisher_count": 25,
-      "independent_story_count_estimate": 17,
-      "syndication_ratio_estimate": 0.393,
+      "count": 26,
+      "publisher_count": 24,
+      "independent_story_count_estimate": 15,
+      "syndication_ratio_estimate": 0.423,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 29,
-      "delta": -1,
-      "score": 81,
+      "previous_count": 28,
+      "delta": -2,
+      "score": 76,
       "examples": [
         "[연중기획-새로운 리스크, 새로운 규제 ⑩] 수출 1조 달러 시대… 안전 거래의 출발점 ‘바이어 신용검증’",
         "반도체 수출 7000억달러 시대…삼성전자·SK하이닉스 실적 기대 커진다",
@@ -214,47 +209,15 @@
       ]
     },
     {
-      "term": "AI",
-      "count": 27,
-      "publisher_count": 20,
-      "independent_story_count_estimate": 26,
-      "syndication_ratio_estimate": 0.037,
-      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 25,
-      "delta": 2,
-      "score": 76,
-      "examples": [
-        "규제 대신 접근권을 택한 영국 AI 전략, 한국 입법의 선택지는",
-        "AI 칩 검사 부품 수요 이끌어…수출액 역대 최대",
-        "엔비디아 사법 리스크 완화에 AI 반도체 기대…SK하이닉스·이수페타시스 수혜론"
-      ]
-    },
-    {
-      "term": "트럼프",
-      "count": 26,
-      "publisher_count": 22,
-      "independent_story_count_estimate": 22,
-      "syndication_ratio_estimate": 0.154,
-      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 26,
-      "delta": 0,
-      "score": 74,
-      "examples": [
-        "\"조명 꺼\" 남아공 정상회담서 ‘백인 학살 의혹’ 영상 튼 트럼프",
-        "트럼프 “美에 공장 안 지으면 300% 관세” 한중일 거론 으름장",
-        "트럼프, TSMC 애리조나 5공장 기공식 참석…“관세 정책 성과” 강조"
-      ]
-    },
-    {
       "term": "관세",
-      "count": 25,
-      "publisher_count": 22,
-      "independent_story_count_estimate": 24,
-      "syndication_ratio_estimate": 0.04,
+      "count": 24,
+      "publisher_count": 21,
+      "independent_story_count_estimate": 23,
+      "syndication_ratio_estimate": 0.042,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
       "previous_count": 25,
-      "delta": 0,
-      "score": 72,
+      "delta": -1,
+      "score": 69,
       "examples": [
         "15% 관세 합의했는데 또 압박…美 ‘301조 카드’에 靑 고심",
         "트럼프 “美에 공장 안 지으면 300% 관세” 한중일 거론 으름장",
@@ -262,51 +225,67 @@
       ]
     },
     {
-      "term": "무협",
-      "count": 20,
-      "publisher_count": 19,
-      "independent_story_count_estimate": 8,
-      "syndication_ratio_estimate": 0.6,
+      "term": "트럼프",
+      "count": 24,
+      "publisher_count": 20,
+      "independent_story_count_estimate": 20,
+      "syndication_ratio_estimate": 0.167,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 20,
-      "delta": 0,
-      "score": 59,
+      "previous_count": 26,
+      "delta": -2,
+      "score": 68,
       "examples": [
-        "무협, 바이어 찾아내 손잡아 줬다…中企 수출상담 6903건 연결",
-        "무협 “내년 수출 1조4000억달러⋯ 반도체가 절반”",
-        "무협 \"내년 韓 수출 1조4000억 달러 전망...반도체·컴퓨터 30%대 증가\""
+        "\"조명 꺼\" 남아공 정상회담서 ‘백인 학살 의혹’ 영상 튼 트럼프",
+        "트럼프 “美에 공장 안 지으면 300% 관세” 한중일 거론 으름장",
+        "트럼프, TSMC 애리조나 5공장 기공식 참석…“관세 정책 성과” 강조"
       ]
     },
     {
       "term": "금리",
-      "count": 19,
-      "publisher_count": 17,
-      "independent_story_count_estimate": 16,
-      "syndication_ratio_estimate": 0.158,
+      "count": 20,
+      "publisher_count": 18,
+      "independent_story_count_estimate": 17,
+      "syndication_ratio_estimate": 0.15,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
       "previous_count": 19,
-      "delta": 0,
-      "score": 55,
+      "delta": 1,
+      "score": 59,
       "examples": [
         "美 연준, 이번 주 금리 인상 유력…고용 충격에 내년 긴축 경로 안갯속",
         "[금융 직썰] 연준 긴축 시계 더 길어지나…한은, 금리·시장 조달비용 ‘비상’",
-        "트럼프 \"美금리 너무 높은 건 연준 잘못…대폭 인하 필요\""
+        "트럼프, 연준에 대폭적인 금리 인하 촉구"
+      ]
+    },
+    {
+      "term": "무협",
+      "count": 19,
+      "publisher_count": 19,
+      "independent_story_count_estimate": 7,
+      "syndication_ratio_estimate": 0.632,
+      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+      "previous_count": 20,
+      "delta": -1,
+      "score": 57,
+      "examples": [
+        "무협 “내년 수출 1조 4천억 달러…반도체·컴퓨터 30%대 증가”",
+        "무협, 바이어 찾아내 손잡아 줬다…中企 수출상담 6903건 연결",
+        "무협 “내년 수출 1조4000억달러⋯ 반도체가 절반”"
       ]
     },
     {
       "term": "달러",
       "count": 16,
-      "publisher_count": 15,
-      "independent_story_count_estimate": 12,
-      "syndication_ratio_estimate": 0.25,
+      "publisher_count": 14,
+      "independent_story_count_estimate": 11,
+      "syndication_ratio_estimate": 0.312,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 17,
-      "delta": -1,
-      "score": 47,
+      "previous_count": 16,
+      "delta": 0,
+      "score": 46,
       "examples": [
         "[연중기획-새로운 리스크, 새로운 규제 ⑩] 수출 1조 달러 시대… 안전 거래의 출발점 ‘바이어 신용검증’",
-        "무협 \"내년 韓 수출 1조4000억 달러 전망...반도체·컴퓨터 30%대 증가\"",
-        "무협 “내년 수출 1조 4천억 달러…반도체·컴퓨터 30%대 증가”"
+        "무역협회 “내년 수출액 1조4000억 달러 이를 것”",
+        "이더리움 재단, 토네이도캐시서 4.9억 달러 원인"
       ]
     },
     {
@@ -342,6 +321,38 @@
       ]
     },
     {
+      "term": "인하",
+      "count": 7,
+      "publisher_count": 6,
+      "independent_story_count_estimate": 5,
+      "syndication_ratio_estimate": 0.286,
+      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+      "previous_count": 0,
+      "delta": 7,
+      "score": 27,
+      "examples": [
+        "트럼프, 연준에 대폭적인 금리 인하 촉구",
+        "트럼프 \"美금리 너무 높은 건 연준 잘못…대폭 인하 필요\"",
+        "트럼프 “美금리 너무 높은 건 Fed 잘못…대폭 인하 필요”"
+      ]
+    },
+    {
+      "term": "AI",
+      "count": 9,
+      "publisher_count": 7,
+      "independent_story_count_estimate": 9,
+      "syndication_ratio_estimate": 0.0,
+      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+      "previous_count": 27,
+      "delta": -18,
+      "score": 25,
+      "examples": [
+        "규제 대신 접근권을 택한 영국 AI 전략, 한국 입법의 선택지는",
+        "AI 칩 검사 부품 수요 이끌어…수출액 역대 최대",
+        "엔비디아 사법 리스크 완화에 AI 반도체 기대…SK하이닉스·이수페타시스 수혜론"
+      ]
+    },
+    {
       "term": "컴퓨터",
       "count": 8,
       "publisher_count": 8,
@@ -352,8 +363,8 @@
       "delta": 0,
       "score": 24,
       "examples": [
-        "무협 \"내년 韓 수출 1조4000억 달러 전망...반도체·컴퓨터 30%대 증가\"",
         "무협 “내년 수출 1조 4천억 달러…반도체·컴퓨터 30%대 증가”",
+        "무협 \"내년 韓 수출 1조4000억 달러 전망...반도체·컴퓨터 30%대 증가\"",
         "무협 \"내년 수출 1조4천억달러…반도체·컴퓨터 30%대 증가\""
       ]
     },
@@ -374,35 +385,19 @@
       ]
     },
     {
-      "term": "엔비디아",
+      "term": "나스닥",
       "count": 6,
       "publisher_count": 6,
-      "independent_story_count_estimate": 5,
-      "syndication_ratio_estimate": 0.167,
+      "independent_story_count_estimate": 6,
+      "syndication_ratio_estimate": 0.0,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
       "previous_count": 0,
       "delta": 6,
       "score": 24,
       "examples": [
-        "엔비디아 사법 리스크 완화에 AI 반도체 기대…SK하이닉스·이수페타시스 수혜론",
-        "[글로벌 주간 브리핑] AI에 쏟아부은 돈, 수익은 어디에…엔비디아 급락에 세계 증시 출렁",
-        "엔비디아 사태에 美의회 ‘대중 강경론’ 부상…미중 휴전 시험대"
-      ]
-    },
-    {
-      "term": "대폭",
-      "count": 6,
-      "publisher_count": 6,
-      "independent_story_count_estimate": 3,
-      "syndication_ratio_estimate": 0.5,
-      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 0,
-      "delta": 6,
-      "score": 24,
-      "examples": [
-        "트럼프 \"美금리 너무 높은 건 연준 잘못…대폭 인하 필요\"",
-        "트럼프 \"연준, 금리 대폭 인하해야…인플레 아닌 디플레 있어\"",
-        "트럼프, 연준에 ‘대폭’ 금리 인하 요구…“주택시장 침체는 연준 탓”"
+        "이번 주 FOMC 주목...나스닥 23시간 거래 영향은?",
+        "한국 개미에 눈독 들인 나스닥‥하루 23시간 문 연다",
+        "\"23시간 열린다고 덥석 샀다간 큰코다친다\"…나스닥 야간 거래의 치명적 함정"
       ]
     },
     {
@@ -422,23 +417,7 @@
       ]
     },
     {
-      "term": "1조",
-      "count": 7,
-      "publisher_count": 7,
-      "independent_story_count_estimate": 4,
-      "syndication_ratio_estimate": 0.429,
-      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 8,
-      "delta": -1,
-      "score": 21,
-      "examples": [
-        "쿠팡 주가 1년 새 40.3% 급락… 1조 2000억 규제 리스크 뚫고 2027년 반등할까",
-        "[연중기획-새로운 리스크, 새로운 규제 ⑩] 수출 1조 달러 시대… 안전 거래의 출발점 ‘바이어 신용검증’",
-        "무협 “내년 수출 1조 4천억 달러…반도체·컴퓨터 30%대 증가”"
-      ]
-    },
-    {
-      "term": "최대",
+      "term": "23시간",
       "count": 5,
       "publisher_count": 5,
       "independent_story_count_estimate": 5,
@@ -448,21 +427,21 @@
       "delta": 5,
       "score": 20,
       "examples": [
-        "AI 칩 검사 부품 수요 이끌어…수출액 역대 최대",
-        "트럼프, 한국 거론하며 美 투자 압박···최대 300% 관세 경고",
-        "트럼프 美 생산 없으면 최대 300% 관세 경고"
+        "이번 주 FOMC 주목...나스닥 23시간 거래 영향은?",
+        "한국 개미에 눈독 들인 나스닥‥하루 23시간 문 연다",
+        "\"23시간 열린다고 덥석 샀다간 큰코다친다\"…나스닥 야간 거래의 치명적 함정"
       ]
     },
     {
       "term": "시대",
-      "count": 5,
-      "publisher_count": 5,
-      "independent_story_count_estimate": 5,
+      "count": 6,
+      "publisher_count": 6,
+      "independent_story_count_estimate": 6,
       "syndication_ratio_estimate": 0.0,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 0,
-      "delta": 5,
-      "score": 20,
+      "previous_count": 5,
+      "delta": 1,
+      "score": 19,
       "examples": [
         "[연중기획-새로운 리스크, 새로운 규제 ⑩] 수출 1조 달러 시대… 안전 거래의 출발점 ‘바이어 신용검증’",
         "반도체 수출 7000억달러 시대…삼성전자·SK하이닉스 실적 기대 커진다",
@@ -470,19 +449,19 @@
       ]
     },
     {
-      "term": "대중",
-      "count": 5,
-      "publisher_count": 5,
-      "independent_story_count_estimate": 4,
-      "syndication_ratio_estimate": 0.2,
+      "term": "대폭",
+      "count": 6,
+      "publisher_count": 6,
+      "independent_story_count_estimate": 3,
+      "syndication_ratio_estimate": 0.5,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 0,
-      "delta": 5,
-      "score": 20,
+      "previous_count": 6,
+      "delta": 0,
+      "score": 18,
       "examples": [
-        "엔비디아 사태에 美의회 ‘대중 강경론’ 부상…미중 휴전 시험대",
-        "젠슨 황이 흔든 美·中무역 휴전…의회 '대중 반도체 봉쇄론' 확산",
-        "엔비디아 사태에 美의회 '대중 강경론' 부상…미중 휴전 시험대"
+        "트럼프 \"美금리 너무 높은 건 연준 잘못…대폭 인하 필요\"",
+        "트럼프 \"미국 금리 높은 건 연준 잘못…대폭 인하해야\"",
+        "트럼프 \"연준, 금리 대폭 인하해야…인플레 아닌 디플레 있어\""
       ]
     },
     {
@@ -500,6 +479,22 @@
         "무협 “내년 한국 수출 1조4000억달러… 절반은 반도체”",
         "무협 \"내년 수출 1조4000억달러…반도체·IT·선박 성장세\""
       ]
+    },
+    {
+      "term": "1조",
+      "count": 6,
+      "publisher_count": 6,
+      "independent_story_count_estimate": 3,
+      "syndication_ratio_estimate": 0.5,
+      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+      "previous_count": 7,
+      "delta": -1,
+      "score": 18,
+      "examples": [
+        "쿠팡 주가 1년 새 40.3% 급락… 1조 2000억 규제 리스크 뚫고 2027년 반등할까",
+        "[연중기획-새로운 리스크, 새로운 규제 ⑩] 수출 1조 달러 시대… 안전 거래의 출발점 ‘바이어 신용검증’",
+        "무협 “내년 수출 1조 4천억 달러…반도체·컴퓨터 30%대 증가”"
+      ]
     }
   ],
   "dart_filings": [],
@@ -507,12 +502,12 @@
   "official_web_candidates": [],
   "public_batch_market": {
     "available": false,
-    "generated_at": "2026-12-07T04:51:15.186228+09:00",
+    "generated_at": "2026-12-07T05:01:13.204486+09:00",
     "status": "unavailable",
     "provider": "naver_public",
     "exact_1m_bars": false,
     "amount_method": "cumulative_trading_value_delta",
-    "elapsed_minutes_from_previous": 10.006598816666667,
+    "elapsed_minutes_from_previous": 9.966970966666667,
     "interval_leaders": [],
     "one_minute_samples_available": false,
     "minute_amount_exact": false,
@@ -539,53 +534,149 @@
     "minute_burst_leaders": [],
     "top10_share": null
   },
-  "item_count": 182,
+  "item_count": 167,
   "news_scan_target": 500,
   "query_group_count": 18,
-  "new_item_count": 4,
+  "new_item_count": 17,
   "new_items": [
     {
-      "topic": "kr_policy_economy",
-      "title": "공제액부터 과세 예외까지…시행령 권한 커진 세제 개편안",
-      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5EaGpLaElrQjBPMUl2MjZtSG5TY1VPZjBGRnNGTVZxOE1WVTFtMXZuMjNtTVZWaTBMYldGSEVmSGYyZ2tEVno1Y0ctSWpkdGRpd0hTeXpyX3pnOVhJVEhZZHhGLWF4N1dZWHRF0gFwQVVfeXFMTUxwdHhxN3JjbV85cVE5cmV3dlJvRjhQR3dOV0h1OU40djdDVFpuUnJVUnRSYUx1aU5yM09jWGUzckVGRlQ5dC16Znd5aHJjaWpMQjZGeWM5ZW1VX05STGM2TmdTcjZvUmo5d1JBd3pNdA?oc=5",
-      "published_at": "Sun, 06 Dec 2026 02:05:00 GMT",
+      "topic": "global_market",
+      "title": "이번 주 FOMC 주목...나스닥 23시간 거래 영향은?",
+      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1HTzRubGNKNkVQbmdhX0dSMzFWbTQ0NGhmcl95N21rZEE4ZEFsQ1ppUy0yYThWWHJPcGNCWU9iTUJweWJGNU5TV1dhN002VnMxQURPUmF5bDRRQzZLQlRUaktnR1dIeUpmWnNMMXhscw?oc=5",
+      "published_at": "Sun, 06 Dec 2026 14:04:00 GMT",
+      "publisher": "YTN",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "global_market",
+      "title": "한국 개미에 눈독 들인 나스닥‥하루 23시간 문 연다",
+      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5FTWRUQS1jengwTlp2UlZzZUtuTmFXazlfeW1BaVhMTUY2MlZkSy12NWdVSkRZbk9KeUdFRHJDSk9qS3N4UjN1elpJSFVRNTZ6dW5iWHQwRHRVamtRNkpNc0RudG9HeEdUb3ZMZXlUMUxaVnZMcGpDS9IBeEFVX3lxTE5YU3p2V0FwcGRsY3Q2SF9xaDc0Tm93cDhmR1JSVGxieHBwUUNTU1pHUmpwTUg1Qy0tekVKRTkyZnB4UTZKTkN5NG1kZ0p0RVMxMGdiN3NSQVowcV9zbFptTDR2QS1yU1IzX0ZzajF5Q0tPS2luSkNNSg?oc=5",
+      "published_at": "Sun, 06 Dec 2026 11:09:16 GMT",
+      "publisher": "MBC 뉴스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "global_market",
+      "title": "\"23시간 열린다고 덥석 샀다간 큰코다친다\"…나스닥 야간 거래의 치명적 함정",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE93UC1NcmljWGhJWEFteUJ0d0VOQ3o0VXVrUlJrMHRQeHdlR2pFV0NpSS1aMXBCS2gweEpodHVJNWZYZlQySU10eTg5Tnota0hmTXhZQlk2T21xdw?oc=5",
+      "published_at": "Sun, 06 Dec 2026 19:30:00 GMT",
+      "publisher": "파이낸셜뉴스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "global_market",
+      "title": "[기고] 수출 1조달러 빛낸 숨은 주역, 한국 해운에 박수를",
+      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQUXhCQzdKc242VEJxbk8wZ0wwZU91bmlZNE9DUkZleDZxZEVfaEFjMU04dFNyUENJeXVhSVcwV1hnbVZ0ZE1wZ2NOWDJGWHc4WlQ2Rno0YllkU0Y5RmtfVTFXRDJZbjNRck9JTmxyY2pESmdZWmozUVRLQTJTRkt3c0ZiR1hRa0tQblE?oc=5",
+      "published_at": "Sun, 06 Dec 2026 14:34:00 GMT",
+      "publisher": "조선일보",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "global_market",
+      "title": "Teradyne 이사 Mercedes Johnson, 보통주 4만313달러어치 매도",
+      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5BVTR5U29rS1JYUHRiZm1QbUNVcXR0S0ZCVHBPR0Z4SnBuRUN3bU5LSzhrbjM0SlNMc3daWWVUX1BldUdYcm1wWEhTSzQ0dmR2OXpSeDY1OWNhMmdjZGFWTlJUN2dzc09ZSjhBcVVlWVV0MlN5b0xFbHBTOA?oc=5",
+      "published_at": "Sun, 06 Dec 2026 19:31:00 GMT",
+      "publisher": "Investing.com 한국어",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "global_market",
+      "title": "나스닥 23시간거래 개시…개인, 7~11월 미 주식·채권 33조원 순매수",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBTQnUwengtQVBJYlc2Sk1MME5HVEdBR2c2TUw4dGt5N2NjZmNacWVIaDRuNkxjTzF6S20tai1zd2tqTFRrY1h3NE8tZnZyR3R0YzA4VUMzcUQ2cEYxYXhQdFpXakpSckE?oc=5",
+      "published_at": "Sun, 06 Dec 2026 05:40:00 GMT",
+      "publisher": "한겨레",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "global_market",
+      "title": "원유보다 어려운 나프타 대체 조달…석화업계, 원료 수급 안정성도 과제",
+      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPZVRBRzRJQXdhVVA5NWFaQU9EeEpTeFFiWE12eTJiMWhJd01ZaEQ4dk1TdXdzRFNIWWh3a0tjcVU0bFRyREs1eVB6THU2N3I1LWVtS3FnQlFMMld3cWFEQTZXVHJRdnBrdDJsTE1WYk5XTXlEaGM3b3BfUTZmbW9JdWRsdDRzQQ?oc=5",
+      "published_at": "Sun, 06 Dec 2026 08:00:00 GMT",
+      "publisher": "글로벌이코노믹",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "global_market",
+      "title": "美 CIA 국장 \"해상 봉쇄로 이란 원유수출 이달 말께 끊길 것\"",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBVcHlZN2xzenZoMERVM0xhcUI5MndRTzdCenRaRm5TRXhUNndXSEhHQTQ3RW1KR183aFI1QU5CRE1remNWLWtvbkNTbk1ZeTdaNkFnd2kyVDUzZGhhLWxxTNIBeEFVX3lxTE9vSkxGajc3dkNNMzBjNWo0d2dNSHJMa1RlRHFQSnRqYXpVb05zRm1SREpsZkJHTGRlNDdYamg0SzJzelRyVDdLQjNqNkJoRXYwVkhjTFp3NWtxVUx5Z1E5dWI4bDhBNXhLenFBbWVwdGtCWkRGMU5EZw?oc=5",
+      "published_at": "Sun, 06 Dec 2026 13:45:38 GMT",
+      "publisher": "뉴시스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "global_market",
+      "title": "Green Plains 이사, 보통주 10만 5,840달러어치 매수",
+      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5vOUhuM2c1WHRzMEtBRXJST3JzV05sZ0Y3T2VNUmRhanB3Tlp2ODZqb3BCYS1UU1pjenQzVnZkdVNlbGRsVVh2NjhRYlBaYkhVQk5wUEFlTWlwMzJyUkFiWU0zcHVBVS1Sd1ljd3ZxeWJLWGhQWW9LazVfQQ?oc=5",
+      "published_at": "Sun, 06 Dec 2026 17:01:00 GMT",
+      "publisher": "Investing.com 한국어",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "global_market",
+      "title": "Progressive 임원, 보통주 64만5,589달러어치 매도",
+      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1KTmFfWDhfbHBKVDRDQUpSTmRVLTkwWVBiUFhVY2lvVUJnYTIxSURqLUNvZHhxWFJvTjhnYng0WnpSUHY0M092cU9qSVhpVHgtcVB0czlRQWVvM0JobFJudmJxNzJNeDlPeXdSbFgzMVJDVlZhODRWN05QZw?oc=5",
+      "published_at": "Sun, 06 Dec 2026 18:16:00 GMT",
+      "publisher": "Investing.com 한국어",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "global_market",
+      "title": "렉스셰어즈, 가상자산·디지털결제 주식 ETF ‘CGII’ 나스닥 상장",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE00OFdRcGJTN2pkaVFHODdUaXkyZWJXekRNaEIybXdnOEpCVnE2cXo1ZFdyOFdOZEpnMVg4SUE0aVUzaFloSDdXVW1SRzdPa2hqazBLa29IRWNBUHQ5ZkJsakNwMTUyUQ?oc=5",
+      "published_at": "Sun, 06 Dec 2026 17:24:15 GMT",
+      "publisher": "제민일보",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "global_market",
+      "title": "7일 `나스닥 23시간 거래` 시대 개막…서학개미 영향은",
+      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1uajBxcEVsSmtMY0NYSlNoWVhVR0NOa2RrUHBULXU3dlNEVWRyb1FldjFkeG9GQnRha0hkYXZpNS02SzM1Mkc4VWdXaFFPV0dPX3JHcVBOdWI5ZENROEZSYzN3?oc=5",
+      "published_at": "Sun, 06 Dec 2026 09:38:11 GMT",
+      "publisher": "매일신문",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "global_market",
+      "title": "우크라이나·IMF, 전시 지원금 16억 달러 지급 위한 실무 합의",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE54dHNoZGVEX05tcVVydW9XMWRhN2ZDejZNa1dkVFp4V3pZQlIzX2l1S1NXVEFUOW9TT0JhSDBjTGlHSVp1YWdRcFcyclhpTlBSU1hTSGZWbl9pMjJISGJ5UW5uaHBKZEtTS2c?oc=5",
+      "published_at": "Sun, 06 Dec 2026 15:23:00 GMT",
+      "publisher": "Investing.com 한국어",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "global_market",
+      "title": "\"연봉 3000만 달러, 2년치 다 포기할 수 있나? 구단주들은 다르다\" ML 직장폐쇄, 선수들이 이길 수 없는 싸움인가",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5reHNfY1VfT09RejU1dC1YYVBfRm51V2JjNlFDSVdsaHdiRE9xQktkUnBWbW1GckJHUkp6d1E4Vm1LQzFVaG1BVksyUEp0WjlSX3VCNXM5ZWYyeUF4czhnTGFyZmt1eWU0TEHSAW9BVV95cUxNUkRmUExtc3lTZWNOZW1zaEtqaURsZzZXSVM5cThlUXNrSGZXRnd4YmRYTUFGR3RySUVDMFhyS1lpRE45Y003bjA0czh6V2I3OHlNWENWSDRoOVh3TlRoMDFmQ193eks1U21IUzkxQzQ?oc=5",
+      "published_at": "Sun, 06 Dec 2026 19:41:00 GMT",
       "publisher": "머니투데이",
       "discovery_source": "google_news_rss"
     },
     {
-      "topic": "kr_semiconductor_ai",
-      "title": "반도체 수출 7000억달러 시대…삼성전자·SK하이닉스 실적 기대 커진다",
-      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5vNzZBQ2JBeERNV285MkhYcXFyZDl6WlptZUdhWU95WnRWdV9RNm9WdFZiV1laZGY0SmhiSUJCdW1zdU5faXRjZ3RQTTBLLTRXWmdRcUZjampMblk2TVhaSXN6ZEJoZTdHR2RYY09qRmVZTjDSAXdBVV95cUxNRm1EQmxUQmFoZUtfYlU5X1FZV0VrMWp1bXh2OVc1MThOeTBEYW9JRVRyNmVVQ0hqYWlxRmo2X2ZOaTMwVjJib3htOVZOMDRZUDdDWk5nU1o4QjVlajdXU0dmNVlXVFJmOEk2MksxN1JPTGdLODVlNA?oc=5",
-      "published_at": "Sun, 06 Dec 2026 19:42:08 GMT",
-      "publisher": "핀포인트뉴스",
+      "topic": "global_diplomacy_summit",
+      "title": "美 매체 \"트럼프가 발표한 韓 알래스카 LNG 투자 난항\"",
+      "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5rbUN6N3h3N3haaVFYR0pSbTlHb3hIRG5EUnFtb1hIS3J1M1NocjFpRHEtVnZPeUgwcER4dzN6VEVhakNlWGhmSWNEWDE?oc=5",
+      "published_at": "Sun, 06 Dec 2026 11:08:06 GMT",
+      "publisher": "아이뉴스24",
       "discovery_source": "google_news_rss"
     },
     {
       "topic": "dynamic:반도체",
-      "title": "ASIC의 2028년 AI 반도체 출하량, 엔비디아 GPU 추월 전망..왜?",
-      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBkUU1RQVhta09saVhYQWZpRlBkTExNV2xjc3ZzWjFSRnZUZzRkSTB5ODNhcXI2YjRFc1BmeWtOMTJHSEdicnI3cmZoV3J6aXFiX1Z6Q2ZuYmNDX0d0Wk8wTWJmV1F0MHlvYjB4Z3hTTkVyaTUySGc?oc=5",
-      "published_at": "Sun, 06 Dec 2026 15:12:50 GMT",
-      "publisher": "데일리카",
+      "title": "[정숙자 칼럼리스트] 반도체 강국의 그늘, 농민의 삶은 누가 지키는가",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1HVjFOSWdZQU1qQUFlM1lvTmxiRWFMb3M3YnJVTkIxUlM3LURhV2JucjBpTHVOY2VaZF9WMmdENzg1R1NlTVNxcUxEQWEzLTgySGFBSW1QaF9QVkRDRFk3bW5UNkdvdw?oc=5",
+      "published_at": "Sun, 06 Dec 2026 19:46:46 GMT",
+      "publisher": "뉴뉴스",
       "discovery_source": "google_news_rss"
     },
     {
-      "topic": "dynamic:반도체",
-      "title": "“데이터센터에 불똥”..美, 中 AI 반도체 우회로 차단",
-      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE4za2lIZGpyakhmZGZVYWhKajNNZWVGVnJfMHdHVkYyOXEyajI2MC0zc29aUGFCbDN4b3hrcHpCelVqWTh5aFVxZFRMekhyaU1TeGlSdEU5akRZY1AwaURPbVZzeFV4cmU0ekZ6LXpxUUN4UC0tWEE?oc=5",
-      "published_at": "Sun, 06 Dec 2026 15:12:35 GMT",
-      "publisher": "데일리카",
+      "topic": "dynamic:트럼프",
+      "title": "트럼프, 연준에 대폭적인 금리 인하 촉구",
+      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9DUWpkQm5JSlZxU3NIQ20yQVJhMnctVGpuSzVEVFFZaG10eEhodFZWY0lJaG96TmpsTGIzLVUzaS1BdkMyaUp0dEhhWUlmcTNW0gFTQVVfeXFMTTJFc3FqTF9fYjc2NE5VNERaZ0ZpSU9HUmJLNFdzWkkxLXAtUzUxSENSV2NDSWZnQmd4RWhUbGxodHN4aHlxaE9OcElxYmtHWU9QSVU?oc=5",
+      "published_at": "Sun, 06 Dec 2026 19:36:24 GMT",
+      "publisher": "VOA 한국어 홈페이지",
       "discovery_source": "google_news_rss"
     }
   ],
   "items": [
-    {
-      "topic": "kr_corporate_events",
-      "title": "[공시 Pick] 테크윙, 삼성전자와 85억 규모 HBM 검사장비 공급계약에 1%대 상승",
-      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1ya2lBeE94dzZfd2tRYXJTRmkyYXJMWGRTTmhVODRKeV9IdUlUWVFHOTZNWHQxRGJlWXlHWk1WT0lyaEo0YTJ2Y2N2Z0QxQUxSMGtBQ2VxdEgxNzk5c3c?oc=5",
-      "published_at": "Fri, 04 Dec 2026 02:19:00 GMT",
-      "publisher": "뉴스투데이",
-      "discovery_source": "google_news_rss"
-    },
     {
       "topic": "kr_policy_economy",
       "title": "제도 정착하기 전 또 규제… GA 업계 “시장 혼란 가중”",
@@ -955,6 +1046,190 @@
       "discovery_source": "google_news_rss"
     },
     {
+      "topic": "global_market",
+      "title": "이번 주 FOMC 주목...나스닥 23시간 거래 영향은?",
+      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1HTzRubGNKNkVQbmdhX0dSMzFWbTQ0NGhmcl95N21rZEE4ZEFsQ1ppUy0yYThWWHJPcGNCWU9iTUJweWJGNU5TV1dhN002VnMxQURPUmF5bDRRQzZLQlRUaktnR1dIeUpmWnNMMXhscw?oc=5",
+      "published_at": "Sun, 06 Dec 2026 14:04:00 GMT",
+      "publisher": "YTN",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "global_market",
+      "title": "한국 개미에 눈독 들인 나스닥‥하루 23시간 문 연다",
+      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5FTWRUQS1jengwTlp2UlZzZUtuTmFXazlfeW1BaVhMTUY2MlZkSy12NWdVSkRZbk9KeUdFRHJDSk9qS3N4UjN1elpJSFVRNTZ6dW5iWHQwRHRVamtRNkpNc0RudG9HeEdUb3ZMZXlUMUxaVnZMcGpDS9IBeEFVX3lxTE5YU3p2V0FwcGRsY3Q2SF9xaDc0Tm93cDhmR1JSVGxieHBwUUNTU1pHUmpwTUg1Qy0tekVKRTkyZnB4UTZKTkN5NG1kZ0p0RVMxMGdiN3NSQVowcV9zbFptTDR2QS1yU1IzX0ZzajF5Q0tPS2luSkNNSg?oc=5",
+      "published_at": "Sun, 06 Dec 2026 11:09:16 GMT",
+      "publisher": "MBC 뉴스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "global_market",
+      "title": "버핏이 우즈와 5달러 내기 골프를?",
+      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1KUVM2V2pQcDUtYy11bnBkOG9NV3ZFYnJNTzNERnJicEhud0p0NUktcEMtbzJ0bkkzR09leTIzbzY5dWlLT1AtZ21fRThtWmdvWG83SUZB?oc=5",
+      "published_at": "Sun, 06 Dec 2026 15:03:00 GMT",
+      "publisher": "중앙일보",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "global_market",
+      "title": "\"23시간 열린다고 덥석 샀다간 큰코다친다\"…나스닥 야간 거래의 치명적 함정",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE93UC1NcmljWGhJWEFteUJ0d0VOQ3o0VXVrUlJrMHRQeHdlR2pFV0NpSS1aMXBCS2gweEpodHVJNWZYZlQySU10eTg5Tnota0hmTXhZQlk2T21xdw?oc=5",
+      "published_at": "Sun, 06 Dec 2026 19:30:00 GMT",
+      "publisher": "파이낸셜뉴스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "global_market",
+      "title": "[기고] 수출 1조달러 빛낸 숨은 주역, 한국 해운에 박수를",
+      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQUXhCQzdKc242VEJxbk8wZ0wwZU91bmlZNE9DUkZleDZxZEVfaEFjMU04dFNyUENJeXVhSVcwV1hnbVZ0ZE1wZ2NOWDJGWHc4WlQ2Rno0YllkU0Y5RmtfVTFXRDJZbjNRck9JTmxyY2pESmdZWmozUVRLQTJTRkt3c0ZiR1hRa0tQblE?oc=5",
+      "published_at": "Sun, 06 Dec 2026 14:34:00 GMT",
+      "publisher": "조선일보",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "global_market",
+      "title": "Teradyne 이사 Mercedes Johnson, 보통주 4만313달러어치 매도",
+      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5BVTR5U29rS1JYUHRiZm1QbUNVcXR0S0ZCVHBPR0Z4SnBuRUN3bU5LSzhrbjM0SlNMc3daWWVUX1BldUdYcm1wWEhTSzQ0dmR2OXpSeDY1OWNhMmdjZGFWTlJUN2dzc09ZSjhBcVVlWVV0MlN5b0xFbHBTOA?oc=5",
+      "published_at": "Sun, 06 Dec 2026 19:31:00 GMT",
+      "publisher": "Investing.com 한국어",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "global_market",
+      "title": "나스닥 23시간거래 개시…개인, 7~11월 미 주식·채권 33조원 순매수",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBTQnUwengtQVBJYlc2Sk1MME5HVEdBR2c2TUw4dGt5N2NjZmNacWVIaDRuNkxjTzF6S20tai1zd2tqTFRrY1h3NE8tZnZyR3R0YzA4VUMzcUQ2cEYxYXhQdFpXakpSckE?oc=5",
+      "published_at": "Sun, 06 Dec 2026 05:40:00 GMT",
+      "publisher": "한겨레",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "global_market",
+      "title": "무역협회 “내년 수출액 1조4000억 달러 이를 것”",
+      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1DUV82cUc4eVNzVjgzMWRhN1RnRGV5SThjaEFYVmctX0tHZHhza2t3VlpjRkJQRWVLbkJMYjZndFJOY291WFpsMzZkY1ktNW4td2J0LUZJMUtXOW12M0FEcWQzQWdCbEY5Ylg0b1ZlSWlxTXRPX1HSAWZBVV95cUxORGRGU2JmMTJaMzJqVm5uWHFSaUxhVXVDdWFnUzVxNzFlV1lIb201RmRPbTVyUTJVckNvVTNKZ25OTExLei1FWlBpd0Fmc3J0LS00WVZFRWg1V282Qi1vLXhEajRwUFE?oc=5",
+      "published_at": "Sun, 06 Dec 2026 15:30:00 GMT",
+      "publisher": "동아일보",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "global_market",
+      "title": "이더리움 재단, 토네이도캐시서 4.9억 달러 원인",
+      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9WX2kyWC1GbzA3Qm9PS01uRjNMX1l0bFMyY2hia0lQMWVBdG95Q1ZjT1NJaEh5Y0hOUkUxbXhIM0Jxay10QnU4TzRZUk05Z0lhb2lyQlVaZURXcjJOM2pOaUFNcXR0ekJ3cktQN2N2eHZ5RWJUZW5oTk1Wb1g?oc=5",
+      "published_at": "Sun, 06 Dec 2026 18:05:10 GMT",
+      "publisher": "BeInCrypto",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "global_market",
+      "title": "무협 “내년 수출 1조 4천억 달러…반도체·컴퓨터 30%대 증가”",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFAyRHJ2b3BjemRlLW1pakhPQlA1TVc2VTJCcjQ2OWI2SjBINWxDMmtxQ1Z4WWJZT3phTUpweGQtXzJLTkNHS2JsY2d3c2pnV0JnNFlkNEJwZnNHM28?oc=5",
+      "published_at": "Sun, 06 Dec 2026 04:34:00 GMT",
+      "publisher": "KBS 뉴스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "global_market",
+      "title": "Synaptics 임원 Vikram Gupta, 자사주 29만8,186달러어치 매도",
+      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5jaXNSYWJPRzlhM2lteTBkUkV0VWlfRHhpcS1IQjRCOEFWd19TeHN5Nmp6R21vUHhXTFNveU1reVhXRnBFekpUb3k0WFExRGlUWWtjUnNQVFlQcTlsWWRFR1hSVFQtaUhoQ0tYMjBfWkd5djBCTmdCYlZpUQ?oc=5",
+      "published_at": "Sun, 06 Dec 2026 15:46:00 GMT",
+      "publisher": "Investing.com 한국어",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "global_market",
+      "title": "6만 달러 붕괴는 전조였다…비트코인 기업발 ‘추락의 2막’ 공포",
+      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5ZcDM0N05hM1pTQW9FTUVHRE5NcjhyYUhaVDdTLXFYU2g4RTZKX3dPQ2M1S1pOY243bFdMNUIzamRhMVNsLUdVVjRESmU4S2hkOGFkS1Nn?oc=5",
+      "published_at": "Sun, 06 Dec 2026 07:24:10 GMT",
+      "publisher": "중앙일보",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "global_market",
+      "title": "원유보다 어려운 나프타 대체 조달…석화업계, 원료 수급 안정성도 과제",
+      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPZVRBRzRJQXdhVVA5NWFaQU9EeEpTeFFiWE12eTJiMWhJd01ZaEQ4dk1TdXdzRFNIWWh3a0tjcVU0bFRyREs1eVB6THU2N3I1LWVtS3FnQlFMMld3cWFEQTZXVHJRdnBrdDJsTE1WYk5XTXlEaGM3b3BfUTZmbW9JdWRsdDRzQQ?oc=5",
+      "published_at": "Sun, 06 Dec 2026 08:00:00 GMT",
+      "publisher": "글로벌이코노믹",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "global_market",
+      "title": "비트코인, 4만4000달러 웃돌아…보안 강화 속 손실 확대",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE0tRlJuajFSellKS2pDR1FkdVh5Z283bHY2MC1NY05jdmxQU0lhWTdNMVRMU0NuZzg3aFlKS3BYYkFOemNDUjJDZVNRUGtDSlZRczlSU29EdExFRFJQSm1FTDZYcTVkTHBCY2hNQzgxa3dlVmc?oc=5",
+      "published_at": "Sun, 06 Dec 2026 05:34:00 GMT",
+      "publisher": "Investing.com 한국어",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "global_market",
+      "title": "‘MS 365’ 서비스 장애로 보험손실 최대 5억 달러 전망",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1ZZktkUFlrWUdmV0Z6emd3SndvUDh3RktGSjIwbkg0UUxKSUlvenBKS05SWHBOTzNnMkZ2aktyUzFPOHVwQ0dyNGEydEw1VXg3QWI1ZUhDa0llMEFjRkNBOE9zaWtVTnpqWnlR0gFvQVVfeXFMTXhkVW5GbENCalN5dWpuMWxLTU00ci1XaTFQcVkxUkZmSlBUSUNJV01MOFR5NW4xdEVVN19ITGtZb3hyaGhFcVFmNURKVGdiNi1RdTBnempPMk9nNzR0WlliOERaaTlXZFpkRDk5cGFv?oc=5",
+      "published_at": "Sun, 06 Dec 2026 15:00:00 GMT",
+      "publisher": "한국보험신문",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "global_market",
+      "title": "美 CIA 국장 \"해상 봉쇄로 이란 원유수출 이달 말께 끊길 것\"",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBVcHlZN2xzenZoMERVM0xhcUI5MndRTzdCenRaRm5TRXhUNndXSEhHQTQ3RW1KR183aFI1QU5CRE1remNWLWtvbkNTbk1ZeTdaNkFnd2kyVDUzZGhhLWxxTNIBeEFVX3lxTE9vSkxGajc3dkNNMzBjNWo0d2dNSHJMa1RlRHFQSnRqYXpVb05zRm1SREpsZkJHTGRlNDdYamg0SzJzelRyVDdLQjNqNkJoRXYwVkhjTFp3NWtxVUx5Z1E5dWI4bDhBNXhLenFBbWVwdGtCWkRGMU5EZw?oc=5",
+      "published_at": "Sun, 06 Dec 2026 13:45:38 GMT",
+      "publisher": "뉴시스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "global_market",
+      "title": "Green Plains 이사, 보통주 10만 5,840달러어치 매수",
+      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5vOUhuM2c1WHRzMEtBRXJST3JzV05sZ0Y3T2VNUmRhanB3Tlp2ODZqb3BCYS1UU1pjenQzVnZkdVNlbGRsVVh2NjhRYlBaYkhVQk5wUEFlTWlwMzJyUkFiWU0zcHVBVS1Sd1ljd3ZxeWJLWGhQWW9LazVfQQ?oc=5",
+      "published_at": "Sun, 06 Dec 2026 17:01:00 GMT",
+      "publisher": "Investing.com 한국어",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "global_market",
+      "title": "Progressive 임원, 보통주 64만5,589달러어치 매도",
+      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1KTmFfWDhfbHBKVDRDQUpSTmRVLTkwWVBiUFhVY2lvVUJnYTIxSURqLUNvZHhxWFJvTjhnYng0WnpSUHY0M092cU9qSVhpVHgtcVB0czlRQWVvM0JobFJudmJxNzJNeDlPeXdSbFgzMVJDVlZhODRWN05QZw?oc=5",
+      "published_at": "Sun, 06 Dec 2026 18:16:00 GMT",
+      "publisher": "Investing.com 한국어",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "global_market",
+      "title": "렉스셰어즈, 가상자산·디지털결제 주식 ETF ‘CGII’ 나스닥 상장",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE00OFdRcGJTN2pkaVFHODdUaXkyZWJXekRNaEIybXdnOEpCVnE2cXo1ZFdyOFdOZEpnMVg4SUE0aVUzaFloSDdXVW1SRzdPa2hqazBLa29IRWNBUHQ5ZkJsakNwMTUyUQ?oc=5",
+      "published_at": "Sun, 06 Dec 2026 17:24:15 GMT",
+      "publisher": "제민일보",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "global_market",
+      "title": "맨손으로 가발 팔던 나라…'수출 1조달러' 기적 쌓다",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9oRTU2dGtEOU5YLUw2REZQdm84YWttYWprMVVDT1FNa3R4UGNDQzVib1B4d1p4R1M0Tzd2Qlo0aXczaWtHSkRiSHFHd3VlTTMxcndWVWxibFR0Zw?oc=5",
+      "published_at": "Sun, 06 Dec 2026 07:12:37 GMT",
+      "publisher": "한국경제",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "global_market",
+      "title": "7일 `나스닥 23시간 거래` 시대 개막…서학개미 영향은",
+      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1uajBxcEVsSmtMY0NYSlNoWVhVR0NOa2RrUHBULXU3dlNEVWRyb1FldjFkeG9GQnRha0hkYXZpNS02SzM1Mkc4VWdXaFFPV0dPX3JHcVBOdWI5ZENROEZSYzN3?oc=5",
+      "published_at": "Sun, 06 Dec 2026 09:38:11 GMT",
+      "publisher": "매일신문",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "global_market",
+      "title": "우크라이나·IMF, 전시 지원금 16억 달러 지급 위한 실무 합의",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE54dHNoZGVEX05tcVVydW9XMWRhN2ZDejZNa1dkVFp4V3pZQlIzX2l1S1NXVEFUOW9TT0JhSDBjTGlHSVp1YWdRcFcyclhpTlBSU1hTSGZWbl9pMjJISGJ5UW5uaHBKZEtTS2c?oc=5",
+      "published_at": "Sun, 06 Dec 2026 15:23:00 GMT",
+      "publisher": "Investing.com 한국어",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "global_market",
+      "title": "\"연봉 3000만 달러, 2년치 다 포기할 수 있나? 구단주들은 다르다\" ML 직장폐쇄, 선수들이 이길 수 없는 싸움인가",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5reHNfY1VfT09RejU1dC1YYVBfRm51V2JjNlFDSVdsaHdiRE9xQktkUnBWbW1GckJHUkp6d1E4Vm1LQzFVaG1BVksyUEp0WjlSX3VCNXM5ZWYyeUF4czhnTGFyZmt1eWU0TEHSAW9BVV95cUxNUkRmUExtc3lTZWNOZW1zaEtqaURsZzZXSVM5cThlUXNrSGZXRnd4YmRYTUFGR3RySUVDMFhyS1lpRE45Y003bjA0czh6V2I3OHlNWENWSDRoOVh3TlRoMDFmQ193eks1U21IUzkxQzQ?oc=5",
+      "published_at": "Sun, 06 Dec 2026 19:41:00 GMT",
+      "publisher": "머니투데이",
+      "discovery_source": "google_news_rss"
+    },
+    {
       "topic": "global_diplomacy_summit",
       "title": "트럼프 “美에 공장 안 지으면 300% 관세” 한중일 거론 으름장",
       "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE90T25OY2pTRFFWellSQ0NkX2g3YmoxS3B6RC1Eb3lsVWxvbnNsa253cGFIWUtLTjVBLWZRb0twV0xxcVAzSmxlRmVNQkVDUXNsS3paSVg1R2tfeW0yMDVUdjR1Y1lPWDhweU1oV2RQdEljNUs5bEtR0gFmQVVfeXFMUEppaVJyLUtxZE5vTElJZG9ieDFSQUt1bHhNZWtZR1VWVF90X19ydUJJOE9pY1NETzlDZFZGaDRSVnc0aGp4TFBzUkE0cndoc25zUDBobjhDVnh6di16NDM2WVJ3bF93?oc=5",
@@ -1036,6 +1311,14 @@
     },
     {
       "topic": "global_diplomacy_summit",
+      "title": "美 매체 \"트럼프가 발표한 韓 알래스카 LNG 투자 난항\"",
+      "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE5rbUN6N3h3N3haaVFYR0pSbTlHb3hIRG5EUnFtb1hIS3J1M1NocjFpRHEtVnZPeUgwcER4dzN6VEVhakNlWGhmSWNEWDE?oc=5",
+      "published_at": "Sun, 06 Dec 2026 11:08:06 GMT",
+      "publisher": "아이뉴스24",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "global_diplomacy_summit",
       "title": "“TSMC 텍사스 공장도 지을것” 관세 300% 또 꺼내든 트럼프",
       "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5tU0JvMDVXTjMzdko5dUloWkJ5QjBiY042WXpGMWY1Ymo2aUt6dG96TS0tSEZuS20xaGlmbk1WbEkxLXF5WU5XdnRudFZDV0JFVnZJ0gFTQVVfeXFMTm1TQm8wNVdOMzN2Sjl1SWhaQnlCMGJjTjZZekYxZjViajZpS3p0b3pNLS1IRm5LbTFoaWZuTVZsSTEtcXlZTld2dG50VkNXQkVWdkk?oc=5",
       "published_at": "Sun, 06 Dec 2026 08:52:56 GMT",
@@ -1044,18 +1327,18 @@
     },
     {
       "topic": "global_diplomacy_summit",
-      "title": "[이슈] SK하닉, 美뉴욕주 낸드공장 건설 철회…뉴욕주지사 \"트럼프 때문\", 트럼프 \"300%관세\" 으름장",
-      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1JMmlybThjUnFVLVVyeHdYZ1doWlpTOTZwazBNRGxXeWNzOFpDVU9MLXd2WWRFWF93VHdtN1RraFNKQ1BKV1ZocUpxZEJiR2MxRTFKSHZfNWRXM0FLOFFrRkhzUFZaVk5QT2VLOWFB?oc=5",
-      "published_at": "Sun, 06 Dec 2026 08:12:01 GMT",
-      "publisher": "폴리뉴스 Polinews",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "global_diplomacy_summit",
       "title": "'TSMC 美착공' 치켜세운 트럼프 … 韓·日엔 노골적 투자 압박",
       "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE8yR1ZhbkNHV0pYVFJHTWotemdReWowYXl1ZHdCc1VDSzBMSTg2Q0hqaGpuODFSMFNuakY1WDJhNGc5RGhlTUxTb3dydEN5Si1xdmc?oc=5",
       "published_at": "Sun, 06 Dec 2026 08:37:52 GMT",
       "publisher": "매일경제",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "global_diplomacy_summit",
+      "title": "[이슈] SK하닉, 美뉴욕주 낸드공장 건설 철회…뉴욕주지사 \"트럼프 때문\", 트럼프 \"300%관세\" 으름장",
+      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1JMmlybThjUnFVLVVyeHdYZ1doWlpTOTZwazBNRGxXeWNzOFpDVU9MLXd2WWRFWF93VHdtN1RraFNKQ1BKV1ZocUpxZEJiR2MxRTFKSHZfNWRXM0FLOFFrRkhzUFZaVk5QT2VLOWFB?oc=5",
+      "published_at": "Sun, 06 Dec 2026 08:12:01 GMT",
+      "publisher": "폴리뉴스 Polinews",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1115,14 +1398,6 @@
       "discovery_source": "google_news_rss"
     },
     {
-      "topic": "global_diplomacy_summit",
-      "title": "트럼프, 한·일 등 거론 \"美에 공장 안지으면 최대 300% 관세 부과\" > 시애틀 뉴스/핫이슈",
-      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE15LVBZMkliLXBueTNNbUZ5V2c0UUM3REstR1pZWGVNMkhSdU1VVkh2UUhRWW9mbXJQWjQzYm93cEg1RjZHVE1RSElIRVRpd0wzRkY2OFJnaElKTk1YUk1RRUdSMWc0XzljX0w0MVRMVnI?oc=5",
-      "published_at": "Sun, 06 Dec 2026 01:49:38 GMT",
-      "publisher": "SeattleN",
-      "discovery_source": "google_news_rss"
-    },
-    {
       "topic": "us_macro_rates",
       "title": "美 연준, 이번 주 금리 인상 유력…고용 충격에 내년 긴축 경로 안갯속",
       "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE4waENET1JjcEZLajVjTmRyN1lZc19Qdzd2V3VYVXpMdjZIdVhnay1nWVlLdHF1bU9pcWtTNjZLWWhlVzd5RllqRHBqZkRtdUlmU09zZWhXaDFZRGtTV1hPVmdCeG5EQmc?oc=5",
@@ -1136,22 +1411,6 @@
       "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1PZGhoVHQ3UWJMRWJrUE85YjF6aEtfclNfQTNMOEhtdGQ3SVJSaEl6b2stZjY0c0lTbVphM1Z6alBZamFVMzNLeXVXUXpfb21EdUwyalhEMC1fRDlwdjh6c2ozYkFpRzdn0gFsQVVfeXFMTlgzQlhqdjlmVXh6TGxSbEpHQ3lUc1M0M1JpU0VPR1VMVVJ6cVBTQndsN19Lem1FQkstdnB6MEZlMXZLVDFMS3JOb1ZUVFpMbGRwbldEUnlBM0RGWTMxTUp0VGUxc2FHa19oZ2FH?oc=5",
       "published_at": "Sat, 05 Dec 2026 21:00:00 GMT",
       "publisher": "직썰",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "us_china_trade_ai",
-      "title": "엔비디아 사태에 美의회 '대중 강경론' 부상…트럼프 입장 변화 주목",
-      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1uVWhVOVd1OU90c0VVRFJ4dVhKSE9ENnhpMzJOS0s0V3k0Y3pRbU9lS0N0V01FTkotQkMwU3c5SDFrMWpZVTNiYjNKb0Z4SVRHbzdWSG9UWjhVbk12LXZkb0V1NTM?oc=5",
-      "published_at": "Sun, 06 Dec 2026 02:17:50 GMT",
-      "publisher": "매일일보",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "us_china_trade_ai",
-      "title": "트럼프·시진핑, 빅딜 대신 '스몰딜'…북핵 용인 땐 '한반도 파장'",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5MZFkxUk5zM1ppcTdCMmYtUHZlMHZha1lzN2pRNzM4QVBsVEYtaTdTRW5wZkRTUFplN3ZpM0RVZmVxRmw0VEVKdU9RZlljc2RMRU11cmt4bG1LQjltT1czWQ?oc=5",
-      "published_at": "Sun, 06 Dec 2026 07:48:54 GMT",
-      "publisher": "뉴스토마토",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1220,10 +1479,10 @@
     },
     {
       "topic": "dynamic:반도체",
-      "title": "광주 반도체 산업 밑그림 구체화···삼성·SK 입주협약 가시권",
-      "url": "https://news.google.com/rss/articles/CBMiR0FVX3lxTFBQYUZDbTBhLTBwNGZHRU1HeDBkUWN2NmpkQlBFcDJIS3hyU211eFlXd3lLQklsNUxUdHk1WWhLblhReEpjUXRN?oc=5",
-      "published_at": "Sun, 06 Dec 2026 08:27:00 GMT",
-      "publisher": "무등일보",
+      "title": "[정숙자 칼럼리스트] 반도체 강국의 그늘, 농민의 삶은 누가 지키는가",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1HVjFOSWdZQU1qQUFlM1lvTmxiRWFMb3M3YnJVTkIxUlM3LURhV2JucjBpTHVOY2VaZF9WMmdENzg1R1NlTVNxcUxEQWEzLTgySGFBSW1QaF9QVkRDRFk3bW5UNkdvdw?oc=5",
+      "published_at": "Sun, 06 Dec 2026 19:46:46 GMT",
+      "publisher": "뉴뉴스",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1232,6 +1491,14 @@
       "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFByTWFKTjBMYkJfczFxWEptazYzcExCM1hxUGlKOHhQMUxjX2dyamstdmZOdl9fYjBaeC11YjF4amVVd3VTNUd2Sm1fd3hKbmMyX09nbmNyZ0pZZ2NSRUlJbWN2aW1UY0l6LVI4MV9abko?oc=5",
       "published_at": "Sun, 06 Dec 2026 08:51:00 GMT",
       "publisher": "인천일보",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:반도체",
+      "title": "광주 반도체 산업 밑그림 구체화···삼성·SK 입주협약 가시권",
+      "url": "https://news.google.com/rss/articles/CBMiR0FVX3lxTFBQYUZDbTBhLTBwNGZHRU1HeDBkUWN2NmpkQlBFcDJIS3hyU211eFlXd3lLQklsNUxUdHk1WWhLblhReEpjUXRN?oc=5",
+      "published_at": "Sun, 06 Dec 2026 08:27:00 GMT",
+      "publisher": "무등일보",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1268,18 +1535,18 @@
     },
     {
       "topic": "dynamic:반도체",
-      "title": "전남광주특별시, ‘반도체 대기오염 저감기술 거점’ 본격 조성",
-      "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFBNQ1FRN0k0NXZLb1dBR0dEQmhudU1WU0dyZmN5bHdoSjlIZDRiakdsSkMxcElhYUVYTlV4bU9JSVpQTlJ0bGV3dA?oc=5",
-      "published_at": "Sun, 06 Dec 2026 17:27:00 GMT",
-      "publisher": "브레이크뉴스",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:반도체",
       "title": "나주시, 반도체 기업 유치에 산업·주거단지까지…첨단산업 배후거점 밑그림",
       "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5WWGcza25LeXh5a0VFUURKdkU0RU9PY0NXUFV6UXpEVFhUWTdMclFDdmplYndRSVdzaG9lN3dOdFhUa2huOVhFREhKQk9QTmNEM2J5LVNCLTBBaldVaEE5Ull6NnZUaDQ?oc=5",
       "published_at": "Sun, 06 Dec 2026 13:55:38 GMT",
       "publisher": "지이코노미",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:반도체",
+      "title": "전남광주특별시, ‘반도체 대기오염 저감기술 거점’ 본격 조성",
+      "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTFBNQ1FRN0k0NXZLb1dBR0dEQmhudU1WU0dyZmN5bHdoSjlIZDRiakdsSkMxcElhYUVYTlV4bU9JSVpQTlJ0bGV3dA?oc=5",
+      "published_at": "Sun, 06 Dec 2026 17:27:00 GMT",
+      "publisher": "브레이크뉴스",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1323,11 +1590,11 @@
       "discovery_source": "google_news_rss"
     },
     {
-      "topic": "dynamic:반도체",
-      "title": "'금탑훈장' 기술력으로 반도체 소재 제품군 넓혀",
-      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5YdE1kWHY0S0ViR3lxY3lDektYMEhiX2M4WGVmR0NzQmlSYnFneU1meDJQczJhVlhLeG1WYnZFZ1J0enhYNEtrMzlXVzNIMGZLZGRZVW5kT1hkUQ?oc=5",
-      "published_at": "Sun, 06 Dec 2026 07:04:12 GMT",
-      "publisher": "한국경제",
+      "topic": "dynamic:트럼프",
+      "title": "트럼프, 연준에 대폭적인 금리 인하 촉구",
+      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9DUWpkQm5JSlZxU3NIQ20yQVJhMnctVGpuSzVEVFFZaG10eEhodFZWY0lJaG96TmpsTGIzLVUzaS1BdkMyaUp0dEhhWUlmcTNW0gFTQVVfeXFMTTJFc3FqTF9fYjc2NE5VNERaZ0ZpSU9HUmJLNFdzWkkxLXAtUzUxSENSV2NDSWZnQmd4RWhUbGxodHN4aHlxaE9OcElxYmtHWU9QSVU?oc=5",
+      "published_at": "Sun, 06 Dec 2026 19:36:24 GMT",
+      "publisher": "VOA 한국어 홈페이지",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1340,22 +1607,6 @@
     },
     {
       "topic": "dynamic:트럼프",
-      "title": "트럼프 \"연준, 금리 대폭 인하해야…인플레 아닌 디플레 있어\"",
-      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBKTDNqS0ZkbHY3SEVyamVlRzhfV1JOOFpPVTBMWGZ1LS0xQVk4SkE4RmZ4dy1tV000NGJ2S3p5M1pjQnR5Tm5lUHJZMklIUEJHS3lvR2xyeGU0QzJwRFFBbDRfQnpWcnNWemtUS0dmUWw?oc=5",
-      "published_at": "Sun, 06 Dec 2026 19:05:40 GMT",
-      "publisher": "연합인포맥스",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:트럼프",
-      "title": "트럼프, 연준에 ‘대폭’ 금리 인하 요구…“주택시장 침체는 연준 탓”",
-      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE92emFJMTZVWW5sVTl0SldGSVNVMzdxeVg1Rjh0ZzFTOFdReDJlNmROQW1aZE9mY1FBM2JncXlCanNkTlBUdFhwNzdrNnBNcTNUM3hqbW45dmh5RjB3eTBiQjBZSzM5TURmbXlBOXV0NEk?oc=5",
-      "published_at": "Sun, 06 Dec 2026 15:26:00 GMT",
-      "publisher": "Investing.com 한국어",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:트럼프",
       "title": "트럼프 \"미국 금리 높은 건 연준 잘못…대폭 인하해야\"",
       "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFA1UFU1WF80NFkyb3JvU1hZcnlQd2RXV3F5Um03MjM0akhLc2ZJZ1Rwd0lCTWszLWsyWGZSX3hDOE1Ba25VT0tjd2pfbXRqNHRwa3pDTWd1M0pwNk5wNy1RcnpKUi1aVjA?oc=5",
       "published_at": "Sun, 06 Dec 2026 16:44:00 GMT",
@@ -1364,9 +1615,25 @@
     },
     {
       "topic": "dynamic:트럼프",
+      "title": "트럼프 \"연준, 금리 대폭 인하해야…인플레 아닌 디플레 있어\"",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBKTDNqS0ZkbHY3SEVyamVlRzhfV1JOOFpPVTBMWGZ1LS0xQVk4SkE4RmZ4dy1tV000NGJ2S3p5M1pjQnR5Tm5lUHJZMklIUEJHS3lvR2xyeGU0QzJwRFFBbDRfQnpWcnNWemtUS0dmUWw?oc=5",
+      "published_at": "Sun, 06 Dec 2026 19:05:40 GMT",
+      "publisher": "연합인포맥스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:트럼프",
       "title": "AI칩 대중 수출 놓고…트럼프, 뒤에서 수수료 흥정했다",
       "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBzWlBrbEVKaVdfOC1vQXZTcmFyOWpJa0c4cGY0a3djYUdYTXVJWTVtejZGTWxKaDdYTUdRVm00TG5rVFRXSFdiNmE1SFJkVk1TdHZYMlhR?oc=5",
       "published_at": "Sun, 06 Dec 2026 15:02:01 GMT",
+      "publisher": "중앙일보",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:트럼프",
+      "title": "트럼프 “美금리 너무 높은 건 Fed 잘못…대폭 인하 필요”",
+      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5pYjNpbmZhWXcwLVUyY200Ylk3ZGNRNUFJWVBGaWVmanpnbXlrVUVCdWdaSUV3a2UydWtwTkYzcjlBbjM4OHdINkNWejNYZnhIMVdLYTNB?oc=5",
+      "published_at": "Sun, 06 Dec 2026 17:01:43 GMT",
       "publisher": "중앙일보",
       "discovery_source": "google_news_rss"
     },
@@ -1380,10 +1647,10 @@
     },
     {
       "topic": "dynamic:트럼프",
-      "title": "트럼프 “美금리 너무 높은 건 Fed 잘못…대폭 인하 필요”",
-      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5pYjNpbmZhWXcwLVUyY200Ylk3ZGNRNUFJWVBGaWVmanpnbXlrVUVCdWdaSUV3a2UydWtwTkYzcjlBbjM4OHdINkNWejNYZnhIMVdLYTNB?oc=5",
-      "published_at": "Sun, 06 Dec 2026 17:01:43 GMT",
-      "publisher": "중앙일보",
+      "title": "트럼프, 연준에 ‘대폭’ 금리 인하 요구…“주택시장 침체는 연준 탓”",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE92emFJMTZVWW5sVTl0SldGSVNVMzdxeVg1Rjh0ZzFTOFdReDJlNmROQW1aZE9mY1FBM2JncXlCanNkTlBUdFhwNzdrNnBNcTNUM3hqbW45dmh5RjB3eTBiQjBZSzM5TURmbXlBOXV0NEk?oc=5",
+      "published_at": "Sun, 06 Dec 2026 15:26:00 GMT",
+      "publisher": "Investing.com 한국어",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1483,166 +1750,6 @@
       "discovery_source": "google_news_rss"
     },
     {
-      "topic": "dynamic:AI",
-      "title": "'부자 아빠' 기요사키, 가상화폐 전부 팔았다…이유는 AI",
-      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9EaGZoRlRORXVHQ1VQaDlXdk9reHFaZVZsdmRiWFdXWjdobGRsWnFlbEc0UG9QQ3g3NjJkeUhnZ0ZpM1E1WUZwZ2tjdkhYSWI4UGNmckF5Qk1uVExPR2YwNkRGdm84MTJ4VzVB?oc=5",
-      "published_at": "Sun, 06 Dec 2026 15:42:37 GMT",
-      "publisher": "주간조선",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:AI",
-      "title": "암호체계 무력화 우려 비트코인 급락…‘AI 사이버 혼란’ 경고",
-      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBZLWVRZExTMHF6RHlET09idkJISUtVSktuekdPZWRnRS1sZ2UwcnBlalhzTWY3Yi04VW5nUGJFZHJGRzNvbFY0YWNvTUx1WnZMN2NZaFh5bldocFZKVmdBdEtYMVdQdw?oc=5",
-      "published_at": "Sun, 06 Dec 2026 12:11:00 GMT",
-      "publisher": "KBS 뉴스",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:AI",
-      "title": "AI업계, 이용자 확보 경쟁서 ‘수익 늘리기’로 목표 전환",
-      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5Bdzl5SEVIQVNXX1V2LUREVFBZQ1pLeVJWTGJNNU1FOHpYLXVtUVZXdnU5YlM1MVNPcEYyOVlIeUFMbkJxVFZsYWJLQ3FIdGNXbEp5Z2xsSkNGa1huQzdDbGRKZGdCNUN6UUdydF9Ua3hxRVZBbVHSAWZBVV95cUxNdzdWeEl5ZmJHVTN0bUxoRnVMZUNReERnRjdQSUpwY3hsUk5Ma3Q0c3NNcEFNXzhkMmFGOXdfWTlTLVA1aVFHX0Myc0hhUG1uaDhsdHcwTGRHN2JFc0dOLUh5blU1QkE?oc=5",
-      "published_at": "Sun, 06 Dec 2026 19:30:00 GMT",
-      "publisher": "동아일보",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:AI",
-      "title": "美 엑스텐드, 로봇·센서·AI 통합 운영 플랫폼 ‘XOS 커맨드’ 출시",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE8zVm5nZ2cyYi04Tl9hMFlMMWN2cl9zUVF5S1ltTzJBUERqa1E0czhVbXdRam5VR1RwMmRvQUFISEJBUWl1bjFqYmZ5REJYUnVqRm96clNhQlVzMGM0aUFyb3NRWlFYakNTZXh5NQ?oc=5",
-      "published_at": "Sun, 06 Dec 2026 16:19:34 GMT",
-      "publisher": "로봇신문",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:AI",
-      "title": "오산시, '스마트도시' 인증…105억원 규모 AI 연구사업 3건 참여",
-      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE1NZnlCR1Y5RUVMTnlPTVdUVmhRVTI1QVFoZVFPRTBQME9XU3daNFk3aTNIWld5MElQRWpVd2JITU9lVmlwLU1adTRfSEd2dw?oc=5",
-      "published_at": "Sun, 06 Dec 2026 19:08:18 GMT",
-      "publisher": "전자신문",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:AI",
-      "title": "대우건설, 측량부터 안전관리까지…AI 기반 건설 혁신 확대",
-      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFAtQXpJdnVHcWJZSXlHVEdsYWF4SGN5d2JPOEc0Wk5xQU9HLXVtZ21PZGlPM1lVMkdRLVFSSExhT2NGSTlJUW9TVVVGZ21YZDdpZW96Y21DWU1NMU1kUVFXSjh4TjM?oc=5",
-      "published_at": "Sun, 06 Dec 2026 18:22:08 GMT",
-      "publisher": "서울경제TV",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:AI",
-      "title": "대학생 AI 구독료, 정부·대학이 내준다",
-      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5iYjVTMmxYcngyRWtfZnIwc2xtNm9CbFZReUUwUUozaFo4Umx3LUhIdUtCeUxTLS1wVmNKVk5MQkZ3WVp4UUdObWhkQW9kUmhySXZqYklJMF85QdIBX0FVX3lxTE5XdDMxbWM4UGRnWEJMUFFnbC1aMTZYYUwtbWJENkpBS1kxWWV6Zmp5UllBU1IwNHNMaTFnYUVhcm15bDV0eFFneVg3TlZoMjUwWm9yVkF2MGI5Ykc4YXdn?oc=5",
-      "published_at": "Sun, 06 Dec 2026 11:48:00 GMT",
-      "publisher": "경향신문",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:AI",
-      "title": "‘머리에 AI칩 심고 수능 보면 부정행위일까’…AI 창업자들에게 물었다",
-      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBjeTBpems1NzRGQUR0VkxLVHZhVEZLYUhXQTJwZmY5LVVRSXV4YW5SY0YyV200ZEQ0R0xRcVpUcWtfWDByQThTczNFZUMwbkowS0toSWlfRVRVWGJURUdLbzFn?oc=5",
-      "published_at": "Sun, 06 Dec 2026 15:29:43 GMT",
-      "publisher": "이코노미스트",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:AI",
-      "title": "유튜브 “100% AI 음악 돈 안 준다”",
-      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5wR0k2TlRrUm1pSDZZdThRb2tMeE9zZUhQOWxRNU1CZjlWQkNlTTN0S2ZkT2hSUnhUMzRqR1REMF9Mdy1mRDJTNDlVSmZDbzZ1?oc=5",
-      "published_at": "Sun, 06 Dec 2026 15:16:03 GMT",
-      "publisher": "문화일보",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:AI",
-      "title": "美 기업, AI 도입에 신입 대신 베테랑 채용…경력직 공고 18% 증가",
-      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQb1hna19KUDY2LWozUEVEZkUySUlpSE5vcUpFVW1QbHZoR0hkVlBRRnljbE5FUXVCZVZ0UFMtTmFISUx6QVlvQ2I2SnY2OW5PSUhXR0QwQmg5aHBTU1FBcFNpbHhyY2E3MEt4RWFsQzNDQVdVWk5IanBNMTRycHFtb253?oc=5",
-      "published_at": "Sun, 06 Dec 2026 19:00:00 GMT",
-      "publisher": "글로벌이코노믹",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:AI",
-      "title": "대학생 AI 구독료 내년부터 정부·대학이 부담 … 예산 약 200억 투입",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFA4ZU14bjRJeEVqOVFKc20xRkhGNnViTVdrczNsWUxYdVVheEtHdGJSbDBVTGc5QVNjZ3dNRDhuekxQUmhoVVlteXVIOUdaZTZFbEFKeFZaQjFOck5peVY3VFd0LS05bGdqeUFoUQ?oc=5",
-      "published_at": "Sun, 06 Dec 2026 15:23:42 GMT",
-      "publisher": "대학지성 In&Out",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:AI",
-      "title": "[해외 크리에이티브] 사람에게는 글자, AI에게는 암호…TBWA, ‘산스 AI’ 개발",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9KQ0JoUkhOME5qa08zY05fSkp2WUVLaHdXejdKRm4ydVdKWi0zTzduanUxRUJQX2FLSnJYSDd2YXE5ZFA4anJkMVFITE9ySUc4eDR0c2VjYjl5b2F6RGcweWpYSzZVamFQaW1lcw?oc=5",
-      "published_at": "Sun, 06 Dec 2026 15:00:00 GMT",
-      "publisher": "매드타임스",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:AI",
-      "title": "AI 에이전트, 기업 셈법은 경계 아니면 연계",
-      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5zZ09BY2piS2ZqVDhIN2Y3OGFDbHpGekx3NTc1d0lLUVVJd053dDFFZTNRT2tFcmlIdlZ4T19ZalFYZVJteFNzbVQtaW9OSW0zUGlscWt3?oc=5",
-      "published_at": "Sun, 06 Dec 2026 15:04:00 GMT",
-      "publisher": "중앙일보",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:AI",
-      "title": "이콘시스템즈, 휴머노이드 로봇용 고성능 엣지 AI 컴퓨팅 플랫폼 공개",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE95ZG5XRUppTFlvcnpFeXZsdUQ4dURMYlh6dXVpVWFGMVp5dW05d2MybC1sSWY4MUx6U01BczMwUEFCaVV3djVjYzA2aURSTm5vbXFCNzZMbHZVLXVwWTlOVEY5bUhRMXc3dGZfQQ?oc=5",
-      "published_at": "Sun, 06 Dec 2026 16:23:41 GMT",
-      "publisher": "로봇신문",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:AI",
-      "title": "“코딩 몰라도 3D 게임 제작”… 구글, AI 서비스 공개",
-      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBMTWlqV3dMQklwSGtMbWU5cXQ5bzVZZ1ZWbUlnZUtGcmZYLWs2dHBoQnJIcTU2Q1pnQnVOekpPaHlXbWpGVzBrZTVuRHEtXzg1czZ4bVpkX2wweWNSX2RtRG8xZ0I5Q3VDSlVodkJocU5Sb1B1NWfSAWZBVV95cUxQZEJDaVpTdFR6SzFtWWFZcFRrRGNhT0tFYmtZTnpadDd4WXlmVW5uQmlCU1ItQnl4bFZMUzVDSERWaHRQQUZrQVdBdVN5UlgtNmhkUG1RMG12clRpc0ZhdHJ3M3piY3c?oc=5",
-      "published_at": "Sun, 06 Dec 2026 15:30:00 GMT",
-      "publisher": "동아일보",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:AI",
-      "title": "50분간 질문 폭탄… ‘AI 비서’ 전화에 골아픈 상담원들",
-      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOS056YUFfU25vYTRXdS1Fd2IydlFyZGNvM3NFaGZFYXpkbFhUVEdndk9SWFYtTmR4WTk0YjZDNXNCRUxKR0Rra1VkS0dNNVlrc3dqb3Z4RGhGMXdxeTZndjdDTW53eF9zeHpVcFFnaTRPZW83MGlZMkxaOHNDU0l5NGJB?oc=5",
-      "published_at": "Sun, 06 Dec 2026 15:45:00 GMT",
-      "publisher": "조선일보",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:AI",
-      "title": "\"AI 썼다\"… 할리우드 뒤흔든 거물 감독의 한마디",
-      "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOYmRqMTQ5cFk1R1JkZnR6aUFFdGJ6bGRhRlBNamdLalhOMGZtdHNETXVqVnpyNHQ0ZjVzbk9FR3dPdHlLOTRaYjNvZmxwcXFiZW5kc0k3VFlHWU03bUUtanRfNDg5ZTFPYTJXbURwVFBmNFVKa3FONnppcS1fbkMxeEZWbWFJVG5nd0FGRGx1NWlGRjR5?oc=5",
-      "published_at": "Sun, 06 Dec 2026 15:41:00 GMT",
-      "publisher": "조선일보",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:AI",
-      "title": "트렌드 찾으려 소비자 조사? 이젠 AI ‘합성 소비자’에게 물어요",
-      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNRVJhMTdLRW5rZUxfUTFCOERQTmpHVTd4Y3p1aTdvWXdWeUpWSDV0VWp0cVlNdC1HY1czbHdRV2RSNndoVHZwMDVwMmd4ZmsxOTNMZk56aVppREJ5R2E0R2o2ZXNJczVJSG1BYnlablVEbGJRdVlxUW1NVnZqOURUOWVoYmt0UjFWa3c?oc=5",
-      "published_at": "Sun, 06 Dec 2026 15:37:00 GMT",
-      "publisher": "조선일보",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:AI",
-      "title": "“세무사처럼 외운 지식으로 승부하는 직업부터 AI로 대체될 것”",
-      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQcW1mQ2xyaUhSaEZKMFp4bVk3eVVBclk3MERjV1Q3QS1KNkJ3TktaYUtiNnBqTTJYajlmNkFvMVc3QzROMkZqWmwzSEtkYlRSMEMwLXE1azVqSTdKSC1qNE80VnZ4dnZXN3p6ZTluN3VNTUluTGc5YnhEdkt5WVc3X3VKaF9zVUsw0gGcAUFVX3lxTE1TbXYyblR3OTVVTDl0d0FEUnhFclBZcnZMVEVCRWZpM3hKLWd0bjVwdmJ6dFhpSU5mUWM3V01Edl9IanhOMDE0SS1ZUnlodUo4bXZzWG03bEMtRWJ6M0pXZzg1ZTJ3WFU4QnJ3alhobEl0VWpCWnIzREp6MDZXclFWYWNoZTVFUHhyeUstVERWM0JGTHJHLUR3dnpURQ?oc=5",
-      "published_at": "Sun, 06 Dec 2026 15:36:00 GMT",
-      "publisher": "Chosunbiz",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:AI",
-      "title": "[민태기의 사이언스토리] AI 시대에 ‘낙오한다’는 말의 진짜 의미",
-      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPaVZEajRpa2ZJMGEyenhVS2xvODlabmppdEpTSXE5ZEhyZUF6eV81NU1fN1hxMDV0MVhzcGpSQUFwQ3ZJNXJPWDU5YlI0NVFzaktKUmNuZTdOVEJqaUxIWHY1S2hDSklpa3E3UWdiOGI0Ny1iUnBiRFVKclJhdFE5dGJXVm40VDdQRGZ4ZnBncVg?oc=5",
-      "published_at": "Sun, 06 Dec 2026 14:32:00 GMT",
-      "publisher": "조선일보",
-      "discovery_source": "google_news_rss"
-    },
-    {
       "topic": "dynamic:무협",
       "title": "무협, 바이어 찾아내 손잡아 줬다…中企 수출상담 6903건 연결",
       "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBYVUVObUdZUkFGbTljaV9nQnBRV0ltWk14MjAzeXMzd29WSVplbUlRa3FYajBOWGlETXk2ZjJhM3F1S0lPdTVWYlBqYVNhVkRRRFctRDlrc25IZw?oc=5",
@@ -1664,14 +1771,6 @@
       "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1BRlJnZV9VNzBuVHBBWVd3UHRsRksyR0kwdFJoalpoSTZMNEx2cVFlc2tDS2FEblFObmZRdnMzbkoxZGpoUEw0ZWFfcFFVZXRYN3Jtd0J1SVFNUlZYT2dqcDlBRGpXME1TQmc?oc=5",
       "published_at": "Sun, 06 Dec 2026 09:12:02 GMT",
       "publisher": "월요신문",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:무협",
-      "title": "무협 “내년 수출 1조 4천억 달러…반도체·컴퓨터 30%대 증가”",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFAyRHJ2b3BjemRlLW1pakhPQlA1TVc2VTJCcjQ2OWI2SjBINWxDMmtxQ1Z4WWJZT3phTUpweGQtXzJLTkNHS2JsY2d3c2pnV0JnNFlkNEJwZnNHM28?oc=5",
-      "published_at": "Sun, 06 Dec 2026 04:34:00 GMT",
-      "publisher": "KBS 뉴스",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1913,126 +2012,6 @@
       "published_at": "Sun, 06 Dec 2026 04:15:48 GMT",
       "publisher": "한국경제",
       "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:달러",
-      "title": "수출 1조 달러 달성 기념 드론쇼",
-      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQTWp3eVAyU1dQZjdrYlJYekstZWltUXBZMThBZXlhUnRON2tXRHI5ZDAzU0tYUzlQeWlZRHAwTkhuX3hLN1RfUEdsR0FkTkpTLWtCS1pwYVEwWUFvcHdjWkVkUHlOTllUVlBKYWJQZ1pTcGxkZkF6alRRM0lac2h3U3ZQOUhET0t6WHlEdUVpZDhIcV9nTUxmcFBzczZxVUxmdHFhU19sbzgwWXd5M2plbHd3eVNNQ19GMHE0?oc=5",
-      "published_at": "Sun, 06 Dec 2026 15:28:47 GMT",
-      "publisher": "한국무역협회-KITA.NET",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:달러",
-      "title": "버핏이 우즈와 5달러 내기 골프를?",
-      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1KUVM2V2pQcDUtYy11bnBkOG9NV3ZFYnJNTzNERnJicEhud0p0NUktcEMtbzJ0bkkzR09leTIzbzY5dWlLT1AtZ21fRThtWmdvWG83SUZB?oc=5",
-      "published_at": "Sun, 06 Dec 2026 15:03:00 GMT",
-      "publisher": "중앙일보",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:달러",
-      "title": "멕시코 수출공장, 원자재 대부분 수입하는데 강달러에 마진 커지기도 하는 이유",
-      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNa2N6OXBxdGNPcTZuSWFrazc5Y3FhRXJndThKbGw4T2ZRNjVhbjVXSlQyZi1yQXozcGxSYzdDTFcyWUw5ckxtNzlWdV96TjFPcHJjTU5SQjZRRGJuTC1UQnpMeUc2amd1YmprTjZrN3MwclYzTHlXYUltUF9ETWlLOG1R?oc=5",
-      "published_at": "Sun, 06 Dec 2026 09:56:28 GMT",
-      "publisher": "글로벌이코노믹",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:달러",
-      "title": "비트코인, 4만4000달러 웃돌아…보안 강화 속 손실 확대",
-      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE0tRlJuajFSellKS2pDR1FkdVh5Z283bHY2MC1NY05jdmxQU0lhWTdNMVRMU0NuZzg3aFlKS3BYYkFOemNDUjJDZVNRUGtDSlZRczlSU29EdExFRFJQSm1FTDZYcTVkTHBCY2hNQzgxa3dlVmc?oc=5",
-      "published_at": "Sun, 06 Dec 2026 05:34:00 GMT",
-      "publisher": "Investing.com 한국어",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:달러",
-      "title": "무역협회 “내년 수출액 1조4000억 달러 이를 것”",
-      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1DUV82cUc4eVNzVjgzMWRhN1RnRGV5SThjaEFYVmctX0tHZHhza2t3VlpjRkJQRWVLbkJMYjZndFJOY291WFpsMzZkY1ktNW4td2J0LUZJMUtXOW12M0FEcWQzQWdCbEY5Ylg0b1ZlSWlxTXRPX1HSAWZBVV95cUxORGRGU2JmMTJaMzJqVm5uWHFSaUxhVXVDdWFnUzVxNzFlV1lIb201RmRPbTVyUTJVckNvVTNKZ25OTExLei1FWlBpd0Fmc3J0LS00WVZFRWg1V282Qi1vLXhEajRwUFE?oc=5",
-      "published_at": "Sun, 06 Dec 2026 15:30:00 GMT",
-      "publisher": "동아일보",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:달러",
-      "title": "맨손으로 가발 팔던 나라…'수출 1조달러' 기적 쌓다",
-      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9oRTU2dGtEOU5YLUw2REZQdm84YWttYWprMVVDT1FNa3R4UGNDQzVib1B4d1p4R1M0Tzd2Qlo0aXczaWtHSkRiSHFHd3VlTTMxcndWVWxibFR0Zw?oc=5",
-      "published_at": "Sun, 06 Dec 2026 07:12:37 GMT",
-      "publisher": "한국경제",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:달러",
-      "title": "10달러 지폐 속 남자는 어떻게 뮤지컬 스타가 됐나",
-      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9hR3dhLUVRMmxYQ2JJZTBRa1lEQ1JmdjFRNEZtM2l2bWt0c0dJNGVNQjhnRnB6Y2l6ZDZ1dnVYX2ZkTjZ1Y09vaXlDRWh6SFkxdExnZVBuUU9sUdIBX0FVX3lxTE91SElPc3FHSExCRUdGMzIyTnNUVkFpZ0syaTg5aEtyTks2QjJKNXRaR1dOOHA5NlZUbkNqWFFvOUUxRjN1d2JSUVpBYTA2VVhLVUM4b2FubThLTXp3SHlj?oc=5",
-      "published_at": "Sun, 06 Dec 2026 05:52:00 GMT",
-      "publisher": "경향신문",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:달러",
-      "title": "이더리움 재단, 토네이도캐시서 4.9억 달러 원인",
-      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9WX2kyWC1GbzA3Qm9PS01uRjNMX1l0bFMyY2hia0lQMWVBdG95Q1ZjT1NJaEh5Y0hOUkUxbXhIM0Jxay10QnU4TzRZUk05Z0lhb2lyQlVaZURXcjJOM2pOaUFNcXR0ekJ3cktQN2N2eHZ5RWJUZW5oTk1Wb1g?oc=5",
-      "published_at": "Sun, 06 Dec 2026 18:05:10 GMT",
-      "publisher": "BeInCrypto",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:달러",
-      "title": "무협 \"내년 수출 1.4조달러 전망…반도체 36.7% 증가\" |",
-      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5UMDh6N0k2ZnAxaTlCcWhzTHVlR1ZrX0Fld1dWQVpBU1BHT3hXaXJlcUdrUmhuem1KMU9YdVBjSW0wQjJZck50TGFtTlJ6Sm1nZUV1THlFVGtLRllrZFlic2plS2gtZV9NUy1uNlFXZWU3SGE0?oc=5",
-      "published_at": "Sun, 06 Dec 2026 02:08:18 GMT",
-      "publisher": "연합인포맥스",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:달러",
-      "title": "[이번주 환율] 강달러 뚫고 2년여 만에 최저치…1300원선 향해 가나",
-      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE1WZEJNWE40cFRoV05iUUhDSDlyX2UyYUU5Y2pLLVJMcEJ5Sl81UXhVNHlFMXh1SlFMX21RRzQ2QXdCdjhvYWptWXB1NEh3SkNPc0xYRXhaY0ZwVGxpcG5FSjZPSGltSXV1ZVdLS3hRRWNldw?oc=5",
-      "published_at": "Sun, 06 Dec 2026 03:28:27 GMT",
-      "publisher": "오피니언뉴스",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:달러",
-      "title": "'지금이라도 달러 사야 되나'…환율 내리자 달러 매수 급증 [주末머니]",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBKS0prYUN3S0lEaE02OGhGb0hzWkVpWFV1bVUta25hSUdXR0VyckxqUGdydDV0TXhKM0I4anV5d1FoVk5lQlAxcTBDZ3RGN1lGM3BPZWJKbTNCbm5fS3JlVg?oc=5",
-      "published_at": "Sun, 06 Dec 2026 09:07:00 GMT",
-      "publisher": "아시아경제",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:달러",
-      "title": "수출 1조달러 넘어 남미로…K무역 영토 넓힌다",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBSOFh6dV83bzJJcXZqVjl1d0l4WUNXRFY3SFFvd2NNejJQaGcwcGVjY0JIVUJ1RDQ3MUt6OXFWNUVUOXRzUHlLZnNmMmRjRjUtRHBKVkRBb1p5a0JxdVgxUg?oc=5",
-      "published_at": "Sun, 06 Dec 2026 16:02:23 GMT",
-      "publisher": "시사1",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:달러",
-      "title": "6만 달러 붕괴는 전조였다…비트코인 기업발 ‘추락의 2막’ 공포",
-      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5ZcDM0N05hM1pTQW9FTUVHRE5NcjhyYUhaVDdTLXFYU2g4RTZKX3dPQ2M1S1pOY243bFdMNUIzamRhMVNsLUdVVjRESmU4S2hkOGFkS1Nn?oc=5",
-      "published_at": "Sun, 06 Dec 2026 07:24:10 GMT",
-      "publisher": "중앙일보",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:달러",
-      "title": "Synaptics 임원 Vikram Gupta, 자사주 29만8,186달러어치 매도",
-      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5jaXNSYWJPRzlhM2lteTBkUkV0VWlfRHhpcS1IQjRCOEFWd19TeHN5Nmp6R21vUHhXTFNveU1reVhXRnBFekpUb3k0WFExRGlUWWtjUnNQVFlQcTlsWWRFR1hSVFQtaUhoQ0tYMjBfWkd5djBCTmdCYlZpUQ?oc=5",
-      "published_at": "Sun, 06 Dec 2026 15:46:00 GMT",
-      "publisher": "Investing.com 한국어",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:달러",
-      "title": "‘MS 365’ 서비스 장애로 보험손실 최대 5억 달러 전망",
-      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1ZZktkUFlrWUdmV0Z6emd3SndvUDh3RktGSjIwbkg0UUxKSUlvenBKS05SWHBOTzNnMkZ2aktyUzFPOHVwQ0dyNGEydEw1VXg3QWI1ZUhDa0llMEFjRkNBOE9zaWtVTnpqWnlR0gFvQVVfeXFMTXhkVW5GbENCalN5dWpuMWxLTU00ci1XaTFQcVkxUkZmSlBUSUNJV01MOFR5NW4xdEVVN19ITGtZb3hyaGhFcVFmNURKVGdiNi1RdTBnempPMk9nNzR0WlliOERaaTlXZFpkRDk5cGFv?oc=5",
-      "published_at": "Sun, 06 Dec 2026 15:00:00 GMT",
-      "publisher": "한국보험신문",
-      "discovery_source": "google_news_rss"
     }
   ],
   "handoff_queries": [
@@ -2042,19 +2021,19 @@
     "미국 증시 금리 환율 원자재 변화 한국 증시 영향",
     "반도체 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응",
     "수출 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응",
-    "AI 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응",
-    "트럼프 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응",
     "관세 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응",
-    "무협 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응",
+    "트럼프 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응",
     "금리 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응",
-    "달러 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응"
+    "무협 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응",
+    "달러 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응",
+    "규제 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응"
   ],
   "dynamic_query_terms": [
     "반도체",
     "수출",
+    "AI",
     "트럼프",
     "관세",
-    "AI",
     "무협",
     "금리",
     "달러"
@@ -2062,147 +2041,129 @@
   "hot_topic_candidates": [
     {
       "term": "반도체",
-      "count": 39,
-      "publisher_count": 30,
+      "count": 38,
+      "publisher_count": 31,
       "independent_story_count_estimate": 27,
-      "syndication_ratio_estimate": 0.308,
+      "syndication_ratio_estimate": 0.289,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 37,
-      "delta": 2,
-      "score": 110,
+      "previous_count": 39,
+      "delta": -1,
+      "score": 107,
       "examples": [
         "\"반도체, 축복이자 리스크… 노동시장·서비스업 규제 풀어야\"['반도체만 호황' 韓 경제의 앞날]",
         "반도체 수출 7000억달러 시대…삼성전자·SK하이닉스 실적 기대 커진다",
         "엔비디아 사법 리스크 완화에 AI 반도체 기대…SK하이닉스·이수페타시스 수혜론"
       ],
-      "article_velocity": 2,
-      "hot_score": 188
+      "article_velocity": 0,
+      "hot_score": 181
     },
     {
       "term": "수출",
-      "count": 28,
-      "publisher_count": 25,
-      "independent_story_count_estimate": 17,
-      "syndication_ratio_estimate": 0.393,
+      "count": 26,
+      "publisher_count": 24,
+      "independent_story_count_estimate": 15,
+      "syndication_ratio_estimate": 0.423,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 29,
-      "delta": -1,
-      "score": 81,
+      "previous_count": 28,
+      "delta": -2,
+      "score": 76,
       "examples": [
         "[연중기획-새로운 리스크, 새로운 규제 ⑩] 수출 1조 달러 시대… 안전 거래의 출발점 ‘바이어 신용검증’",
         "반도체 수출 7000억달러 시대…삼성전자·SK하이닉스 실적 기대 커진다",
         "SK하이닉스, 고성능 HBM 앞세워 글로벌 수출 '퀀텀 점프'"
       ],
       "article_velocity": 0,
-      "hot_score": 129
-    },
-    {
-      "term": "AI",
-      "count": 27,
-      "publisher_count": 20,
-      "independent_story_count_estimate": 26,
-      "syndication_ratio_estimate": 0.037,
-      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 25,
-      "delta": 2,
-      "score": 76,
-      "examples": [
-        "규제 대신 접근권을 택한 영국 AI 전략, 한국 입법의 선택지는",
-        "AI 칩 검사 부품 수요 이끌어…수출액 역대 최대",
-        "엔비디아 사법 리스크 완화에 AI 반도체 기대…SK하이닉스·이수페타시스 수혜론"
-      ],
-      "article_velocity": 2,
-      "hot_score": 153
-    },
-    {
-      "term": "트럼프",
-      "count": 26,
-      "publisher_count": 22,
-      "independent_story_count_estimate": 22,
-      "syndication_ratio_estimate": 0.154,
-      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 26,
-      "delta": 0,
-      "score": 74,
-      "examples": [
-        "\"조명 꺼\" 남아공 정상회담서 ‘백인 학살 의혹’ 영상 튼 트럼프",
-        "트럼프 “美에 공장 안 지으면 300% 관세” 한중일 거론 으름장",
-        "트럼프, TSMC 애리조나 5공장 기공식 참석…“관세 정책 성과” 강조"
-      ],
-      "article_velocity": 0,
-      "hot_score": 136
+      "hot_score": 119
     },
     {
       "term": "관세",
-      "count": 25,
-      "publisher_count": 22,
-      "independent_story_count_estimate": 24,
-      "syndication_ratio_estimate": 0.04,
+      "count": 24,
+      "publisher_count": 21,
+      "independent_story_count_estimate": 23,
+      "syndication_ratio_estimate": 0.042,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
       "previous_count": 25,
-      "delta": 0,
-      "score": 72,
+      "delta": -1,
+      "score": 69,
       "examples": [
         "15% 관세 합의했는데 또 압박…美 ‘301조 카드’에 靑 고심",
         "트럼프 “美에 공장 안 지으면 300% 관세” 한중일 거론 으름장",
         "또 '관세 300%' 압박…트럼프발 '약탈적 거래주의'"
       ],
       "article_velocity": 0,
-      "hot_score": 141
+      "hot_score": 135
     },
     {
-      "term": "무협",
-      "count": 20,
-      "publisher_count": 19,
-      "independent_story_count_estimate": 8,
-      "syndication_ratio_estimate": 0.6,
+      "term": "트럼프",
+      "count": 24,
+      "publisher_count": 20,
+      "independent_story_count_estimate": 20,
+      "syndication_ratio_estimate": 0.167,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 20,
-      "delta": 0,
-      "score": 59,
+      "previous_count": 26,
+      "delta": -2,
+      "score": 68,
       "examples": [
-        "무협, 바이어 찾아내 손잡아 줬다…中企 수출상담 6903건 연결",
-        "무협 “내년 수출 1조4000억달러⋯ 반도체가 절반”",
-        "무협 \"내년 韓 수출 1조4000억 달러 전망...반도체·컴퓨터 30%대 증가\""
+        "\"조명 꺼\" 남아공 정상회담서 ‘백인 학살 의혹’ 영상 튼 트럼프",
+        "트럼프 “美에 공장 안 지으면 300% 관세” 한중일 거론 으름장",
+        "트럼프, TSMC 애리조나 5공장 기공식 참석…“관세 정책 성과” 강조"
       ],
       "article_velocity": 0,
-      "hot_score": 82
+      "hot_score": 124
     },
     {
       "term": "금리",
-      "count": 19,
-      "publisher_count": 17,
-      "independent_story_count_estimate": 16,
-      "syndication_ratio_estimate": 0.158,
+      "count": 20,
+      "publisher_count": 18,
+      "independent_story_count_estimate": 17,
+      "syndication_ratio_estimate": 0.15,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
       "previous_count": 19,
-      "delta": 0,
-      "score": 55,
+      "delta": 1,
+      "score": 59,
       "examples": [
         "美 연준, 이번 주 금리 인상 유력…고용 충격에 내년 긴축 경로 안갯속",
         "[금융 직썰] 연준 긴축 시계 더 길어지나…한은, 금리·시장 조달비용 ‘비상’",
-        "트럼프 \"美금리 너무 높은 건 연준 잘못…대폭 인하 필요\""
+        "트럼프, 연준에 대폭적인 금리 인하 촉구"
+      ],
+      "article_velocity": 1,
+      "hot_score": 111
+    },
+    {
+      "term": "무협",
+      "count": 19,
+      "publisher_count": 19,
+      "independent_story_count_estimate": 7,
+      "syndication_ratio_estimate": 0.632,
+      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+      "previous_count": 20,
+      "delta": -1,
+      "score": 57,
+      "examples": [
+        "무협 “내년 수출 1조 4천억 달러…반도체·컴퓨터 30%대 증가”",
+        "무협, 바이어 찾아내 손잡아 줬다…中企 수출상담 6903건 연결",
+        "무협 “내년 수출 1조4000억달러⋯ 반도체가 절반”"
       ],
       "article_velocity": 0,
-      "hot_score": 101
+      "hot_score": 78
     },
     {
       "term": "달러",
       "count": 16,
-      "publisher_count": 15,
-      "independent_story_count_estimate": 12,
-      "syndication_ratio_estimate": 0.25,
+      "publisher_count": 14,
+      "independent_story_count_estimate": 11,
+      "syndication_ratio_estimate": 0.312,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 17,
-      "delta": -1,
-      "score": 47,
+      "previous_count": 16,
+      "delta": 0,
+      "score": 46,
       "examples": [
         "[연중기획-새로운 리스크, 새로운 규제 ⑩] 수출 1조 달러 시대… 안전 거래의 출발점 ‘바이어 신용검증’",
-        "무협 \"내년 韓 수출 1조4000억 달러 전망...반도체·컴퓨터 30%대 증가\"",
-        "무협 “내년 수출 1조 4천억 달러…반도체·컴퓨터 30%대 증가”"
+        "무역협회 “내년 수출액 1조4000억 달러 이를 것”",
+        "이더리움 재단, 토네이도캐시서 4.9억 달러 원인"
       ],
       "article_velocity": 0,
-      "hot_score": 82
+      "hot_score": 77
     },
     {
       "term": "규제",
@@ -2241,6 +2202,42 @@
       "hot_score": 51
     },
     {
+      "term": "인하",
+      "count": 7,
+      "publisher_count": 6,
+      "independent_story_count_estimate": 5,
+      "syndication_ratio_estimate": 0.286,
+      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+      "previous_count": 0,
+      "delta": 7,
+      "score": 27,
+      "examples": [
+        "트럼프, 연준에 대폭적인 금리 인하 촉구",
+        "트럼프 \"美금리 너무 높은 건 연준 잘못…대폭 인하 필요\"",
+        "트럼프 “美금리 너무 높은 건 Fed 잘못…대폭 인하 필요”"
+      ],
+      "article_velocity": 7,
+      "hot_score": 62
+    },
+    {
+      "term": "AI",
+      "count": 9,
+      "publisher_count": 7,
+      "independent_story_count_estimate": 9,
+      "syndication_ratio_estimate": 0.0,
+      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+      "previous_count": 27,
+      "delta": -18,
+      "score": 25,
+      "examples": [
+        "규제 대신 접근권을 택한 영국 AI 전략, 한국 입법의 선택지는",
+        "AI 칩 검사 부품 수요 이끌어…수출액 역대 최대",
+        "엔비디아 사법 리스크 완화에 AI 반도체 기대…SK하이닉스·이수페타시스 수혜론"
+      ],
+      "article_velocity": 0,
+      "hot_score": 50
+    },
+    {
       "term": "컴퓨터",
       "count": 8,
       "publisher_count": 8,
@@ -2251,30 +2248,12 @@
       "delta": 0,
       "score": 24,
       "examples": [
-        "무협 \"내년 韓 수출 1조4000억 달러 전망...반도체·컴퓨터 30%대 증가\"",
         "무협 “내년 수출 1조 4천억 달러…반도체·컴퓨터 30%대 증가”",
+        "무협 \"내년 韓 수출 1조4000억 달러 전망...반도체·컴퓨터 30%대 증가\"",
         "무협 \"내년 수출 1조4천억달러…반도체·컴퓨터 30%대 증가\""
       ],
       "article_velocity": 0,
       "hot_score": 27
-    },
-    {
-      "term": "압박",
-      "count": 8,
-      "publisher_count": 8,
-      "independent_story_count_estimate": 7,
-      "syndication_ratio_estimate": 0.125,
-      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 8,
-      "delta": 0,
-      "score": 24,
-      "examples": [
-        "15% 관세 합의했는데 또 압박…美 ‘301조 카드’에 靑 고심",
-        "또 '관세 300%' 압박…트럼프발 '약탈적 거래주의'",
-        "트럼프 \"美서 생산 안 하면 300% 관세\"…韓 포함 교역국 압박"
-      ],
-      "article_velocity": 0,
-      "hot_score": 45
     }
   ],
   "sector_selection": {
