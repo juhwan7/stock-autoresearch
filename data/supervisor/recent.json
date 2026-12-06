@@ -1,335 +1,9 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-07T08:42:59.485903+09:00",
+  "updated_at": "2026-12-07T08:52:42.557786+09:00",
   "batch_size": 3,
   "sensor_interval_minutes": 10,
   "observations": [
-    {
-      "schema_version": 2,
-      "observation_id": "obs-20261206T125511+0900-47605248874-1",
-      "observed_at": "2026-12-06T12:55:11.511181+09:00",
-      "slot_at": "2026-12-06T12:50:00+09:00",
-      "slot_key": "2026-12-06T12:50+0900",
-      "sensor_interval_minutes": 10,
-      "slot_source": "dispatch_input",
-      "slot_start_delay_seconds": 31.262,
-      "slot_delay_seconds": 311.511181,
-      "source": {
-        "repository": "juhwan7/stock-autoresearch",
-        "workflow": "10분 감독 관측 큐",
-        "event_name": "workflow_dispatch",
-        "run_id": "47605248874",
-        "run_attempt": "1",
-        "head_sha": "3894d20ec0ba12ee8380ffb9e99b74fb3a6bf955",
-        "ref_name": "main"
-      },
-      "queue": {
-        "batch_size": 3,
-        "pending_before_append": 120,
-        "last_processed_observation_id": "obs-20260928T183221+0900-36403930052-1",
-        "last_processed_slot": "2026-09-28T18:30:00+09:00",
-        "pending_after_append": 120
-      },
-      "validation": {
-        "status": "ok",
-        "compile": "ok",
-        "pytest": "ok",
-        "diff_check": "ok"
-      },
-      "steps": {
-        "toss_fetch": "success",
-        "toss_summary": "success",
-        "health": "success",
-        "dashboard": "success",
-        "market_discovery": "success",
-        "public_batch_market": "success",
-        "market_sensor_repair": "success",
-        "risk_sensor_repair": "success",
-        "regression_refresh": "success"
-      },
-      "health": {
-        "status": "NOTICE",
-        "generated_at": "2026-12-06T12:54:43.263376+09:00",
-        "issues": [
-          {
-            "component": "risk",
-            "code": "calendar-empty",
-            "severity": "INFO",
-            "message": "가까운 주요 일정이 없거나 일정 데이터가 비어 있음"
-          },
-          {
-            "component": "macro",
-            "code": "unavailable",
-            "severity": "NOTICE",
-            "message": "매크로 runtime은 생성됐지만 실제 시장값이 비어 있음"
-          },
-          {
-            "component": "discovery",
-            "code": "google-news-degraded",
-            "severity": "NOTICE",
-            "message": "Google News 탐색 27/27개 그룹이 비어 있거나 오류"
-          }
-        ]
-      },
-      "regression": {
-        "status": "COLLECTING",
-        "generated_at": "2026-12-06T03:54:42.829480+00:00",
-        "quarantine_count": 0,
-        "rolled_back_count": 0
-      },
-      "market_discovery": {
-        "generated_at": "2026-12-06T12:51:29.083298+09:00",
-        "item_count": 0,
-        "new_item_count": 0,
-        "topic_counts": {},
-        "trending_terms": [],
-        "new_dart_filings": [],
-        "official_web_candidates": [],
-        "toss_market": {
-          "available": true,
-          "captured_at": "2026-11-21T21:10:45.033729+09:00",
-          "top_turnover": [],
-          "minute_burst_leaders": [],
-          "top10_share": null
-        },
-        "sector_selection": {
-          "mode": "dynamic",
-          "fixed_sector_whitelist": false,
-          "rule": "현재 뉴스 반복도·출처 다양성·정량 시장 반응을 조합해 :00/:30 A/B Supervisor가 주도 섹터를 선택"
-        },
-        "naver_indices": {
-          "KOSPI": "5,241.55",
-          "KOSDAQ": "711.39",
-          "KOSPI200": "812.65"
-        },
-        "source_summary": {
-          "ok_or_partial": 1,
-          "failed": 27,
-          "degraded": 0
-        },
-        "top_new_items": [],
-        "handoff_queries": [
-          "한국 증시 오늘 주도 섹터 거래대금 상위 이유",
-          "코스피 코스닥 거래대금 상위 상승률 상위 공시 뉴스",
-          "한국 증시 오늘 새 공시 수주 계약 정책 변화",
-          "미국 증시 금리 환율 원자재 변화 한국 증시 영향"
-        ]
-      },
-      "public_batch_market": {
-        "generated_at": "2026-12-06T12:51:24.809674+09:00",
-        "status": "unavailable",
-        "provider": "naver_public",
-        "exact_1m_bars": false,
-        "elapsed_minutes_from_previous": 10.206435,
-        "interval_leaders": [],
-        "one_minute_samples_available": false,
-        "minute_amount_exact": false,
-        "minute_amount_method": "price_x_minute_volume_scaled_to_interval_total",
-        "minute_sample_ticker_count": 0,
-        "current_top50_count": 0,
-        "tracked_universe_count": 0,
-        "dropped_from_current_top50_count": 0,
-        "tracked_outside_top50_with_samples": 0,
-        "minute_samples_by_ticker": {},
-        "limitations": [
-          "네이버 공개 read-only 시세 기반으로 API 계약이 예고 없이 바뀔 수 있음",
-          "GitHub Actions 실행 지연에 따라 관측 간격이 정확히 10분이 아닐 수 있음",
-          "당일 실제 체결이 확인된 Top50만 신규 편입하며 휴장일·개장 전 이전 거래일 순위는 제외",
-          "당일 한 번이라도 거래대금 Top50에 진입한 종목은 순위 밖으로 밀려나도 장 마감까지 계속 추적",
-          "최근 10개 1분 표본의 거래대금은 가격×분당 거래량 기반 근사치이며 정확 체결대금 합산값이 아님",
-          "10분 누적 거래대금 차분은 분 단위 근사치의 합계 교차검증과 보정에 사용"
-        ]
-      },
-      "market": {
-        "generated_at": "2026-12-06T12:54:41.896830+09:00",
-        "source_status": "outside_domestic_monitor_window",
-        "provider": "provider_chain",
-        "fallback_used": null,
-        "historical_fallback_available": true
-      },
-      "market_recent_sessions": {
-        "updated_at": "2026-09-26T12:50:00+09:00",
-        "basis": "verified_close",
-        "korea": [
-          {
-            "date": "2026-09-23",
-            "status": "closed",
-            "kospi": {
-              "close": 7080.92,
-              "change_pct": 0.9
-            },
-            "kosdaq": {
-              "close": 844.48,
-              "change_pct": 1.21
-            },
-            "flows_krw_100m": {
-              "foreign": -5047,
-              "institution": 3169,
-              "individual": -14396
-            },
-            "note": "추석 연휴 직전 마지막 거래일",
-            "source": "연합뉴스/Investing.com"
-          },
-          {
-            "date": "2026-09-22",
-            "status": "closed",
-            "kospi": {
-              "close": 7017.91,
-              "change_pct": 0.15
-            },
-            "kosdaq": {
-              "close": 834.38,
-              "change_pct": -0.23
-            },
-            "flows_krw_100m": {
-              "foreign": 850,
-              "institution": -1190,
-              "individual": -16089
-            },
-            "note": "장중 2%대 상승 후 상승폭 축소",
-            "source": "연합뉴스"
-          },
-          {
-            "date": "2026-09-21",
-            "status": "closed",
-            "kospi": {
-              "close": 7007.72,
-              "change_pct": 1.65
-            },
-            "kosdaq": {
-              "close": 836.27,
-              "change_pct": 1.11
-            },
-            "flows_krw_100m": {
-              "foreign": -1603,
-              "institution": 14924,
-              "individual": -29790
-            },
-            "note": "반도체 강세로 7천선 회복",
-            "source": "연합뉴스"
-          }
-        ],
-        "us": [
-          {
-            "date": "2026-09-25",
-            "status": "closed",
-            "sp500": {
-              "close": 7743.41,
-              "change_pct": 0.51
-            },
-            "nasdaq": {
-              "close": 27068.72,
-              "change_pct": 0.48
-            },
-            "dow": {
-              "close": 51828.62,
-              "change_pct": 0.93
-            },
-            "note": "AI 기술주 강세",
-            "source": "Reuters/시장 종가 데이터"
-          },
-          {
-            "date": "2026-09-24",
-            "status": "closed",
-            "sp500": {
-              "close": 7704.13,
-              "change_pct": -0.02
-            },
-            "nasdaq": {
-              "close": 26939.37,
-              "change_pct": 0.01
-            },
-            "dow": {
-              "close": 51349.98,
-              "change_pct": -0.31
-            },
-            "note": "금리·유가 부담 속 혼조",
-            "source": "FRED/시장 종가 데이터"
-          },
-          {
-            "date": "2026-09-23",
-            "status": "closed",
-            "sp500": {
-              "close": 7706.03,
-              "change_pct": -0.75
-            },
-            "nasdaq": {
-              "close": 26936.04,
-              "change_pct": -1.13
-            },
-            "dow": {
-              "close": 51511.59,
-              "change_pct": -0.68
-            },
-            "note": "장기금리 상승으로 위험자산 압박",
-            "source": "FRED/시장 종가 데이터"
-          }
-        ],
-        "holiday_notes": [
-          {
-            "market": "KR",
-            "from": "2026-09-24",
-            "to": "2026-09-27",
-            "reason": "추석 연휴"
-          }
-        ]
-      },
-      "toss": {
-        "available": true,
-        "captured_at": "2026-11-21T21:10:45.033729+09:00",
-        "collector": {
-          "subscription_count": 0,
-          "rejected_count": 0,
-          "last_message_at": null,
-          "last_universe_refresh": "2026-11-21T21:10:45.033729+09:00"
-        }
-      },
-      "user_feedback": {
-        "pending_count": 0,
-        "latest_pending_comment_id": null
-      },
-      "git": {
-        "head_sha": "3894d20ec0ba12ee8380ffb9e99b74fb3a6bf955",
-        "latest_commit_changed_files": [
-          "data/discovery/archive/2026-12-06.jsonl",
-          "data/discovery/archive/index.json",
-          "data/discovery/latest.json",
-          "data/health/latest.json",
-          "data/health/state.json",
-          "data/macro/current.json",
-          "data/market/runtime.json",
-          "data/news/fast-path-state.json",
-          "data/news/issue-digest.json",
-          "data/providers/naver_batch/history.json",
-          "data/providers/naver_batch/latest.json",
-          "data/providers/toss/fetch_runtime.json",
-          "data/providers/toss/status.json",
-          "data/regression/history/2026-12-06.jsonl",
-          "data/regression/latest.json",
-          "data/risk/calendar_live.json",
-          "data/risk/latest.json",
-          "data/risk/runtime.json",
-          "data/risk/state.json",
-          "data/supervisor/queue/2026-12-06.jsonl",
-          "data/supervisor/recent.json"
-        ]
-      },
-      "previous_workflow_run": {
-        "id": 47604441206,
-        "name": "10분 감독 관측 큐",
-        "event": "workflow_dispatch",
-        "status": "completed",
-        "conclusion": "success",
-        "created_at": "2026-12-06T03:40:22Z",
-        "updated_at": "2026-12-06T03:50:25Z",
-        "html_url": "https://github.com/juhwan7/stock-autoresearch/actions/runs/47604441206",
-        "head_sha": "1138fcb76c57eda5b7f576883bc8cd8968879718"
-      },
-      "hypothesis_verification": {
-        "due": []
-      },
-      "signals": []
-    },
     {
       "schema_version": 2,
       "observation_id": "obs-20261206T130156+0900-47606030415-1",
@@ -89085,6 +88759,769 @@
         "updated_at": "2026-12-06T23:32:38Z",
         "html_url": "https://github.com/juhwan7/stock-autoresearch/actions/runs/47716816571",
         "head_sha": "0eedd39323757955f80ba93cbdf32f08516eeead"
+      },
+      "hypothesis_verification": {
+        "due": []
+      },
+      "signals": [
+        "health:CRITICAL",
+        "discovery:degraded",
+        "market:toss_snapshot_unavailable"
+      ]
+    },
+    {
+      "schema_version": 2,
+      "observation_id": "obs-20261207T085242+0900-47718578663-1",
+      "observed_at": "2026-12-07T08:52:42.557786+09:00",
+      "slot_at": "2026-12-07T08:50:00+09:00",
+      "slot_key": "2026-12-07T08:50+0900",
+      "sensor_interval_minutes": 10,
+      "slot_source": "dispatch_input",
+      "slot_start_delay_seconds": 29.333,
+      "slot_delay_seconds": 162.557786,
+      "source": {
+        "repository": "juhwan7/stock-autoresearch",
+        "workflow": "10분 감독 관측 큐",
+        "event_name": "workflow_dispatch",
+        "run_id": "47718578663",
+        "run_attempt": "1",
+        "head_sha": "6b373e2cc24c70666250037af0e115d893917cff",
+        "ref_name": "main"
+      },
+      "queue": {
+        "batch_size": 3,
+        "pending_before_append": 120,
+        "last_processed_observation_id": "obs-20260928T183221+0900-36403930052-1",
+        "last_processed_slot": "2026-09-28T18:30:00+09:00",
+        "pending_after_append": 120
+      },
+      "validation": {
+        "status": "ok",
+        "compile": "ok",
+        "pytest": "ok",
+        "diff_check": "ok"
+      },
+      "steps": {
+        "toss_fetch": "success",
+        "toss_summary": "success",
+        "health": "success",
+        "dashboard": "success",
+        "market_discovery": "success",
+        "public_batch_market": "success",
+        "market_sensor_repair": "success",
+        "risk_sensor_repair": "success",
+        "regression_refresh": "success"
+      },
+      "health": {
+        "status": "CRITICAL",
+        "generated_at": "2026-12-07T08:52:16.658994+09:00",
+        "issues": [
+          {
+            "component": "market",
+            "code": "toss-collector-unavailable",
+            "severity": "CRITICAL",
+            "message": "NXT 시간대용 토스 Collector 스냅샷을 사용할 수 없음"
+          },
+          {
+            "component": "risk",
+            "code": "calendar-empty",
+            "severity": "INFO",
+            "message": "가까운 주요 일정이 없거나 일정 데이터가 비어 있음"
+          },
+          {
+            "component": "macro",
+            "code": "unavailable",
+            "severity": "CRITICAL",
+            "message": "매크로 runtime은 생성됐지만 실제 시장값이 비어 있음"
+          }
+        ]
+      },
+      "regression": {
+        "status": "COLLECTING",
+        "generated_at": "2026-12-06T23:52:16.055034+00:00",
+        "quarantine_count": 0,
+        "rolled_back_count": 0
+      },
+      "market_discovery": {
+        "generated_at": "2026-12-07T08:52:02.737097+09:00",
+        "item_count": 184,
+        "new_item_count": 37,
+        "topic_counts": {
+          "kr_corporate_events": 1,
+          "kr_policy_economy": 24,
+          "kr_diplomacy_summit": 13,
+          "kr_semiconductor_ai": 5,
+          "kr_bio_health": 1,
+          "kr_defense_shipbuilding": 1,
+          "global_market": 24,
+          "global_diplomacy_summit": 17,
+          "us_macro_rates": 1,
+          "us_china_trade_ai": 2,
+          "japan_boj_fx": 2,
+          "dynamic:트럼프": 11,
+          "dynamic:금리": 11,
+          "dynamic:연준": 8,
+          "dynamic:관세": 13,
+          "dynamic:반도체": 20,
+          "dynamic:대폭": 2,
+          "dynamic:인상": 9,
+          "dynamic:AI": 19
+        },
+        "trending_terms": [
+          {
+            "term": "트럼프",
+            "count": 35,
+            "publisher_count": 27,
+            "independent_story_count_estimate": 26,
+            "syndication_ratio_estimate": 0.257,
+            "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+            "previous_count": 38,
+            "delta": -3,
+            "score": 97,
+            "examples": [
+              "\"조명 꺼\" 남아공 정상회담서 ‘백인 학살 의혹’ 영상 튼 트럼프",
+              "트럼프, 유엔 주재 미국대사 마이크 왈츠를 백악관 대변인으로 발탁",
+              "트럼프 “美에 공장 안 지으면 300% 관세” 한중일 거론 으름장"
+            ]
+          },
+          {
+            "term": "AI",
+            "count": 26,
+            "publisher_count": 21,
+            "independent_story_count_estimate": 26,
+            "syndication_ratio_estimate": 0.0,
+            "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+            "previous_count": 13,
+            "delta": 13,
+            "score": 86,
+            "examples": [
+              "규제 대신 접근권을 택한 영국 AI 전략, 한국 입법의 선택지는",
+              "해외인증 지원 한곳으로…내년 1월 센터 출범·6월 AI 컨설팅",
+              "[강성기 칼럼] AI 반도체 호황, 대한민국 제조업 미래 바꿀 기회인가"
+            ]
+          },
+          {
+            "term": "금리",
+            "count": 31,
+            "publisher_count": 23,
+            "independent_story_count_estimate": 23,
+            "syndication_ratio_estimate": 0.258,
+            "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+            "previous_count": 34,
+            "delta": -3,
+            "score": 85,
+            "examples": [
+              "美 연준, 이번 주 금리 인상 유력…고용 충격에 내년 긴축 경로 안갯속",
+              "트럼프 \"美금리 너무 높은 건 연준 잘못…대폭 인하 필요\"",
+              "트럼프 \"금리 크게 내려야\"‥압박에도 인상 전망"
+            ]
+          },
+          {
+            "term": "관세",
+            "count": 21,
+            "publisher_count": 20,
+            "independent_story_count_estimate": 20,
+            "syndication_ratio_estimate": 0.048,
+            "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+            "previous_count": 22,
+            "delta": -1,
+            "score": 62,
+            "examples": [
+              "[사설] “美 공장 안 지으면 300% 관세”…새우 등 안 터지게 총력전을",
+              "트럼프 “美에 공장 안 지으면 300% 관세” 한중일 거론 으름장",
+              "트럼프, TSMC 애리조나 5공장 기공식 참석…“관세 정책 성과” 강조"
+            ]
+          },
+          {
+            "term": "연준",
+            "count": 22,
+            "publisher_count": 18,
+            "independent_story_count_estimate": 15,
+            "syndication_ratio_estimate": 0.318,
+            "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+            "previous_count": 25,
+            "delta": -3,
+            "score": 62,
+            "examples": [
+              "美 연준, 이번 주 금리 인상 유력…고용 충격에 내년 긴축 경로 안갯속",
+              "트럼프 \"美금리 너무 높은 건 연준 잘못…대폭 인하 필요\"",
+              "트럼프 “금리 너무 높은 건 연준 잘못…대폭 인하해야”"
+            ]
+          },
+          {
+            "term": "반도체",
+            "count": 20,
+            "publisher_count": 19,
+            "independent_story_count_estimate": 20,
+            "syndication_ratio_estimate": 0.0,
+            "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+            "previous_count": 20,
+            "delta": 0,
+            "score": 59,
+            "examples": [
+              "\"반도체, 축복이자 리스크… 노동시장·서비스업 규제 풀어야\"['반도체만 호황' 韓 경제의 앞날]",
+              "[강성기 칼럼] AI 반도체 호황, 대한민국 제조업 미래 바꿀 기회인가",
+              "반도체 수출 7000억달러 시대…삼성전자·SK하이닉스 실적 기대 커진다"
+            ]
+          },
+          {
+            "term": "인상",
+            "count": 19,
+            "publisher_count": 16,
+            "independent_story_count_estimate": 14,
+            "syndication_ratio_estimate": 0.263,
+            "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+            "previous_count": 18,
+            "delta": 1,
+            "score": 55,
+            "examples": [
+              "美 연준, 이번 주 금리 인상 유력…고용 충격에 내년 긴축 경로 안갯속",
+              "일본은행, 기준금리 1.5% 인상 추진…31년 만에 최고 수준 예고",
+              "트럼프 \"금리 크게 내려야\"‥압박에도 인상 전망"
+            ]
+          },
+          {
+            "term": "대폭",
+            "count": 16,
+            "publisher_count": 15,
+            "independent_story_count_estimate": 9,
+            "syndication_ratio_estimate": 0.438,
+            "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+            "previous_count": 19,
+            "delta": -3,
+            "score": 47,
+            "examples": [
+              "트럼프 \"美금리 너무 높은 건 연준 잘못…대폭 인하 필요\"",
+              "트럼프 “금리 너무 높은 건 연준 잘못…대폭 인하해야”",
+              "트럼프 \"금리 대폭 내려야\"…인상 전망 속 연준 압박"
+            ]
+          },
+          {
+            "term": "압박",
+            "count": 12,
+            "publisher_count": 10,
+            "independent_story_count_estimate": 10,
+            "syndication_ratio_estimate": 0.167,
+            "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+            "previous_count": 13,
+            "delta": -1,
+            "score": 34,
+            "examples": [
+              "“쿠팡, 미 무역정책 무기화해 한국 압박”…워싱턴서 유일하게 쓴소리 낸 미 단체 [인터뷰]",
+              "또 '관세 300%' 압박…트럼프발 '약탈적 거래주의'",
+              "트럼프 \"美서 생산 안 하면 300% 관세\"…韓 포함 교역국 압박"
+            ]
+          },
+          {
+            "term": "규제",
+            "count": 10,
+            "publisher_count": 8,
+            "independent_story_count_estimate": 10,
+            "syndication_ratio_estimate": 0.0,
+            "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+            "previous_count": 11,
+            "delta": -1,
+            "score": 28,
+            "examples": [
+              "제도 정착하기 전 또 규제… GA 업계 “시장 혼란 가중”",
+              "규제 대신 접근권을 택한 영국 AI 전략, 한국 입법의 선택지는",
+              "미국·EU 과불화화합물(PFAS) 규제 강화에 대구 섬유업계 ‘비상’"
+            ]
+          },
+          {
+            "term": "인하",
+            "count": 9,
+            "publisher_count": 9,
+            "independent_story_count_estimate": 6,
+            "syndication_ratio_estimate": 0.333,
+            "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+            "previous_count": 12,
+            "delta": -3,
+            "score": 27,
+            "examples": [
+              "트럼프 \"美금리 너무 높은 건 연준 잘못…대폭 인하 필요\"",
+              "트럼프, 연준에 대폭적인 금리 인하 촉구",
+              "트럼프 \"美금리 너무 높은 건 연준 잘못‥대폭 인하 필요\""
+            ]
+          },
+          {
+            "term": "나스닥",
+            "count": 8,
+            "publisher_count": 7,
+            "independent_story_count_estimate": 8,
+            "syndication_ratio_estimate": 0.0,
+            "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+            "previous_count": 7,
+            "delta": 1,
+            "score": 24,
+            "examples": [
+              "[뉴욕 인사이트] 美 고용 쇼크·엔비디아 악재에 기술주 급락…나스닥 2.37%↓, AI 투자심리 급랭 (영상)",
+              "오늘부터 나스닥 '종일 거래'‥국내 증시 영향은?",
+              "나스닥 종일 거래 시작…비트코인 급락 멈춰"
+            ]
+          },
+          {
+            "term": "기준금리",
+            "count": 8,
+            "publisher_count": 6,
+            "independent_story_count_estimate": 4,
+            "syndication_ratio_estimate": 0.5,
+            "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+            "previous_count": 6,
+            "delta": 2,
+            "score": 24,
+            "examples": [
+              "일본은행, 기준금리 1.5% 인상 추진…31년 만에 최고 수준 예고",
+              "트럼프 \"연준, 기준금리 대폭 인하해야…시간이 없다\"",
+              "BOJ \"기준금리 1.5%로 인상\" 정부에 전달...37년 만에 연 3회 인상"
+            ]
+          },
+          {
+            "term": "23시간",
+            "count": 6,
+            "publisher_count": 6,
+            "independent_story_count_estimate": 6,
+            "syndication_ratio_estimate": 0.0,
+            "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+            "previous_count": 0,
+            "delta": 6,
+            "score": 24,
+            "examples": [
+              "美나스닥, 하루 23시간 거래…서학개미 자금 이동 빨라지나",
+              "오늘부터 나스닥 하루 23시간 거래…거래방식·수혜주 총정리",
+              "이번 주 FOMC 주목...나스닥 23시간 거래 영향은?"
+            ]
+          },
+          {
+            "term": "인하해야",
+            "count": 8,
+            "publisher_count": 7,
+            "independent_story_count_estimate": 3,
+            "syndication_ratio_estimate": 0.625,
+            "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+            "previous_count": 9,
+            "delta": -1,
+            "score": 23,
+            "examples": [
+              "트럼프 “금리 너무 높은 건 연준 잘못…대폭 인하해야”",
+              "트럼프, 대문자로 \"미 금리 너무 높은 건 연준 잘못…대폭 인하해야\"",
+              "트럼프 \"미국 금리 높은 건 연준 잘못…대폭 인하해야\""
+            ]
+          },
+          {
+            "term": "높은",
+            "count": 8,
+            "publisher_count": 7,
+            "independent_story_count_estimate": 2,
+            "syndication_ratio_estimate": 0.75,
+            "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+            "previous_count": 10,
+            "delta": -2,
+            "score": 23,
+            "examples": [
+              "트럼프 \"美금리 너무 높은 건 연준 잘못…대폭 인하 필요\"",
+              "트럼프 “금리 너무 높은 건 연준 잘못…대폭 인하해야”",
+              "트럼프, 대문자로 \"미 금리 너무 높은 건 연준 잘못…대폭 인하해야\""
+            ]
+          },
+          {
+            "term": "정부에",
+            "count": 6,
+            "publisher_count": 5,
+            "independent_story_count_estimate": 2,
+            "syndication_ratio_estimate": 0.667,
+            "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+            "previous_count": 0,
+            "delta": 6,
+            "score": 23,
+            "examples": [
+              "BOJ \"기준금리 1.5%로 인상\" 정부에 전달...37년 만에 연 3회 인상",
+              "\"일본은행, 기준금리 '1.5% 정도'로 인상 방침 정부에 전달\"",
+              "\"일본은행, 이달 기준금리 '1.5% 정도'로 인상 방침...정부에 전달\""
+            ]
+          },
+          {
+            "term": "전달",
+            "count": 6,
+            "publisher_count": 5,
+            "independent_story_count_estimate": 2,
+            "syndication_ratio_estimate": 0.667,
+            "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+            "previous_count": 0,
+            "delta": 6,
+            "score": 23,
+            "examples": [
+              "BOJ \"기준금리 1.5%로 인상\" 정부에 전달...37년 만에 연 3회 인상",
+              "\"일본은행, 기준금리 '1.5% 정도'로 인상 방침 정부에 전달\"",
+              "\"일본은행, 이달 기준금리 '1.5% 정도'로 인상 방침...정부에 전달\""
+            ]
+          },
+          {
+            "term": "일본은행",
+            "count": 6,
+            "publisher_count": 5,
+            "independent_story_count_estimate": 2,
+            "syndication_ratio_estimate": 0.667,
+            "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+            "previous_count": 0,
+            "delta": 6,
+            "score": 23,
+            "examples": [
+              "일본은행, 기준금리 1.5% 인상 추진…31년 만에 최고 수준 예고",
+              "\"일본은행, 기준금리 '1.5% 정도'로 인상 방침 정부에 전달\"",
+              "\"일본은행, 이달 기준금리 '1.5% 정도'로 인상 방침...정부에 전달\""
+            ]
+          },
+          {
+            "term": "필요",
+            "count": 7,
+            "publisher_count": 7,
+            "independent_story_count_estimate": 4,
+            "syndication_ratio_estimate": 0.429,
+            "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+            "previous_count": 9,
+            "delta": -2,
+            "score": 21,
+            "examples": [
+              "트럼프 \"美금리 너무 높은 건 연준 잘못…대폭 인하 필요\"",
+              "트럼프 \"美금리 너무 높은 건 연준 잘못‥대폭 인하 필요\"",
+              "이번 주 연준 금리 결정, 트럼프 재차 압박 “대폭 인하 필요”"
+            ]
+          }
+        ],
+        "new_dart_filings": [],
+        "official_web_candidates": [],
+        "toss_market": {
+          "available": true,
+          "captured_at": "2026-11-21T21:10:45.033729+09:00",
+          "top_turnover": [],
+          "minute_burst_leaders": [],
+          "top10_share": null
+        },
+        "sector_selection": {
+          "mode": "dynamic",
+          "fixed_sector_whitelist": false,
+          "rule": "현재 뉴스 반복도·출처 다양성·정량 시장 반응을 조합해 :00/:30 A/B Supervisor가 주도 섹터를 선택"
+        },
+        "naver_indices": {
+          "KOSPI": "5,241.55",
+          "KOSDAQ": "711.39",
+          "KOSPI200": "812.65"
+        },
+        "source_summary": {
+          "ok_or_partial": 20,
+          "failed": 0,
+          "degraded": 7
+        },
+        "top_new_items": [
+          {
+            "topic": "kr_policy_economy",
+            "title": "리퀴드 캡슐 세탁세제, 드럼 세탁기용, 라벤더, 8g, 200개입, 1개",
+            "url": "https://news.google.com/rss/articles/CBMiQEFVX3lxTE13S3g2SkM0SE9BekM4QWdpSFFjaWV4RHlQMldReU04aGU3SnI4Y2dmYllPcEp6RjZlSXp2enZxWHQ?oc=5",
+            "published_at": "Sun, 06 Dec 2026 12:22:28 GMT",
+            "publisher": "toss.im",
+            "discovery_source": "google_news_rss"
+          },
+          {
+            "topic": "kr_policy_economy",
+            "title": "“말레이시아 진출 성공, 다문화 이해가 관건… 토지 규제도 지방마다 달라”",
+            "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOdEdiSnZraG56ZFVOMXdFT0YxM1BvMmdlMWZKNWJYZnZURWVMaVVxVVQwc242RVN4QkM0US1BQkxtdXFnRk1NMHhzclZiQ0RuclZEXzVMWkJSendtYTBmcWFTRkZhSGFuLXpwWi1HdndhbmU0ekM5MklORFhfSlU2Smc5TmN6anR4TWJZRl9HSVI4OGPSAacBQVVfeXFMTnpSNE5QWElGY0NCMnlLZ1ptODVEQ1NXTHh6YlFxMWxscHBEdl9DSjNuOE11QjJfYllwZmdEenVoMG14dzR4ck1MN3hPMXpBT3YwbktsUEFZaTBwTEVfeWJteWIxbVBmdFNyQU04eDdhWGpXNHVzVUVrUHNvT1pObmRXT1c2OUZIN1RyQVZFLXM1M1JwR1Nub3NSVWVRaTRIaElyMV8zd0U?oc=5",
+            "published_at": "Sun, 06 Dec 2026 22:00:00 GMT",
+            "publisher": "Chosunbiz",
+            "discovery_source": "google_news_rss"
+          },
+          {
+            "topic": "kr_policy_economy",
+            "title": "접이식 세탁 세제 포드 시장 2035년 전망: 편의성과 이커머스가 이끄는 성장 - 뉴스 및 통계",
+            "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPMzc4d3M1MUU4R1BEeC1tMDZIQ0phSHFNWVBfcEJtSGtxTzlZTjBxMWdMb2hVQWUtMzBjSXZPWmdQVEVxUWNUOGxUcUtUbHVZR3YyYk0tcXF6cFlPM050YmxXYVVydTVndmY5djhVR2NleEdPYXZVV3RQM0JERWZnc1FyYXc2b2xnd0hCSGxHVkpHYVh4Tm00ZEtkcGlmTmxRTjd5TlhwM000QW5BZUEyZXBSWjQ0X0JTYXZXYXhwWGhmenREOTNhUHBuRlZjS0xfV2Q2MVhjaHU?oc=5",
+            "published_at": "Sun, 06 Dec 2026 11:06:04 GMT",
+            "publisher": "IndexBox",
+            "discovery_source": "google_news_rss"
+          },
+          {
+            "topic": "kr_diplomacy_summit",
+            "title": "[초점] 시진핑 등에 업고 몸값 높인 김정은…트럼프와 북미회담, 이번엔 성사될까",
+            "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE04a1NHUlhDX3RJWXNEVy1vazZUYmxhWll4aDRxYXk5aDRCR2tybXVPYnhyUXVpWFlDX0NqaEJXRzMxQ3ZmY1RnME1YT1JJb0NTcWRYUzlOZFVXbUEtUGtKZDJscjZUS2QyLUxfdw?oc=5",
+            "published_at": "Sun, 06 Dec 2026 05:40:57 GMT",
+            "publisher": "뉴시안",
+            "discovery_source": "google_news_rss"
+          },
+          {
+            "topic": "kr_diplomacy_summit",
+            "title": "트럼프, 유엔 주재 미국대사 마이크 왈츠를 백악관 대변인으로 발탁",
+            "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9HZURlbFZ0UVZINTRuMDZ6aDFlOHBBX21wZHVIT2dWU3BnQnhya3laWGpVeVhySUozclJ3d1FwMWRzS2xrTTBrdmJaOUVoam8tY0czLUtzT2VKcXhEaEhaU1RmMUJHeVJXbkRjTA?oc=5",
+            "published_at": "Sun, 06 Dec 2026 23:17:21 GMT",
+            "publisher": "파이낸스투데이",
+            "discovery_source": "google_news_rss"
+          },
+          {
+            "topic": "kr_semiconductor_ai",
+            "title": "엔비디아 사법 리스크 완화에 AI 반도체 기대…SK하이닉스·이수페타시스 수혜론",
+            "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFA3ai1HWUtHSE5JaGlZYjlHQzYxdjNsUEVkTEZxSmlyOWF0YjhGQ2NZR1B4S2NlN18xTGVpdm42OXU3dHFuUjJzUDRZalI2RjBMalppM05rS0Z6ekJKQ3ZUaUxZamRIaXJYbnU5UXdYRk5icnfSAXdBVV95cUxNWXZKSURGXzZwU2dUQ2ZVOW96aHlyam9icmFVZ2oxQ0ZuR2F2bkhsdk8ySXVWV3dZRDhXanJyRE8ydTB4RjFfVE9QcHBMeFJWeFlZY0t1bEVEdDMxY0tCT1BJS2Q4Zm9LaGkzbkItdDVKdnc1bWdFMA?oc=5",
+            "published_at": "Sun, 06 Dec 2026 19:18:00 GMT",
+            "publisher": "핀포인트뉴스",
+            "discovery_source": "google_news_rss"
+          },
+          {
+            "topic": "global_market",
+            "title": "[뉴욕 인사이트] 美 고용 쇼크·엔비디아 악재에 기술주 급락…나스닥 2.37%↓, AI 투자심리 급랭 (영상)",
+            "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5nRW5NaEtiUFJDUUY1WWJITF9lbVlySGlWeXc0dUM0aFFFNHZnbGU3aVNLNG54TVNRT1RRSEJpb1l6WmNQVXk2MkJwblZUWWRwTWNWVDRQSVNWY0x3bzY5Sg?oc=5",
+            "published_at": "Sun, 06 Dec 2026 23:47:00 GMT",
+            "publisher": "Investing.com 한국어",
+            "discovery_source": "google_news_rss"
+          },
+          {
+            "topic": "global_market",
+            "title": "\"AI에 뚫린다\" 공포에 비트코인 4만 달러선 폭락...미래 화폐 입지 흔들릴까 [앵커리포트]",
+            "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE1qZlZPMzJiY0I3SlBZSTcwS0xIdTY0Z2pLUmlMdzBQbm44SGMzRUlaLVJSWml1SFZyeWREY2xubV9Qd1NETnlZY1pSY1dNS092M3JCTG1zRlBCOGtSQnc?oc=5",
+            "published_at": "Sun, 06 Dec 2026 23:24:00 GMT",
+            "publisher": "YTN",
+            "discovery_source": "google_news_rss"
+          },
+          {
+            "topic": "global_market",
+            "title": "비트코인, 30% 급락→10% 반등 뒤 4만6천달러선 진정세",
+            "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFA4V2lwbnJRV0hiYlZsMG9vT09zX1R5aXcyZ1hkRVNhY2JrdHowRkJ3VmduSTJDbVYxSDJ3eGF2UVc5OVZRLWhnbWZ1cmoyUEl2MWc?oc=5",
+            "published_at": "Sun, 06 Dec 2026 23:18:26 GMT",
+            "publisher": "매일경제 마켓",
+            "discovery_source": "google_news_rss"
+          },
+          {
+            "topic": "dynamic:금리",
+            "title": "\"일본은행, 기준금리 '1.5% 정도'로 인상 방침 정부에 전달\"",
+            "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE4zVVNENktURkZXMklzdHd1aUtBZkV2aTFFZ0Y5VGpvUnhTdnN0X21uTWdXQVFmQ0FzdUI0eDBBUFozZUJXb0M0dGM1N3dVTXNhNXQ2Q0M4bjZSdEs2VmhocnhlUDNLZHYzSWQxNXRQcmh1QQ?oc=5",
+            "published_at": "Sun, 06 Dec 2026 22:16:15 GMT",
+            "publisher": "오피니언뉴스",
+            "discovery_source": "google_news_rss"
+          }
+        ],
+        "handoff_queries": [
+          "한국 증시 오늘 주도 섹터 거래대금 상위 이유",
+          "코스피 코스닥 거래대금 상위 상승률 상위 공시 뉴스",
+          "한국 증시 오늘 새 공시 수주 계약 정책 변화",
+          "미국 증시 금리 환율 원자재 변화 한국 증시 영향",
+          "트럼프 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응",
+          "AI 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응",
+          "금리 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응",
+          "관세 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응",
+          "연준 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응",
+          "반도체 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응",
+          "인상 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응",
+          "대폭 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응"
+        ]
+      },
+      "public_batch_market": {
+        "generated_at": "2026-12-07T08:51:12.584422+09:00",
+        "status": "warming_or_gap",
+        "provider": "naver_public",
+        "exact_1m_bars": false,
+        "elapsed_minutes_from_previous": 9.935158966666668,
+        "interval_leaders": [],
+        "one_minute_samples_available": false,
+        "minute_amount_exact": false,
+        "minute_amount_method": "price_x_minute_volume_scaled_to_interval_total",
+        "minute_sample_ticker_count": 0,
+        "current_top50_count": 50,
+        "tracked_universe_count": 65,
+        "dropped_from_current_top50_count": 15,
+        "tracked_outside_top50_with_samples": 0,
+        "minute_samples_by_ticker": {},
+        "limitations": [
+          "네이버 공개 read-only 시세 기반으로 API 계약이 예고 없이 바뀔 수 있음",
+          "GitHub Actions 실행 지연에 따라 관측 간격이 정확히 10분이 아닐 수 있음",
+          "당일 실제 체결이 확인된 Top50만 신규 편입하며 휴장일·개장 전 이전 거래일 순위는 제외",
+          "당일 한 번이라도 거래대금 Top50에 진입한 종목은 순위 밖으로 밀려나도 장 마감까지 계속 추적",
+          "최근 10개 1분 표본의 거래대금은 가격×분당 거래량 기반 근사치이며 정확 체결대금 합산값이 아님",
+          "10분 누적 거래대금 차분은 분 단위 근사치의 합계 교차검증과 보정에 사용"
+        ]
+      },
+      "market": {
+        "generated_at": "2026-12-07T08:52:14.875231+09:00",
+        "source_status": "toss_snapshot_unavailable",
+        "provider": "toss",
+        "fallback_used": false,
+        "historical_fallback_available": true
+      },
+      "market_recent_sessions": {
+        "updated_at": "2026-09-26T12:50:00+09:00",
+        "basis": "verified_close",
+        "korea": [
+          {
+            "date": "2026-09-23",
+            "status": "closed",
+            "kospi": {
+              "close": 7080.92,
+              "change_pct": 0.9
+            },
+            "kosdaq": {
+              "close": 844.48,
+              "change_pct": 1.21
+            },
+            "flows_krw_100m": {
+              "foreign": -5047,
+              "institution": 3169,
+              "individual": -14396
+            },
+            "note": "추석 연휴 직전 마지막 거래일",
+            "source": "연합뉴스/Investing.com"
+          },
+          {
+            "date": "2026-09-22",
+            "status": "closed",
+            "kospi": {
+              "close": 7017.91,
+              "change_pct": 0.15
+            },
+            "kosdaq": {
+              "close": 834.38,
+              "change_pct": -0.23
+            },
+            "flows_krw_100m": {
+              "foreign": 850,
+              "institution": -1190,
+              "individual": -16089
+            },
+            "note": "장중 2%대 상승 후 상승폭 축소",
+            "source": "연합뉴스"
+          },
+          {
+            "date": "2026-09-21",
+            "status": "closed",
+            "kospi": {
+              "close": 7007.72,
+              "change_pct": 1.65
+            },
+            "kosdaq": {
+              "close": 836.27,
+              "change_pct": 1.11
+            },
+            "flows_krw_100m": {
+              "foreign": -1603,
+              "institution": 14924,
+              "individual": -29790
+            },
+            "note": "반도체 강세로 7천선 회복",
+            "source": "연합뉴스"
+          }
+        ],
+        "us": [
+          {
+            "date": "2026-09-25",
+            "status": "closed",
+            "sp500": {
+              "close": 7743.41,
+              "change_pct": 0.51
+            },
+            "nasdaq": {
+              "close": 27068.72,
+              "change_pct": 0.48
+            },
+            "dow": {
+              "close": 51828.62,
+              "change_pct": 0.93
+            },
+            "note": "AI 기술주 강세",
+            "source": "Reuters/시장 종가 데이터"
+          },
+          {
+            "date": "2026-09-24",
+            "status": "closed",
+            "sp500": {
+              "close": 7704.13,
+              "change_pct": -0.02
+            },
+            "nasdaq": {
+              "close": 26939.37,
+              "change_pct": 0.01
+            },
+            "dow": {
+              "close": 51349.98,
+              "change_pct": -0.31
+            },
+            "note": "금리·유가 부담 속 혼조",
+            "source": "FRED/시장 종가 데이터"
+          },
+          {
+            "date": "2026-09-23",
+            "status": "closed",
+            "sp500": {
+              "close": 7706.03,
+              "change_pct": -0.75
+            },
+            "nasdaq": {
+              "close": 26936.04,
+              "change_pct": -1.13
+            },
+            "dow": {
+              "close": 51511.59,
+              "change_pct": -0.68
+            },
+            "note": "장기금리 상승으로 위험자산 압박",
+            "source": "FRED/시장 종가 데이터"
+          }
+        ],
+        "holiday_notes": [
+          {
+            "market": "KR",
+            "from": "2026-09-24",
+            "to": "2026-09-27",
+            "reason": "추석 연휴"
+          }
+        ]
+      },
+      "toss": {
+        "available": true,
+        "captured_at": "2026-11-21T21:10:45.033729+09:00",
+        "collector": {
+          "subscription_count": 0,
+          "rejected_count": 0,
+          "last_message_at": null,
+          "last_universe_refresh": "2026-11-21T21:10:45.033729+09:00"
+        }
+      },
+      "user_feedback": {
+        "pending_count": 0,
+        "latest_pending_comment_id": null
+      },
+      "git": {
+        "head_sha": "6b373e2cc24c70666250037af0e115d893917cff",
+        "latest_commit_changed_files": [
+          "data/discovery/archive/2026-12-07.jsonl",
+          "data/discovery/archive/index.json",
+          "data/discovery/latest.json",
+          "data/health/latest.json",
+          "data/health/state.json",
+          "data/macro/current.json",
+          "data/market/relative-strength.json",
+          "data/market/runtime.json",
+          "data/news/fast-path-state.json",
+          "data/news/issue-digest.json",
+          "data/providers/naver_batch/history.json",
+          "data/providers/naver_batch/latest.json",
+          "data/providers/naver_batch/sessions/2026-12-07.json",
+          "data/providers/toss/fetch_runtime.json",
+          "data/providers/toss/status.json",
+          "data/regression/history/2026-12-06.jsonl",
+          "data/regression/latest.json",
+          "data/risk/calendar_live.json",
+          "data/risk/latest.json",
+          "data/risk/runtime.json",
+          "data/risk/state.json",
+          "data/supervisor/queue/2026-12-07.jsonl",
+          "data/supervisor/recent.json",
+          "\"site/data/\\354\\203\\201\\353\\214\\200\\352\\260\\225\\353\\217\\204.json\""
+        ]
+      },
+      "previous_workflow_run": {
+        "id": 47717597632,
+        "name": "10분 감독 관측 큐",
+        "event": "workflow_dispatch",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-06T23:40:22Z",
+        "updated_at": "2026-12-06T23:50:26Z",
+        "html_url": "https://github.com/juhwan7/stock-autoresearch/actions/runs/47717597632",
+        "head_sha": "a68170b3d598029cdcd23f3a0e03728eaf7321a4"
       },
       "hypothesis_verification": {
         "due": []
