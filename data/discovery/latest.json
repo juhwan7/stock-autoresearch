@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-19T01:31:26.467452+09:00",
+  "generated_at": "2026-12-19T01:41:39.841663+09:00",
   "purpose": "10분 비AI 시장·뉴스 단서 센서. :00/:30 A/B Supervisor의 탐색 힌트이며 사실 확정 엔진이 아님.",
   "source_status": {
     "google_news:kr_market_broad": {
@@ -40,12 +40,13 @@
     },
     "google_news:kr_bio_health": {
       "status": "ok",
-      "count": 3,
+      "count": 4,
       "auto_repair": null
     },
     "google_news:kr_defense_shipbuilding": {
-      "status": "error",
-      "error": "HTTPError"
+      "status": "ok",
+      "count": 2,
+      "auto_repair": null
     },
     "google_news:global_market": {
       "status": "ok",
@@ -58,12 +59,14 @@
       "auto_repair": null
     },
     "google_news:us_macro_rates": {
-      "status": "error",
-      "error": "HTTPError"
+      "status": "empty",
+      "count": 0,
+      "auto_repair": "retry_without_when_filter"
     },
     "google_news:global_energy_middle_east": {
-      "status": "error",
-      "error": "HTTPError"
+      "status": "empty",
+      "count": 0,
+      "auto_repair": "retry_without_when_filter"
     },
     "google_news:us_china_trade_ai": {
       "status": "ok",
@@ -71,8 +74,9 @@
       "auto_repair": null
     },
     "google_news:japan_boj_fx": {
-      "status": "error",
-      "error": "HTTPError"
+      "status": "ok",
+      "count": 8,
+      "auto_repair": null
     },
     "google_news:europe_debt_ecb": {
       "status": "empty",
@@ -88,6 +92,46 @@
       "status": "empty",
       "count": 0,
       "auto_repair": "retry_without_when_filter"
+    },
+    "google_news:dynamic:정상회담": {
+      "status": "ok",
+      "count": 18,
+      "term": "정상회담"
+    },
+    "google_news:dynamic:트럼프": {
+      "status": "error",
+      "error": "HTTPError",
+      "term": "트럼프"
+    },
+    "google_news:dynamic:달러": {
+      "status": "ok",
+      "count": 20,
+      "term": "달러"
+    },
+    "google_news:dynamic:무역휴전": {
+      "status": "ok",
+      "count": 16,
+      "term": "무역휴전"
+    },
+    "google_news:dynamic:한미": {
+      "status": "ok",
+      "count": 7,
+      "term": "한미"
+    },
+    "google_news:dynamic:트럼프와": {
+      "status": "ok",
+      "count": 9,
+      "term": "트럼프와"
+    },
+    "google_news:dynamic:마이크론": {
+      "status": "ok",
+      "count": 9,
+      "term": "마이크론"
+    },
+    "google_news:dynamic:올바른": {
+      "status": "ok",
+      "count": 14,
+      "term": "올바른"
     },
     "naver_news_api": {
       "status": "needs_credentials"
@@ -110,9 +154,9 @@
     }
   },
   "source_summary": {
-    "ok_or_partial": 11,
-    "failed": 4,
-    "degraded": 4
+    "ok_or_partial": 20,
+    "failed": 1,
+    "degraded": 6
   },
   "naver_indices": {
     "KOSPI": "5,150.48",
@@ -126,22 +170,47 @@
     "kr_diplomacy_summit": 28,
     "kr_semiconductor_ai": 21,
     "kr_energy_power": 3,
-    "kr_bio_health": 3,
+    "kr_bio_health": 4,
+    "kr_defense_shipbuilding": 2,
     "global_market": 26,
     "global_diplomacy_summit": 28,
-    "us_china_trade_ai": 3
+    "us_china_trade_ai": 3,
+    "japan_boj_fx": 8,
+    "dynamic:정상회담": 6,
+    "dynamic:달러": 6,
+    "dynamic:무역휴전": 4,
+    "dynamic:한미": 2,
+    "dynamic:트럼프와": 2,
+    "dynamic:마이크론": 9,
+    "dynamic:올바른": 3
   },
   "trending_terms": [
     {
-      "term": "정상회담",
-      "count": 23,
-      "publisher_count": 22,
-      "independent_story_count_estimate": 16,
-      "syndication_ratio_estimate": 0.304,
+      "term": "트럼프",
+      "count": 29,
+      "publisher_count": 27,
+      "independent_story_count_estimate": 21,
+      "syndication_ratio_estimate": 0.276,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 0,
-      "delta": 23,
+      "previous_count": 23,
+      "delta": 6,
       "score": 91,
+      "examples": [
+        "李 대통령·트럼프, 19일 오전 마러라고서 4번째 정상회담…핵잠·조선·통상 현안 총망라",
+        "코인 띄우더니 정작 본인은…돈방석 앉은 트럼프 '투자 본능'",
+        "트럼프, 미-중 무역휴전 연장 시사…“올바른 합의 있으면”"
+      ]
+    },
+    {
+      "term": "정상회담",
+      "count": 28,
+      "publisher_count": 26,
+      "independent_story_count_estimate": 21,
+      "syndication_ratio_estimate": 0.25,
+      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+      "previous_count": 23,
+      "delta": 5,
+      "score": 87,
       "examples": [
         "한·페루 정상회담 확대회담",
         "[현장영상] 이 대통령, 미국 도착…트럼프와 곧 정상회담",
@@ -149,31 +218,15 @@
       ]
     },
     {
-      "term": "트럼프",
-      "count": 23,
-      "publisher_count": 21,
-      "independent_story_count_estimate": 19,
-      "syndication_ratio_estimate": 0.174,
-      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 0,
-      "delta": 23,
-      "score": 90,
-      "examples": [
-        "李 대통령·트럼프, 19일 오전 마러라고서 4번째 정상회담…핵잠·조선·통상 현안 총망라",
-        "코인 띄우더니 정작 본인은…돈방석 앉은 트럼프 '투자 본능'",
-        "아우디, 美 '첫 공장'에 40억달러 투자…트럼프 관세폭탄 피한다"
-      ]
-    },
-    {
       "term": "대통령",
-      "count": 21,
-      "publisher_count": 19,
-      "independent_story_count_estimate": 15,
-      "syndication_ratio_estimate": 0.286,
+      "count": 25,
+      "publisher_count": 21,
+      "independent_story_count_estimate": 18,
+      "syndication_ratio_estimate": 0.28,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 0,
-      "delta": 21,
-      "score": 82,
+      "previous_count": 21,
+      "delta": 4,
+      "score": 75,
       "examples": [
         "[현장영상] 이 대통령, 미국 도착…트럼프와 곧 정상회담",
         "이재명 대통령, 한미 정상회담에 “한반도 긴장 완화·평화 정착 방안 모색하겠다”",
@@ -181,79 +234,47 @@
       ]
     },
     {
-      "term": "달러",
-      "count": 16,
-      "publisher_count": 14,
-      "independent_story_count_estimate": 15,
-      "syndication_ratio_estimate": 0.062,
-      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 0,
-      "delta": 16,
-      "score": 62,
-      "examples": [
-        "마이크론, 분기 매출 636억 달러 신기록…AI 메모리 호황에 실적 급성장",
-        "제약·바이오·K뷰티, 수출 388억 달러 시대…어디에 투자해야 하나",
-        "원/달러 환율, 달러 약세에 이틀째 하락…1,338.1원"
-      ]
-    },
-    {
       "term": "무역휴전",
-      "count": 13,
-      "publisher_count": 12,
-      "independent_story_count_estimate": 9,
-      "syndication_ratio_estimate": 0.308,
+      "count": 20,
+      "publisher_count": 19,
+      "independent_story_count_estimate": 11,
+      "syndication_ratio_estimate": 0.45,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 0,
-      "delta": 13,
-      "score": 51,
+      "previous_count": 13,
+      "delta": 7,
+      "score": 66,
       "examples": [
+        "트럼프, 미-중 무역휴전 연장 시사…“올바른 합의 있으면”",
         "트럼프, 미·중 무역휴전 연장에 \"올바른 합의하면 그럴 것\"",
-        "트럼프 \"올바른 합의하면 미중 무역휴전 연장\"",
-        "트럼프, 미중 무역휴전 연장에 “올바른 합의하면 그럴 것”"
+        "트럼프 \"올바른 합의하면 미중 무역휴전 연장\""
       ]
     },
     {
-      "term": "한미",
-      "count": 12,
-      "publisher_count": 12,
-      "independent_story_count_estimate": 8,
-      "syndication_ratio_estimate": 0.333,
+      "term": "달러",
+      "count": 20,
+      "publisher_count": 17,
+      "independent_story_count_estimate": 15,
+      "syndication_ratio_estimate": 0.25,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 0,
-      "delta": 12,
-      "score": 48,
+      "previous_count": 16,
+      "delta": 4,
+      "score": 61,
       "examples": [
-        "이재명 대통령, 한미 정상회담에 “한반도 긴장 완화·평화 정착 방안 모색하겠다”",
-        "이 대통령, 미국 도착…내일 마러라고서 한미 정상회담",
-        "페루서 '잠수함 세일즈' 외교‥내일 아침 한미 정상회담"
-      ]
-    },
-    {
-      "term": "트럼프와",
-      "count": 12,
-      "publisher_count": 12,
-      "independent_story_count_estimate": 7,
-      "syndication_ratio_estimate": 0.417,
-      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 0,
-      "delta": 12,
-      "score": 48,
-      "examples": [
-        "[현장영상] 이 대통령, 미국 도착…트럼프와 곧 정상회담",
-        "이재명 대통령, 마이애미 재입국…트럼프와 ‘취임 후 4차’ 정상회담 돌입",
-        "李대통령, 다시 미국 도착…마러라고서 트럼프와 네 번째 대좌"
+        "제약·바이오·K뷰티, 수출 388억 달러 시대…어디에 투자해야 하나",
+        "원/달러 환율, 달러 약세에 이틀째 하락…1,338.1원",
+        "월가, ‘트리플 위칭’에 사상 최대 7.6조 달러 옵션 만기 맞아"
       ]
     },
     {
       "term": "마이크론",
-      "count": 11,
-      "publisher_count": 11,
-      "independent_story_count_estimate": 11,
-      "syndication_ratio_estimate": 0.0,
+      "count": 18,
+      "publisher_count": 15,
+      "independent_story_count_estimate": 17,
+      "syndication_ratio_estimate": 0.056,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 0,
-      "delta": 11,
-      "score": 44,
+      "previous_count": 11,
+      "delta": 7,
+      "score": 58,
       "examples": [
         "美 마이크론, AI 특수에 분기 영업이익 70조 ‘사상 최대’",
         "마이크론 '매출 366% 폭증' 역대급 실적…2028년까지 메모리 부족, 삼성·SK하이닉스 수혜 기대",
@@ -261,95 +282,95 @@
       ]
     },
     {
-      "term": "올바른",
-      "count": 11,
-      "publisher_count": 10,
-      "independent_story_count_estimate": 7,
-      "syndication_ratio_estimate": 0.364,
+      "term": "트럼프와",
+      "count": 17,
+      "publisher_count": 17,
+      "independent_story_count_estimate": 11,
+      "syndication_ratio_estimate": 0.353,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 0,
-      "delta": 11,
-      "score": 43,
-      "examples": [
-        "트럼프, 미·중 무역휴전 연장에 \"올바른 합의하면 그럴 것\"",
-        "트럼프 \"올바른 합의하면 미중 무역휴전 연장\"",
-        "트럼프, 미중 무역휴전 연장에 “올바른 합의하면 그럴 것”"
-      ]
-    },
-    {
-      "term": "연장",
-      "count": 11,
-      "publisher_count": 10,
-      "independent_story_count_estimate": 9,
-      "syndication_ratio_estimate": 0.182,
-      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 0,
-      "delta": 11,
-      "score": 43,
-      "examples": [
-        "서울·경기 토허구역 6개월 연장…규제지역도 유지",
-        "트럼프 \"올바른 합의하면 미중 무역휴전 연장\"",
-        "\"휴전 연장\" 중국 발표에 트럼프는 \"제대로 합의해야\" 으름"
-      ]
-    },
-    {
-      "term": "마이애미",
-      "count": 9,
-      "publisher_count": 9,
-      "independent_story_count_estimate": 6,
-      "syndication_ratio_estimate": 0.333,
-      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 0,
-      "delta": 9,
-      "score": 36,
-      "examples": [
-        "이재명 대통령, 마이애미 재입국…트럼프와 ‘취임 후 4차’ 정상회담 돌입",
-        "빗속에 마이애미 도착한 李대통령…“올해 정상외교 여정 종착지”",
-        "이재명 대통령 마이애미 도착, 트럼프와 한미회담 준비"
-      ]
-    },
-    {
-      "term": "도착",
-      "count": 9,
-      "publisher_count": 9,
-      "independent_story_count_estimate": 5,
-      "syndication_ratio_estimate": 0.444,
-      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 0,
-      "delta": 9,
-      "score": 36,
+      "previous_count": 12,
+      "delta": 5,
+      "score": 56,
       "examples": [
         "[현장영상] 이 대통령, 미국 도착…트럼프와 곧 정상회담",
-        "이 대통령, 미국 도착…내일 마러라고서 한미 정상회담",
+        "이재명 대통령, 마이애미 재입국…트럼프와 ‘취임 후 4차’ 정상회담 돌입",
         "李대통령, 다시 미국 도착…마러라고서 트럼프와 네 번째 대좌"
       ]
     },
     {
-      "term": "규제",
-      "count": 9,
-      "publisher_count": 9,
-      "independent_story_count_estimate": 9,
-      "syndication_ratio_estimate": 0.0,
+      "term": "연장",
+      "count": 16,
+      "publisher_count": 14,
+      "independent_story_count_estimate": 11,
+      "syndication_ratio_estimate": 0.312,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 0,
-      "delta": 9,
-      "score": 36,
+      "previous_count": 11,
+      "delta": 5,
+      "score": 51,
       "examples": [
-        "타이거리서치 \"금융사 블록체인 도입, 협력 기관·규제 검토부터\"",
-        "한국마사회 본사를 제주로…제주도, 세제·복지·규제 개선까지 내걸고 유치 총력전",
-        "중국 전기차 가격경쟁 규제 속 해외 공세 확대 : 중국 전기차 국내 덤핑 공세 더 심해진다"
+        "서울 집 사려면 내년 6월까지 허가받아야…집값 3주째 내려도 규제 연장",
+        "서울·경기 토허구역 6개월 연장…규제지역도 유지",
+        "트럼프, 미-중 무역휴전 연장 시사…“올바른 합의 있으면”"
+      ]
+    },
+    {
+      "term": "올바른",
+      "count": 15,
+      "publisher_count": 14,
+      "independent_story_count_estimate": 7,
+      "syndication_ratio_estimate": 0.533,
+      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+      "previous_count": 11,
+      "delta": 4,
+      "score": 48,
+      "examples": [
+        "트럼프, 미-중 무역휴전 연장 시사…“올바른 합의 있으면”",
+        "트럼프, 미·중 무역휴전 연장에 \"올바른 합의하면 그럴 것\"",
+        "트럼프 \"올바른 합의하면 미중 무역휴전 연장\""
+      ]
+    },
+    {
+      "term": "추가",
+      "count": 13,
+      "publisher_count": 12,
+      "independent_story_count_estimate": 7,
+      "syndication_ratio_estimate": 0.462,
+      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+      "previous_count": 7,
+      "delta": 6,
+      "score": 44,
+      "examples": [
+        "정부, ’대미투자 1호’에 76억 달러 추가 송금",
+        "’대미투자 1호’에 76억 달러 추가 송금…누적 총사업비 45%",
+        "정부, 텍사스 프로젝트 2차 투자금 76억 달러 추가 송금 의결"
+      ]
+    },
+    {
+      "term": "한미",
+      "count": 13,
+      "publisher_count": 13,
+      "independent_story_count_estimate": 9,
+      "syndication_ratio_estimate": 0.308,
+      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+      "previous_count": 12,
+      "delta": 1,
+      "score": 40,
+      "examples": [
+        "이재명 대통령, 한미 정상회담에 “한반도 긴장 완화·평화 정착 방안 모색하겠다”",
+        "이 대통령, 미국 도착…내일 마러라고서 한미 정상회담",
+        "페루서 '잠수함 세일즈' 외교‥내일 아침 한미 정상회담"
       ]
     },
     {
       "term": "미중",
-      "count": 9,
-      "publisher_count": 8,
-      "independent_story_count_estimate": 5,
-      "syndication_ratio_estimate": 0.444,
+      "count": 12,
+      "publisher_count": 11,
+      "independent_story_count_estimate": 6,
+      "syndication_ratio_estimate": 0.5,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 0,
-      "delta": 9,
-      "score": 35,
+      "previous_count": 9,
+      "delta": 3,
+      "score": 38,
       "examples": [
         "로봇 밀도 1위 한국, 경쟁력은 6개국 중 최하위…미중 부품·인증 규제에 끼었다",
         "트럼프 \"올바른 합의하면 미중 무역휴전 연장\"",
@@ -357,30 +378,14 @@
       ]
     },
     {
-      "term": "AI",
-      "count": 9,
-      "publisher_count": 8,
-      "independent_story_count_estimate": 9,
-      "syndication_ratio_estimate": 0.0,
-      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 0,
-      "delta": 9,
-      "score": 35,
-      "examples": [
-        "국회 문체위원장 이재정 의원실·한국인공지능콘텐츠산업협회, ‘AI 전환·콘텐츠산업’ 정책토론회 성료",
-        "중국, AI 칩 규제 피해 한국·유럽 경유 밀반입로 뚫었다",
-        "美 마이크론, AI 특수에 분기 영업이익 70조 ‘사상 최대’"
-      ]
-    },
-    {
       "term": "페루",
-      "count": 8,
-      "publisher_count": 8,
-      "independent_story_count_estimate": 7,
-      "syndication_ratio_estimate": 0.125,
+      "count": 10,
+      "publisher_count": 10,
+      "independent_story_count_estimate": 9,
+      "syndication_ratio_estimate": 0.1,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 0,
-      "delta": 8,
+      "previous_count": 8,
+      "delta": 2,
       "score": 32,
       "examples": [
         "한·페루 정상회담 확대회담",
@@ -389,67 +394,115 @@
       ]
     },
     {
-      "term": "이재명",
+      "term": "조선",
       "count": 8,
       "publisher_count": 8,
-      "independent_story_count_estimate": 7,
-      "syndication_ratio_estimate": 0.125,
+      "independent_story_count_estimate": 8,
+      "syndication_ratio_estimate": 0.0,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
       "previous_count": 0,
       "delta": 8,
       "score": 32,
       "examples": [
-        "이재명 대통령, 한미 정상회담에 “한반도 긴장 완화·평화 정착 방안 모색하겠다”",
-        "최윤범 고려아연 회장, 이재명 대통령 페루 순방 동참…한-페루 핵심광물 공급망 협력 확대",
-        "이재명 대통령, 마이애미 재입국…트럼프와 ‘취임 후 4차’ 정상회담 돌입"
+        "[증시 프리즘] 코스피, 보합권 등락하다 0.06%↓변화무쌍한 삼전닉스에 질렸나, 조선·원전·자동차 업종으로 순환매 움직임",
+        "[증시마감] 코스피, 외국인 11거래일째 ‘팔자’에도 5150선 방어…조선·원전주 강세",
+        "'방산·조선' 페루 순방 마무리‥내일 한미정상회담"
       ]
     },
     {
-      "term": "수출",
-      "count": 7,
-      "publisher_count": 7,
+      "term": "마이애미",
+      "count": 10,
+      "publisher_count": 10,
       "independent_story_count_estimate": 7,
+      "syndication_ratio_estimate": 0.3,
+      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+      "previous_count": 9,
+      "delta": 1,
+      "score": 31,
+      "examples": [
+        "이재명 대통령, 마이애미 재입국…트럼프와 ‘취임 후 4차’ 정상회담 돌입",
+        "빗속에 마이애미 도착한 李대통령…“올해 정상외교 여정 종착지”",
+        "이재명 대통령 마이애미 도착, 트럼프와 한미회담 준비"
+      ]
+    },
+    {
+      "term": "규제",
+      "count": 10,
+      "publisher_count": 10,
+      "independent_story_count_estimate": 10,
       "syndication_ratio_estimate": 0.0,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 0,
-      "delta": 7,
-      "score": 28,
+      "previous_count": 9,
+      "delta": 1,
+      "score": 31,
       "examples": [
-        "해썹인증원, 20개국과 규제 협력…K-푸드 수출 장벽 해소 나서",
-        "자원협회 \"재생철자원 수출 제한, 규제보다 산업 육성이 우선\"",
-        "수출 1조달러 시대 연 반도체 투톱"
+        "타이거리서치 \"금융사 블록체인 도입, 협력 기관·규제 검토부터\"",
+        "한국마사회 본사를 제주로…제주도, 세제·복지·규제 개선까지 내걸고 유치 총력전",
+        "중국 전기차 가격경쟁 규제 속 해외 공세 확대 : 중국 전기차 국내 덤핑 공세 더 심해진다"
       ]
     },
     {
-      "term": "추가",
-      "count": 7,
-      "publisher_count": 6,
-      "independent_story_count_estimate": 5,
-      "syndication_ratio_estimate": 0.286,
+      "term": "합의하면",
+      "count": 8,
+      "publisher_count": 7,
+      "independent_story_count_estimate": 3,
+      "syndication_ratio_estimate": 0.625,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
       "previous_count": 0,
-      "delta": 7,
-      "score": 27,
+      "delta": 8,
+      "score": 31,
       "examples": [
-        "’대미투자 1호’에 76억 달러 추가 송금…누적 총사업비 45%",
+        "트럼프, 미·중 무역휴전 연장에 \"올바른 합의하면 그럴 것\"",
+        "트럼프 \"올바른 합의하면 미중 무역휴전 연장\"",
+        "트럼프, 미중 무역휴전 연장에 “올바른 합의하면 그럴 것”"
+      ]
+    },
+    {
+      "term": "송금",
+      "count": 8,
+      "publisher_count": 7,
+      "independent_story_count_estimate": 4,
+      "syndication_ratio_estimate": 0.5,
+      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+      "previous_count": 0,
+      "delta": 8,
+      "score": 31,
+      "examples": [
         "정부, ’대미투자 1호’에 76억 달러 추가 송금",
+        "’대미투자 1호’에 76억 달러 추가 송금…누적 총사업비 45%",
         "정부, 텍사스 프로젝트 2차 투자금 76억 달러 추가 송금 의결"
       ]
     },
     {
-      "term": "대미투자",
-      "count": 7,
-      "publisher_count": 6,
-      "independent_story_count_estimate": 6,
-      "syndication_ratio_estimate": 0.143,
+      "term": "반도체",
+      "count": 8,
+      "publisher_count": 7,
+      "independent_story_count_estimate": 8,
+      "syndication_ratio_estimate": 0.0,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
       "previous_count": 0,
-      "delta": 7,
-      "score": 27,
+      "delta": 8,
+      "score": 31,
+      "examples": [
+        "수출 1조달러 시대 연 반도체 투톱",
+        "중국 반도체 생산능력 확대…삼성·SK, AI 중심 글로벌 경쟁력 강화",
+        "[거래소 외국인] 삼성전자 대거 팔고 SK하이닉스 매수…반도체 투톱 희비"
+      ]
+    },
+    {
+      "term": "76억",
+      "count": 8,
+      "publisher_count": 7,
+      "independent_story_count_estimate": 3,
+      "syndication_ratio_estimate": 0.625,
+      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+      "previous_count": 0,
+      "delta": 8,
+      "score": 31,
       "examples": [
         "대미투자 1호 텍사스 발전소에 76억 달러 더 보낸다",
-        "’대미투자 1호’에 76억 달러 추가 송금…누적 총사업비 45%",
-        "정부, ’대미투자 1호’에 76억 달러 추가 송금"
+        "정부, ’대미투자 1호’에 76억 달러 추가 송금",
+        "’대미투자 1호’에 76억 달러 추가 송금…누적 총사업비 45%"
       ]
     }
   ],
@@ -458,12 +511,12 @@
   "official_web_candidates": [],
   "public_batch_market": {
     "available": false,
-    "generated_at": "2026-12-19T01:31:20.936742+09:00",
+    "generated_at": "2026-12-19T01:41:34.710701+09:00",
     "status": "unavailable",
     "provider": "naver_public",
     "exact_1m_bars": false,
     "amount_method": "cumulative_trading_value_delta",
-    "elapsed_minutes_from_previous": 9.751431166666666,
+    "elapsed_minutes_from_previous": 10.229565983333334,
     "interval_leaders": [],
     "one_minute_samples_available": false,
     "minute_amount_exact": false,
@@ -490,169 +543,169 @@
     "minute_burst_leaders": [],
     "top10_share": null
   },
-  "item_count": 148,
+  "item_count": 191,
   "news_scan_target": 500,
   "query_group_count": 18,
-  "new_item_count": 148,
+  "new_item_count": 47,
   "new_items": [
     {
-      "topic": "kr_market_flow",
-      "title": "코스피, 외국인 11거래일째 매도에 하락…5,150선 방어",
-      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE05eUF5QVJnbjduNVFSWGRBNVFWbjVfMnF0MDdacEJuSnFaWHpXOVlxR0FLVXc5aDVaUTZhTjVQTEVjVjVuX3lTdlpmWE81eWlFSXFHT0V1WFpqblJValloWWFCRjJyNjBobkVKZnZ5TDbSAXRBVV95cUxQdHlvdFVoWHZXWm5LZ0pjeEdreGkxM0FvR0hMMVpESGtJdjNJUDVQX0hORUNrZzUtVnlVZ3NxMkxHYTJYcHlseEM0Yms0VERpUmN6M21SRDhEVUVrOHVGRHBvZ20xMEszZElMWjBtNHk1ZEpSQw?oc=5",
-      "published_at": "Fri, 18 Dec 2026 08:14:05 GMT",
-      "publisher": "산경투데이",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "kr_market_flow",
-      "title": "[주간 증권가] 코스피 한 주간 1.7% 오른 5150선...코스닥은 5.5% 급등",
-      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE5sRnpvWURIVnRGcXk5M2FMdElBLXNHMU1kUEJOMEJpaVB3Qm1LSlFuRkw5ZnhER1pZajhYeXVGQllXUU8wLTdNU2VZTFdSZGExN2tOeDczSjdyVXlrWGdNRkhpWXNONFRrWXQ3YnRfSG92dXBfN3d0end4R2w?oc=5",
-      "published_at": "Fri, 18 Dec 2026 08:24:48 GMT",
-      "publisher": "빅데이터뉴스",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "kr_market_flow",
-      "title": "[증시 프리즘] 코스피, 보합권 등락하다 0.06%↓변화무쌍한 삼전닉스에 질렸나, 조선·원전·자동차 업종으로 순환매 움직임",
-      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE44NU4xZUdrQmM1QzNRUFh1MERkbllxcDNSSHo4Vm5HTzZ2RjRzbjloOE95Yll6WHhEeVZJNm9NaEdmZ3kwN3BxcTZNTDRYZ1lzNmtfdE9td0tmTFJNLTVLbGh0TmhzYTdCQXc?oc=5",
-      "published_at": "Fri, 18 Dec 2026 07:28:39 GMT",
-      "publisher": "https://www.moneystorm.kr/",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "kr_market_flow",
-      "title": "‘금요일 하락 징크스’ 지속…코스피, 5200선 회복 실패",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9xUkNiaEQ4cXYwZUZDVkF4U0E1QTZOYy1TV19xTWVxWllnOUFMN1ZHYWZhYnJYWlF0dC03YzY2VTRkWjJ6UUhOVDlOOE5MUFBNMERLYWJmcDRYQmRfT01MMjV2RGtROFZxSEctcw?oc=5",
-      "published_at": "Fri, 18 Dec 2026 07:32:39 GMT",
-      "publisher": "뉴시안",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "kr_market_flow",
-      "title": "[증시마감] 코스피, 외국인 11거래일째 ‘팔자’에도 5150선 방어…조선·원전주 강세",
-      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFAzOXBQM1FBX0RQMm82WF9zemtjNGxqTW0yNkJSOWNvTFNQWlJjYmt1S0hZVUlYNXBud2MxeVpLVkRxa1RtbC1UNnA4ajVJeGFMdkN2TWpBdXdNWjJyWmdEclprQ1Q?oc=5",
-      "published_at": "Fri, 18 Dec 2026 07:51:50 GMT",
-      "publisher": "https://www.ppss.kr/",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "kr_market_flow",
-      "title": "코스피 급반전…삼성전자·SK하이닉스 강세 전환 > 뉴스",
-      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBkRGhoME4xTS0xT0hVdG5fSlMyY1YtM3dyVjdxQXBWcFpOaFpVVzh3ajlZRXhYYkFxX29ZZW9ZUUItMnM1aVJsd044RWVPY2dpZzMzalJGeXRmdndxZmFYb2o1Y19lSEU?oc=5",
-      "published_at": "Fri, 18 Dec 2026 01:03:00 GMT",
-      "publisher": "지데일리",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "kr_corporate_events",
-      "title": "[12월 18일 주요공시] DL이앤씨, 7595억원 복합사업 추진",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBXLU1KSnNQUGphd2hGX0NXd01MNDJZM0tKTjlLLVhYcXQ3UzVwX3JvX3VRZTBrMDRMckVxdUgwcWtucEplanh4OVlEMGhRbHFoZERvZ25xN0Itb0p6ZThKcFpkd08tdWdWbmx2aA?oc=5",
-      "published_at": "Fri, 18 Dec 2026 07:23:08 GMT",
-      "publisher": "데이터포커스",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "kr_corporate_events",
-      "title": "한국주강, 내년 매출 936억 전망…1000억 잉곳 공급계약 효과",
-      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9oS0hPS0NSXzNPUlk1Q1VQb052cFZUYUNMaW9HOWtiSFV1ZlJWa2NlZDRrN211VWFPZlNoaDdDR2w1aTJOcUppMDYtVjNpREh4VnhOSWpPRmpOakhXd3dBeWd4RERUaE0z?oc=5",
-      "published_at": "Fri, 18 Dec 2026 01:13:38 GMT",
-      "publisher": "녹색경제신문",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "kr_corporate_events",
-      "title": "[코난테크놀로지 리스크] 김영섬 담보대출 60억 이달 만기… 증자자금 집행계획 미달",
-      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE55WmdUZkxwVEIwdUxacVdSY01pOGw4Y29SN0s5VGNjZ0Q3eEtJZ1p0WDBTN1RZa3MxYW92c0R4T1NvRElMZGI3TGllWGRGaDhaS1hDMm1hN2dORGJoZ3gwTVd2b0hkSDhrTEMxY1FEd1PSAXRBVV95cUxNam9hMmtHbE5UZ2NQRElDUEVOSk5IZkxqQWNWVEdGV0RHZl93WVk1ckVlVlRqY2Utakp4dG5GNDRidTZDZUg2TGExbmZ2ZzF5VGExSVJmU0drenhuSi1famFlUzhyelRQdUxyaGlHZTFmdm1tUQ?oc=5",
-      "published_at": "Fri, 18 Dec 2026 02:58:41 GMT",
-      "publisher": "뉴스클레임",
-      "discovery_source": "google_news_rss"
-    },
-    {
       "topic": "kr_policy_economy",
-      "title": "타이거리서치 \"금융사 블록체인 도입, 협력 기관·규제 검토부터\"",
-      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFA5Sk1VYUtjX2RuaDUtSzRSVy1ydS1tM0xLZTNrOURJRE82NDNPT0lXb2FwaHZpYWtKZDZOaVBrLVhsZ1ZQYlRpQUF3NFFYMmx2X3NCVTFfUmstUQ?oc=5",
-      "published_at": "Fri, 18 Dec 2026 05:24:01 GMT",
-      "publisher": "한국경제",
+      "title": "서울 집 사려면 내년 6월까지 허가받아야…집값 3주째 내려도 규제 연장",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5HUjE4Q1dHU3JfR2JPTzI2NU5ucFZMUTU3WEVIZHlqaXJORmozTXBMaGE2czF4Y1lCbFlxNTIzQm9DbVNpMFV3OXVIVVV3WUFoci1tRHRFaU84OGhfanhKSGN3cXRLcV9wTFhRR092X2PSAXNBVV95cUxNYkpnaGxvdHVBZHU4cUdiYndfenlQaTRHRlVoM0YwdHgtWVkxZlp0cFN6c3hUb3ZZcWNtX0dDRmx2WC1JN2l2U3hvd1lzaGl0YnFuaXFPZHFhY2oyM2NLNjV1YVVWRE9sWDVnbWVWelNDVXVj?oc=5",
+      "published_at": "Fri, 18 Dec 2026 14:21:08 GMT",
+      "publisher": "시애틀코리안데일리",
       "discovery_source": "google_news_rss"
     },
     {
-      "topic": "kr_policy_economy",
-      "title": "섬산련, 글로벌 환경규제 대응·순환경제 전환 가속",
-      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9JU3hmSUxUQVRqanAxdzN5NEFBZ24xT3RNY0czT0YyX1R2eEl5TmJWWG8zOWVoc3NNS0l1Tm5ITndnN2VjRF92a19PSWRQWC1WeHY5ZTVsN3FmSGxwMlVxOUs5MnktanF5?oc=5",
-      "published_at": "Fri, 18 Dec 2026 07:47:56 GMT",
-      "publisher": "한국섬유신문",
+      "topic": "kr_diplomacy_summit",
+      "title": "다시 마이애미 돌아온 李대통령... 靑 \"트럼프와 골프회동, 계획 없다\"",
+      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQWkFxaU8zVXJHN1lXdFZCVWZDUGtqaTJJRGNzNDhleG1EWUtVNnd0WG1semhtMmNMNy1sbWpMcjBaUGQ3Q0VGSll6OGUyVEhOdmlUcU9rWm1rNlBUT2tYZHNVVnRDT0dlVXU1aEhsd3hIYWFObmZjYWRrTkdqQjItMlhTZWJQTTR5QmN2bVl3c3A?oc=5",
+      "published_at": "Fri, 18 Dec 2026 13:10:00 GMT",
+      "publisher": "조선일보",
       "discovery_source": "google_news_rss"
     },
     {
-      "topic": "kr_policy_economy",
-      "title": "[전국포커스] 조상호 세종시장 “한국은행 본점, 세종이 최적지”… 재정·금융·통화정책 공조 강화",
-      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1GeDlPVTNobzU4MUp4YTFORFVobEtPWnZhWEZIcVdIaEJ0TWNMV3pCNVBpXzZpbzJGWjU3bVFwNnpHN0RFS3JKbmxhN3lmazZ4X0hYV3dmOXYxLW1Nd1JDMGo5Wnl0M0ozTWc?oc=5",
-      "published_at": "Fri, 18 Dec 2026 08:53:10 GMT",
-      "publisher": "천지일보",
+      "topic": "kr_semiconductor_ai",
+      "title": "“메모리 없어서 못판다” 역대급 실적 마이크론의 자신감…“삼전닉스도 끄떡 없다”",
+      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE9KM1lpWTlreFFvWkFtSjczZlFrYl9OMkU2dlhadlNGMDJZMzhyaWFCUHZaaTlQMFFDS1JrS3NjOVE0VVBLdnVmZVd4UDFaQQ?oc=5",
+      "published_at": "Fri, 18 Dec 2026 13:08:41 GMT",
+      "publisher": "전자신문",
       "discovery_source": "google_news_rss"
     },
     {
-      "topic": "kr_policy_economy",
-      "title": "한국마사회 본사를 제주로…제주도, 세제·복지·규제 개선까지 내걸고 유치 총력전",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE53NjhCTGs3YUdocmFrSFRUSncwTF9IbHE4VTd6c2FRNHFQenRGV3cwNTFCOFFqVEZteUJNa2x6dUUzNklVaE51MEJMVFNhVFIzNWgwZG0zb2NuNGwxSHFQejNTYkdfZndKWm9KbQ?oc=5",
-      "published_at": "Fri, 18 Dec 2026 02:23:00 GMT",
-      "publisher": "뉴스N제주",
+      "topic": "kr_semiconductor_ai",
+      "title": "[12.18(금) 한국장 전망] 미·중 반도체 수출 완화 기대에 AI반도체 급등 주도",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBId1Nza2JuVkplWkFKaGYxZkJCb1c5aDdnRE5mQ1VJQ2pfWkV2dmZaeWJsZG5Kc045b1NoUU9zd2tTcFJPTTZpb0pKT3VyT1RPcThISmNWczZacjJ6RF9GLUsyR3dIR3NhU21z?oc=5",
+      "published_at": "Thu, 17 Dec 2026 22:31:34 GMT",
+      "publisher": "주달",
       "discovery_source": "google_news_rss"
     },
     {
-      "topic": "kr_policy_economy",
-      "title": "중국 전기차 가격경쟁 규제 속 해외 공세 확대 : 중국 전기차 국내 덤핑 공세 더 심해진다",
-      "url": "https://news.google.com/rss/articles/CBMiO0FVX3lxTFBzV0xXSmRaYjVJeUg0d1IxRzBLVW9ZYkxwREx4QTBsYUpDSE5TbmR6VmxWMTJ4RERrUXZN?oc=5",
-      "published_at": "Fri, 18 Dec 2026 08:04:15 GMT",
-      "publisher": "Howl.Link",
+      "topic": "kr_bio_health",
+      "title": "대웅제약, 세포처리시설 허가 취득… CDMO 조건 확보",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBGN0VKVS05ZEZGd2UyZTg3RzFrSzdPbkZSaWZWVlVwTEhvRFpEZXZER2g5anVteHlrbEc4WGhSWEdpb0kzUzljWEdUV2oyQkFqSFd6b0JyYUVFMVFfRVNqbmdLemVnVkt2aEdNWUV4eXVFSTlLWmRCR04ycnRHcnc?oc=5",
+      "published_at": "Fri, 18 Dec 2026 06:41:12 GMT",
+      "publisher": "스카이데일리",
       "discovery_source": "google_news_rss"
     },
     {
-      "topic": "kr_policy_economy",
-      "title": "섬산련, 환경규제 대응·순환경제 전환 지원 강화",
-      "url": "https://news.google.com/rss/articles/CBMiREFVX3lxTE9MMklHMTlUUnRmeWJaTU9nMGgzWVh3eG43SnhXLVpjamg3X2hrUVpKT2ZEQUk1SWNnTzZSY2t2N2ZwRk42?oc=5",
-      "published_at": "Fri, 18 Dec 2026 07:01:00 GMT",
-      "publisher": "TIN뉴스",
+      "topic": "kr_defense_shipbuilding",
+      "title": "韓-페루, 잠수함 공동개발·아연 공급…방산·핵심광물 협력확대",
+      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE44ODBZZFZUMkNSZlA2YWg3M2JWQ0JaRkttbE12blo1Wm5uQVdyUGxvQ1JLRGpLbWd6dkhWbXBzM1UxWFJfVG9zSVh0cGhuUlpPbzBz0gFYQVVfeXFMTkFwbDZ2SnpnRTRiVlVHU2ZxQ0ZSNXRZNzlQLXM2SVMwUTJsVXdXVHU4S2x1OE15Mjl0dzY4aHRkNEpOcTBCRUhaUTAwTHFCRm1GeWdtMmRVeg?oc=5",
+      "published_at": "Thu, 17 Dec 2026 20:53:00 GMT",
+      "publisher": "SBS Biz",
       "discovery_source": "google_news_rss"
     },
     {
-      "topic": "kr_policy_economy",
-      "title": "암참, 공정위원장 초청 간담회…\"규제장벽 해소해야\" 요청",
-      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE0zVXhhSGt3LXlmSkFwWUdMaXQxdGRBbkZmQ0o5SVJpUzh3cE5yRkdYb0tQMGtQMW9hcVhEMDFlNG9vMV92UklVU2hXYTRJajRhekE?oc=5",
-      "published_at": "Fri, 18 Dec 2026 02:30:00 GMT",
-      "publisher": "매일경제 마켓",
+      "topic": "kr_defense_shipbuilding",
+      "title": "[분석] 잠수함·상선·경전투기에 아연 공급까지…한·페루, 방산·광물·통상 '동맹'",
+      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9ySzdCSE9yZjMxT1VXaVRkbFY0XzY2TmI4VjVPaU8wU3RkdnBzc0tMTFlWOFNrei03djc1ZzZ1OWJJYWM4Rjd1cF9NV3M1THA4dTU1azhMejA3UDBCbDYyM016TXZHZ2dIaHZXUkZVRXRpamxO?oc=5",
+      "published_at": "Fri, 18 Dec 2026 00:24:24 GMT",
+      "publisher": "파이낸셜포스트",
       "discovery_source": "google_news_rss"
     },
     {
-      "topic": "kr_policy_economy",
-      "title": "블룸버그 이코노믹스 \"한은 이전, 통화정책 영향 없지만\"…신뢰성 위험 제기",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBZMDdpNXh1cGk2Y0l4UHN0MGlkWFhyMjc2QjYtRFllMll5RUFJY2tEY2R3YjJEenNuRlE1dDVMQ0V0bjVsa3FqcGplcDdtTHJIeWJjbGw1dHFTRHPSAWBBVV95cUxPRmRlbWJXQnZiSW0wX2o2N21XZGdrLTVNWkRXSU1qU0l4N3pnVEhJQ2tnLUZlZXlDTkplNmJfNzV3TE5WaV85RHlQT1hwUElUNUQyYXBFSEhpaGFkdUZuc0M?oc=5",
-      "published_at": "Fri, 18 Dec 2026 01:06:29 GMT",
-      "publisher": "연합뉴스",
+      "topic": "global_market",
+      "title": "리스트 체크: 레이, 카이 세나트에게 7만 5,000달러 상당의 커스텀 크롬하츠 롤렉스 오이스터 퍼페추얼 선물",
+      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPU21ieW5GMUZEQ2VmSVMxMzFKUjNDTkNRQjRac1JPMV9wSUxfT1hzb2FDcFVqdm1URWJRd0JSaW1qelkwTXo2ZjItMXRmVWJyX0ZzTXY5b1h1TGc0NkRpNG9EWDlFdGxsR0tXN1lwM3hpX05tWm9hcTRtbXlyS0tOcE42UW1OenZiaEtGVEkxSEdNUC1GdlBraTdzbHJFRU5JYzZJWFU4RlJqNEJJNnFubWl1LTNhUjh3LWZQcU5JRHdYYVAwN0E?oc=5",
+      "published_at": "Fri, 18 Dec 2026 09:07:23 GMT",
+      "publisher": "Hypebeast.KR",
       "discovery_source": "google_news_rss"
     },
     {
-      "topic": "kr_policy_economy",
-      "title": "KISIA, 국내 정보보호 기업 EU 사이버보안 규제 대응 지원",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5oZHN5Q3k4b3kwNjVLcjBOaDNtTU9POHBIWFZIdTZRVUlEdnVUMkx5UlVfTlNGX21YWGhRQ0xiaHVva0xpT0xDWW5mNS1vLXY5NlVlRmNBdW9aU0tTb2l2cFk2NnFfRFRnWXIzaw?oc=5",
-      "published_at": "Fri, 18 Dec 2026 00:33:29 GMT",
-      "publisher": "데이터넷",
+      "topic": "japan_boj_fx",
+      "title": "도쿄｜일본 금리 1.50%…37년 만에 꺼낸 연 3회 인상 카드",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE53TU4tT182ZlprMlp1ZHhxSDQxZzJTZURLdnBuaXk4bWZfZkNwcmtxRDFpdTlHcG9wT3hvYW5iTDdMTVpBQzd1VVlqRGMwR0tEbkJNMlU1UUJSM0piUTJMSGNNaFdUZ2RWOXc?oc=5",
+      "published_at": "Fri, 18 Dec 2026 07:50:07 GMT",
+      "publisher": "OBC 뉴스",
       "discovery_source": "google_news_rss"
     },
     {
-      "topic": "kr_policy_economy",
-      "title": "해썹인증원, 20개국과 규제 협력…K-푸드 수출 장벽 해소 나서",
-      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE5YTWlfamdTU3VMNWxhSE8zcXBlbld4eWs1c212TkUtOG5oZTlpaHVQSHowZjJ5YkRqdlJodDVMQkRicm9hTFAtTkRSeEowTlBRUzVPcU1iN1FUV29seVM3NDluZ3ZXQQ?oc=5",
-      "published_at": "Fri, 18 Dec 2026 00:54:55 GMT",
-      "publisher": "푸드투데이",
+      "topic": "japan_boj_fx",
+      "title": "\"日 31년 만의 최고 금리…美 고금리·동시 긴축에 엔캐리 청산 가능성 제한적\"",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1tdVVoRGRyLXJRbHlTSDJPVDEyLV9MMUJnanNmWUhRNWJCOVl0dlhTZy1nN3Mxb2FvN3Fta3pvV3ZtMEZnQW9CYlFJWmpSckt1TVU2VTdkZ3Fmemg4MkliedIBeEFVX3lxTE0yVkxzejVqcE0xbU1jclMyaEU0aDJKQTQ3STVUT3pOYTlGeS1nRmRCUlRiQ1ZObHhaOHZDSU1OQl9vdV9taDBvYnVuZDlqLTJ2TF9rOHpxUjVQZnhtVXpCYmEyVVpUekZ5RWc0Q0N5Um1BNi1CUkdRaw?oc=5",
+      "published_at": "Fri, 18 Dec 2026 15:13:00 GMT",
+      "publisher": "뉴시스",
       "discovery_source": "google_news_rss"
     },
     {
-      "topic": "kr_policy_economy",
-      "title": "[N2 포커스] 美·EU 소프트웨어 공급망 보안 규제 강화…국내 기업 대응 역량 높인다",
-      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9wVnhBdUdEN245VGRaYXZxSEpKZ2NTN2xWRGRRSDdqcTFKVDc1dTh6WDJsSm9pSHl1UXZXaWpaRklzeEYxbmpaWTVVQ2pNN0M4UFowX3NqYUIwa3lPS1E?oc=5",
-      "published_at": "Fri, 18 Dec 2026 01:39:00 GMT",
-      "publisher": "뉴스투데이",
+      "topic": "japan_boj_fx",
+      "title": "[시황발자국] 12월 18일(금) 마감시황 : 코스피 5,150(-0.06%) 보합·코스닥 746(+0.47%) 상승! BOJ 31년만 최고금리 & 다음 주 전략",
+      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOcDFZb3BIMERIeXF4ZkR6bXZaMzdvNW5IMnhiZEtQVFZsQll5bVNVbkllY0lRUW9iVWFORGJYR2JTUkhUR1ZMd19WUVI5YTA2U2JJT1FwRndmRk9fMi1oRTVHeUphOXhqdjBHVTZSWWVUclk2T1FOZ0R5ekw3bmtacTRtdDc3MFgz?oc=5",
+      "published_at": "Fri, 18 Dec 2026 06:39:00 GMT",
+      "publisher": "네이버 프리미엄콘텐츠",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "japan_boj_fx",
+      "title": "日 금리 두 배 뛰었는데…코스피 ＇엔캐리 공포＇ 잠잠한 이유",
+      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1ka3pGLXhDdlRyb01DTlQ1Z3p0S3JKTHQ2eEpTaGRmalVEVmg3M1c2eWhkSmlPc2haOVZWbjhXN1daYmVHNXhOLVN4SjFoQmplS3ZrLW01V2ZZbnRneHF0UkMyc0lwMG96N2xFRHJoeVBpeXVRLWhn?oc=5",
+      "published_at": "Fri, 18 Dec 2026 08:56:00 GMT",
+      "publisher": "한국경제TV",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "japan_boj_fx",
+      "title": "\"금리 올려도 엔저 그대로\"…일본은행, 31년 만에 기준금리 1.5% 시대",
+      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5XdGFfMDlnYUxOTjJsbE1UR0xGVnJvaXJUOFdiZzRYa3gwZHdhU2FwYlZkQ2h1dGpra1JVVkhVYU8wVW1rV1lfbUpHeXdyUlMxeXhyQTE0Y3poTG9XdmY2ZEpNelpKZXBVQjJtWVk5NzBhNVpX?oc=5",
+      "published_at": "Fri, 18 Dec 2026 04:52:27 GMT",
+      "publisher": "파이낸셜포스트",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "japan_boj_fx",
+      "title": "日, 기준금리 1.5%로 인상…31년 만에 최고",
+      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE4zaUZQNkdPYU84SUdhZE50cWRnY1NzTHBGX2JEaHhYZWFpZm54UmVEZGFBTjdEdXI1Nk1La0lFZmhMVmRKSDlIbk0tQk9QaERa?oc=5",
+      "published_at": "Fri, 18 Dec 2026 03:30:06 GMT",
+      "publisher": "블루밍비트",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "japan_boj_fx",
+      "title": "일본은행 기준금리 인상…미국 이어 긴축 행보",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE92bHdYTXA2TVZZSGtVUTBUQ3NDVEozRWlJMHZVSlVGMFJLdC1vNUhzX0hnWEUwSVVuOUFjYk1IcmxlOFFMWXppejlLeUktLUotZHhVUUZOc25JcVdQaXdWdE5odDhsUTZF?oc=5",
+      "published_at": "Fri, 18 Dec 2026 04:29:13 GMT",
+      "publisher": "CBC뉴스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "japan_boj_fx",
+      "title": "일본 금리 상승, 고위험 베팅의 저금리 자금 위협",
+      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE91NndVaVJVdTRtTUhCQ2h2Z3doNjVVaU1HN1dIc0VRY3Z0d0FYN3hSOU12eDVubW82N2loOWdlV2NkTWU4eWtXNmw1eEpQNDZHUWF2RFNKa2NLOUNBakJHMm16Z1RFZkJWZ2lEMVAtVWZDOHFybEphZ3ZuR2NLZw?oc=5",
+      "published_at": "Fri, 18 Dec 2026 12:15:57 GMT",
+      "publisher": "Cryptopolitan",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:정상회담",
+      "title": "이 대통령, 오늘 마러라고서 트럼프와 정상회담…네 번째 대좌",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1heHd1UUpzaG5YOGhZZl9kaUhjTnNJUVFSeFlPY2pGVEEwbVpfMDgwZVJkSlNUTHA5VHdtVlhVWnlsQ2V6aTduREtFX2dXWC1xZjZsVmYzVDJSRkE?oc=5",
+      "published_at": "Fri, 18 Dec 2026 16:05:00 GMT",
+      "publisher": "KBS 뉴스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:정상회담",
+      "title": "오늘 네 번째 한미 정상회담...안보·조선 협력 의제",
+      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5LS0VWZnVjaDRtXzJzaDJyUlhxWlgzejctRWF2RFlCT20tcVZkN0RsRVFfZm15Vm1abUx0MWlENk5uWENNSFBxcGZrbHZMUmo4azFZTFRZQWpFR1dSbkRDc3N3aWZsVl91R2FPZl85OA?oc=5",
+      "published_at": "Fri, 18 Dec 2026 15:49:00 GMT",
+      "publisher": "YTN",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:정상회담",
+      "title": "李대통령, 트럼프와 정상회담 위해 다시 미국 향해 출국",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9wSWdlQjVMenpZYm1SeG5mcEJRMVVGa0xDTkJMSXAzZXVXYlB2ODdzakY3OUl0aVo1aVh5YW1hLVY1T2h1Z0hyOFRkbUNQVzVVYlRIMkt5U3p1SzdkODJ4a2E1MkZ2Mm9OSlAzQU5rMU9qWnM?oc=5",
+      "published_at": "Fri, 18 Dec 2026 04:34:07 GMT",
+      "publisher": "대한경제",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:정상회담",
+      "title": "이재명·트럼프, 19일 마러라고 정상회담…핵잠·전작권 협상 돌파구 찾나",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFB0RGVVR09yQkptTEJldmZpelUtRWh1VjdRUnBKM1VsWlZRN0JhNzFfeHNBWDZtNWFyZFY2dDY3anZKazBwSjVadWRwUmhTaTJQX0pMNzRKTXZtZw?oc=5",
+      "published_at": "Fri, 18 Dec 2026 07:41:00 GMT",
+      "publisher": "경북매일",
       "discovery_source": "google_news_rss"
     }
   ],
@@ -763,14 +816,6 @@
     },
     {
       "topic": "kr_policy_economy",
-      "title": "중국 전기차 가격경쟁 규제 속 해외 공세 확대 : 중국 전기차 국내 덤핑 공세 더 심해진다",
-      "url": "https://news.google.com/rss/articles/CBMiO0FVX3lxTFBzV0xXSmRaYjVJeUg0d1IxRzBLVW9ZYkxwREx4QTBsYUpDSE5TbmR6VmxWMTJ4RERrUXZN?oc=5",
-      "published_at": "Fri, 18 Dec 2026 08:04:15 GMT",
-      "publisher": "Howl.Link",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "kr_policy_economy",
       "title": "섬산련, 환경규제 대응·순환경제 전환 지원 강화",
       "url": "https://news.google.com/rss/articles/CBMiREFVX3lxTE9MMklHMTlUUnRmeWJaTU9nMGgzWVh3eG43SnhXLVpjamg3X2hrUVpKT2ZEQUk1SWNnTzZSY2t2N2ZwRk42?oc=5",
       "published_at": "Fri, 18 Dec 2026 07:01:00 GMT",
@@ -779,18 +824,26 @@
     },
     {
       "topic": "kr_policy_economy",
-      "title": "암참, 공정위원장 초청 간담회…\"규제장벽 해소해야\" 요청",
-      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE0zVXhhSGt3LXlmSkFwWUdMaXQxdGRBbkZmQ0o5SVJpUzh3cE5yRkdYb0tQMGtQMW9hcVhEMDFlNG9vMV92UklVU2hXYTRJajRhekE?oc=5",
-      "published_at": "Fri, 18 Dec 2026 02:30:00 GMT",
-      "publisher": "매일경제 마켓",
+      "title": "중국 전기차 가격경쟁 규제 속 해외 공세 확대 : 중국 전기차 국내 덤핑 공세 더 심해진다",
+      "url": "https://news.google.com/rss/articles/CBMiO0FVX3lxTFBzV0xXSmRaYjVJeUg0d1IxRzBLVW9ZYkxwREx4QTBsYUpDSE5TbmR6VmxWMTJ4RERrUXZN?oc=5",
+      "published_at": "Fri, 18 Dec 2026 08:04:15 GMT",
+      "publisher": "Howl.Link",
       "discovery_source": "google_news_rss"
     },
     {
       "topic": "kr_policy_economy",
-      "title": "블룸버그 이코노믹스 \"한은 이전, 통화정책 영향 없지만\"…신뢰성 위험 제기",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBZMDdpNXh1cGk2Y0l4UHN0MGlkWFhyMjc2QjYtRFllMll5RUFJY2tEY2R3YjJEenNuRlE1dDVMQ0V0bjVsa3FqcGplcDdtTHJIeWJjbGw1dHFTRHPSAWBBVV95cUxPRmRlbWJXQnZiSW0wX2o2N21XZGdrLTVNWkRXSU1qU0l4N3pnVEhJQ2tnLUZlZXlDTkplNmJfNzV3TE5WaV85RHlQT1hwUElUNUQyYXBFSEhpaGFkdUZuc0M?oc=5",
-      "published_at": "Fri, 18 Dec 2026 01:06:29 GMT",
-      "publisher": "연합뉴스",
+      "title": "서울 집 사려면 내년 6월까지 허가받아야…집값 3주째 내려도 규제 연장",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5HUjE4Q1dHU3JfR2JPTzI2NU5ucFZMUTU3WEVIZHlqaXJORmozTXBMaGE2czF4Y1lCbFlxNTIzQm9DbVNpMFV3OXVIVVV3WUFoci1tRHRFaU84OGhfanhKSGN3cXRLcV9wTFhRR092X2PSAXNBVV95cUxNYkpnaGxvdHVBZHU4cUdiYndfenlQaTRHRlVoM0YwdHgtWVkxZlp0cFN6c3hUb3ZZcWNtX0dDRmx2WC1JN2l2U3hvd1lzaGl0YnFuaXFPZHFhY2oyM2NLNjV1YVVWRE9sWDVnbWVWelNDVXVj?oc=5",
+      "published_at": "Fri, 18 Dec 2026 14:21:08 GMT",
+      "publisher": "시애틀코리안데일리",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_policy_economy",
+      "title": "암참, 공정위원장 초청 간담회…\"규제장벽 해소해야\" 요청",
+      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE0zVXhhSGt3LXlmSkFwWUdMaXQxdGRBbkZmQ0o5SVJpUzh3cE5yRkdYb0tQMGtQMW9hcVhEMDFlNG9vMV92UklVU2hXYTRJajRhekE?oc=5",
+      "published_at": "Fri, 18 Dec 2026 02:30:00 GMT",
+      "publisher": "매일경제 마켓",
       "discovery_source": "google_news_rss"
     },
     {
@@ -843,18 +896,18 @@
     },
     {
       "topic": "kr_policy_economy",
-      "title": "국회 문체위원장 이재정 의원실·한국인공지능콘텐츠산업협회, ‘AI 전환·콘텐츠산업’ 정책토론회 성료",
-      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE9zZ3U2RVhldXNsazVpUkpyVWoza3RMVjQxMlQzU3B4OW1rZ0VULXN3LVVLTUJZY1dyVTJuOHdwRFFYY3FaMktmWk9oN2NBZw?oc=5",
-      "published_at": "Fri, 18 Dec 2026 05:09:19 GMT",
-      "publisher": "www.dt.co.kr",
+      "title": "블룸버그 이코노믹스 \"한은 이전, 통화정책 영향 없지만\"…신뢰성 위험 제기",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBZMDdpNXh1cGk2Y0l4UHN0MGlkWFhyMjc2QjYtRFllMll5RUFJY2tEY2R3YjJEenNuRlE1dDVMQ0V0bjVsa3FqcGplcDdtTHJIeWJjbGw1dHFTRHPSAWBBVV95cUxPRmRlbWJXQnZiSW0wX2o2N21XZGdrLTVNWkRXSU1qU0l4N3pnVEhJQ2tnLUZlZXlDTkplNmJfNzV3TE5WaV85RHlQT1hwUElUNUQyYXBFSEhpaGFkdUZuc0M?oc=5",
+      "published_at": "Fri, 18 Dec 2026 01:06:29 GMT",
+      "publisher": "연합뉴스",
       "discovery_source": "google_news_rss"
     },
     {
       "topic": "kr_policy_economy",
-      "title": "월스트리트에서 한국까지, 전통 금융기관이 왜 Canton을 선택했으며, 어떻게 블록체인에 구축하고 있는지?",
-      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQTEJ4SmVhbmFuSkRQMnVYNkc0MWZwVUxPN0hpTjJzUXpaVTRyNkxsUG9YVmh6SXFJazlyUjJLb0VkNUM2d25XWkp1UVVjcWtLN3NxSDlDQVlTSTJXbHRGN2UwanFvclV0Si00LWpGOGpKczJkVldNaVlrNXVySWRobEU3RQ?oc=5",
-      "published_at": "Fri, 18 Dec 2026 06:14:16 GMT",
-      "publisher": "深潮TechFlow",
+      "title": "미국은 전기로 71%, 한국은 27%...EU 탄소 규제에 어떻게 대응하나",
+      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFAtbUZSaklMdnEtOXdNUER5RkpzNUtzLVMxV0kzXzhPSUtRdHFPVXZkcDZOM1lyTmk1anUxbHNWOFZ1OVc4SnZCeHZvVW9NemV3aDc4?oc=5",
+      "published_at": "Fri, 18 Dec 2026 00:02:59 GMT",
+      "publisher": "유스연합",
       "discovery_source": "google_news_rss"
     },
     {
@@ -875,18 +928,18 @@
     },
     {
       "topic": "kr_policy_economy",
-      "title": "미국은 전기로 71%, 한국은 27%...EU 탄소 규제에 어떻게 대응하나",
-      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFAtbUZSaklMdnEtOXdNUER5RkpzNUtzLVMxV0kzXzhPSUtRdHFPVXZkcDZOM1lyTmk1anUxbHNWOFZ1OVc4SnZCeHZvVW9NemV3aDc4?oc=5",
-      "published_at": "Fri, 18 Dec 2026 00:02:59 GMT",
-      "publisher": "유스연합",
+      "title": "국회 문체위원장 이재정 의원실·한국인공지능콘텐츠산업협회, ‘AI 전환·콘텐츠산업’ 정책토론회 성료",
+      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE9zZ3U2RVhldXNsazVpUkpyVWoza3RMVjQxMlQzU3B4OW1rZ0VULXN3LVVLTUJZY1dyVTJuOHdwRFFYY3FaMktmWk9oN2NBZw?oc=5",
+      "published_at": "Fri, 18 Dec 2026 05:09:19 GMT",
+      "publisher": "www.dt.co.kr",
       "discovery_source": "google_news_rss"
     },
     {
       "topic": "kr_policy_economy",
-      "title": "세제 감면·복지 지원 제안…제주도 한국마사회 유치 총력",
-      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1SdFl1Ym92YldmMUNENGpORUNrZUI1MVJsU2pWeGhVeERXVkEwWV9TZHhXWGFZbWwyYWhwRkJBbjNqaWlmMTBCZzQxTHk5Q25SYVE?oc=5",
-      "published_at": "Fri, 18 Dec 2026 04:58:09 GMT",
-      "publisher": "노컷뉴스",
+      "title": "월스트리트에서 한국까지, 전통 금융기관이 왜 Canton을 선택했으며, 어떻게 블록체인에 구축하고 있는지?",
+      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQTEJ4SmVhbmFuSkRQMnVYNkc0MWZwVUxPN0hpTjJzUXpaVTRyNkxsUG9YVmh6SXFJazlyUjJLb0VkNUM2d25XWkp1UVVjcWtLN3NxSDlDQVlTSTJXbHRGN2UwanFvclV0Si00LWpGOGpKczJkVldNaVlrNXVySWRobEU3RQ?oc=5",
+      "published_at": "Fri, 18 Dec 2026 06:14:16 GMT",
+      "publisher": "深潮TechFlow",
       "discovery_source": "google_news_rss"
     },
     {
@@ -907,18 +960,18 @@
     },
     {
       "topic": "kr_policy_economy",
-      "title": "중국, AI 칩 규제 피해 한국·유럽 경유 밀반입로 뚫었다",
-      "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE8wN190MV80UVd5RlRmeUVDdHBOU09VTGlkeE9UaVlNaHhEMWs2Zmw0SllsT2pwbkNkLW1sUUVwWkR3blBLWmgyR0FkSQ?oc=5",
-      "published_at": "Thu, 17 Dec 2026 19:52:00 GMT",
-      "publisher": "재경일보",
+      "title": "세제 감면·복지 지원 제안…제주도 한국마사회 유치 총력",
+      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1SdFl1Ym92YldmMUNENGpORUNrZUI1MVJsU2pWeGhVeERXVkEwWV9TZHhXWGFZbWwyYWhwRkJBbjNqaWlmMTBCZzQxTHk5Q25SYVE?oc=5",
+      "published_at": "Fri, 18 Dec 2026 04:58:09 GMT",
+      "publisher": "노컷뉴스",
       "discovery_source": "google_news_rss"
     },
     {
       "topic": "kr_policy_economy",
-      "title": "한국 청년대표단, 김성환 장관에 순환경제 정책 3가지 제안",
-      "url": "https://news.google.com/rss/articles/CBMiR0FVX3lxTE4yaUJIX2lDdWhIOWtObVpFOGtEZHUtZUpKaDhJUFpaNlA3Nl9JU0NhNENtSGhDazN5aExmVDBYcnVhSU53cVkw?oc=5",
-      "published_at": "Thu, 17 Dec 2026 21:12:40 GMT",
-      "publisher": "코리안투데이",
+      "title": "중국, AI 칩 규제 피해 한국·유럽 경유 밀반입로 뚫었다",
+      "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE8wN190MV80UVd5RlRmeUVDdHBOU09VTGlkeE9UaVlNaHhEMWs2Zmw0SllsT2pwbkNkLW1sUUVwWkR3blBLWmgyR0FkSQ?oc=5",
+      "published_at": "Thu, 17 Dec 2026 19:52:00 GMT",
+      "publisher": "재경일보",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1131,6 +1184,14 @@
     },
     {
       "topic": "kr_diplomacy_summit",
+      "title": "다시 마이애미 돌아온 李대통령... 靑 \"트럼프와 골프회동, 계획 없다\"",
+      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxQWkFxaU8zVXJHN1lXdFZCVWZDUGtqaTJJRGNzNDhleG1EWUtVNnd0WG1semhtMmNMNy1sbWpMcjBaUGQ3Q0VGSll6OGUyVEhOdmlUcU9rWm1rNlBUT2tYZHNVVnRDT0dlVXU1aEhsd3hIYWFObmZjYWRrTkdqQjItMlhTZWJQTTR5QmN2bVl3c3A?oc=5",
+      "published_at": "Fri, 18 Dec 2026 13:10:00 GMT",
+      "publisher": "조선일보",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_diplomacy_summit",
       "title": "오늘 한미 정상 ‘마러라고 회담’",
       "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxPVTVKYl9jN0M0dzZfUXJwakczLW93TXZCMWdnaDZjT0hma2oyWk5ydkxaWjhoNkZCUEZWUnB5NE5aa0xWR3BJYnY0TV9ZMEFneG1MaC1CSVowYkdWQ2ZMSllYYkczUjRoakliY3Myc3YxcVQtbjJRVXhJX3FlTmh0R0JuVTlyS01j?oc=5",
       "published_at": "Fri, 18 Dec 2026 15:39:00 GMT",
@@ -1159,14 +1220,6 @@
       "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1ybkR2Sk53c0MxUnVGcXRnZzBwRzgzUGR3ZlVrQ1ZacXJONnpXN3AxdmR0SkE0anJTc3I3dWRBS3JOU2VxQWlDaUJ0UlB1c0J5NmVBMlJYWGFheG_SAWBBVV95cUxOdW5jdXJrWTJGY3lCSHpIa3Ytc3ZMN3A1N21ueG5rcjJWVFpDNExpTmVrZTc1aWRQM2RRakFKZm05U2J6MkRJU2NvWXlKajlxNmFTT1pLVnBKUzR1M3B1cWE?oc=5",
       "published_at": "Fri, 18 Dec 2026 02:00:09 GMT",
       "publisher": "연합뉴스",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "kr_diplomacy_summit",
-      "title": "코리아넷뉴스 - 한국-페루 정상회담, 방산·조선·핵심광물 협력 확대",
-      "url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxQbmZ1VnBCYVR4SmQtWjRGTjY3RFAyTy14M3ZVeXBZaGFUWTVEOTdrS3pidXdoR19LX0tmWldtMk8tU3lBMFpmRkVyc3IyZ3dEUFFkRENKLVpzbDhacG9mRE44WFNCb1FWbk1jeTBueFI3bHByenotaG9kTEtwcmU4YnNrcjQycUJSOEpxdnZfM1lCS2tYV2dnajZOTEFZNGxEdExpa2NaV3V1WHRNcXhlUmpGRWpuN3p0czJxUUpseExuWU44TkFkNk80ZVkwRDhxWG9nSHVDUmdnem11MXBfdnJ3dk5YTWNBS2c5cnZTNXFjMnF6M2c?oc=5",
-      "published_at": "Fri, 18 Dec 2026 05:11:56 GMT",
-      "publisher": "문화체육관광부 한국문화원",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1243,6 +1296,14 @@
     },
     {
       "topic": "kr_semiconductor_ai",
+      "title": "“메모리 없어서 못판다” 역대급 실적 마이크론의 자신감…“삼전닉스도 끄떡 없다”",
+      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE9KM1lpWTlreFFvWkFtSjczZlFrYl9OMkU2dlhadlNGMDJZMzhyaWFCUHZaaTlQMFFDS1JrS3NjOVE0VVBLdnVmZVd4UDFaQQ?oc=5",
+      "published_at": "Fri, 18 Dec 2026 13:08:41 GMT",
+      "publisher": "전자신문",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_semiconductor_ai",
       "title": "메모리 고점론에도 마이크론 역대급 실적…삼성·SK 호황 지속",
       "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5kU241ekgzeEpPWHBjN3FpNE1lSFU3emhGNE5wOHNRVmdoOHI0akxWTWpxMVBQMHJ2c1ZJV050SHVDcEp3RWV2OWVYenNHZTJOYWt5eWQ0ak1mWmktZThIN3J6SmtoZlJOOVlSdndHcGJmUkE?oc=5",
       "published_at": "Fri, 18 Dec 2026 05:26:53 GMT",
@@ -1255,14 +1316,6 @@
       "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE94eGpPZGExQmtweEhGeUs1MTR4MnlnaU1veUIxMmhKRlA2eGJmMjFTbjFzYkcyN0FPRHhHRnhjZkRzd0VvM1hmeWVOMVFUdEprQzVxRW5nVXFqaTUyQUlOMjY2dUZIZkJ30gFsQVVfeXFMUDdKNC1jbVlHMmRpMkNfdXY2bDZTdEU4Q1l1RzNnV3dHM3JzTU5VbDJ0YThHU1JDQlZVcGJWSjhoLXBOQ3g3QUVXNTFUOUdmWUZPelh4TUlTM1ZiOFU4ODVxNTVYSUtPNndTWDM1?oc=5",
       "published_at": "Fri, 18 Dec 2026 01:18:54 GMT",
       "publisher": "직썰",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "kr_semiconductor_ai",
-      "title": "마이크론, 분기 매출 636억 달러 신기록…AI 메모리 호황에 실적 급성장",
-      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1qVHVPRTdETzhZTHFhcFctbDVjQ01tNTJud1ZyOTF1WnVNWW40aFdJUndrS2tHZjgzMzlaSlNfM203U0RHM2dlU0hGVFRhV3Ywbm5MQWZLeFgyR251MWVtdGZ0eWxrUWs?oc=5",
-      "published_at": "Thu, 17 Dec 2026 22:09:00 GMT",
-      "publisher": "제민일보",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1283,18 +1336,18 @@
     },
     {
       "topic": "kr_semiconductor_ai",
-      "title": "엔비디아 12% 급등에 AMD·브로드컴도 질주…AI 반도체 다시 불붙었다",
-      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5aT1lKLU85dGdFcVBDNmZDb1dLT0s3Rm11Ql8tTk5ZUUxrT1YwTHVaR0JaRGJwN2xTc0NVRkN1MDhPY3YtX0hOeU1NYVNfWlpYVFctYUxkcHR2eDVZUEtBbU5keU1ua0VjS1VCVWtpaU9oNWfSAXdBVV95cUxPMUxhTEZJUU9Da1NvSkVGZkcyMzV5dWVRQWM4WFdWVXdQVGxLck9VamFhWVFyM3pmWXRoTzBTWEN0N0RXNEFJN3doQmR4VFhKSWFOVGRXLWxfRElicklfNXBjS3FPdUFra0c3UUJvT1MyakFUV1ZrTQ?oc=5",
-      "published_at": "Thu, 17 Dec 2026 19:20:56 GMT",
-      "publisher": "핀포인트뉴스",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "kr_semiconductor_ai",
       "title": "AI 거품론에 자금난·규제까지…'5년차 징크스' 진입? [이슈분석]",
       "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBxTnFqMkI2ZU1mTjM0emdMb3pNcjFzaVM0VHdxT1J4anF5T2xUWE4wWURWZzMxcF9sRm13ME1WanIyV1VpSG41VE51QlBwbDhLaTFN0gFYQVVfeXFMUGR0ek1teDNrWmhLVDdicXBPS0V4RFlfWUJGZVNXcWU4b1RiUDhZMzNvWjRfbi1nNGpOOFY1X3MzeGM0SXl1R3JyYkxmUWlGblhQMjlFaWUycA?oc=5",
       "published_at": "Thu, 17 Dec 2026 21:00:00 GMT",
       "publisher": "SBS Biz",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_semiconductor_ai",
+      "title": "엔비디아 12% 급등에 AMD·브로드컴도 질주…AI 반도체 다시 불붙었다",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5aT1lKLU85dGdFcVBDNmZDb1dLT0s3Rm11Ql8tTk5ZUUxrT1YwTHVaR0JaRGJwN2xTc0NVRkN1MDhPY3YtX0hOeU1NYVNfWlpYVFctYUxkcHR2eDVZUEtBbU5keU1ua0VjS1VCVWtpaU9oNWfSAXdBVV95cUxPMUxhTEZJUU9Da1NvSkVGZkcyMzV5dWVRQWM4WFdWVXdQVGxLck9VamFhWVFyM3pmWXRoTzBTWEN0N0RXNEFJN3doQmR4VFhKSWFOVGRXLWxfRElicklfNXBjS3FPdUFra0c3UUJvT1MyakFUV1ZrTQ?oc=5",
+      "published_at": "Thu, 17 Dec 2026 19:20:56 GMT",
+      "publisher": "핀포인트뉴스",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1332,7 +1385,7 @@
     {
       "topic": "kr_semiconductor_ai",
       "title": "[12.18(금) 한국장 전망] 미·중 반도체 수출 완화 기대에 AI반도체 급등 주도",
-      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5OMjBINm8xcGdOclJrV0Z2MlZfN2pvYUtQa3VCLXZoeXg1YXRHemhhMU52dFpJMGpGTnBOUGk1M25zbWk1WWQ5Q3lRQ3dGMlpUMnl1UGZ6dVpQVl8tdWo4LVE3bEhaOG1uSFJIVTlXTThBLXQ1Z2c?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBId1Nza2JuVkplWkFKaGYxZkJCb1c5aDdnRE5mQ1VJQ2pfWkV2dmZaeWJsZG5Kc045b1NoUU9zd2tTcFJPTTZpb0pKT3VyT1RPcThISmNWczZacjJ6RF9GLUsyR3dIR3NhU21z?oc=5",
       "published_at": "Thu, 17 Dec 2026 22:31:34 GMT",
       "publisher": "주달",
       "discovery_source": "google_news_rss"
@@ -1379,10 +1432,34 @@
     },
     {
       "topic": "kr_bio_health",
+      "title": "대웅제약, 세포처리시설 허가 취득… CDMO 조건 확보",
+      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBGN0VKVS05ZEZGd2UyZTg3RzFrSzdPbkZSaWZWVlVwTEhvRFpEZXZER2g5anVteHlrbEc4WGhSWEdpb0kzUzljWEdUV2oyQkFqSFd6b0JyYUVFMVFfRVNqbmdLemVnVkt2aEdNWUV4eXVFSTlLWmRCR04ycnRHcnc?oc=5",
+      "published_at": "Fri, 18 Dec 2026 06:41:12 GMT",
+      "publisher": "스카이데일리",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_bio_health",
       "title": "셀트리온제약 '고덱스', 국내 간장용제 시장 1위 입지 굳건",
       "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9VcnU1TXFHNkVBRnV3UnNPOE9FejdMcGxQUE91STRCVEk0VE9WWDFlaDl6MzlkZF85VjRYclNsNFlXbFI0SkZtaGxSS0FsWFNyMDF1bE1mZmRORGxsMWFHQ0hTbVZOZVNjc0VXcQ?oc=5",
       "published_at": "Fri, 18 Dec 2026 05:24:44 GMT",
       "publisher": "메디칼타임즈",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_defense_shipbuilding",
+      "title": "韓-페루, 잠수함 공동개발·아연 공급…방산·핵심광물 협력확대",
+      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE44ODBZZFZUMkNSZlA2YWg3M2JWQ0JaRkttbE12blo1Wm5uQVdyUGxvQ1JLRGpLbWd6dkhWbXBzM1UxWFJfVG9zSVh0cGhuUlpPbzBz0gFYQVVfeXFMTkFwbDZ2SnpnRTRiVlVHU2ZxQ0ZSNXRZNzlQLXM2SVMwUTJsVXdXVHU4S2x1OE15Mjl0dzY4aHRkNEpOcTBCRUhaUTAwTHFCRm1GeWdtMmRVeg?oc=5",
+      "published_at": "Thu, 17 Dec 2026 20:53:00 GMT",
+      "publisher": "SBS Biz",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_defense_shipbuilding",
+      "title": "[분석] 잠수함·상선·경전투기에 아연 공급까지…한·페루, 방산·광물·통상 '동맹'",
+      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9ySzdCSE9yZjMxT1VXaVRkbFY0XzY2TmI4VjVPaU8wU3RkdnBzc0tMTFlWOFNrei03djc1ZzZ1OWJJYWM4Rjd1cF9NV3M1THA4dTU1azhMejA3UDBCbDYyM016TXZHZ2dIaHZXUkZVRXRpamxO?oc=5",
+      "published_at": "Fri, 18 Dec 2026 00:24:24 GMT",
+      "publisher": "파이낸셜포스트",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1427,9 +1504,9 @@
     },
     {
       "topic": "global_market",
-      "title": "’대미투자 1호’에 76억 달러 추가 송금…누적 총사업비 45%",
-      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1DdUg4dlQ1Z0tvOE0zU0xRdktDRVpEbFVGcUhsVGpFd2hGcTJWaUpZZ1NPU3pYVkNuT3V3ZUtwTTlVOEhqOGxnaldlRVExSDdwakgxNnRtTWgzSWlMV20wa2pLbHVGTVk?oc=5",
-      "published_at": "Fri, 18 Dec 2026 02:51:00 GMT",
+      "title": "정부, ’대미투자 1호’에 76억 달러 추가 송금",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE51WVhLNndGRWl5em16Q0JKNkppQ1I2cjNRY19RZEFPWjY4UHlWeEROaENocEY5VGtrZVYzdkxWa2VleHJtS3R1WDR5THFDaHhWY0hWdkgtazBwZ3YxVDhtQjNCOFAxUGc?oc=5",
+      "published_at": "Fri, 18 Dec 2026 05:30:00 GMT",
       "publisher": "연합뉴스TV",
       "discovery_source": "google_news_rss"
     },
@@ -1451,18 +1528,10 @@
     },
     {
       "topic": "global_market",
-      "title": "[뉴욕개장] 마이크론 수요 둔화 경고에 혼조 출발…나스닥 0.08%↓",
-      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5LNVBDcUJlUmV3UFFNTGVhQ3VpdmVid2t2b2NMbmN6UmFsWC00RnZacXBjN3lDU3VXamxzT1Z1aGg0NGp0eHZHYU5qRmFmVkxFTExaa1BWb1o?oc=5",
-      "published_at": "Fri, 18 Dec 2026 14:36:53 GMT",
-      "publisher": "뉴스1",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "global_market",
-      "title": "[도쿄환시] 달러-엔 하락…BOJ 금리 인상에 엔화 강세",
-      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBXMmoxRkNNLVk4V0NZa25STUc2QXVfY3VHQjRaOHJfRXM0QUM1WVlvbGcyNWQ0TWdFN2pjaW5US3FuRE1PZzlvdUliZjdpSFlhU3ZNc2g0b0FWSkt6N0UwbVM0d1lnQW5TMzcwQWFGNm4?oc=5",
-      "published_at": "Fri, 18 Dec 2026 07:59:53 GMT",
-      "publisher": "연합인포맥스",
+      "title": "\"금·은·비트코인도 다 떨어지는데\"… 전 세계 돈 몰린 곳은",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1HUWtjbk43SlQyMHdEaU85cmtNVTdZR3BZVXFXWi1KaVdNTWNacHJCZ0ZDbGVEdGE4RzZFdUUtX2JtakpJY2J6YkEwOV8zb0Y5bEk0V3I3eDFtRG5yMXlwb9IBeEFVX3lxTE9TalBJN2FsdDFsc09CS2ZxWDJrVUQ3OFhwYjBtbkRNQlZ4cGYzcVR2SzhDajdsRlBoWXJKaW96ZHR0dXFoRGJldDU2N2J0aU1wTWtoZDRYZTVHQnZLazFsRWlDWU9LMTBrTExpUjZLWnBfRjZZUnl6Qg?oc=5",
+      "published_at": "Fri, 18 Dec 2026 15:58:00 GMT",
+      "publisher": "뉴시스",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1475,6 +1544,14 @@
     },
     {
       "topic": "global_market",
+      "title": "[도쿄환시] 달러-엔 하락…BOJ 금리 인상에 엔화 강세",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBXMmoxRkNNLVk4V0NZa25STUc2QXVfY3VHQjRaOHJfRXM0QUM1WVlvbGcyNWQ0TWdFN2pjaW5US3FuRE1PZzlvdUliZjdpSFlhU3ZNc2g0b0FWSkt6N0UwbVM0d1lnQW5TMzcwQWFGNm4?oc=5",
+      "published_at": "Fri, 18 Dec 2026 07:59:53 GMT",
+      "publisher": "연합인포맥스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "global_market",
       "title": "미국, 정제용 원유 중구 수출 초기단계 논의 개시",
       "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE0ycTZCZktkSzM1Y1VDQ2NLRkk5dVJCMnMxbjBwcTJQemZ2TkEyYmtTMElkWk1vdUtlNE40alRFem5vYmhQRFoyWlVIZ1k2Ry1ZdVBTOEFoT0V5UUXSAWBBVV95cUxNWGRWRDdzMnM2eEhCVWRKV3l2enRkZW1jRUdfT2JKdUpqdm1nemhWcDBDSFBoaHYtNjB5MzdGZGFZX2swdHFuMnlnSnotVEt0Ui1nRDFKaW1GaFpMZnJ0MEQ?oc=5",
       "published_at": "Fri, 18 Dec 2026 00:39:00 GMT",
@@ -1483,66 +1560,10 @@
     },
     {
       "topic": "global_market",
-      "title": "정부, ’대미투자 1호’에 76억 달러 추가 송금",
-      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE51WVhLNndGRWl5em16Q0JKNkppQ1I2cjNRY19RZEFPWjY4UHlWeEROaENocEY5VGtrZVYzdkxWa2VleHJtS3R1WDR5THFDaHhWY0hWdkgtazBwZ3YxVDhtQjNCOFAxUGc?oc=5",
-      "published_at": "Fri, 18 Dec 2026 05:30:00 GMT",
+      "title": "’대미투자 1호’에 76억 달러 추가 송금…누적 총사업비 45%",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1DdUg4dlQ1Z0tvOE0zU0xRdktDRVpEbFVGcUhsVGpFd2hGcTJWaUpZZ1NPU3pYVkNuT3V3ZUtwTTlVOEhqOGxnaldlRVExSDdwakgxNnRtTWgzSWlMV20wa2pLbHVGTVk?oc=5",
+      "published_at": "Fri, 18 Dec 2026 02:51:00 GMT",
       "publisher": "연합뉴스TV",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "global_market",
-      "title": "미 달러화 강세…마이크론 실망감에 안전자산 선호",
-      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE1kcHd3QzZpdkFkWFpWLWljQ3BkanRrVWJGbDBGeGdNcXp6Wl9Gend6ME11Q3RpcmNsWXlNamtLOVY2S0NUN2RDRWFwN3pmUFl1NW8tVzl1N1JHaEwxWndYVkpQWV96eWJnZ3RoN0NSUUs1QQ?oc=5",
-      "published_at": "Fri, 18 Dec 2026 13:19:46 GMT",
-      "publisher": "KB Think",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "global_market",
-      "title": "달러와 금은 왜 따로 움직이나…美 연은이 내놓은 답은",
-      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE00cDRhT3ZRblZRazFHa2tSOW03RzYwcmg0SUVON1Y0WElqSXNjbkdqVzNrMnBiNDRlOXIweEJCZmQ5YVRvc2QxUnFVb0lCZWtzU1k2aWktTnM3QUxsZVpXNE5GcGFTcEZqRHBhcXdTYTQ?oc=5",
-      "published_at": "Fri, 18 Dec 2026 01:19:33 GMT",
-      "publisher": "연합인포맥스",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "global_market",
-      "title": "Ondas, 자회사 미 육군 최대 5억 달러 대드론 계약 수주에 주가 상승",
-      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9SUU9tVVA5azBMOHowTHRxejNid3ZfX3ZKaklETUF2dGpIdlNrdVJ3Wmt6TnJtblhnVURJT1FfdUhsU2NGM2xTUVhsa2Q3bURCbjFaak1HM3UtT216NU5LTkxhSTE1SHZydnZGay14aTc2Wlk0aGxV?oc=5",
-      "published_at": "Fri, 18 Dec 2026 14:44:00 GMT",
-      "publisher": "Investing.com 한국어",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "global_market",
-      "title": "Oppenheimer, 추정치 조정하며 Terawulf 목표주가 25달러→20달러로 하향",
-      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9FUkJhaVdKM1dWNzZPQzVkS3E3aG9URnV4TzNzSDJaTi1pYW5QQVJ4VGZfZEdXNmtmdGhFYnVZSHJSdGstWWE2X3NXbW41X0hTakEwVkZmVktpSTU4OGZyXzhpbjNEZWtDUVV6ZVJvQ0RwVER0?oc=5",
-      "published_at": "Fri, 18 Dec 2026 15:59:00 GMT",
-      "publisher": "Investing.com 한국어",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "global_market",
-      "title": "\"금·은·비트코인도 다 떨어지는데\"… 전 세계 돈 몰린 곳은",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1HUWtjbk43SlQyMHdEaU85cmtNVTdZR3BZVXFXWi1KaVdNTWNacHJCZ0ZDbGVEdGE4RzZFdUUtX2JtakpJY2J6YkEwOV8zb0Y5bEk0V3I3eDFtRG5yMXlwb9IBeEFVX3lxTE9TalBJN2FsdDFsc09CS2ZxWDJrVUQ3OFhwYjBtbkRNQlZ4cGYzcVR2SzhDajdsRlBoWXJKaW96ZHR0dXFoRGJldDU2N2J0aU1wTWtoZDRYZTVHQnZLazFsRWlDWU9LMTBrTExpUjZLWnBfRjZZUnl6Qg?oc=5",
-      "published_at": "Fri, 18 Dec 2026 15:58:00 GMT",
-      "publisher": "뉴시스",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "global_market",
-      "title": "북한 해커에 털린 가상자산 80억 달러…세계 해킹 피해의 86%",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE0tbWwzMlFSZDFxeDhjT3ZrZUFqYUJVU1JlNnJwV0Q3VUlickYxNVJTRWVBZG5qaGY4LTFISDNIS3ZxNDNFTXIzTi1kZlJhM3J1bGVmb3V3X0FYX185LWRxeC1tbTZPSzg1cFk5Ug?oc=5",
-      "published_at": "Fri, 18 Dec 2026 08:07:57 GMT",
-      "publisher": "재외동포신문",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "global_market",
-      "title": "브라질 법원, 10억 달러 규모 희토류 개발에 '급제동'",
-      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE14Z284azN2TGh2bC1CTmtYeXRYMlpDSllCSWNlX2plUTZMVWRqcVBTb0JmMGNEcHl2dV9VVHJsOEpQN1pKZjZsUDh6dXFwaGhOaHdOcGJMZ19hY3VjeFc1NUhYZw?oc=5",
-      "published_at": "Fri, 18 Dec 2026 15:00:27 GMT",
-      "publisher": "더구루",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1555,6 +1576,38 @@
     },
     {
       "topic": "global_market",
+      "title": "미 달러화 강세…마이크론 실망감에 안전자산 선호",
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE1kcHd3QzZpdkFkWFpWLWljQ3BkanRrVWJGbDBGeGdNcXp6Wl9Gend6ME11Q3RpcmNsWXlNamtLOVY2S0NUN2RDRWFwN3pmUFl1NW8tVzl1N1JHaEwxWndYVkpQWV96eWJnZ3RoN0NSUUs1QQ?oc=5",
+      "published_at": "Fri, 18 Dec 2026 13:19:46 GMT",
+      "publisher": "KB Think",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "global_market",
+      "title": "Oppenheimer, 추정치 조정하며 Terawulf 목표주가 25달러→20달러로 하향",
+      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9FUkJhaVdKM1dWNzZPQzVkS3E3aG9URnV4TzNzSDJaTi1pYW5QQVJ4VGZfZEdXNmtmdGhFYnVZSHJSdGstWWE2X3NXbW41X0hTakEwVkZmVktpSTU4OGZyXzhpbjNEZWtDUVV6ZVJvQ0RwVER0?oc=5",
+      "published_at": "Fri, 18 Dec 2026 15:59:00 GMT",
+      "publisher": "Investing.com 한국어",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "global_market",
+      "title": "Ondas, 자회사 미 육군 최대 5억 달러 대드론 계약 수주에 주가 상승",
+      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9SUU9tVVA5azBMOHowTHRxejNid3ZfX3ZKaklETUF2dGpIdlNrdVJ3Wmt6TnJtblhnVURJT1FfdUhsU2NGM2xTUVhsa2Q3bURCbjFaak1HM3UtT216NU5LTkxhSTE1SHZydnZGay14aTc2Wlk0aGxV?oc=5",
+      "published_at": "Fri, 18 Dec 2026 14:44:00 GMT",
+      "publisher": "Investing.com 한국어",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "global_market",
+      "title": "달러와 금은 왜 따로 움직이나…美 연은이 내놓은 답은",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE00cDRhT3ZRblZRazFHa2tSOW03RzYwcmg0SUVON1Y0WElqSXNjbkdqVzNrMnBiNDRlOXIweEJCZmQ5YVRvc2QxUnFVb0lCZWtzU1k2aWktTnM3QUxsZVpXNE5GcGFTcEZqRHBhcXdTYTQ?oc=5",
+      "published_at": "Fri, 18 Dec 2026 01:19:33 GMT",
+      "publisher": "연합인포맥스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "global_market",
       "title": "UBS, 동종업계 주가 하락 반영해 Nextpower 목표주가 140달러→120달러",
       "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE10UXBzT1V3LUFyR0xwRERJeVVRalUtQVZPOGdiSjc2TVJnZ3VBNFhTbEdVMXJvY3NZQVlLQmFxMmNBbGQ1WVRjMTZqQnliUjVTYmlxNFBsM3pvcWpucjRhNlZIdkVORVgwWFRvS1J5N25leGY2?oc=5",
       "published_at": "Fri, 18 Dec 2026 12:25:00 GMT",
@@ -1563,18 +1616,18 @@
     },
     {
       "topic": "global_market",
-      "title": "나스닥100 선물, 마이크론 시간외 급락에 하락…美 국채금리↓",
-      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFA0ZEQ4dmRLWjN1UXUxd1UwVk9hYVUyMm0zbTNRazNaQ1Y3VWJYWUN6VnJScktiWlFpbUhXbjJCNUtROURDRFJGZTVINF8xZDJlaE9iNzRTSUFjU3hvVzJKZXdXcm54VGFsMXJHdktJWFE?oc=5",
-      "published_at": "Fri, 18 Dec 2026 03:11:31 GMT",
-      "publisher": "연합인포맥스",
+      "title": "[뉴욕개장] 마이크론 수요 둔화 경고에 혼조 출발…나스닥 0.08%↓",
+      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5LNVBDcUJlUmV3UFFNTGVhQ3VpdmVid2t2b2NMbmN6UmFsWC00RnZacXBjN3lDU3VXamxzT1Z1aGg0NGp0eHZHYU5qRmFmVkxFTExaa1BWb1o?oc=5",
+      "published_at": "Fri, 18 Dec 2026 14:36:53 GMT",
+      "publisher": "뉴스1",
       "discovery_source": "google_news_rss"
     },
     {
       "topic": "global_market",
-      "title": "[뉴욕환시] 금리보다 '반도체'…필리지수 급등에 달러 약세",
-      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1SZDdjQ0szQWY3cXp6RFJJV0U3QVk0NVhRREtXRGZMUUdPeWp2aW5mQXVlVnh6cDNkbGt1R1Axa1N3WlV1RDJLOEpmQ3lQaUJjOTFETjFOd3Rzdmh5RHBIaWM1d2JycDRkdk5kRmViYTI?oc=5",
-      "published_at": "Thu, 17 Dec 2026 23:32:07 GMT",
-      "publisher": "연합인포맥스",
+      "title": "북한 해커에 털린 가상자산 80억 달러…세계 해킹 피해의 86%",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE0tbWwzMlFSZDFxeDhjT3ZrZUFqYUJVU1JlNnJwV0Q3VUlickYxNVJTRWVBZG5qaGY4LTFISDNIS3ZxNDNFTXIzTi1kZlJhM3J1bGVmb3V3X0FYX185LWRxeC1tbTZPSzg1cFk5Ug?oc=5",
+      "published_at": "Fri, 18 Dec 2026 08:07:57 GMT",
+      "publisher": "재외동포신문",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1587,10 +1640,34 @@
     },
     {
       "topic": "global_market",
+      "title": "브라질 법원, 10억 달러 규모 희토류 개발에 '급제동'",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE14Z284azN2TGh2bC1CTmtYeXRYMlpDSllCSWNlX2plUTZMVWRqcVBTb0JmMGNEcHl2dV9VVHJsOEpQN1pKZjZsUDh6dXFwaGhOaHdOcGJMZ19hY3VjeFc1NUhYZw?oc=5",
+      "published_at": "Fri, 18 Dec 2026 15:00:27 GMT",
+      "publisher": "더구루",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "global_market",
       "title": "원·달러 환율, 유럽·일본 금리 인상에 1,330원대로 하락",
       "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBpdFBIYWIzTHExVG9RWllCLVpoVWtUVHNwSWNraHF2Q2hkUk05RWlGLUt6Zlc3NmFnUjEzR3RsaFl6R01MRF9BdkZ1VTZTQWpjOWJ1WjN1NEZocUpMUmtVZ214Mk11anZwWFhoZzBfN1HSAXRBVV95cUxOVFVYU3NmcnlDaEotMkFNTkxEQWFSQm95azVlUlNzU216UTY2RnBLbTh3SXo5aEVQQ3dSNFEwd25GcGtKUGNsNnhHT2xVb3NjMGphUzVmdmNlWVZPWkFQUUpCWU5SVnI3M2J0ZFd2alZ5U3IxYg?oc=5",
       "published_at": "Fri, 18 Dec 2026 08:17:13 GMT",
       "publisher": "산경투데이",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "global_market",
+      "title": "[뉴욕환시] 금리보다 '반도체'…필리지수 급등에 달러 약세",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1SZDdjQ0szQWY3cXp6RFJJV0U3QVk0NVhRREtXRGZMUUdPeWp2aW5mQXVlVnh6cDNkbGt1R1Axa1N3WlV1RDJLOEpmQ3lQaUJjOTFETjFOd3Rzdmh5RHBIaWM1d2JycDRkdk5kRmViYTI?oc=5",
+      "published_at": "Thu, 17 Dec 2026 23:32:07 GMT",
+      "publisher": "연합인포맥스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "global_market",
+      "title": "리스트 체크: 레이, 카이 세나트에게 7만 5,000달러 상당의 커스텀 크롬하츠 롤렉스 오이스터 퍼페추얼 선물",
+      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPU21ieW5GMUZEQ2VmSVMxMzFKUjNDTkNRQjRac1JPMV9wSUxfT1hzb2FDcFVqdm1URWJRd0JSaW1qelkwTXo2ZjItMXRmVWJyX0ZzTXY5b1h1TGc0NkRpNG9EWDlFdGxsR0tXN1lwM3hpX05tWm9hcTRtbXlyS0tOcE42UW1OenZiaEtGVEkxSEdNUC1GdlBraTdzbHJFRU5JYzZJWFU4RlJqNEJJNnFubWl1LTNhUjh3LWZQcU5JRHdYYVAwN0E?oc=5",
+      "published_at": "Fri, 18 Dec 2026 09:07:23 GMT",
+      "publisher": "Hypebeast.KR",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1599,6 +1676,14 @@
       "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1jSXh1LVJDMUVpWUtRU0pvVHF4SUlQMnNtSnMxOVB6M2kyZVdXZFNhQk14ejBrcVNOQjNRZDZiREdoS3p1cUtRQVVzVU9fdWJRRTZSY3ZEdHBMZw?oc=5",
       "published_at": "Fri, 18 Dec 2026 08:56:23 GMT",
       "publisher": "한국경제",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "global_diplomacy_summit",
+      "title": "트럼프, 미-중 무역휴전 연장 시사…“올바른 합의 있으면”",
+      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOQ0FpM1Ftd3VGR0xSUVk3bnVQdHFPYkZVQU1Dck5jdG5sZHNhd1MwaG9tVW5CVHNMNWtYOG5jU0lCNi1vNE8zSGtQRjByeEdPaXJkd2wyQ0FvQkJya0ZRU2xmdFFBd29jekNLU3prRWdNTHZSOVc5QWZIcVlpQUJkYlF3?oc=5",
+      "published_at": "Fri, 18 Dec 2026 07:19:00 GMT",
+      "publisher": "한겨레",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1635,6 +1720,14 @@
     },
     {
       "topic": "global_diplomacy_summit",
+      "title": "한미 정상회담 하루 앞두고…정부, 대미투자 76억 달러 추가 송금 결정",
+      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9DVXp0UWFVR01pUENaV0FieE9sVEdDUWRrdm1BYTM3SVQ1NjNNQzlzM1pvOGZ6aW8tSmhWd05JVmRRd2htSkdFaWY4eFJpV0JWTk1IeE5n?oc=5",
+      "published_at": "Fri, 18 Dec 2026 06:08:32 GMT",
+      "publisher": "중앙일보",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "global_diplomacy_summit",
       "title": "트럼프 \"올바른 합의하면 미중 무역휴전 연장\"",
       "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBhamc5RE45LTBMQUNJWjdwMGVCWWZvUmRJNlF3bnAxaTRMbDZNWmhxb1RXenlYMUtZem9yVW5MUGZmR3ItMEJDQ1h4MTFlTXo2T003alZOblRtOHEzQWxUd19sQ2M3WVU?oc=5",
       "published_at": "Fri, 18 Dec 2026 02:39:00 GMT",
@@ -1659,10 +1752,10 @@
     },
     {
       "topic": "global_diplomacy_summit",
-      "title": "한미 정상회담 하루 앞두고…정부, 대미투자 76억 달러 추가 송금 결정",
-      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9DVXp0UWFVR01pUENaV0FieE9sVEdDUWRrdm1BYTM3SVQ1NjNNQzlzM1pvOGZ6aW8tSmhWd05JVmRRd2htSkdFaWY4eFJpV0JWTk1IeE5n?oc=5",
-      "published_at": "Fri, 18 Dec 2026 06:08:32 GMT",
-      "publisher": "중앙일보",
+      "title": "한미 정상회담 앞두고…정부, 대미투자 76억달러 추가 집행",
+      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1WRHFlWmdNZVNXWFptR0lsX0VOMnZQaV9BRGxTVWRFZlpyTThxYmNvNnhCenFFZkVGeE95V2paRVVtTHhrdllzWUhtWjU0dUJYYWE4dWNyRWNPampzY21WUFRqTm1UNW9qVE1xalNtVQ?oc=5",
+      "published_at": "Fri, 18 Dec 2026 08:24:00 GMT",
+      "publisher": "서울신문",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1683,14 +1776,6 @@
     },
     {
       "topic": "global_diplomacy_summit",
-      "title": "“국민 세금은 트럼프 쌈짓돈 아냐”… 시민사회, 대미투자 2차 송금 중단 촉구",
-      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5tTGpwMXpSQnBkOHNYc0o3ck9OU2hzcnFET29aXzNuR1ZsbkJWVGU1a2MzRnNYMHdhQXppMy04UWVnNmNuZ2xlekl5N1lKbWxlQk5jRlI1NC1zSTl0dF85MUcyaGZMRDFub0xLRnJn0gFyQVVfeXFMTlRwYUt0ZVVEWWVSaVJFdDVRYkRjQlJxQ2dKRmFXamJKVVRVYTI5RlRNS0JEMG05MU81SWdTNy00SjBZRXlmOVlKRkxHekxnLWZDTHB3WUNDbU5Kd3pjaWJkYjdJQ21OZS1aX2NyWGpfNkVB?oc=5",
-      "published_at": "Fri, 18 Dec 2026 05:08:55 GMT",
-      "publisher": "노동과세계",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "global_diplomacy_summit",
       "title": "젤렌스키 \"트럼프에 '내년 1월 8일 이후에도 휴전 연장' 제안\"",
       "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBWTTg1a09sdi03b2IzLXBLdVRpN0hZRWx0d1lPcUxkc3ZpMy1mZGhHYnJEQlM5ZTN2Mnh4S0VNdVBGYUc1UGZxNVhzLTZhM1lFbGVB?oc=5",
       "published_at": "Fri, 18 Dec 2026 15:28:46 GMT",
@@ -1703,14 +1788,6 @@
       "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5vczJsb3hDd214ZWc4akFsWFFxVFRQaHpodzJnZGE0N29RTl9kOXZjTm5QaUZ0cE81OV9nQUFFVURYRDZhQ3FpREhrSWstazd4dzNIWUx4Wi1WLXfSAWBBVV95cUxPSGpsQlRteHZuRHBOVFNIX0dfU0lQSUgzc0tXR1cxVDZxUkxGd2NBUUk0ZmlEWHU3TE1VRkx3YS14WllwVVROUzVYM21SZnAxYkpuUDZyNUlaNUNyRmlSWTA?oc=5",
       "published_at": "Thu, 17 Dec 2026 21:09:15 GMT",
       "publisher": "연합뉴스",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "global_diplomacy_summit",
-      "title": "트럼프, 中과 무역휴전 연장에 조건 달아… “제대로 합의해야 연장”",
-      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOUDAzS3c1bkRkTlJpbVJSblE0WjZJRGhjMFl5UnBWUUZ5bEdqRzlwZm5TZzJBV2YxWnM0NGRVWDIyNU8tejVBT3ZLLUdJQlVnbHhWYmxTLTVTR043MEZCelMxQURVbzZfMF8wREtpVktfRVFlbTk3ZlRaZW9qckctN2Z3UmptbkF0YUdvYWJoS2NIY3RGeUtWUXpMQmpzZ9IBsgFBVV95cUxNNTJmdjhYUl9ZdHRINUJDTWQ3VXY5SFpjUmdfVEo4OVlSZmJIc29fakY2bDFNemFmZmdwb253SjdXTHNibm13YnNSUmFBbkVwN2tJdng4SGhpa2dQTzd2OXdEd3NSYjJmNEVIR1BseEhuSE1XZDhUVHZkVUhEcmg2aElsMzZETWxZMjBEZEtjRFJWdWkwRl81OFZENHJMUGhpQjRiX2laUjMzWGh3OXZTRkhB?oc=5",
-      "published_at": "Thu, 17 Dec 2026 22:10:00 GMT",
-      "publisher": "Chosunbiz",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1739,6 +1816,22 @@
     },
     {
       "topic": "global_diplomacy_summit",
+      "title": "트럼프, 中과 무역휴전 연장에 조건 달아… “제대로 합의해야 연장”",
+      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOUDAzS3c1bkRkTlJpbVJSblE0WjZJRGhjMFl5UnBWUUZ5bEdqRzlwZm5TZzJBV2YxWnM0NGRVWDIyNU8tejVBT3ZLLUdJQlVnbHhWYmxTLTVTR043MEZCelMxQURVbzZfMF8wREtpVktfRVFlbTk3ZlRaZW9qckctN2Z3UmptbkF0YUdvYWJoS2NIY3RGeUtWUXpMQmpzZ9IBsgFBVV95cUxNNTJmdjhYUl9ZdHRINUJDTWQ3VXY5SFpjUmdfVEo4OVlSZmJIc29fakY2bDFNemFmZmdwb253SjdXTHNibm13YnNSUmFBbkVwN2tJdng4SGhpa2dQTzd2OXdEd3NSYjJmNEVIR1BseEhuSE1XZDhUVHZkVUhEcmg2aElsMzZETWxZMjBEZEtjRFJWdWkwRl81OFZENHJMUGhpQjRiX2laUjMzWGh3OXZTRkhB?oc=5",
+      "published_at": "Thu, 17 Dec 2026 22:10:00 GMT",
+      "publisher": "Chosunbiz",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "global_diplomacy_summit",
+      "title": "“국민 세금은 트럼프 쌈짓돈 아냐”… 시민사회, 대미투자 2차 송금 중단 촉구",
+      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5tTGpwMXpSQnBkOHNYc0o3ck9OU2hzcnFET29aXzNuR1ZsbkJWVGU1a2MzRnNYMHdhQXppMy04UWVnNmNuZ2xlekl5N1lKbWxlQk5jRlI1NC1zSTl0dF85MUcyaGZMRDFub0xLRnJn0gFyQVVfeXFMTlRwYUt0ZVVEWWVSaVJFdDVRYkRjQlJxQ2dKRmFXamJKVVRVYTI5RlRNS0JEMG05MU81SWdTNy00SjBZRXlmOVlKRkxHekxnLWZDTHB3WUNDbU5Kd3pjaWJkYjdJQ21OZS1aX2NyWGpfNkVB?oc=5",
+      "published_at": "Fri, 18 Dec 2026 05:08:55 GMT",
+      "publisher": "노동과세계",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "global_diplomacy_summit",
       "title": "한미 정상회담 하루 앞두고…정부, 대미 투자 76억달러 추가 송금 결정",
       "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9VZjdTOURYei15UE5yak85MDRyMUt4RE1zUE96V0hRT3dkMk1QSF8xdUxGWEZ2bTZWc2Mwb2J3WmV2cEQ5RU5aUjlWallIVTBMODRGN2M4UldHbzZHOXBoSzBON0pkLUVCNlE?oc=5",
       "published_at": "Fri, 18 Dec 2026 02:16:40 GMT",
@@ -1751,14 +1844,6 @@
       "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9TNmZ2OWJMaGVTbGR1TzU4SWpHcUNhN19JcmY3RTZidkhfNnZZUjRxUUhXSGh0cWpfcUhKbFRSajBYX3Bmb1dDR1hmbW54MENIQ0lqRVA3cFhUUGZkNlFpTdIBeEFVX3lxTFBNdDVXUkdHX0YyNlJ4SGVreVVjMzBUSUtQY3RtWVM0MlhHNkZuTHNIVXVwN2pFYVo5TG1TUHIxXzJKYlZmU1k0T2xSSTBnNUpJX0RFdkJmbzVvSUx5M3NOWTRXbzNWZ2JTc3B6cGZodENvQ251RUMzbQ?oc=5",
       "published_at": "Thu, 17 Dec 2026 22:01:34 GMT",
       "publisher": "뉴시스",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "global_diplomacy_summit",
-      "title": "한미 정상회담 앞두고…정부, 대미투자 76억달러 추가 집행",
-      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1WRHFlWmdNZVNXWFptR0lsX0VOMnZQaV9BRGxTVWRFZlpyTThxYmNvNnhCenFFZkVGeE95V2paRVVtTHhrdllzWUhtWjU0dUJYYWE4dWNyRWNPampzY21WUFRqTm1UNW9qVE1xalNtVQ?oc=5",
-      "published_at": "Fri, 18 Dec 2026 08:24:00 GMT",
-      "publisher": "서울신문",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1783,14 +1868,6 @@
       "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9ySlgzSmZoNnZPWDAyTEVfcDdHV1VYcTU2XzlCeUpjOU9hSmZoM05YUEFVV2NOLU5zeGJ6U2FNWkFxRm03YUhFSzhNVXN5Y1RaT3J6Nm1HN3YyUQ?oc=5",
       "published_at": "Fri, 18 Dec 2026 00:23:27 GMT",
       "publisher": "파이낸셜뉴스",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "global_diplomacy_summit",
-      "title": "트럼프, 미-중 무역휴전 연장 시사…“올바른 합의 있으면”",
-      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOQ0FpM1Ftd3VGR0xSUVk3bnVQdHFPYkZVQU1Dck5jdG5sZHNhd1MwaG9tVW5CVHNMNWtYOG5jU0lCNi1vNE8zSGtQRjByeEdPaXJkd2wyQ0FvQkJya0ZRU2xmdFFBd29jekNLU3prRWdNTHZSOVc5QWZIcVlpQUJkYlF3?oc=5",
-      "published_at": "Fri, 18 Dec 2026 07:19:00 GMT",
-      "publisher": "한겨레",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1840,6 +1917,326 @@
       "published_at": "Fri, 18 Dec 2026 08:30:00 GMT",
       "publisher": "재경일보",
       "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "japan_boj_fx",
+      "title": "도쿄｜일본 금리 1.50%…37년 만에 꺼낸 연 3회 인상 카드",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE53TU4tT182ZlprMlp1ZHhxSDQxZzJTZURLdnBuaXk4bWZfZkNwcmtxRDFpdTlHcG9wT3hvYW5iTDdMTVpBQzd1VVlqRGMwR0tEbkJNMlU1UUJSM0piUTJMSGNNaFdUZ2RWOXc?oc=5",
+      "published_at": "Fri, 18 Dec 2026 07:50:07 GMT",
+      "publisher": "OBC 뉴스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "japan_boj_fx",
+      "title": "\"日 31년 만의 최고 금리…美 고금리·동시 긴축에 엔캐리 청산 가능성 제한적\"",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1tdVVoRGRyLXJRbHlTSDJPVDEyLV9MMUJnanNmWUhRNWJCOVl0dlhTZy1nN3Mxb2FvN3Fta3pvV3ZtMEZnQW9CYlFJWmpSckt1TVU2VTdkZ3Fmemg4MkliedIBeEFVX3lxTE0yVkxzejVqcE0xbU1jclMyaEU0aDJKQTQ3STVUT3pOYTlGeS1nRmRCUlRiQ1ZObHhaOHZDSU1OQl9vdV9taDBvYnVuZDlqLTJ2TF9rOHpxUjVQZnhtVXpCYmEyVVpUekZ5RWc0Q0N5Um1BNi1CUkdRaw?oc=5",
+      "published_at": "Fri, 18 Dec 2026 15:13:00 GMT",
+      "publisher": "뉴시스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "japan_boj_fx",
+      "title": "[시황발자국] 12월 18일(금) 마감시황 : 코스피 5,150(-0.06%) 보합·코스닥 746(+0.47%) 상승! BOJ 31년만 최고금리 & 다음 주 전략",
+      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOcDFZb3BIMERIeXF4ZkR6bXZaMzdvNW5IMnhiZEtQVFZsQll5bVNVbkllY0lRUW9iVWFORGJYR2JTUkhUR1ZMd19WUVI5YTA2U2JJT1FwRndmRk9fMi1oRTVHeUphOXhqdjBHVTZSWWVUclk2T1FOZ0R5ekw3bmtacTRtdDc3MFgz?oc=5",
+      "published_at": "Fri, 18 Dec 2026 06:39:00 GMT",
+      "publisher": "네이버 프리미엄콘텐츠",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "japan_boj_fx",
+      "title": "日 금리 두 배 뛰었는데…코스피 ＇엔캐리 공포＇ 잠잠한 이유",
+      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1ka3pGLXhDdlRyb01DTlQ1Z3p0S3JKTHQ2eEpTaGRmalVEVmg3M1c2eWhkSmlPc2haOVZWbjhXN1daYmVHNXhOLVN4SjFoQmplS3ZrLW01V2ZZbnRneHF0UkMyc0lwMG96N2xFRHJoeVBpeXVRLWhn?oc=5",
+      "published_at": "Fri, 18 Dec 2026 08:56:00 GMT",
+      "publisher": "한국경제TV",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "japan_boj_fx",
+      "title": "\"금리 올려도 엔저 그대로\"…일본은행, 31년 만에 기준금리 1.5% 시대",
+      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5XdGFfMDlnYUxOTjJsbE1UR0xGVnJvaXJUOFdiZzRYa3gwZHdhU2FwYlZkQ2h1dGpra1JVVkhVYU8wVW1rV1lfbUpHeXdyUlMxeXhyQTE0Y3poTG9XdmY2ZEpNelpKZXBVQjJtWVk5NzBhNVpX?oc=5",
+      "published_at": "Fri, 18 Dec 2026 04:52:27 GMT",
+      "publisher": "파이낸셜포스트",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "japan_boj_fx",
+      "title": "日, 기준금리 1.5%로 인상…31년 만에 최고",
+      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE4zaUZQNkdPYU84SUdhZE50cWRnY1NzTHBGX2JEaHhYZWFpZm54UmVEZGFBTjdEdXI1Nk1La0lFZmhMVmRKSDlIbk0tQk9QaERa?oc=5",
+      "published_at": "Fri, 18 Dec 2026 03:30:06 GMT",
+      "publisher": "블루밍비트",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "japan_boj_fx",
+      "title": "일본은행 기준금리 인상…미국 이어 긴축 행보",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE92bHdYTXA2TVZZSGtVUTBUQ3NDVEozRWlJMHZVSlVGMFJLdC1vNUhzX0hnWEUwSVVuOUFjYk1IcmxlOFFMWXppejlLeUktLUotZHhVUUZOc25JcVdQaXdWdE5odDhsUTZF?oc=5",
+      "published_at": "Fri, 18 Dec 2026 04:29:13 GMT",
+      "publisher": "CBC뉴스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "japan_boj_fx",
+      "title": "일본 금리 상승, 고위험 베팅의 저금리 자금 위협",
+      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE91NndVaVJVdTRtTUhCQ2h2Z3doNjVVaU1HN1dIc0VRY3Z0d0FYN3hSOU12eDVubW82N2loOWdlV2NkTWU4eWtXNmw1eEpQNDZHUWF2RFNKa2NLOUNBakJHMm16Z1RFZkJWZ2lEMVAtVWZDOHFybEphZ3ZuR2NLZw?oc=5",
+      "published_at": "Fri, 18 Dec 2026 12:15:57 GMT",
+      "publisher": "Cryptopolitan",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:정상회담",
+      "title": "이 대통령, 오늘 마러라고서 트럼프와 정상회담…네 번째 대좌",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1heHd1UUpzaG5YOGhZZl9kaUhjTnNJUVFSeFlPY2pGVEEwbVpfMDgwZVJkSlNUTHA5VHdtVlhVWnlsQ2V6aTduREtFX2dXWC1xZjZsVmYzVDJSRkE?oc=5",
+      "published_at": "Fri, 18 Dec 2026 16:05:00 GMT",
+      "publisher": "KBS 뉴스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:정상회담",
+      "title": "오늘 네 번째 한미 정상회담...안보·조선 협력 의제",
+      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5LS0VWZnVjaDRtXzJzaDJyUlhxWlgzejctRWF2RFlCT20tcVZkN0RsRVFfZm15Vm1abUx0MWlENk5uWENNSFBxcGZrbHZMUmo4azFZTFRZQWpFR1dSbkRDc3N3aWZsVl91R2FPZl85OA?oc=5",
+      "published_at": "Fri, 18 Dec 2026 15:49:00 GMT",
+      "publisher": "YTN",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:정상회담",
+      "title": "코리아넷뉴스 - 한국-페루 정상회담, 방산·조선·핵심광물 협력 확대",
+      "url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxQbmZ1VnBCYVR4SmQtWjRGTjY3RFAyTy14M3ZVeXBZaGFUWTVEOTdrS3pidXdoR19LX0tmWldtMk8tU3lBMFpmRkVyc3IyZ3dEUFFkRENKLVpzbDhacG9mRE44WFNCb1FWbk1jeTBueFI3bHByenotaG9kTEtwcmU4YnNrcjQycUJSOEpxdnZfM1lCS2tYV2dnajZOTEFZNGxEdExpa2NaV3V1WHRNcXhlUmpGRWpuN3p0czJxUUpseExuWU44TkFkNk80ZVkwRDhxWG9nSHVDUmdnem11MXBfdnJ3dk5YTWNBS2c5cnZTNXFjMnF6M2c?oc=5",
+      "published_at": "Fri, 18 Dec 2026 05:11:56 GMT",
+      "publisher": "문화체육관광부 한국문화원",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:정상회담",
+      "title": "李대통령, 트럼프와 정상회담 위해 다시 미국 향해 출국",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9wSWdlQjVMenpZYm1SeG5mcEJRMVVGa0xDTkJMSXAzZXVXYlB2ODdzakY3OUl0aVo1aVh5YW1hLVY1T2h1Z0hyOFRkbUNQVzVVYlRIMkt5U3p1SzdkODJ4a2E1MkZ2Mm9OSlAzQU5rMU9qWnM?oc=5",
+      "published_at": "Fri, 18 Dec 2026 04:34:07 GMT",
+      "publisher": "대한경제",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:정상회담",
+      "title": "이재명·트럼프, 19일 마러라고 정상회담…핵잠·전작권 협상 돌파구 찾나",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFB0RGVVR09yQkptTEJldmZpelUtRWh1VjdRUnBKM1VsWlZRN0JhNzFfeHNBWDZtNWFyZFY2dDY3anZKazBwSjVadWRwUmhTaTJQX0pMNzRKTXZtZw?oc=5",
+      "published_at": "Fri, 18 Dec 2026 07:41:00 GMT",
+      "publisher": "경북매일",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:정상회담",
+      "title": "李·트럼프 19일 정상회담…한반도 평화 정착 방안 논의",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1FU0szMEJ1OWtnTndrblNLYVdwWnp6cVVCeldrR2gxODN0eEVYVU9zYTBDSnZBMzRzRGpkeXZ5S0thczZjbkRhbmNjSFVlelJlVk1kUXBSTGtzbXc?oc=5",
+      "published_at": "Fri, 18 Dec 2026 05:41:59 GMT",
+      "publisher": "에너지경제신문",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:달러",
+      "title": "정부, 대미투자 1호 사업에 76억 달러 추가 송금 결정",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9LTHZDaEVGX1dZQXZxWkR0amF5WDllNzZMcDRXZi1RRlN6OTJLc281bG5BVGd1QUVNcGY2QzNsb3NYSEhhanpxYTA0X3VLdnRlWm1QU0JYOTJuTjU0V1QzZzBqLUhGbEsxWXQ1MQ?oc=5",
+      "published_at": "Fri, 18 Dec 2026 14:14:06 GMT",
+      "publisher": "대한민국 정책브리핑",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:달러",
+      "title": "속보 정부, 텍사스 프로젝트 2차 투자금 76억 달러 추가 송금 의결",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFA4UEtzUExmb3V3ejdQMTdOVTVqVlNSRE0wNjB6N3d5YVVIZVBRMDlFeVN6ZmhUM1FWNWZFUG1DYjNIMnpaRzNwaDJSMExFRkJsZTd4RVo2WlhDcmpjYUE?oc=5",
+      "published_at": "Fri, 18 Dec 2026 02:21:00 GMT",
+      "publisher": "YTN",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:달러",
+      "title": "정부, ‘대미투자 1호’ 사업에 76억 달러 추가 송금하기로",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9VaENyZWJNZmt0TGU1eVdWcHd0YXFCVWFGV3ZqRXY2UUZ3cU1kV2tzOG9YUzFKRS1BdmlXMzdYM0FwUFBsZmJ5dUpBWmNXU1FWRDBnYjNZbk9sNVk?oc=5",
+      "published_at": "Fri, 18 Dec 2026 02:37:00 GMT",
+      "publisher": "KBS 뉴스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:달러",
+      "title": "[외환] 美 반도체주 급등에 弱달러…1,340원대 초반 마감",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5VM1dMbkxzWFM4QjZvZTBLUUwwTFkxT0J6OGsyU0FkVkZKd1lzbWRaQklCcFFqOUF1cy1yQldMUFBqTDBFVDVQWFUzZGhOaTQ1WmJYc18yUGRrMExyaTFtajk0N1p3WUQyZHB1NmZTMnA?oc=5",
+      "published_at": "Fri, 18 Dec 2026 00:37:52 GMT",
+      "publisher": "연합인포맥스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:달러",
+      "title": "[환율마감] 원·달러 이틀째 하락, 결제 vs 네고 팽팽",
+      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFB0M0ZYMEl3WmJMRkc1cTRxU1dlZ1FTSExPWkhKZmZZQUlWenpHZElCSUJkQ3NnbkE4RzNSMTFTTWg5RGUyWVRxRlZ0blpKSFQxTm44dw?oc=5",
+      "published_at": "Fri, 18 Dec 2026 07:03:00 GMT",
+      "publisher": "이투데이",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:달러",
+      "title": "[오피셜] '더 싸게 붙잡았다' 삼성, 후라도 170만 달러-디아즈 140만 달러에 재계약... 왕조 재건 탄력 받는다",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBTeXF5QTlza0dyMHhmR1dRVEQ0TWkwTVd1N0oza0x1NUJnd1FlcTBmb3ZVVGRQV3BCQlRuaGc5V2g2a1V1TExmSE1WRmN4VUVzM1FLbnlUMVkxN1hBWVFNQWpodmRlSkdyS2fSAW9BVV95cUxOaHozRlhoU0ZFb2hsdVp0am1RSmhyU214ZGJ2d2F1b2hsMEcyZ1BwQnU2SXFvbmd2NTVzUExQOEJUd2duSElkdXFrWF8xSld1bEhzQ1E0a255bGVQdjBDdjdCUmgtYktzeFpyYjJicUk?oc=5",
+      "published_at": "Fri, 18 Dec 2026 08:55:01 GMT",
+      "publisher": "머니투데이",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:무역휴전",
+      "title": "中 “美와 무역휴전 추가 연장할 것”",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9SVjRQM2h1bzlmbzd5YTQzT1R5NTFKRHRYN0R0Nnk1RkZMdHZXWWRONGxWSTNEUzFOV3BwX2l6T0ozVXRHZ001dFdrRXotMGdHSTExb1M0SXN4WXVJSlk3WkZSU2JoVVFmQ0dSSGRSQXMtQ3PSAWZBVV95cUxQVnJXaGhOd0RWU1VYbWRxU3VXeXZiYWpDV1libXc5cUFoRTFaTVJaSkV2ZUNiZm1EUEhMcVFtTTkyRHhzUWttQnNpN0p3SVVhQVRXMlk3WGxoOC1MTUIyeThNMHJ6M3c?oc=5",
+      "published_at": "Thu, 17 Dec 2026 19:30:00 GMT",
+      "publisher": "동아일보",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:무역휴전",
+      "title": "트럼프, 미·중 무역휴전 연장 시사…\"올바른 합의 전제\"",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5ORjBBZ0ZTT1FuME1SRG9rZnI4allhaS1xblFXakIzY3dIY015OEtRZlVFbHV4WUQ5VzZPVHNYd2VDOFNFSE9NTTZMdEVtVnBobGw0UUtyZGsxS3o0UnpKVg?oc=5",
+      "published_at": "Thu, 17 Dec 2026 23:01:59 GMT",
+      "publisher": "아시아경제",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:무역휴전",
+      "title": "中 “미중, 내년 1월 만료 ‘무역휴전’ 추가 연장할 것”",
+      "url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE9HV0FIVlIza2RrTGJLdkktWVZGOURPeDMwSUJMZy1ySjYtSl9GT1JmT2ZhbEtNUTh5Zk1Hc3BOQUw1anJGMkQ3enV1WE1qMWRKeGVpNzNUeWdnN0pTZmFuUlJzOA?oc=5",
+      "published_at": "Thu, 17 Dec 2026 21:14:51 GMT",
+      "publisher": "쿠키뉴스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:무역휴전",
+      "title": "中 상무부, 美와 무역휴전 연장 추진 공식화",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNZ090RG9ZS0JhZnlVSFVOLUFjZGJZN1haVmlhMkpIWVUxNnhlOVNqX0hTdmM0WGk3UGZDamF5Tk96Q0NhdGwwQnBZM0hWbUx2bXVLVDctZUlpSVJGbkdUY1NUOEJaUlNKR19DdWk4NTFYVEtaWUg2M3ZlVUpELUtDdA?oc=5",
+      "published_at": "Thu, 17 Dec 2026 18:00:00 GMT",
+      "publisher": "글로벌이코노믹",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:한미",
+      "title": "한미전략투자, 미국 텍사스 발전사업에 76억달러 추가 투자*",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBCZUZhRkx0QkFQOXNHdXB5a1hvZldXMDJLUmFFMTlQUlR0WVRiN0QxV0t1V0NZQVdTUG5UbGhHYm42MFR0cHEwLWtvRlpyVm9BZE9ETW1neVNsbjJTRVpUUXZHSjVhMURTWjJv?oc=5",
+      "published_at": "Fri, 18 Dec 2026 06:49:00 GMT",
+      "publisher": "해사신문",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:한미",
+      "title": "8년째 이어진 연말 나눔…한미반도체, 국내외 12개 단체 후원",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1wd1JmcGJESExTTDZyOEU1Y2x0ZXJ6MW5zNVI2Z0RXbnpCUENkaW5hY2Q1ai0yT3FTYjJIMDJTNmVxNGNkZXgwYm5KTXJld3VuSVd6cEdOOHl4cFJRYjFicVV2RXE1ZXUxRlQ0UUdpdENUYW8?oc=5",
+      "published_at": "Fri, 18 Dec 2026 04:29:36 GMT",
+      "publisher": "대한경제",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:트럼프와",
+      "title": "李대통령, 오늘 트럼프와 네번째 회담…전작권·핵잠·조선 논의",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBTVm12R0VtWGhDeEVNY3Z2TXc5NWZyWXcxZ0N1Zlo3cWFEUXFVVVlpdi1VSUpiNmx2N3dWNC1PVjFpQWpuSlpCZzZyai1rZjQzZXJkQVk3XzBYM2VNam5Mc1lzR1k4SFUyM3VMNW9fN2I?oc=5",
+      "published_at": "Fri, 18 Dec 2026 15:45:56 GMT",
+      "publisher": "신아일보",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:트럼프와",
+      "title": "李, 트럼프와 네번째 담판⋯ 전작권·핵잠·조선 돌파구 찾기",
+      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1qNF9CX1o4T0xHcmhpU0EzWmxOZlV3QkFpR3dSUEptR3VpZjZETWZGRUF0MFQxOFFldGlZQ3ZiWHgwMWs3LVRITjVGSHBzWFFhWm9WTEMtNU4?oc=5",
+      "published_at": "Fri, 18 Dec 2026 14:02:31 GMT",
+      "publisher": "국민일보",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:마이크론",
+      "title": "마이크론, 역대급 실적에도 급락...\"메모리 정점?\" 투자자는 이것 봤다",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE0zQUt1em9VOGZWcGhhY1dqWk5ianF1RGgzME54Wk9CUjBZWTFGZTNyS1NjNmNURlNhVW9RUklnaHZDWURvYUpwN05xckJWa2swV2I5VjlacXJrSWNvcWc1SENfcUd0bzZJ0gFuQVVfeXFMTTR0eHFPOTh5enJDSldJSHhMQWZjWldoM3I3alhER3l0Wk1DeGdmeXR1WjNwNlJoWFpiTTh1RU5oRGdVLWlPZzVocXByaEMyR1pXb25iY2Rrc0RmVlhyOEtKZFZmMkhZdG1UdTVNYkE?oc=5",
+      "published_at": "Fri, 18 Dec 2026 15:34:34 GMT",
+      "publisher": "머니투데이",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:마이크론",
+      "title": "마이크론 70조 벌고도 주가 '뚝'…삼성전자도 발목 잡혔다",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE55NjN6NkZFbGtyUkh2U2tCUHhsS21YeVg3UnVPeHltakxCRVZIcFBRWTdNb05TU0JsTi01S2dnV3V1X0ZRSDdKbzhJWTVvV0JiVkh4TWwwaERTQQ?oc=5",
+      "published_at": "Fri, 18 Dec 2026 16:11:00 GMT",
+      "publisher": "한국경제",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:마이크론",
+      "title": "뉴욕증시, 마이크론 가이던스 실망감에도 상승 출발",
+      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBqenFDZk5DeFZ4SGt1TURsX0o4Z1MwV01tcFJTNkZqOVg3WWN1X2ZvYlBoV2k0TU95N3dhNHZ4a2s1VjhtT200VDEyRDBLUFdVaXc?oc=5",
+      "published_at": "Fri, 18 Dec 2026 15:01:39 GMT",
+      "publisher": "매일경제 마켓",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:마이크론",
+      "title": "[AI MY 뉴스] 뉴욕증시 반도체주 프리뷰...마이크론, 사상 최대 실적에도 6% 급락·반도체 랠리 제동",
+      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFB2YXk2SmhZWXZiSHN3eXFPMm8xWlFWekVLc0R1S2JwbkZpdXQzaVJyeHE4ZXhvYUI2eUNmc3BhU2ZZN2h2X05ON1Z2NFU2RTdQb1FsZDdZazhVY1Et?oc=5",
+      "published_at": "Fri, 18 Dec 2026 14:09:00 GMT",
+      "publisher": "뉴스핌",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:마이크론",
+      "title": "마이크론 테크놀로지 주가, 오늘 급락하는 이유는?",
+      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5DOF9Nbkg5RmxQTzltZHBPbktRcnJscDN0Z0FULWZweUtqcjdZTGN1M3UtYXN2ZV9Gd25BYUpSYlVtNHlIOHdMMmNGbEI5ZVl6U0ZjZG1ERnYydDR1UXM5bFFibll3SDdkRDFSNnlGQlktY01lUWQ0?oc=5",
+      "published_at": "Fri, 18 Dec 2026 09:15:00 GMT",
+      "publisher": "Investing.com 한국어",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:마이크론",
+      "title": "마이크론 호실적도 '반도체 투심' 못 살렸다",
+      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBDVVZoTWlSb0JoTHN3SjJPTFZnSHI0UlNGaXdfWFNHQzBtQU5mVUF3NHJTQlBWRmxlY1I2c1pPTU9mQkZORGNVa2ZfcHlvMUJ3WVE?oc=5",
+      "published_at": "Fri, 18 Dec 2026 08:44:39 GMT",
+      "publisher": "매일경제 마켓",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:마이크론",
+      "title": "미 달러화 강세…마이크론 실망감에 안전자산 선호",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1xaTB0Ukw4OXFDTEI0eTliT0p1Zkk0UUlTQTlGTUNUSXRQdXZKVnFMRVl5SVo1aktmWG5qWUVMaWt3M2JrcGE3WmRfejVMTG9fQ1A5THFaLTNHM08wc0dpYjk2dEVjV05PbUFHbzBRT3A?oc=5",
+      "published_at": "Fri, 18 Dec 2026 15:19:47 GMT",
+      "publisher": "연합인포맥스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:마이크론",
+      "title": "700억달러 기대했는데…마이크론, 깜짝 실적에도 주가는 하락",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1iXzdkd2NENWVacS1oakxqbVlNTE55ejAyMzVkbndpak1waTNSVGRsWWlaSzVvUFM1eXZ5aVl6dGswU2sxQ1hXbFVZV29vbmpWM1RCNnE1OGRwZw?oc=5",
+      "published_at": "Thu, 17 Dec 2026 21:41:57 GMT",
+      "publisher": "한국경제",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:마이크론",
+      "title": "마이크론, 실적 호조에도 가이던스 실망감…시간외서 주가 급락(상보)",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1QZjNVeTNqRTFZZVZlVEVlNGYtVmRhSFAzUmNnU2twOTJKOTloYWk4VlU1NjBPSlhZQU5Dc081clh0LTFVVS1JZkcwZEd6NUIyNnFwd1Y3TUxHMkFKc09OdGVUdnFsbjExUEtmcE5GVVY?oc=5",
+      "published_at": "Thu, 17 Dec 2026 21:39:12 GMT",
+      "publisher": "연합인포맥스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:올바른",
+      "title": "트럼프 \"올바른 합의하면 미중 무역휴전 연장\"",
+      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9uLUpTVHBRc25hVjZVRXRCeDI1QlVmbkpWQzhFLVp3SHhLenpKODVkYnNoSk1Vd2RJOHNWTDhJRVpuXzJHaUhJT0lMc2VjVDBFaXdHTy1TalpxZ3o2LTA0LTVobUNNMG1uSXZmXzllZWg0WTlz?oc=5",
+      "published_at": "Fri, 18 Dec 2026 02:39:53 GMT",
+      "publisher": "연합뉴스 한민족센터",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:올바른",
+      "title": "트럼프, 中과 무역휴전 연장에 “올바른 합의하면 그럴 것”[1일1트]",
+      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1lT3BCdkIzeXhSVGNSN3d0WlRPdWhQWF85MzIweUNFV1ZWN3JVYjJOLWdmbHRJSDFJWUdEVHRQRzZ5X0xmTXl6bDZjaUpTRHJHQk9fWndB?oc=5",
+      "published_at": "Thu, 17 Dec 2026 22:00:08 GMT",
+      "publisher": "헤럴드경제",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:올바른",
+      "title": "미중 무역휴전 연장 가닥…트럼프 \"올바른 합의 있어야\" 단서",
+      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9xcGVhT3pzVEpWaEJHb2FER0RMZDh0dDBKSXc5R3JaM3RmMzhST2FXLTRtN0kxR3J1eVg2b2FWZkN6Tnp1WWhlX0xKTVg5WjZpZ2tDTVZINTI?oc=5",
+      "published_at": "Thu, 17 Dec 2026 23:39:03 GMT",
+      "publisher": "뉴스1",
+      "discovery_source": "google_news_rss"
     }
   ],
   "handoff_queries": [
@@ -1847,232 +2244,241 @@
     "코스피 코스닥 거래대금 상위 상승률 상위 공시 뉴스",
     "한국 증시 오늘 새 공시 수주 계약 정책 변화",
     "미국 증시 금리 환율 원자재 변화 한국 증시 영향",
-    "정상회담 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응",
     "트럼프 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응",
+    "정상회담 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응",
     "대통령 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응",
-    "달러 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응",
     "무역휴전 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응",
-    "한미 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응",
+    "달러 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응",
+    "마이크론 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응",
     "트럼프와 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응",
-    "마이크론 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응"
+    "연장 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응"
   ],
-  "dynamic_query_terms": [],
+  "dynamic_query_terms": [
+    "정상회담",
+    "트럼프",
+    "달러",
+    "무역휴전",
+    "한미",
+    "트럼프와",
+    "마이크론",
+    "올바른"
+  ],
   "hot_topic_candidates": [
     {
-      "term": "정상회담",
-      "count": 23,
-      "publisher_count": 22,
-      "independent_story_count_estimate": 16,
-      "syndication_ratio_estimate": 0.304,
+      "term": "트럼프",
+      "count": 29,
+      "publisher_count": 27,
+      "independent_story_count_estimate": 21,
+      "syndication_ratio_estimate": 0.276,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 0,
-      "delta": 23,
+      "previous_count": 23,
+      "delta": 6,
       "score": 91,
+      "examples": [
+        "李 대통령·트럼프, 19일 오전 마러라고서 4번째 정상회담…핵잠·조선·통상 현안 총망라",
+        "코인 띄우더니 정작 본인은…돈방석 앉은 트럼프 '투자 본능'",
+        "트럼프, 미-중 무역휴전 연장 시사…“올바른 합의 있으면”"
+      ],
+      "article_velocity": 6,
+      "hot_score": 170
+    },
+    {
+      "term": "정상회담",
+      "count": 28,
+      "publisher_count": 26,
+      "independent_story_count_estimate": 21,
+      "syndication_ratio_estimate": 0.25,
+      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+      "previous_count": 23,
+      "delta": 5,
+      "score": 87,
       "examples": [
         "한·페루 정상회담 확대회담",
         "[현장영상] 이 대통령, 미국 도착…트럼프와 곧 정상회담",
         "이 대통령, 미국 도착…내일 마러라고서 한미 정상회담"
       ],
-      "article_velocity": 23,
-      "hot_score": 207
-    },
-    {
-      "term": "트럼프",
-      "count": 23,
-      "publisher_count": 21,
-      "independent_story_count_estimate": 19,
-      "syndication_ratio_estimate": 0.174,
-      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 0,
-      "delta": 23,
-      "score": 90,
-      "examples": [
-        "李 대통령·트럼프, 19일 오전 마러라고서 4번째 정상회담…핵잠·조선·통상 현안 총망라",
-        "코인 띄우더니 정작 본인은…돈방석 앉은 트럼프 '투자 본능'",
-        "아우디, 美 '첫 공장'에 40억달러 투자…트럼프 관세폭탄 피한다"
-      ],
-      "article_velocity": 23,
-      "hot_score": 214
-    },
-    {
-      "term": "달러",
-      "count": 16,
-      "publisher_count": 14,
-      "independent_story_count_estimate": 15,
-      "syndication_ratio_estimate": 0.062,
-      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 0,
-      "delta": 16,
-      "score": 62,
-      "examples": [
-        "마이크론, 분기 매출 636억 달러 신기록…AI 메모리 호황에 실적 급성장",
-        "제약·바이오·K뷰티, 수출 388억 달러 시대…어디에 투자해야 하나",
-        "원/달러 환율, 달러 약세에 이틀째 하락…1,338.1원"
-      ],
-      "article_velocity": 16,
-      "hot_score": 153
+      "article_velocity": 5,
+      "hot_score": 163
     },
     {
       "term": "무역휴전",
-      "count": 13,
-      "publisher_count": 12,
-      "independent_story_count_estimate": 9,
-      "syndication_ratio_estimate": 0.308,
+      "count": 20,
+      "publisher_count": 19,
+      "independent_story_count_estimate": 11,
+      "syndication_ratio_estimate": 0.45,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 0,
-      "delta": 13,
-      "score": 51,
+      "previous_count": 13,
+      "delta": 7,
+      "score": 66,
       "examples": [
+        "트럼프, 미-중 무역휴전 연장 시사…“올바른 합의 있으면”",
         "트럼프, 미·중 무역휴전 연장에 \"올바른 합의하면 그럴 것\"",
-        "트럼프 \"올바른 합의하면 미중 무역휴전 연장\"",
-        "트럼프, 미중 무역휴전 연장에 “올바른 합의하면 그럴 것”"
+        "트럼프 \"올바른 합의하면 미중 무역휴전 연장\""
       ],
-      "article_velocity": 13,
-      "hot_score": 116
+      "article_velocity": 7,
+      "hot_score": 119
     },
     {
-      "term": "한미",
-      "count": 12,
-      "publisher_count": 12,
-      "independent_story_count_estimate": 8,
-      "syndication_ratio_estimate": 0.333,
+      "term": "달러",
+      "count": 20,
+      "publisher_count": 17,
+      "independent_story_count_estimate": 15,
+      "syndication_ratio_estimate": 0.25,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 0,
-      "delta": 12,
-      "score": 48,
+      "previous_count": 16,
+      "delta": 4,
+      "score": 61,
       "examples": [
-        "이재명 대통령, 한미 정상회담에 “한반도 긴장 완화·평화 정착 방안 모색하겠다”",
-        "이 대통령, 미국 도착…내일 마러라고서 한미 정상회담",
-        "페루서 '잠수함 세일즈' 외교‥내일 아침 한미 정상회담"
+        "제약·바이오·K뷰티, 수출 388억 달러 시대…어디에 투자해야 하나",
+        "원/달러 환율, 달러 약세에 이틀째 하락…1,338.1원",
+        "월가, ‘트리플 위칭’에 사상 최대 7.6조 달러 옵션 만기 맞아"
       ],
-      "article_velocity": 12,
-      "hot_score": 108
-    },
-    {
-      "term": "트럼프와",
-      "count": 12,
-      "publisher_count": 12,
-      "independent_story_count_estimate": 7,
-      "syndication_ratio_estimate": 0.417,
-      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 0,
-      "delta": 12,
-      "score": 48,
-      "examples": [
-        "[현장영상] 이 대통령, 미국 도착…트럼프와 곧 정상회담",
-        "이재명 대통령, 마이애미 재입국…트럼프와 ‘취임 후 4차’ 정상회담 돌입",
-        "李대통령, 다시 미국 도착…마러라고서 트럼프와 네 번째 대좌"
-      ],
-      "article_velocity": 12,
-      "hot_score": 105
+      "article_velocity": 4,
+      "hot_score": 115
     },
     {
       "term": "마이크론",
-      "count": 11,
-      "publisher_count": 11,
-      "independent_story_count_estimate": 11,
-      "syndication_ratio_estimate": 0.0,
+      "count": 18,
+      "publisher_count": 15,
+      "independent_story_count_estimate": 17,
+      "syndication_ratio_estimate": 0.056,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 0,
-      "delta": 11,
-      "score": 44,
+      "previous_count": 11,
+      "delta": 7,
+      "score": 58,
       "examples": [
         "美 마이크론, AI 특수에 분기 영업이익 70조 ‘사상 최대’",
         "마이크론 '매출 366% 폭증' 역대급 실적…2028년까지 메모리 부족, 삼성·SK하이닉스 수혜 기대",
         "[테크家] HBM ⑤ㅣ 마이크론 1분기 매출 636억달러 사상 최대…HBM 완판·미국 패키징 공장·화웨이 추격"
       ],
-      "article_velocity": 11,
-      "hot_score": 110
+      "article_velocity": 7,
+      "hot_score": 127
     },
     {
-      "term": "올바른",
-      "count": 11,
-      "publisher_count": 10,
-      "independent_story_count_estimate": 7,
-      "syndication_ratio_estimate": 0.364,
+      "term": "트럼프와",
+      "count": 17,
+      "publisher_count": 17,
+      "independent_story_count_estimate": 11,
+      "syndication_ratio_estimate": 0.353,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 0,
-      "delta": 11,
-      "score": 43,
+      "previous_count": 12,
+      "delta": 5,
+      "score": 56,
       "examples": [
-        "트럼프, 미·중 무역휴전 연장에 \"올바른 합의하면 그럴 것\"",
-        "트럼프 \"올바른 합의하면 미중 무역휴전 연장\"",
-        "트럼프, 미중 무역휴전 연장에 “올바른 합의하면 그럴 것”"
+        "[현장영상] 이 대통령, 미국 도착…트럼프와 곧 정상회담",
+        "이재명 대통령, 마이애미 재입국…트럼프와 ‘취임 후 4차’ 정상회담 돌입",
+        "李대통령, 다시 미국 도착…마러라고서 트럼프와 네 번째 대좌"
       ],
-      "article_velocity": 11,
-      "hot_score": 96
+      "article_velocity": 5,
+      "hot_score": 104
     },
     {
       "term": "연장",
-      "count": 11,
+      "count": 16,
+      "publisher_count": 14,
+      "independent_story_count_estimate": 11,
+      "syndication_ratio_estimate": 0.312,
+      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+      "previous_count": 11,
+      "delta": 5,
+      "score": 51,
+      "examples": [
+        "서울 집 사려면 내년 6월까지 허가받아야…집값 3주째 내려도 규제 연장",
+        "서울·경기 토허구역 6개월 연장…규제지역도 유지",
+        "트럼프, 미-중 무역휴전 연장 시사…“올바른 합의 있으면”"
+      ],
+      "article_velocity": 5,
+      "hot_score": 97
+    },
+    {
+      "term": "올바른",
+      "count": 15,
+      "publisher_count": 14,
+      "independent_story_count_estimate": 7,
+      "syndication_ratio_estimate": 0.533,
+      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+      "previous_count": 11,
+      "delta": 4,
+      "score": 48,
+      "examples": [
+        "트럼프, 미-중 무역휴전 연장 시사…“올바른 합의 있으면”",
+        "트럼프, 미·중 무역휴전 연장에 \"올바른 합의하면 그럴 것\"",
+        "트럼프 \"올바른 합의하면 미중 무역휴전 연장\""
+      ],
+      "article_velocity": 4,
+      "hot_score": 80
+    },
+    {
+      "term": "추가",
+      "count": 13,
+      "publisher_count": 12,
+      "independent_story_count_estimate": 7,
+      "syndication_ratio_estimate": 0.462,
+      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+      "previous_count": 7,
+      "delta": 6,
+      "score": 44,
+      "examples": [
+        "정부, ’대미투자 1호’에 76억 달러 추가 송금",
+        "’대미투자 1호’에 76억 달러 추가 송금…누적 총사업비 45%",
+        "정부, 텍사스 프로젝트 2차 투자금 76억 달러 추가 송금 의결"
+      ],
+      "article_velocity": 6,
+      "hot_score": 82
+    },
+    {
+      "term": "한미",
+      "count": 13,
+      "publisher_count": 13,
+      "independent_story_count_estimate": 9,
+      "syndication_ratio_estimate": 0.308,
+      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+      "previous_count": 12,
+      "delta": 1,
+      "score": 40,
+      "examples": [
+        "이재명 대통령, 한미 정상회담에 “한반도 긴장 완화·평화 정착 방안 모색하겠다”",
+        "이 대통령, 미국 도착…내일 마러라고서 한미 정상회담",
+        "페루서 '잠수함 세일즈' 외교‥내일 아침 한미 정상회담"
+      ],
+      "article_velocity": 1,
+      "hot_score": 70
+    },
+    {
+      "term": "미중",
+      "count": 12,
+      "publisher_count": 11,
+      "independent_story_count_estimate": 6,
+      "syndication_ratio_estimate": 0.5,
+      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+      "previous_count": 9,
+      "delta": 3,
+      "score": 38,
+      "examples": [
+        "로봇 밀도 1위 한국, 경쟁력은 6개국 중 최하위…미중 부품·인증 규제에 끼었다",
+        "트럼프 \"올바른 합의하면 미중 무역휴전 연장\"",
+        "트럼프, 미중 무역휴전 연장에 “올바른 합의하면 그럴 것”"
+      ],
+      "article_velocity": 3,
+      "hot_score": 64
+    },
+    {
+      "term": "페루",
+      "count": 10,
       "publisher_count": 10,
       "independent_story_count_estimate": 9,
-      "syndication_ratio_estimate": 0.182,
+      "syndication_ratio_estimate": 0.1,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 0,
-      "delta": 11,
-      "score": 43,
+      "previous_count": 8,
+      "delta": 2,
+      "score": 32,
       "examples": [
-        "서울·경기 토허구역 6개월 연장…규제지역도 유지",
-        "트럼프 \"올바른 합의하면 미중 무역휴전 연장\"",
-        "\"휴전 연장\" 중국 발표에 트럼프는 \"제대로 합의해야\" 으름"
+        "한·페루 정상회담 확대회담",
+        "최윤범 고려아연 회장, 이재명 대통령 페루 순방 동참…한-페루 핵심광물 공급망 협력 확대",
+        "페루 방문 마친 이 대통령, 다시 미국으로…내일 한미 정상회담"
       ],
-      "article_velocity": 11,
-      "hot_score": 102
-    },
-    {
-      "term": "마이애미",
-      "count": 9,
-      "publisher_count": 9,
-      "independent_story_count_estimate": 6,
-      "syndication_ratio_estimate": 0.333,
-      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 0,
-      "delta": 9,
-      "score": 36,
-      "examples": [
-        "이재명 대통령, 마이애미 재입국…트럼프와 ‘취임 후 4차’ 정상회담 돌입",
-        "빗속에 마이애미 도착한 李대통령…“올해 정상외교 여정 종착지”",
-        "이재명 대통령 마이애미 도착, 트럼프와 한미회담 준비"
-      ],
-      "article_velocity": 9,
-      "hot_score": 81
-    },
-    {
-      "term": "도착",
-      "count": 9,
-      "publisher_count": 9,
-      "independent_story_count_estimate": 5,
-      "syndication_ratio_estimate": 0.444,
-      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 0,
-      "delta": 9,
-      "score": 36,
-      "examples": [
-        "[현장영상] 이 대통령, 미국 도착…트럼프와 곧 정상회담",
-        "이 대통령, 미국 도착…내일 마러라고서 한미 정상회담",
-        "李대통령, 다시 미국 도착…마러라고서 트럼프와 네 번째 대좌"
-      ],
-      "article_velocity": 9,
-      "hot_score": 78
-    },
-    {
-      "term": "규제",
-      "count": 9,
-      "publisher_count": 9,
-      "independent_story_count_estimate": 9,
-      "syndication_ratio_estimate": 0.0,
-      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 0,
-      "delta": 9,
-      "score": 36,
-      "examples": [
-        "타이거리서치 \"금융사 블록체인 도입, 협력 기관·규제 검토부터\"",
-        "한국마사회 본사를 제주로…제주도, 세제·복지·규제 개선까지 내걸고 유치 총력전",
-        "중국 전기차 가격경쟁 규제 속 해외 공세 확대 : 중국 전기차 국내 덤핑 공세 더 심해진다"
-      ],
-      "article_velocity": 9,
-      "hot_score": 90
+      "article_velocity": 2,
+      "hot_score": 65
     }
   ],
   "sector_selection": {
