@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-20T20:01:21.293666+09:00",
+  "generated_at": "2026-12-20T20:11:48.453131+09:00",
   "purpose": "10분 비AI 시장·뉴스 단서 센서. :00/:30 A/B Supervisor의 탐색 힌트이며 사실 확정 엔진이 아님.",
   "source_status": {
     "google_news:kr_market_broad": {
@@ -14,12 +14,14 @@
       "auto_repair": null
     },
     "google_news:kr_corporate_events": {
-      "status": "error",
-      "error": "HTTPError"
+      "status": "ok",
+      "count": 2,
+      "auto_repair": "retry_without_when_filter"
     },
     "google_news:kr_policy_economy": {
-      "status": "error",
-      "error": "HTTPError"
+      "status": "ok",
+      "count": 25,
+      "auto_repair": null
     },
     "google_news:kr_diplomacy_summit": {
       "status": "ok",
@@ -42,8 +44,9 @@
       "auto_repair": null
     },
     "google_news:kr_defense_shipbuilding": {
-      "status": "error",
-      "error": "HTTPError"
+      "status": "ok",
+      "count": 1,
+      "auto_repair": "retry_without_when_filter"
     },
     "google_news:global_market": {
       "status": "ok",
@@ -81,31 +84,28 @@
       "auto_repair": "retry_without_when_filter"
     },
     "google_news:global_ai_tech": {
-      "status": "error",
-      "error": "HTTPError"
+      "status": "empty",
+      "count": 0,
+      "auto_repair": "retry_without_when_filter"
     },
     "google_news:commodities_shipping_supplychain": {
-      "status": "error",
-      "error": "HTTPError"
-    },
-    "google_news:dynamic:트럼프": {
-      "status": "error",
-      "error": "HTTPError",
-      "term": "트럼프"
+      "status": "empty",
+      "count": 0,
+      "auto_repair": "retry_without_when_filter"
     },
     "google_news:dynamic:순방": {
       "status": "error",
       "error": "HTTPError",
       "term": "순방"
     },
-    "google_news:dynamic:무역적자": {
-      "status": "error",
-      "error": "HTTPError",
-      "term": "무역적자"
+    "google_news:dynamic:트럼프": {
+      "status": "ok",
+      "count": 8,
+      "term": "트럼프"
     },
     "google_news:dynamic:페루": {
       "status": "ok",
-      "count": 16,
+      "count": 15,
       "term": "페루"
     },
     "google_news:dynamic:귀국길": {
@@ -113,20 +113,25 @@
       "count": 16,
       "term": "귀국길"
     },
-    "google_news:dynamic:마치고": {
-      "status": "ok",
-      "count": 15,
-      "term": "마치고"
-    },
     "google_news:dynamic:정상회담": {
       "status": "ok",
       "count": 18,
       "term": "정상회담"
     },
+    "google_news:dynamic:마치고": {
+      "status": "ok",
+      "count": 15,
+      "term": "마치고"
+    },
     "google_news:dynamic:한미": {
       "status": "ok",
       "count": 13,
       "term": "한미"
+    },
+    "google_news:dynamic:무역적자": {
+      "status": "ok",
+      "count": 18,
+      "term": "무역적자"
     },
     "naver_news_api": {
       "status": "needs_credentials"
@@ -149,9 +154,9 @@
     }
   },
   "source_summary": {
-    "ok_or_partial": 15,
-    "failed": 8,
-    "degraded": 4
+    "ok_or_partial": 20,
+    "failed": 1,
+    "degraded": 6
   },
   "naver_indices": {
     "KOSPI": "5,150.48",
@@ -160,31 +165,36 @@
   },
   "topic_counts": {
     "kr_market_flow": 1,
+    "kr_corporate_events": 2,
+    "kr_policy_economy": 25,
     "kr_diplomacy_summit": 30,
     "kr_semiconductor_ai": 9,
     "kr_bio_health": 1,
+    "kr_defense_shipbuilding": 1,
     "global_market": 27,
     "global_diplomacy_summit": 26,
     "us_macro_rates": 1,
     "us_china_trade_ai": 1,
     "japan_boj_fx": 1,
-    "dynamic:페루": 13,
+    "dynamic:트럼프": 5,
+    "dynamic:페루": 12,
     "dynamic:귀국길": 4,
-    "dynamic:마치고": 2,
-    "dynamic:정상회담": 12,
-    "dynamic:한미": 4
+    "dynamic:정상회담": 11,
+    "dynamic:마치고": 3,
+    "dynamic:한미": 3,
+    "dynamic:무역적자": 3
   },
   "trending_terms": [
     {
       "term": "대통령",
-      "count": 42,
-      "publisher_count": 28,
+      "count": 41,
+      "publisher_count": 27,
       "independent_story_count_estimate": 31,
-      "syndication_ratio_estimate": 0.262,
+      "syndication_ratio_estimate": 0.244,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 45,
-      "delta": -3,
-      "score": 112,
+      "previous_count": 42,
+      "delta": -1,
+      "score": 109,
       "examples": [
         "李대통령, 5박9일 순방 마치고 귀국…인사 논란·지지율 하락 등 내치 시험대",
         "순방 동행 기자단과 간담회 하는 이재명 대통령",
@@ -192,31 +202,15 @@
       ]
     },
     {
-      "term": "순방",
-      "count": 31,
-      "publisher_count": 23,
-      "independent_story_count_estimate": 22,
-      "syndication_ratio_estimate": 0.29,
-      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 33,
-      "delta": -2,
-      "score": 85,
-      "examples": [
-        "李대통령, 5박9일 순방 마치고 귀국…인사 논란·지지율 하락 등 내치 시험대",
-        "순방 동행 기자단과 간담회 하는 이재명 대통령",
-        "이 대통령, 성과 속 과제 남긴 순방 마무리...내치 '산적'"
-      ]
-    },
-    {
       "term": "트럼프",
-      "count": 28,
-      "publisher_count": 23,
-      "independent_story_count_estimate": 27,
-      "syndication_ratio_estimate": 0.036,
+      "count": 34,
+      "publisher_count": 24,
+      "independent_story_count_estimate": 32,
+      "syndication_ratio_estimate": 0.059,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 33,
-      "delta": -5,
-      "score": 79,
+      "previous_count": 28,
+      "delta": 6,
+      "score": 98,
       "examples": [
         "홍준표 “트럼프 별장 소환돼 청구서 강요받는 한국 대통령…그게 정상회담인가”",
         "[일요와이드] 트럼프 ’주한미군 철수’ 압박…’북미 회담’ 또 꺼내",
@@ -224,14 +218,46 @@
       ]
     },
     {
+      "term": "순방",
+      "count": 30,
+      "publisher_count": 22,
+      "independent_story_count_estimate": 22,
+      "syndication_ratio_estimate": 0.267,
+      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+      "previous_count": 31,
+      "delta": -1,
+      "score": 82,
+      "examples": [
+        "李대통령, 5박9일 순방 마치고 귀국…인사 논란·지지율 하락 등 내치 시험대",
+        "순방 동행 기자단과 간담회 하는 이재명 대통령",
+        "이 대통령, 성과 속 과제 남긴 순방 마무리...내치 '산적'"
+      ]
+    },
+    {
+      "term": "무역적자",
+      "count": 21,
+      "publisher_count": 19,
+      "independent_story_count_estimate": 20,
+      "syndication_ratio_estimate": 0.048,
+      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+      "previous_count": 18,
+      "delta": 3,
+      "score": 64,
+      "examples": [
+        "핵잠·전작권 ‘속도’ 공감했지만…트럼프 ‘무역적자’ 새 청구서 내밀었다",
+        "트럼프 ‘무역적자 청구서’ 압박 속 핵잠 등 안보협의 진전 요구한 이 대통령…‘동상이몽’ 정상회담",
+        "[한미 정상회담]“무역적자 900억달러” 청구서…韓, 반도체 신규 투자·美 에너지 구매 제시"
+      ]
+    },
+    {
       "term": "페루",
       "count": 21,
       "publisher_count": 20,
-      "independent_story_count_estimate": 15,
-      "syndication_ratio_estimate": 0.286,
+      "independent_story_count_estimate": 16,
+      "syndication_ratio_estimate": 0.238,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 22,
-      "delta": -1,
+      "previous_count": 21,
+      "delta": 0,
       "score": 62,
       "examples": [
         "이 대통령, 미·페루 순방 마치고 귀국길···동행기자단과 ‘벤치 소통’",
@@ -241,14 +267,14 @@
     },
     {
       "term": "귀국길",
-      "count": 21,
-      "publisher_count": 19,
+      "count": 20,
+      "publisher_count": 18,
       "independent_story_count_estimate": 11,
-      "syndication_ratio_estimate": 0.476,
+      "syndication_ratio_estimate": 0.45,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
       "previous_count": 21,
-      "delta": 0,
-      "score": 61,
+      "delta": -1,
+      "score": 58,
       "examples": [
         "이 대통령, G20·한미정상회담 등 미주 순방 마치고 귀국길",
         "미주 순방 마치고 귀국길 오늘 이 대통령…올해 정상외교 마무리",
@@ -257,30 +283,30 @@
     },
     {
       "term": "정상회담",
-      "count": 22,
-      "publisher_count": 17,
-      "independent_story_count_estimate": 22,
+      "count": 21,
+      "publisher_count": 16,
+      "independent_story_count_estimate": 21,
       "syndication_ratio_estimate": 0.0,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
       "previous_count": 22,
-      "delta": 0,
-      "score": 61,
+      "delta": -1,
+      "score": 58,
       "examples": [
         "국힘 “李대통령, 골프 아닌 정상회담 준비했어야…마러라고 참사”",
-        "이재명 대통령, 페루와 정상회담… 경제·방산·첨단기술 아우르는 미래협력 확대, 15개 협정·MOU 체결",
-        "한-미 정상회담 마친 이 대통령, 플로리다 습지 공원 산책…순방 마무리"
+        "한-미 정상회담 마친 이 대통령, 플로리다 습지 공원 산책…순방 마무리",
+        "이재명 대통령, 페루와 정상회담… 경제·방산·첨단기술 아우르는 미래협력 확대, 15개 협정·MOU 체결"
       ]
     },
     {
       "term": "마치고",
-      "count": 21,
-      "publisher_count": 18,
+      "count": 20,
+      "publisher_count": 17,
       "independent_story_count_estimate": 10,
-      "syndication_ratio_estimate": 0.524,
+      "syndication_ratio_estimate": 0.5,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
       "previous_count": 21,
-      "delta": 0,
-      "score": 60,
+      "delta": -1,
+      "score": 57,
       "examples": [
         "李대통령, 5박9일 순방 마치고 귀국…인사 논란·지지율 하락 등 내치 시험대",
         "이 대통령, G20·한미정상회담 등 미주 순방 마치고 귀국길",
@@ -289,46 +315,62 @@
     },
     {
       "term": "한미",
-      "count": 20,
-      "publisher_count": 17,
-      "independent_story_count_estimate": 20,
+      "count": 18,
+      "publisher_count": 15,
+      "independent_story_count_estimate": 18,
       "syndication_ratio_estimate": 0.0,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 21,
-      "delta": -1,
-      "score": 57,
+      "previous_count": 20,
+      "delta": -2,
+      "score": 51,
       "examples": [
+        "한미 비관세장벽 합의 이행 논의…통상본부장 \"디지털 규제 오해 해소\"",
         "경제외교 넓히고 '한미 정상화'…통상은 과제",
-        "순방 마무리한 이 대통령 귀국길…G20 참석, 페루 방문 이어 한미 정상회담",
-        "[한미 정상회담]“무역적자 900억달러” 청구서…韓, 반도체 신규 투자·美 에너지 구매 제시"
+        "순방 마무리한 이 대통령 귀국길…G20 참석, 페루 방문 이어 한미 정상회담"
       ]
     },
     {
-      "term": "무역적자",
-      "count": 18,
-      "publisher_count": 17,
-      "independent_story_count_estimate": 17,
-      "syndication_ratio_estimate": 0.056,
+      "term": "반도체",
+      "count": 13,
+      "publisher_count": 13,
+      "independent_story_count_estimate": 12,
+      "syndication_ratio_estimate": 0.077,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 22,
-      "delta": -4,
-      "score": 53,
+      "previous_count": 8,
+      "delta": 5,
+      "score": 44,
       "examples": [
-        "핵잠·전작권 ‘속도’ 공감했지만…트럼프 ‘무역적자’ 새 청구서 내밀었다",
-        "트럼프 ‘무역적자 청구서’ 압박 속 핵잠 등 안보협의 진전 요구한 이 대통령…‘동상이몽’ 정상회담",
-        "[한미 정상회담]“무역적자 900억달러” 청구서…韓, 반도체 신규 투자·美 에너지 구매 제시"
+        "[2026결산/반도체] 사상 최대 실적 쓴 K-반도체… `HBM4·비메모리·인프라` 3色 승부수",
+        "[기획] 수출 절반이 반도체…‘한쪽 엔진’에 의존하는 한국경제",
+        "마러라고, 반도체 흑자의 역설…삼성·SK 1770억달러 카드"
+      ]
+    },
+    {
+      "term": "규제",
+      "count": 11,
+      "publisher_count": 11,
+      "independent_story_count_estimate": 11,
+      "syndication_ratio_estimate": 0.0,
+      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+      "previous_count": 0,
+      "delta": 11,
+      "score": 44,
+      "examples": [
+        "美 의회, 바이오시밀러 규제 완화 추진...국내 기업 기회 넓어질까",
+        "통상본부장 이어 공정위 간부도 방미…美 디지털 규제 압박 대응",
+        "[ZD브리핑] 'AI 해커' 막는 에이전틱 AI 공개...한국 플랫폼 규제 국제 지수 첫 발표"
       ]
     },
     {
       "term": "달러",
       "count": 14,
-      "publisher_count": 12,
+      "publisher_count": 13,
       "independent_story_count_estimate": 14,
       "syndication_ratio_estimate": 0.0,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 17,
-      "delta": -3,
-      "score": 40,
+      "previous_count": 14,
+      "delta": 0,
+      "score": 41,
       "examples": [
         "트럼프 행정부, 민주당 반대에도 이스라엘에 60억 달러 무기판매 강행",
         "Z세대의 피클 열풍을 800만 달러 규모의 사업으로 키워낸 절친들",
@@ -336,23 +378,23 @@
       ]
     },
     {
-      "term": "핵잠",
-      "count": 11,
-      "publisher_count": 11,
-      "independent_story_count_estimate": 10,
-      "syndication_ratio_estimate": 0.091,
+      "term": "청구서",
+      "count": 12,
+      "publisher_count": 10,
+      "independent_story_count_estimate": 11,
+      "syndication_ratio_estimate": 0.083,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 12,
-      "delta": -1,
-      "score": 33,
+      "previous_count": 10,
+      "delta": 2,
+      "score": 36,
       "examples": [
-        "핵잠·전작권 ‘속도’ 공감했지만…트럼프 ‘무역적자’ 새 청구서 내밀었다",
-        "트럼프 ‘무역적자 청구서’ 압박 속 핵잠 등 안보협의 진전 요구한 이 대통령…‘동상이몽’ 정상회담",
-        "트럼프, 주한미군 빌미로 ‘무역적자 청구서’⋯ 핵잠·전작권 논의는 속도 내기로"
+        "홍준표 “트럼프 별장 소환돼 청구서 강요받는 한국 대통령…그게 정상회담인가”",
+        "5박 8일 순방 마친 이 대통령…한중 관계 개선에도 무거운 '트럼프 청구서'",
+        "핵잠·전작권 ‘속도’ 공감했지만…트럼프 ‘무역적자’ 새 청구서 내밀었다"
       ]
     },
     {
-      "term": "철수",
+      "term": "주한미군",
       "count": 10,
       "publisher_count": 10,
       "independent_story_count_estimate": 10,
@@ -363,8 +405,8 @@
       "score": 31,
       "examples": [
         "[일요와이드] 트럼프 ’주한미군 철수’ 압박…’북미 회담’ 또 꺼내",
-        "\"무역적자 해결 못하면 미군 철수\"…트럼프, 한국에 '초강수'",
-        "트럼프“무역적자 해소 안 되면 미군 철수”⋯ 시작부터 통상 압박"
+        "트럼프, 주한미군 철수 언급하며 '무역적자 해소' 압박",
+        "트럼프, 주한미군 빌미로 ‘무역적자 청구서’⋯ 핵잠·전작권 논의는 속도 내기로"
       ]
     },
     {
@@ -384,51 +426,67 @@
       ]
     },
     {
-      "term": "청구서",
+      "term": "핵잠",
       "count": 10,
-      "publisher_count": 8,
+      "publisher_count": 10,
       "independent_story_count_estimate": 9,
       "syndication_ratio_estimate": 0.1,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
       "previous_count": 11,
       "delta": -1,
-      "score": 28,
+      "score": 30,
       "examples": [
-        "홍준표 “트럼프 별장 소환돼 청구서 강요받는 한국 대통령…그게 정상회담인가”",
-        "5박 8일 순방 마친 이 대통령…한중 관계 개선에도 무거운 '트럼프 청구서'",
-        "핵잠·전작권 ‘속도’ 공감했지만…트럼프 ‘무역적자’ 새 청구서 내밀었다"
-      ]
-    },
-    {
-      "term": "주한미군",
-      "count": 9,
-      "publisher_count": 9,
-      "independent_story_count_estimate": 9,
-      "syndication_ratio_estimate": 0.0,
-      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 9,
-      "delta": 0,
-      "score": 27,
-      "examples": [
-        "[일요와이드] 트럼프 ’주한미군 철수’ 압박…’북미 회담’ 또 꺼내",
-        "트럼프, 주한미군 철수 언급하며 '무역적자 해소' 압박",
+        "핵잠·전작권 ‘속도’ 공감했지만…트럼프 ‘무역적자’ 새 청구서 내밀었다",
+        "트럼프 ‘무역적자 청구서’ 압박 속 핵잠 등 안보협의 진전 요구한 이 대통령…‘동상이몽’ 정상회담",
         "트럼프, 주한미군 빌미로 ‘무역적자 청구서’⋯ 핵잠·전작권 논의는 속도 내기로"
       ]
     },
     {
+      "term": "철수",
+      "count": 10,
+      "publisher_count": 10,
+      "independent_story_count_estimate": 10,
+      "syndication_ratio_estimate": 0.0,
+      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+      "previous_count": 10,
+      "delta": 0,
+      "score": 30,
+      "examples": [
+        "[일요와이드] 트럼프 ’주한미군 철수’ 압박…’북미 회담’ 또 꺼내",
+        "\"무역적자 해결 못하면 미군 철수\"…트럼프, 한국에 '초강수'",
+        "트럼프“무역적자 해소 안 되면 미군 철수”⋯ 시작부터 통상 압박"
+      ]
+    },
+    {
       "term": "압박",
-      "count": 9,
-      "publisher_count": 7,
-      "independent_story_count_estimate": 9,
+      "count": 10,
+      "publisher_count": 8,
+      "independent_story_count_estimate": 10,
       "syndication_ratio_estimate": 0.0,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
       "previous_count": 9,
-      "delta": 0,
-      "score": 25,
+      "delta": 1,
+      "score": 29,
       "examples": [
+        "통상본부장 이어 공정위 간부도 방미…美 디지털 규제 압박 대응",
         "[일요와이드] 트럼프 ’주한미군 철수’ 압박…’북미 회담’ 또 꺼내",
-        "[사설]트럼프의 안보·통상 압박 두드러진 한·미 정상회담",
-        "‘900억불 적자’ 반복한 트럼프… 관세·대미투자 압박 세진다"
+        "[사설]트럼프의 안보·통상 압박 두드러진 한·미 정상회담"
+      ]
+    },
+    {
+      "term": "수출",
+      "count": 7,
+      "publisher_count": 7,
+      "independent_story_count_estimate": 7,
+      "syndication_ratio_estimate": 0.0,
+      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+      "previous_count": 0,
+      "delta": 7,
+      "score": 28,
+      "examples": [
+        "K철강 美 수출 확대에도 쓴웃음… 현지 업계 규제 강화 촉구",
+        "한국식품안전관리인증원, 국제 식품안전 협력 5대 중점 사업 성료…케이 푸드 수출 기반 넓혔다",
+        "[美 의존 보고서①] 반도체가 연 수출 1조달러 시대…AI 호황에도 깊어진 성장 편중"
       ]
     },
     {
@@ -438,61 +496,13 @@
       "independent_story_count_estimate": 7,
       "syndication_ratio_estimate": 0.125,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 9,
-      "delta": -1,
+      "previous_count": 8,
+      "delta": 0,
       "score": 24,
       "examples": [
+        "한국식품안전관리인증원, 국제 식품안전 협력 5대 중점 사업 성료…케이 푸드 수출 기반 넓혔다",
         "이재명, 미·페루 순방 마무리…한미동맹 강화·글로벌 협력 확대",
-        "핵잠·조선업 '협력' 공감대…트럼프 '무역적자' 청구서는 숙제",
-        "李대통령 “핵잠 협력·북미대화 역할 당부”…트럼프, 무역적자·주한미군 비용 거론"
-      ]
-    },
-    {
-      "term": "반도체",
-      "count": 8,
-      "publisher_count": 8,
-      "independent_story_count_estimate": 8,
-      "syndication_ratio_estimate": 0.0,
-      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 12,
-      "delta": -4,
-      "score": 24,
-      "examples": [
-        "[2026결산/반도체] 사상 최대 실적 쓴 K-반도체… `HBM4·비메모리·인프라` 3色 승부수",
-        "[기획] 수출 절반이 반도체…‘한쪽 엔진’에 의존하는 한국경제",
-        "마러라고, 반도체 흑자의 역설…삼성·SK 1770억달러 카드"
-      ]
-    },
-    {
-      "term": "안보",
-      "count": 6,
-      "publisher_count": 6,
-      "independent_story_count_estimate": 6,
-      "syndication_ratio_estimate": 0.0,
-      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 0,
-      "delta": 6,
-      "score": 24,
-      "examples": [
-        "이 대통령, 미주 순방 마무리…한미관계 개선 속 통상·안보 과제",
-        "[사설]트럼프의 안보·통상 압박 두드러진 한·미 정상회담",
-        "트럼프 \"무역적자·안보 부담 불공정\"...李대통령 \"국방비 GDP 3.5% 목표\""
-      ]
-    },
-    {
-      "term": "과제",
-      "count": 6,
-      "publisher_count": 6,
-      "independent_story_count_estimate": 6,
-      "syndication_ratio_estimate": 0.0,
-      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 0,
-      "delta": 6,
-      "score": 24,
-      "examples": [
-        "이 대통령, 성과 속 과제 남긴 순방 마무리...내치 '산적'",
-        "경제외교 넓히고 '한미 정상화'…통상은 과제",
-        "이 대통령, 미주 순방 마무리…한미관계 개선 속 통상·안보 과제"
+        "핵잠·조선업 '협력' 공감대…트럼프 '무역적자' 청구서는 숙제"
       ]
     }
   ],
@@ -501,12 +511,12 @@
   "official_web_candidates": [],
   "public_batch_market": {
     "available": false,
-    "generated_at": "2026-12-20T20:01:15.495423+09:00",
+    "generated_at": "2026-12-20T20:11:16.428480+09:00",
     "status": "unavailable",
     "provider": "naver_public",
     "exact_1m_bars": false,
     "amount_method": "cumulative_trading_value_delta",
-    "elapsed_minutes_from_previous": 9.666397783333334,
+    "elapsed_minutes_from_previous": 10.01555095,
     "interval_leaders": [],
     "one_minute_samples_available": false,
     "minute_amount_exact": false,
@@ -533,33 +543,169 @@
     "minute_burst_leaders": [],
     "top10_share": null
   },
-  "item_count": 132,
+  "item_count": 166,
   "news_scan_target": 500,
   "query_group_count": 18,
-  "new_item_count": 3,
+  "new_item_count": 41,
   "new_items": [
     {
-      "topic": "kr_diplomacy_summit",
-      "title": "[일요와이드] 트럼프 ’주한미군 철수’ 압박…’북미 회담’ 또 꺼내",
-      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9CR0Ffb0c2NzNkbnhONnBJdExVY01OQXpfQmlfWEFNN3lwZVlPQ1F1Zy1IaWxVbXlCNy1OMWc5LVFPTmRaV2RLSUgyemViTXpFLW9Pc0k0ZXE5QXd2ZXd2V1B6VHlkQWs?oc=5",
-      "published_at": "Sun, 20 Dec 2026 08:45:00 GMT",
-      "publisher": "연합뉴스TV",
+      "topic": "kr_corporate_events",
+      "title": "[12월 셋째주 주요공시] 미래산업 투자 확대하는 상장기업들",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5DTUN3QVYwZlh0b1UwZEhWaFdxN0o5MTdJanZVeVBnbU1QX3FkaGVwTFluNk9LaGVRanFjTks3SlVTQUxuLUlCNGhsQnZENHBnaUJPUWdybmRDcmgxbFU2dDllOUN6aUdzYWNJSw?oc=5",
+      "published_at": "Sat, 19 Dec 2026 01:23:18 GMT",
+      "publisher": "데이터포커스",
       "discovery_source": "google_news_rss"
     },
     {
-      "topic": "global_market",
-      "title": "Flyte Aviation CEO, 보통주 약 480달러어치 매도",
-      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE15YmgydXlRaWZnLVNQSFp6b3NiaGdYcTdnekVxWXZqcVN2V1A4ZUFJZ2dPWFEta0d2X2FlX19BQU5wVXFDZkNqWFd5N3FGeHU0a0ZTUkpxVldpanptUVFOSWpuMDJvZUhLVG1jOFM5WG16MV9aMkJacFRPUQ?oc=5",
-      "published_at": "Sun, 20 Dec 2026 08:16:00 GMT",
-      "publisher": "Investing.com 한국어",
+      "topic": "kr_corporate_events",
+      "title": "[12월 18일 주요공시] DL이앤씨, 7595억원 복합사업 추진",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBXLU1KSnNQUGphd2hGX0NXd01MNDJZM0tKTjlLLVhYcXQ3UzVwX3JvX3VRZTBrMDRMckVxdUgwcWtucEplanh4OVlEMGhRbHFoZERvZ25xN0Itb0p6ZThKcFpkd08tdWdWbmx2aA?oc=5",
+      "published_at": "Fri, 18 Dec 2026 07:23:08 GMT",
+      "publisher": "데이터포커스",
       "discovery_source": "google_news_rss"
     },
     {
-      "topic": "global_market",
-      "title": "Axe Compute CEO, 보통주 2만3,849달러어치 매수",
-      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBSZnVwZlFHVjlJTDRCY29LQlNZSWduSGM0UFFHTU56M2xiandnbEE3NE5wOW5LdWhKdXk4QVlkXzhIM09MTng2YzhidmZqeXdZMGtjM1IzVlQ3bGZNRWdtLXR3X2MzdVByYlNaQlVtNVB6R19QbW9adk5Zbw?oc=5",
-      "published_at": "Sun, 20 Dec 2026 09:01:00 GMT",
-      "publisher": "Investing.com 한국어",
+      "topic": "kr_policy_economy",
+      "title": "세종 경제단체 \"한국은행 세종 이전 논의 환영…적극 추진 필요\"",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9WQW85RFNJQ2dUdS16T2pNYmtPbXhUODNSZGtVOHhVRVBIQ1NSa3NqNmpBSG96X0x0Y0ZOeGFyVW5TNWM0OENWYkh1eE5xMDJQeWdzcWw1Z0lQbDY2VG5QSdIBYEFVX3lxTE9WQW85RFNJQ2dUdS16T2pNYmtPbXhUODNSZGtVOHhVRVBIQ1NSa3NqNmpBSG96X0x0Y0ZOeGFyVW5TNWM0OENWYkh1eE5xMDJQeWdzcWw1Z0lQbDY2VG5QSQ?oc=5",
+      "published_at": "Sun, 20 Dec 2026 08:54:52 GMT",
+      "publisher": "연합뉴스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_policy_economy",
+      "title": "내년 경제정책·공공기관 이전 이번주 윤곽",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1iMzZKbzlQNEtzdlpmQXFDVWFRd2ZiNlhMUF9USVMwUnZzUTNXckQ0X0QyNnllVnZkc29rcTNFU3FlYXU3N2g1WktCQ181aUw5QzdDamhrQnFNQQ?oc=5",
+      "published_at": "Sun, 20 Dec 2026 09:10:23 GMT",
+      "publisher": "한국경제",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_policy_economy",
+      "title": "[미지답 칼럼] 규제에 발목 잡힌 '대한민국 과학의 심장'",
+      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE50elVrNHBsV2lKM3ExRkZzUVFSRi1sMmpIUzFmalhUYVhjWS1UV29pay1nWWl0RDJtaHo2ODhEcEpLYTdUWFNXUDI0VnNiU0NnRTcxWmZmemhGMUdWcTdCQ2ZYT0g4aDVYMGtueUJR0gFzQVVfeXFMT2VBeWN5enpfZ3h3cEtEMEdCQWJpN1RDeHEybURuMVVBUnFERmlXTDdFYk0wRkZ6ZS1OMjBMVjhXN0lCXzd1TUViVmhZS1RMZ2JfQ3ZFa3ZkUF9PTTk4bmtsR0k0STYwQW9LWFA0VHhWMkpGUQ?oc=5",
+      "published_at": "Sun, 20 Dec 2026 09:00:00 GMT",
+      "publisher": "한국일보",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_policy_economy",
+      "title": "세종 경제계 \"한국은행 이전으로 경제정책 공조 강화해야\"",
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9QMm1LMDFRYWZ4T0dqSF9yanJKMkh2SjF3d0cxMTBYLVF5VWRPTjhfR0dfbGJQbEl5VVB6bEtVZ0oxSk8xSmNtTDFBM3JYRTEzMFJyWldHcHdkNjFvR3d0aGcyU3d3aVVjbTQtbHQ3UEZhZw?oc=5",
+      "published_at": "Sun, 20 Dec 2026 03:22:11 GMT",
+      "publisher": "굿모닝충청",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_policy_economy",
+      "title": "한은 꼭 서울에 있어야 하나…금융중심지론 vs 균형발전론 ‘팽팽’",
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE1EX0VtZ0poWGZBR2N6b2U2N0JsNVdNNzN3UFYtM1hDWTVjT0kxWkZ6Tmw4Z3VpbS1jX1pxQUFFendSZWVKT2swcEZyWXlvVm1fUjliM3d3VXpGU0RJQk9SSm9fOERQZ0hpaUlBdnViSWlaQQ?oc=5",
+      "published_at": "Sun, 20 Dec 2026 07:22:00 GMT",
+      "publisher": "한겨레",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_policy_economy",
+      "title": "[6G 비전 페스트 결산]6G 산업 주도권, 표준화·규제개선 서둘러야",
+      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE15UFROMV9namwwSHRCUjNWYWxMOHpBUE01a2U5dUJGbVFKLXM2WTVpOGVUQXI1Z19KcEY5ay1kX195QnQzRFAxb1Rvd1hKdw?oc=5",
+      "published_at": "Sun, 20 Dec 2026 07:06:00 GMT",
+      "publisher": "전자신문",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_policy_economy",
+      "title": "美 의회, 바이오시밀러 규제 완화 추진...국내 기업 기회 넓어질까",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9fMm43UFdLUk9YckRnMmRjNTNZNmlydEhSQUhRMmxMVWUtVWM0OVBVX2Jra3l1TnRtc0lma25BbGJlNXZoNU9rOUVOVmhqSDlWZzNYR3VtRXpRakNaYUE?oc=5",
+      "published_at": "Sun, 20 Dec 2026 08:43:00 GMT",
+      "publisher": "뉴스투데이",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_policy_economy",
+      "title": "세종상공회의소 “한국은행 세종 이전, 국가경제 지속 성장 위한 선택”",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE52eW1vbURLUGR3OUxOcXVHUE5QSUFKUGtWbUVUX25FZkhYMVlOcDEtT0FGbGxWbldfbEVZZEgtTDBJcC1leWZIWXpoZHlJMXhtX045QnFGZ2RvZXpTaDJJNXFjVkpNanFC?oc=5",
+      "published_at": "Sun, 20 Dec 2026 05:18:00 GMT",
+      "publisher": "충청타임즈",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_policy_economy",
+      "title": "통상본부장 이어 공정위 간부도 방미…美 디지털 규제 압박 대응",
+      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPWVJyQmJrMVd6LU02QzA5dGl5LVpPVDlIZGIwWVJxOUkwTjhDVFRmNlgyTzNjTzFBTkNTZ1Y0ejRReE16eTZXbWp1SXhzUFJhUFA4b1h6QS1DcXNzcE1GbFZCRW9wckp5YTF3aUxmSUV4MXBuWmtOeUR6dDBpcVVwdk1MbWEtdw?oc=5",
+      "published_at": "Sun, 20 Dec 2026 01:03:00 GMT",
+      "publisher": "Chosunbiz",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_policy_economy",
+      "title": "KMI, 美 식품 수입규제 대응 방안 모색",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE10MVhiQXNibkVXUGNMVzZzQWJTdFMwYTNWbDhtdGcwNjM3VzBqZ2ZsRTk4WmZwUjdOMVlKTGZSc0swcElXd0pxMFBUOHdRTFhianVDUHVaaDVaRU5kNllodjFDdTVTY21YR2c?oc=5",
+      "published_at": "Sun, 20 Dec 2026 08:49:39 GMT",
+      "publisher": "수산인신문",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_policy_economy",
+      "title": "[ZD브리핑] 'AI 해커' 막는 에이전틱 AI 공개...한국 플랫폼 규제 국제 지수 첫 발표",
+      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9HNmtRNzA1X3BEOUhWU09GOTdQRFlLYUl4YnJBVUxTU01Kakg4THluMlQtcE1yZTZ6VEd6blVjYjQ5c2hTMVdlTDFvMFR2NjcxNHBOY21B?oc=5",
+      "published_at": "Sun, 20 Dec 2026 03:38:34 GMT",
+      "publisher": "지디넷코리아",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_policy_economy",
+      "title": "'위험 프리미엄' 경고장…한은 이전 예고에 통화정책 부실 우려 '긴장 최고조' [지금이뉴스]",
+      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE95WjV5a1BicVlPR3NxcFg1Nmg3eTMybGNIMmhPckNzdDI1dzhuRjI3TXV5NDBnQ1EyZDNsLXd1UXVvZ0xFaF9KWGMtUjhmS25DZjlNMUtwekhBc3k1eS1oMW9VWTc2M3llVjdvRHJmYWhIWk1LS3c?oc=5",
+      "published_at": "Sun, 20 Dec 2026 04:35:00 GMT",
+      "publisher": "YTN",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_policy_economy",
+      "title": "집값 하락·대출 수요 둔화…내년 가계대출 규제 완화되나",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9FcmtQcFdlMlpSTzJuVFA1N1laaFFxNm5iVUZJZ2RCc0xib2FkRnA0QWczbTdWcFFRQjYwQmo5OEMyQ0NFQ1lZTTNkZ2hpNlJkS2wySFJ5c012aW01Wm5fOXJmR1V1N2NELWF3ZEk0elPSAXRBVV95cUxPLUtrRE94RjdZXzZ2REtGOEVHX0FIR0piVVFEVXVJeTRDTXhvUGlyTklENjBQazEyRVJsbUVoMm1WMkY4NnI4YmQzS3Q3NnNqak5mQ3VXbXpjYmpSLWxlYV9iY0RObnlWV2RXdmtiVFY3WFJnNA?oc=5",
+      "published_at": "Sun, 20 Dec 2026 05:03:27 GMT",
+      "publisher": "산경투데이",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_policy_economy",
+      "title": "美 SEC, 디파이 규제 완화 시사…“디지털자산의 큰 승리”",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE42XzdnWGppYTdtV3UtTlhjNm14X0FSQlUycllGVGFLUU5yUnYtMlI1T2Q2ZUo4MVEzc3VJaFhIdGtDemFOR2ROY2VlRFFIM2FReFZRMkFVZUJYUQ?oc=5",
+      "published_at": "Sun, 20 Dec 2026 00:00:02 GMT",
+      "publisher": "한국경제",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_policy_economy",
+      "title": "집값 내리고 성장전망 밝은데…내년 대출규제 어떻게",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9oREpqQ3BUREhYNEZBUjY1ckxNTlNMSk92dFN1QWhHYW1yd01PazRobmpWa2ZNemRmd1J0YVRsSmtTZTRtTHlEeW5JRmJqZzhtdDNncjFRTTVaRU3SAWBBVV95cUxQMUJ5a3NJSldFSEpidXJrUm1ZM3dnLVVDaUVpbHpxVE8zOEdrNE1FV1RCWW53YnZEZ1Z6alNBbXZVOE9kOXhJYzFQaUdVQnpjUThxdld6ZENXTV9PWlllTFM?oc=5",
+      "published_at": "Sat, 19 Dec 2026 21:33:02 GMT",
+      "publisher": "연합뉴스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_policy_economy",
+      "title": "국제결제은행, 한은 이전 논란에 “중앙은행 독립성이 통화정책 보호”",
+      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPRENhZmQ4RWFfZW1mLVRIaDJvTVJJQVBhLTF5ZVZLV1JYSTVtQ0dIUVFteF9kMGEyNC1oOXk3TE5OczFFN3ZWa1FYWTZNR1lKSnI4SVhCd0FERGFqUnMxTWxHTFBYNG9wdW5TMm1HSVUxa0ZFS0g5TkNRUHJYX0p6aGxMTklfd9IBmgFBVV95cUxQZ1RxdUxMTmdOMzFOZ3B0MWc5ZWdmVlBubjB4VVc2UnppeUVEZXFyT1ZiMjlBZ05URk9nMVVzSGxYbXZEV3YzdTJiX2lXMV9TNE1iaXlKXzJUMVNBQ29xVU5uamNhMkRuV2NObC0zWjVsQVBGQzhFcnZUeXFmZTZWZkhrelppQlJ4UEt1QlZCT2lVY1FURmdlOHdn?oc=5",
+      "published_at": "Sun, 20 Dec 2026 05:52:00 GMT",
+      "publisher": "Chosunbiz",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_policy_economy",
+      "title": "새해 은행 대출 숨통 트일 듯…규제 유지에도 한도 재설정",
+      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1HZ1VZeU5GRURSZDBmaWtfWFREWlEtblZ3aW4tQTk0d3dBZzJ3WHJ0Q3dUZll0Qzcta1VkSVFxdklxQXpVWWswOXBNSEZtMk1kUXpwc0RKMWFyWXRTSWNZT3FubGhkc2pPX3hRZ0tNMHlremxR?oc=5",
+      "published_at": "Sat, 19 Dec 2026 21:33:02 GMT",
+      "publisher": "연합뉴스 한민족센터",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_policy_economy",
+      "title": "새벽배송 규제 움직임에...기사들 집단 반발, 소공인은 “매출 감소” 우려",
+      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1tWnFGMFhJWVp2MXVhV2xnTjc3X1hhYnE4dnkxN1FkZkNScTVneWN2ajRrZ3A2YXMwY090T01OTURXSHpicEw3aHFaMnAtSXpSZFhIdHQxYk1zSWt0R25ILU1B?oc=5",
+      "published_at": "Sun, 20 Dec 2026 08:56:00 GMT",
+      "publisher": "미주중앙일보",
       "discovery_source": "google_news_rss"
     }
   ],
@@ -570,6 +716,222 @@
       "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5Ibkd6NThrZDhWRjNoV3dDZS1rc0FFc05CdFQ1eVZKVk9XOXZpQlkwNTBhTWlWb21zS1JJTjNlUERYSHpSWGVqc2ViUEdQZjA5SGdsYUpodzUxRmVyYTdIMg?oc=5",
       "published_at": "Sat, 19 Dec 2026 23:15:00 GMT",
       "publisher": "https://www.theconnectmoney.com/",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_corporate_events",
+      "title": "[12월 셋째주 주요공시] 미래산업 투자 확대하는 상장기업들",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5DTUN3QVYwZlh0b1UwZEhWaFdxN0o5MTdJanZVeVBnbU1QX3FkaGVwTFluNk9LaGVRanFjTks3SlVTQUxuLUlCNGhsQnZENHBnaUJPUWdybmRDcmgxbFU2dDllOUN6aUdzYWNJSw?oc=5",
+      "published_at": "Sat, 19 Dec 2026 01:23:18 GMT",
+      "publisher": "데이터포커스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_corporate_events",
+      "title": "[12월 18일 주요공시] DL이앤씨, 7595억원 복합사업 추진",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBXLU1KSnNQUGphd2hGX0NXd01MNDJZM0tKTjlLLVhYcXQ3UzVwX3JvX3VRZTBrMDRMckVxdUgwcWtucEplanh4OVlEMGhRbHFoZERvZ25xN0Itb0p6ZThKcFpkd08tdWdWbmx2aA?oc=5",
+      "published_at": "Fri, 18 Dec 2026 07:23:08 GMT",
+      "publisher": "데이터포커스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_policy_economy",
+      "title": "세종 경제단체 \"한국은행 세종 이전 논의 환영…적극 추진 필요\"",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9WQW85RFNJQ2dUdS16T2pNYmtPbXhUODNSZGtVOHhVRVBIQ1NSa3NqNmpBSG96X0x0Y0ZOeGFyVW5TNWM0OENWYkh1eE5xMDJQeWdzcWw1Z0lQbDY2VG5QSdIBYEFVX3lxTE9WQW85RFNJQ2dUdS16T2pNYmtPbXhUODNSZGtVOHhVRVBIQ1NSa3NqNmpBSG96X0x0Y0ZOeGFyVW5TNWM0OENWYkh1eE5xMDJQeWdzcWw1Z0lQbDY2VG5QSQ?oc=5",
+      "published_at": "Sun, 20 Dec 2026 08:54:52 GMT",
+      "publisher": "연합뉴스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_policy_economy",
+      "title": "내년 경제정책·공공기관 이전 이번주 윤곽",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1iMzZKbzlQNEtzdlpmQXFDVWFRd2ZiNlhMUF9USVMwUnZzUTNXckQ0X0QyNnllVnZkc29rcTNFU3FlYXU3N2g1WktCQ181aUw5QzdDamhrQnFNQQ?oc=5",
+      "published_at": "Sun, 20 Dec 2026 09:10:23 GMT",
+      "publisher": "한국경제",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_policy_economy",
+      "title": "[미지답 칼럼] 규제에 발목 잡힌 '대한민국 과학의 심장'",
+      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE50elVrNHBsV2lKM3ExRkZzUVFSRi1sMmpIUzFmalhUYVhjWS1UV29pay1nWWl0RDJtaHo2ODhEcEpLYTdUWFNXUDI0VnNiU0NnRTcxWmZmemhGMUdWcTdCQ2ZYT0g4aDVYMGtueUJR0gFzQVVfeXFMT2VBeWN5enpfZ3h3cEtEMEdCQWJpN1RDeHEybURuMVVBUnFERmlXTDdFYk0wRkZ6ZS1OMjBMVjhXN0lCXzd1TUViVmhZS1RMZ2JfQ3ZFa3ZkUF9PTTk4bmtsR0k0STYwQW9LWFA0VHhWMkpGUQ?oc=5",
+      "published_at": "Sun, 20 Dec 2026 09:00:00 GMT",
+      "publisher": "한국일보",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_policy_economy",
+      "title": "세종 경제계 \"한국은행 이전으로 경제정책 공조 강화해야\"",
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9QMm1LMDFRYWZ4T0dqSF9yanJKMkh2SjF3d0cxMTBYLVF5VWRPTjhfR0dfbGJQbEl5VVB6bEtVZ0oxSk8xSmNtTDFBM3JYRTEzMFJyWldHcHdkNjFvR3d0aGcyU3d3aVVjbTQtbHQ3UEZhZw?oc=5",
+      "published_at": "Sun, 20 Dec 2026 03:22:11 GMT",
+      "publisher": "굿모닝충청",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_policy_economy",
+      "title": "한은 꼭 서울에 있어야 하나…금융중심지론 vs 균형발전론 ‘팽팽’",
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE1EX0VtZ0poWGZBR2N6b2U2N0JsNVdNNzN3UFYtM1hDWTVjT0kxWkZ6Tmw4Z3VpbS1jX1pxQUFFendSZWVKT2swcEZyWXlvVm1fUjliM3d3VXpGU0RJQk9SSm9fOERQZ0hpaUlBdnViSWlaQQ?oc=5",
+      "published_at": "Sun, 20 Dec 2026 07:22:00 GMT",
+      "publisher": "한겨레",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_policy_economy",
+      "title": "[6G 비전 페스트 결산]6G 산업 주도권, 표준화·규제개선 서둘러야",
+      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE15UFROMV9namwwSHRCUjNWYWxMOHpBUE01a2U5dUJGbVFKLXM2WTVpOGVUQXI1Z19KcEY5ay1kX195QnQzRFAxb1Rvd1hKdw?oc=5",
+      "published_at": "Sun, 20 Dec 2026 07:06:00 GMT",
+      "publisher": "전자신문",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_policy_economy",
+      "title": "美 의회, 바이오시밀러 규제 완화 추진...국내 기업 기회 넓어질까",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9fMm43UFdLUk9YckRnMmRjNTNZNmlydEhSQUhRMmxMVWUtVWM0OVBVX2Jra3l1TnRtc0lma25BbGJlNXZoNU9rOUVOVmhqSDlWZzNYR3VtRXpRakNaYUE?oc=5",
+      "published_at": "Sun, 20 Dec 2026 08:43:00 GMT",
+      "publisher": "뉴스투데이",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_policy_economy",
+      "title": "세종상공회의소 “한국은행 세종 이전, 국가경제 지속 성장 위한 선택”",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE52eW1vbURLUGR3OUxOcXVHUE5QSUFKUGtWbUVUX25FZkhYMVlOcDEtT0FGbGxWbldfbEVZZEgtTDBJcC1leWZIWXpoZHlJMXhtX045QnFGZ2RvZXpTaDJJNXFjVkpNanFC?oc=5",
+      "published_at": "Sun, 20 Dec 2026 05:18:00 GMT",
+      "publisher": "충청타임즈",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_policy_economy",
+      "title": "통상본부장 이어 공정위 간부도 방미…美 디지털 규제 압박 대응",
+      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPWVJyQmJrMVd6LU02QzA5dGl5LVpPVDlIZGIwWVJxOUkwTjhDVFRmNlgyTzNjTzFBTkNTZ1Y0ejRReE16eTZXbWp1SXhzUFJhUFA4b1h6QS1DcXNzcE1GbFZCRW9wckp5YTF3aUxmSUV4MXBuWmtOeUR6dDBpcVVwdk1MbWEtdw?oc=5",
+      "published_at": "Sun, 20 Dec 2026 01:03:00 GMT",
+      "publisher": "Chosunbiz",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_policy_economy",
+      "title": "KMI, 美 식품 수입규제 대응 방안 모색",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE10MVhiQXNibkVXUGNMVzZzQWJTdFMwYTNWbDhtdGcwNjM3VzBqZ2ZsRTk4WmZwUjdOMVlKTGZSc0swcElXd0pxMFBUOHdRTFhianVDUHVaaDVaRU5kNllodjFDdTVTY21YR2c?oc=5",
+      "published_at": "Sun, 20 Dec 2026 08:49:39 GMT",
+      "publisher": "수산인신문",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_policy_economy",
+      "title": "[ZD브리핑] 'AI 해커' 막는 에이전틱 AI 공개...한국 플랫폼 규제 국제 지수 첫 발표",
+      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9HNmtRNzA1X3BEOUhWU09GOTdQRFlLYUl4YnJBVUxTU01Kakg4THluMlQtcE1yZTZ6VEd6blVjYjQ5c2hTMVdlTDFvMFR2NjcxNHBOY21B?oc=5",
+      "published_at": "Sun, 20 Dec 2026 03:38:34 GMT",
+      "publisher": "지디넷코리아",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_policy_economy",
+      "title": "한미 비관세장벽 합의 이행 논의…통상본부장 \"디지털 규제 오해 해소\"",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9yY08zTm5jYjhJSm1KR3JYeTJXOWVDMjJVc1NkS3FzaVBDVDJQZHg5clR5ZTNGc2pHVnhDYXUzY1p2VUhjamdfRnpoZnJCRUFvY3U4VHZad3RScXJzYWl4WE43THdWNTl00gFuQVVfeXFMUHBzQ1BRNzctWVVqYzdZNXZuaHd0aVlmUHYxdFBpS05GMi16QzhzaW1GbEp5ZjJ4QTZnY3N3SWRYakNINnlZU1VRRXI5Y1JQQXNaeGl5ZTdDS29TWnRodXp2Y0xwZnd0LXA1X0Y1amc?oc=5",
+      "published_at": "Sun, 20 Dec 2026 05:53:15 GMT",
+      "publisher": "머니투데이",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_policy_economy",
+      "title": "'위험 프리미엄' 경고장…한은 이전 예고에 통화정책 부실 우려 '긴장 최고조' [지금이뉴스]",
+      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE95WjV5a1BicVlPR3NxcFg1Nmg3eTMybGNIMmhPckNzdDI1dzhuRjI3TXV5NDBnQ1EyZDNsLXd1UXVvZ0xFaF9KWGMtUjhmS25DZjlNMUtwekhBc3k1eS1oMW9VWTc2M3llVjdvRHJmYWhIWk1LS3c?oc=5",
+      "published_at": "Sun, 20 Dec 2026 04:35:00 GMT",
+      "publisher": "YTN",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_policy_economy",
+      "title": "집값 하락·대출 수요 둔화…내년 가계대출 규제 완화되나",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9FcmtQcFdlMlpSTzJuVFA1N1laaFFxNm5iVUZJZ2RCc0xib2FkRnA0QWczbTdWcFFRQjYwQmo5OEMyQ0NFQ1lZTTNkZ2hpNlJkS2wySFJ5c012aW01Wm5fOXJmR1V1N2NELWF3ZEk0elPSAXRBVV95cUxPLUtrRE94RjdZXzZ2REtGOEVHX0FIR0piVVFEVXVJeTRDTXhvUGlyTklENjBQazEyRVJsbUVoMm1WMkY4NnI4YmQzS3Q3NnNqak5mQ3VXbXpjYmpSLWxlYV9iY0RObnlWV2RXdmtiVFY3WFJnNA?oc=5",
+      "published_at": "Sun, 20 Dec 2026 05:03:27 GMT",
+      "publisher": "산경투데이",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_policy_economy",
+      "title": "美 SEC, 디파이 규제 완화 시사…“디지털자산의 큰 승리”",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE42XzdnWGppYTdtV3UtTlhjNm14X0FSQlUycllGVGFLUU5yUnYtMlI1T2Q2ZUo4MVEzc3VJaFhIdGtDemFOR2ROY2VlRFFIM2FReFZRMkFVZUJYUQ?oc=5",
+      "published_at": "Sun, 20 Dec 2026 00:00:02 GMT",
+      "publisher": "한국경제",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_policy_economy",
+      "title": "집값 내리고 성장전망 밝은데…내년 대출규제 어떻게",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9oREpqQ3BUREhYNEZBUjY1ckxNTlNMSk92dFN1QWhHYW1yd01PazRobmpWa2ZNemRmd1J0YVRsSmtTZTRtTHlEeW5JRmJqZzhtdDNncjFRTTVaRU3SAWBBVV95cUxQMUJ5a3NJSldFSEpidXJrUm1ZM3dnLVVDaUVpbHpxVE8zOEdrNE1FV1RCWW53YnZEZ1Z6alNBbXZVOE9kOXhJYzFQaUdVQnpjUThxdld6ZENXTV9PWlllTFM?oc=5",
+      "published_at": "Sat, 19 Dec 2026 21:33:02 GMT",
+      "publisher": "연합뉴스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_policy_economy",
+      "title": "국제결제은행, 한은 이전 논란에 “중앙은행 독립성이 통화정책 보호”",
+      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPRENhZmQ4RWFfZW1mLVRIaDJvTVJJQVBhLTF5ZVZLV1JYSTVtQ0dIUVFteF9kMGEyNC1oOXk3TE5OczFFN3ZWa1FYWTZNR1lKSnI4SVhCd0FERGFqUnMxTWxHTFBYNG9wdW5TMm1HSVUxa0ZFS0g5TkNRUHJYX0p6aGxMTklfd9IBmgFBVV95cUxQZ1RxdUxMTmdOMzFOZ3B0MWc5ZWdmVlBubjB4VVc2UnppeUVEZXFyT1ZiMjlBZ05URk9nMVVzSGxYbXZEV3YzdTJiX2lXMV9TNE1iaXlKXzJUMVNBQ29xVU5uamNhMkRuV2NObC0zWjVsQVBGQzhFcnZUeXFmZTZWZkhrelppQlJ4UEt1QlZCT2lVY1FURmdlOHdn?oc=5",
+      "published_at": "Sun, 20 Dec 2026 05:52:00 GMT",
+      "publisher": "Chosunbiz",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_policy_economy",
+      "title": "새해 은행 대출 숨통 트일 듯…규제 유지에도 한도 재설정",
+      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1HZ1VZeU5GRURSZDBmaWtfWFREWlEtblZ3aW4tQTk0d3dBZzJ3WHJ0Q3dUZll0Qzcta1VkSVFxdklxQXpVWWswOXBNSEZtMk1kUXpwc0RKMWFyWXRTSWNZT3FubGhkc2pPX3hRZ0tNMHlremxR?oc=5",
+      "published_at": "Sat, 19 Dec 2026 21:33:02 GMT",
+      "publisher": "연합뉴스 한민족센터",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_policy_economy",
+      "title": "새벽배송 규제 움직임에...기사들 집단 반발, 소공인은 “매출 감소” 우려",
+      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1tWnFGMFhJWVp2MXVhV2xnTjc3X1hhYnE4dnkxN1FkZkNScTVneWN2ajRrZ3A2YXMwY090T01OTURXSHpicEw3aHFaMnAtSXpSZFhIdHQxYk1zSWt0R25ILU1B?oc=5",
+      "published_at": "Sun, 20 Dec 2026 08:56:00 GMT",
+      "publisher": "미주중앙일보",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_policy_economy",
+      "title": "한국주택금융공사 강원서부지사, 춘천동부노인복지관에 온누리상품권 50만원 후원",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1Iek96S3lRQjVQZXlyeWppODhHUUdEbGoteDF6aUE3STFSM25tMzQyNHg0ZnpFODVOWTJCTGV4SXQ3QlcxRGNScDl5NGplVzFJV1hidXlSMS1nbG5XdURLUTJ6MUFVUFU?oc=5",
+      "published_at": "Sun, 20 Dec 2026 06:30:07 GMT",
+      "publisher": "강원도민일보",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_policy_economy",
+      "title": "자사주 매입 규제 풀었지만…코스피 상장사 5곳만 활용",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1wN2R6dTJlUnFCUDg5MXpta1VQbmhfRGM5Wl90aFQzQkhhM05pQ3hZOFRudGVZb0VDUmpTM29xM2U5dFUyY1habzJfNncyWEVTY0s2RElaMWNoSzY4aEZjTGk1OGs?oc=5",
+      "published_at": "Sun, 20 Dec 2026 02:13:17 GMT",
+      "publisher": "서울경제TV",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_policy_economy",
+      "title": "K철강 美 수출 확대에도 쓴웃음… 현지 업계 규제 강화 촉구",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE8zMldiN0pVZ3NQQi1QRFRYSm9pUVRIcmE2WnpReXdkSnhYRmlFaXN1d3RrcGZEaHN2bnZLQ2FaNTE1X1lZb3pMSlFWLU8xeWoxSUR6VDNFM2JkT3JBSW1nOFBNRHd4RUROM21QYmc5V0XSAXRBVV95cUxPNTYwaXBTa19Da29zNHNEaXRzTXRORXlyWkNHYktWOVVOeUJiN212TkRONUthUXU0RzI4OUdhU19pSWRrVF9rYWwtcDJBbkxKM2htRnEyajZCd2dodWFPU0RHeXR2YmhnVVFZd1FjOGZnbzBnOQ?oc=5",
+      "published_at": "Sat, 19 Dec 2026 23:00:00 GMT",
+      "publisher": "IT조선",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_policy_economy",
+      "title": "[해외토픽] AISI, 2027년 철강 관세 유지·강화 요구",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1lX0ZWcWlvV0h2MUpMQ3NVcEFWeG5tbExsSUw2Z0gtVmNka2dCY0FaSzYxVDNPZVY5amxpTVczUnhjdFIxM21yTk5SMklIVDNBVjZqeGZyd3NjZnhTbjdPMHR6RDJjbFBhc2d3RA?oc=5",
+      "published_at": "Sun, 20 Dec 2026 03:53:58 GMT",
+      "publisher": "페로타임즈",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_policy_economy",
+      "title": "한국식품안전관리인증원, 국제 식품안전 협력 5대 중점 사업 성료…케이 푸드 수출 기반 넓혔다",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5EYU1OUjlGX1Z4NldkYV9RZWJlaGE1T0tIZll4OXVOcXdTemNxVGpXTTRxSC0zcUZhZk9wZm1NNUN6QktQUEo2MWxhNDU4MG5kRjROVm5JUEloSmVJbFNoRll4X3RsRkVFeDVZ?oc=5",
+      "published_at": "Sun, 20 Dec 2026 03:22:20 GMT",
+      "publisher": "청주일보",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_policy_economy",
+      "title": "초기 투자 57% 상위 10곳 독식…美 진출해도 판로·규제 '이중고'",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBBQXpUME80MjBWU3VFU05SWmhVbHo5dlAxMjk4MkJsVE9LVzVEcllGbm9zS21rMDQ1TjJ5Y1VvdVBZVlE2REZlX3FldVZxenc4UnQxYzktVjdFUm93Q1l4bXRVZTRTRE1r0gFsQVVfeXFMT2kyNlBQbHAzeXdva2lNWldkQXAwc1RoQ2NnOUo4YUlUQXFya2xPSTZIbzBSVVZpNTFhaUNaRWU1SG0tRk14M3FfNUlHSTVsQUUtN0FlSV9uUW82Z3JQYnFHc2xPeENfZWkxTHZ2?oc=5",
+      "published_at": "Sun, 20 Dec 2026 03:25:03 GMT",
+      "publisher": "블로터",
       "discovery_source": "google_news_rss"
     },
     {
@@ -622,6 +984,14 @@
     },
     {
       "topic": "kr_diplomacy_summit",
+      "title": "[속보] 이 대통령 \"청와대도 국회도 세종으로 이전…전라도 퍼주기 아냐\"",
+      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBoNThxZl8yUjM1RGZ3cy11Z0V1SUhJT1VPME9hckFVWnZmZVVRWWRwMGVPc0xoQzdMX3hYR1R4eGVjNC1DMko0MzdWRUItNGUxQXpnQVF6SFBSUGRuMlVFNm9LRjZjRmNqSktMbk1tOWFlSW4w?oc=5",
+      "published_at": "Sun, 20 Dec 2026 10:59:12 GMT",
+      "publisher": "부산일보",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_diplomacy_summit",
       "title": "이 대통령, G20·한미정상회담 등 미주 순방 마치고 귀국길",
       "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBNaXQ5YkpON1RhbmJmWjFNRDVuVnQ0U1RmY0JpSDdNZy02Tm9IeTF1bUNaXzdXREJtRFI3aDJlWlI2NThJYVNvaUx4Q290WHFteVhNMk9LdF8tNWFhTjMydDdtcnd6d01LNzBvVFpJbzJzeDkzNEhvdTN30gF6QVVfeXFMTUd0WEp4SVNpMXBxeDBPTVdWX0ZsNlRkUWl2YTc3Z0c3QUMtbUs0N0tMSzF4SHcxekFld2l0Z2hLTGw0ZnpVVk1nd2J3TDRVTlFTQkMwUjUzWFVBN1A3eC1BTHF5c0xITVVSNHphQVZjRkFPS2l1OHpTUmc?oc=5",
       "published_at": "Sun, 20 Dec 2026 02:00:20 GMT",
@@ -670,14 +1040,6 @@
     },
     {
       "topic": "kr_diplomacy_summit",
-      "title": "이재명 대통령, 페루와 정상회담… 경제·방산·첨단기술 아우르는 미래협력 확대, 15개 협정·MOU 체결",
-      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFA5NlF6SGJvbVFwWV92cjBxNjF2cXUtOUpvdkd2WTNqQlJGamxPSDd3N1pZS1FrcXRkMm0wQ1d2NXVnYWFMNkJscWlRbzdCWnZOakoyWlRieE5fQUdGbTEzSVBxUVZrdw?oc=5",
-      "published_at": "Sun, 20 Dec 2026 05:26:06 GMT",
-      "publisher": "뉴뉴스",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "kr_diplomacy_summit",
       "title": "李대통령, G20 ·韓美회담 등 미주순방 일정 마치고 귀국길",
       "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5xanB3WEdnaC0tUl96eWlmbDVBeXNWc0hmR0R5Z3FhUWlpZDA4VW0yMVFsMVp6NWtEZzluRGZfZ0E3bW5ZNE93c3lBaHprcjlHdHR4Nzd4RlUyYkXSAWBBVV95cUxOVDlMNFZma1hTOEFCLUFYZGlPeUtncWF6R3Ewa3JhVmpXYi1iTXpQbnlmOEhhU1NnR2djWXV4d0xYTnhva255Zkk1dmJvNHR4QXZuekhuWDFxNmg2bGJVMno?oc=5",
       "published_at": "Sun, 20 Dec 2026 01:20:02 GMT",
@@ -714,6 +1076,14 @@
       "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE1ObE5DZXZhQk9tMjRULUktM01YaWItdi1SMWs1TnUzb3BnOGc0UGw4b1pDc2ctWnM4QWJPNENBcVpTOXJESGk0VW1VanZEckNkZkdYbUY1Tzh0dDYxSTRKbEdaMlAxdTN6RGNZLVRsOUFyTzVV?oc=5",
       "published_at": "Sun, 20 Dec 2026 01:23:00 GMT",
       "publisher": "한겨레",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_diplomacy_summit",
+      "title": "이재명 대통령, 페루와 정상회담… 경제·방산·첨단기술 아우르는 미래협력 확대, 15개 협정·MOU 체결",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFA5NlF6SGJvbVFwWV92cjBxNjF2cXUtOUpvdkd2WTNqQlJGamxPSDd3N1pZS1FrcXRkMm0wQ1d2NXVnYWFMNkJscWlRbzdCWnZOakoyWlRieE5fQUdGbTEzSVBxUVZrdw?oc=5",
+      "published_at": "Sun, 20 Dec 2026 05:26:06 GMT",
+      "publisher": "뉴뉴스",
       "discovery_source": "google_news_rss"
     },
     {
@@ -805,14 +1175,6 @@
       "discovery_source": "google_news_rss"
     },
     {
-      "topic": "kr_diplomacy_summit",
-      "title": "이재명 대통령, 미국·페루 순방 마치고 귀국길",
-      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE5EME1lYzBfbS1uNUZPakpoYWlpU19HRUZYVTQyT2ZOT21PLWN2amxTQ0V4S2dLV3lld3ZMYjBYLXdfMXVnWDZhODVUVzFPbzBHamFZ0gFYQVVfeXFMTW9tY0lIWjBVVGVpaC1WYzVKUWFEM3d2UDZQbXdGVXpiX3hSaUJ4eGVWRlZrVzN2WVRVUnZwbmRFWTlnRmxPYmxlMDZmRkpNdVVTNW1qQ25Idw?oc=5",
-      "published_at": "Sun, 20 Dec 2026 01:23:00 GMT",
-      "publisher": "SBS Biz",
-      "discovery_source": "google_news_rss"
-    },
-    {
       "topic": "kr_semiconductor_ai",
       "title": "[2026결산/반도체] 사상 최대 실적 쓴 K-반도체… `HBM4·비메모리·인프라` 3色 승부수",
       "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE51dEt4ZGFFVWVxQVV2Y2dNS1B6VHhiWFU0dmdTanhMejJsVVVrank5OVdtV2N2YTFhVmMybDhNay1sWmZkTmdOU3d3dGMwRkl1YWp2V1lTMVlkbTJZa3BlbEFyU0M?oc=5",
@@ -893,6 +1255,14 @@
       "discovery_source": "google_news_rss"
     },
     {
+      "topic": "kr_defense_shipbuilding",
+      "title": "韓-페루, 잠수함 공동개발·아연 공급…방산·핵심광물 협력확대",
+      "url": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE44ODBZZFZUMkNSZlA2YWg3M2JWQ0JaRkttbE12blo1Wm5uQVdyUGxvQ1JLRGpLbWd6dkhWbXBzM1UxWFJfVG9zSVh0cGhuUlpPbzBz0gFYQVVfeXFMTkFwbDZ2SnpnRTRiVlVHU2ZxQ0ZSNXRZNzlQLXM2SVMwUTJsVXdXVHU4S2x1OE15Mjl0dzY4aHRkNEpOcTBCRUhaUTAwTHFCRm1GeWdtMmRVeg?oc=5",
+      "published_at": "Thu, 17 Dec 2026 20:53:00 GMT",
+      "publisher": "SBS Biz",
+      "discovery_source": "google_news_rss"
+    },
+    {
       "topic": "global_market",
       "title": "트럼프 행정부, 민주당 반대에도 이스라엘에 60억 달러 무기판매 강행",
       "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBvOGJyS0JPaHp2UXZKV3EwelU2RzgyOVNUdDB0cWFvS1BZN3QzNWNkSXpsQWFqU2MtQ1RObEh1MURGY1RGRnQyamJwSGJSaGFtbG1ISjdZSnZLZUpfV1JTLTVGa0syUVZWN1BPNGJmYzJyZ2k5cVHSAXZBVV95cUxPUGVKaW5OMmpKUmZvVEJMZHYyNl9faTRiSUtxWG92NHIzU1lkYlFsWmtiVEdjNGh5VUY1QzA3cGY3UmE4VHI2eEdvVVdRQ1VNOUVPekx3UGR0V20ydW8ySmw5ZnpxSVctbFRYVHNhMXNQZUpuZnpn?oc=5",
@@ -938,6 +1308,14 @@
       "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE1HUFUtdXlvODhTZmRSakJYNkxFQ1E4NzQ5cjBxRmhxeTdSSlktS05DSVA2ZTJPTnVrTVIzQ05ybV9Yb0tEem1GdldEMElVQQ?oc=5",
       "published_at": "Sun, 20 Dec 2026 02:40:00 GMT",
       "publisher": "전자신문",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "global_market",
+      "title": "JP모건, 미국 반도체 생산기지 확충에 합류…210억 달러 프로젝트 금융 지원",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE05cmtBZWY1YXpnZlMyekFwbUZqdEx3NEFsV0NpcDk0QnBHUVFtZXczNE1iNmx3MGZCSnlGWVVyd1g2ZWttdlpHWklHREt5Qm13RGdGUHR0QXlFRUxGeV92aXkzWml0bkE?oc=5",
+      "published_at": "Sun, 20 Dec 2026 10:59:29 GMT",
+      "publisher": "제민일보",
       "discovery_source": "google_news_rss"
     },
     {
@@ -990,10 +1368,18 @@
     },
     {
       "topic": "global_market",
-      "title": "미 상원, 1조1500억 달러 국방 법안 처리 막아…해외 감시 조항은 연장",
-      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1FaVhLMXhWcm83aXBUeGQyamZERHItYmdRRUJJejUxa3hMX3FIcnVfUmVHdXZhaU1DZUNZOHNyRE9WU3VyWjhkVm9jYlVIYzdSOWpKTEdoeFh0dGhMeE41YmtaVFdqdmREc2c?oc=5",
-      "published_at": "Sun, 20 Dec 2026 10:25:00 GMT",
+      "title": "Mario Gabelli, Bancroft Fund 주식 약 5만8,000달러 매도",
+      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE1yeVFSZ3hxb0FuaFdoYlU4cFliSzdseEwzVzRKSWNBNkpvNk45UG05clRTUWhlNmtrNm1IalYwVG1ya0hESXVJNV82ODhlWXEwS0I4eXlxb0x6ZTRGQ2tvSzFUVE9LUzR5QVFWYjFLS3poZWdid0Nqc0dQYw?oc=5",
+      "published_at": "Sun, 20 Dec 2026 09:16:00 GMT",
       "publisher": "Investing.com 한국어",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "global_market",
+      "title": "국채 대신 기술주로 쏠리는 반도체 흑자…'칩달러' 이론의 아킬레스건",
+      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE4zbTNyWmFKdTlDc01XWHE2U0hrLTYyYXVvTER0ZkRCa1N0SG42UDdfQTdxbmk0MVVYTWk1eTVRQ0RqWC1BQkpYQURNN2RoOHpTYTVuQXRYV1R5dlhhR1BVWDBCeXppWU9IT2dLOEhjOFVJREVTVTBv?oc=5",
+      "published_at": "Sun, 20 Dec 2026 05:08:54 GMT",
+      "publisher": "CNews",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1006,10 +1392,34 @@
     },
     {
       "topic": "global_market",
+      "title": "미 상원, 1조1500억 달러 국방 법안 처리 막아…해외 감시 조항은 연장",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1FaVhLMXhWcm83aXBUeGQyamZERHItYmdRRUJJejUxa3hMX3FIcnVfUmVHdXZhaU1DZUNZOHNyRE9WU3VyWjhkVm9jYlVIYzdSOWpKTEdoeFh0dGhMeE41YmtaVFdqdmREc2c?oc=5",
+      "published_at": "Sun, 20 Dec 2026 10:25:00 GMT",
+      "publisher": "Investing.com 한국어",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "global_market",
+      "title": "블랙록 MuniYield Quality Fund 이사, 주식 8,210달러어치 매도",
+      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE82VV91QXplcmhBaW15amUyZXdudmMtZ1R5a0Z2MmI0U1Z1bmhmY2JFcFF1QV9xY2ZzMllGVjBveG9seWdxczNqdFN2TDBrb1RBT3VzZlk4SlNZdFRaY2RfcmlYT2FtOVNOZ3cyNF90UERzOEM0ZUNLX2djWQ?oc=5",
+      "published_at": "Sun, 20 Dec 2026 10:16:00 GMT",
+      "publisher": "Investing.com 한국어",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "global_market",
       "title": "로봇용 범용 AI 개발 피지컬 인텔리전스, 15억 달러 투자유치…기업가치 206억 달러",
       "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBLMWpYc0dxRUNmbUxrZlEyUDVmS29iaHNkR3NYY2lTa244VHdhZWRWcnhFUC1POXdtNEJMczYxVGhwYnlidGMxMkNqd1ZMRkk?oc=5",
       "published_at": "Sun, 20 Dec 2026 00:12:12 GMT",
       "publisher": "와우테일",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "global_market",
+      "title": "트럼프 ‘적자 불만’ 달래기?…미국산 LNG·원유 더 들여오나",
+      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5rWGdGOC1LQ0M1aXE2LVlWWk4ySlpBZHNoTUkwWjd0eFF2LUNhaXRwTFlISzdoT0QtaWhfVy1lSkF4a045RTFwZXU3Yml6eWpCUDNhOQ?oc=5",
+      "published_at": "Sun, 20 Dec 2026 09:51:53 GMT",
+      "publisher": "JTBC",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1026,14 +1436,6 @@
       "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE8xUy1DRnQwdWtGTDhYZDBXTS02Z2J6bzUwTUZ4MzRORElhd3g3NGtaRUFNNHZ2bXRjck02Nmp1YjFEbUxleTlEZHpCVTJ3Vkl4TzMwVkxjaU1sbE5MeERMag?oc=5",
       "published_at": "Sun, 20 Dec 2026 05:15:00 GMT",
       "publisher": "https://www.theconnectmoney.com/",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "global_market",
-      "title": "트럼프 ‘적자 불만’ 달래기?…미국산 LNG·원유 더 들여오나",
-      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5rWGdGOC1LQ0M1aXE2LVlWWk4ySlpBZHNoTUkwWjd0eFF2LUNhaXRwTFlISzdoT0QtaWhfVy1lSkF4a045RTFwZXU3Yml6eWpCUDNhOQ?oc=5",
-      "published_at": "Sun, 20 Dec 2026 09:51:53 GMT",
-      "publisher": "JTBC",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1070,42 +1472,10 @@
     },
     {
       "topic": "global_market",
-      "title": "Axe Compute CEO, 보통주 2만3,849달러어치 매수",
-      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBSZnVwZlFHVjlJTDRCY29LQlNZSWduSGM0UFFHTU56M2xiandnbEE3NE5wOW5LdWhKdXk4QVlkXzhIM09MTng2YzhidmZqeXdZMGtjM1IzVlQ3bGZNRWdtLXR3X2MzdVByYlNaQlVtNVB6R19QbW9adk5Zbw?oc=5",
-      "published_at": "Sun, 20 Dec 2026 09:01:00 GMT",
-      "publisher": "Investing.com 한국어",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "global_market",
-      "title": "청정에너지 금융 크럭스, 1억 달러 시리즈C 투자유치",
-      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFAyYU4yTS1QY01IOWVZZWw3R1FpUUxCZTVBa1N1Z3hRd2p4QktNWWlEbmtmNlBiUHI3YXU0Q2ItTXhnTU82eUxSdTRHT21sZkU?oc=5",
-      "published_at": "Sat, 19 Dec 2026 23:56:47 GMT",
-      "publisher": "와우테일",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "global_market",
       "title": "스포츠 운영체제 팀웍스, 3억 9,000만 달러 투자유치…시너지 스포츠 인수 마무리",
       "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE03ejN0M3d0YU1TbTNVVmJWXy1XR0xaM01qcE1veEgzdXozbThBamtPLU8xZkVQTnBMTzUzVkVwN3hhcloybkZJMjFiSkZGNzQ?oc=5",
       "published_at": "Sun, 20 Dec 2026 00:43:34 GMT",
       "publisher": "와우테일",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "global_market",
-      "title": "Cloudastructure 창업자, 보통주 1,185달러어치 매도",
-      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE04V3BucEVkWEVRNmhWM2N2NzhsXy03RmMzamdlWEJtcDhFTDZwYWMwNTI1VFQzdmRTTGVqRlZxbncwdzJuVm45cDQycGhfVi04T0lYdE9kbWtobHVhZng2aGlRX2lDdDhscUM4eWlIUzJrbzh4c2g4WFhWaw?oc=5",
-      "published_at": "Sun, 20 Dec 2026 08:01:00 GMT",
-      "publisher": "Investing.com 한국어",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "global_market",
-      "title": "내년 D램값 41% '껑충'…시장 규모 첫 1조달러 돌파 전망",
-      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE15ajd2ZUpBRnRJTS10RkJ3dF8xc0ZRUHh4LUt1LWlHbkpIX2ROdDBURTJNUGhRQnV4X1FOVkFzLVp5YlVkd19ycTRyN21CRzJGczdpbktoRFlpRndFQXQwazAxT3U?oc=5",
-      "published_at": "Sun, 20 Dec 2026 01:52:53 GMT",
-      "publisher": "매일일보",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1222,10 +1592,10 @@
     },
     {
       "topic": "global_diplomacy_summit",
-      "title": "'역대급 무역흑자'의 역설…트럼프 압박에 통상당국 비상",
-      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9SRUpJZDhBaWdEaHoya1gwTHhoc2xfckNJbGpCYXg4WTZvdm53LUlDUHlzcUFiTlVDODNWQzVLaXprRkVwVy02SDBmMkxrTndTalRyTmt1dlQxSl9hTzVVRmR6QXlLcllMbVJV0gFwQVVfeXFMTk9uQThIS1pfLXhJRVMzRTN1QlotUHFJMDJqOFJ6QWRoSnpJTW9mU2ZnVEJ1TVB3R0ltT2JIRzFEZHJUTXh1MF82SHB6dXVlUzFjTWpNbkZUMTdnV0pBdlF3b1NSakw1NjFEOGIwT3dnRw?oc=5",
-      "published_at": "Sun, 20 Dec 2026 06:58:29 GMT",
-      "publisher": "머니투데이",
+      "title": "대미투자 ‘선물보따리’ 성 안찬 트럼프…“무역적자” 6차례나 언급",
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5iSjloWHVrNGFJRFc3Rm5JSE5xTTcxYjFtUkJqQnQweTFoOVNockg0NzY4VHNrMzBKbzhfS21QSzFrMTFtUzdMNnhGZUZITno3cUNtalVJdXgtQ0tITWRtN3VPNmlYR0c3NWxBMnRKQndUZw?oc=5",
+      "published_at": "Sun, 20 Dec 2026 11:09:00 GMT",
+      "publisher": "한겨레",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1234,6 +1604,14 @@
       "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1CdEs3UWtxclpncFdyYlcwQXlBbGQ5UGhJTnNMOGd6M3F2eEJ6cS1PUUZMRXp2VHhrWE82RGxGaEpFSHNNSm90a2hOWkdCa0l3ZWtfaGlLU1hiWkJTTExZYXVHM1g?oc=5",
       "published_at": "Sun, 20 Dec 2026 05:00:00 GMT",
       "publisher": "매일일보",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "global_diplomacy_summit",
+      "title": "'역대급 무역흑자'의 역설…트럼프 압박에 통상당국 비상",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9SRUpJZDhBaWdEaHoya1gwTHhoc2xfckNJbGpCYXg4WTZvdm53LUlDUHlzcUFiTlVDODNWQzVLaXprRkVwVy02SDBmMkxrTndTalRyTmt1dlQxSl9hTzVVRmR6QXlLcllMbVJV0gFwQVVfeXFMTk9uQThIS1pfLXhJRVMzRTN1QlotUHFJMDJqOFJ6QWRoSnpJTW9mU2ZnVEJ1TVB3R0ltT2JIRzFEZHJUTXh1MF82SHB6dXVlUzFjTWpNbkZUMTdnV0pBdlF3b1NSakw1NjFEOGIwT3dnRw?oc=5",
+      "published_at": "Sun, 20 Dec 2026 06:58:29 GMT",
+      "publisher": "머니투데이",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1262,18 +1640,18 @@
     },
     {
       "topic": "global_diplomacy_summit",
-      "title": "핵잠·원자력·전작권 협의 내년 초 동시 가동…'트럼프 무역적자 청구서' 변수",
-      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBUcXljMTFoMlg5UWp5X1M5NW9hY00wNGJyVTEyR19iT05QOGNsdTg0Q1NrYzZhTF9xaWh1UTNpakx0Z1d6N0hHeEVjZnBuZTJibEdtTktBX19nckpQOGVOUEhtY2c1OUtkaXI4QzdkaVo?oc=5",
-      "published_at": "Sun, 20 Dec 2026 02:53:25 GMT",
-      "publisher": "신아일보",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "global_diplomacy_summit",
       "title": "\"삼성 투자 입장료 냈더니 무역적자 청구서 받아\"…韓·美 향후 과제는",
       "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBqLVMydlVrVlZQaXJlNjl3X1lPYjN3SU5QWVJOdWxkb3R2Y0JESXpLSXp1QXNLMFhHSVpaQzlUOHRzVFBYaUpVY3FHS0Q4cFZ4Vk1RYnBIbFdScUVsWUhrZlRWMHM4anNB0gFuQVVfeXFMT3ZCRGFaOXJ3cGdaYlRjcFg4UlNnMnh4X3lmaGxmcGV2azlFMHVWTC1HSlNjcXRDUi0yVkhPNXBZUHZUN0I1OXVkZ1dqOHFNN3dPdjlSZDlVZTRzVHZkc2tFNDNMMkVhdE5RN0FwRHc?oc=5",
       "published_at": "Sun, 20 Dec 2026 09:39:15 GMT",
       "publisher": "머니투데이",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "global_diplomacy_summit",
+      "title": "핵잠·원자력·전작권 협의 내년 초 동시 가동…'트럼프 무역적자 청구서' 변수",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBUcXljMTFoMlg5UWp5X1M5NW9hY00wNGJyVTEyR19iT05QOGNsdTg0Q1NrYzZhTF9xaWh1UTNpakx0Z1d6N0hHeEVjZnBuZTJibEdtTktBX19nckpQOGVOUEhtY2c1OUtkaXI4QzdkaVo?oc=5",
+      "published_at": "Sun, 20 Dec 2026 02:53:25 GMT",
+      "publisher": "신아일보",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1294,14 +1672,6 @@
     },
     {
       "topic": "global_diplomacy_summit",
-      "title": "'핵잠 협력' 당부한 李대통령… 트럼프는 '무역적자 해소' 압박 [한미 정상회담]",
-      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE11cXgtWHpOMEJxT1UwWVdmSUp0bk9ic2JrZGVoOVQyaFhONnNMQl9FMzJCN1gtNzdla1NZZmJjNl9sMDB5NW5ocGpCSUlNR0ozU3pDMDd5WWs0Z2JV?oc=5",
-      "published_at": "Sun, 20 Dec 2026 09:10:00 GMT",
-      "publisher": "부산파이낸셜뉴스",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "global_diplomacy_summit",
       "title": "李대통령, 핵잠·전작권 진전 속…날아든 트럼프 '통상·투자 청구서'",
       "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1IVWctZ3dsQkpCWkhjQW1pUjhYMkJ3Y2Z5blZ1UGxOWHBTczkzdHhoMm03OFZYbnhLR1Y4eVNJS3BkenlKc1U3T01xa25NUGh1TVVYZGtpalJORGNrQ0l1RjFVcFpId19MM1JlUNIBckFVX3lxTFBCb0szQm5UQV8xa2h6Vzl6OUNUaklEUWNqbzRfVVgzRDZxaFAyY0dsZklIZk01V1NtV1dmc2F6RjV1blFhc05OUnJQdjN6bUNGdHZ5Vjh1ZmMyekg0UGw2Y2lGSG1aaDVsSkRGSUtUNllUZw?oc=5",
       "published_at": "Sun, 20 Dec 2026 05:42:00 GMT",
@@ -1310,10 +1680,10 @@
     },
     {
       "topic": "global_diplomacy_summit",
-      "title": "한미 정상회담서 트럼프 무역적자 집중 거론…후속 협의 이어가기로",
-      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5oZUJJRG5lNFhkV3ZiN1FvXzI3QXo2Um9DV2JNc0hMYUE1VTVscU5MRldKT01iV2h6TWRyenpLTlcxODJQSlhLR0I4Q0xaRVZPYWdDcUZ5Wm9tYWgyX3d3TVV2eHVyZGczQnc?oc=5",
-      "published_at": "Sun, 20 Dec 2026 03:58:50 GMT",
-      "publisher": "OBC 뉴스",
+      "title": "트럼프, 대(對)한국 무역적자·방위비 정조준… “불균형 해소 안 되면 주한미군 철수도 배제 안 해”",
+      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9VMHlVT1U5bE5RSTdyNzBpNWRqMjhzUlZ6aW14MmF6czlUeHJxT2dKeDNXYVZDeHc5R3N3OFB4WDV4SkM4VUxZMVJyV21SZEg4ZVhHcw?oc=5",
+      "published_at": "Sun, 20 Dec 2026 08:31:59 GMT",
+      "publisher": "타임뉴스",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1338,6 +1708,46 @@
       "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9VbGFlcTNCY0poY1VuMmhsWGxWWGwwbG9fSEVTUnNPenFqd3ZuaHd2ZUZSb0NBTm9JQVpsM3pyVjQ3a3pDOGQzbXpKajFJd3A5bkEyQWhjNnd3cGNWX0dKYw?oc=5",
       "published_at": "Sun, 20 Dec 2026 05:36:00 GMT",
       "publisher": "https://www.theconnectmoney.com/",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:트럼프",
+      "title": "[한미정상회담] \"트럼프 '철수 압박'에 안보 불확실성↑…핵잠 로드맵 아쉬워\"",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9zb05sZjRPUFNZV2djUWJ3V3Z2ZW5kUXJNT1dJWXZDUlh1RGVVM2R1VnZEWGZaTXJsaFNzbVdQVW1qcnM3dk11X3pUQ1B5LUcyYnRiYUtrZlg5UnR3TjF3T9IBYEFVX3lxTE9zb05sZjRPUFNZV2djUWJ3V3Z2ZW5kUXJNT1dJWXZDUlh1RGVVM2R1VnZEWGZaTXJsaFNzbVdQVW1qcnM3dk11X3pUQ1B5LUcyYnRiYUtrZlg5UnR3TjF3Tw?oc=5",
+      "published_at": "Sun, 20 Dec 2026 03:02:19 GMT",
+      "publisher": "연합뉴스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:트럼프",
+      "title": "트럼프 대만 반도체 ’중국산’ 발언…대만 공개 반발",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE11b0h0d1lTZXVncmxnZFktbjZha3dsWnRwZ0J4bXhuZmRIS0JLQUVOVjJMRlhORXVYWTNYci0yelNMVjNwQVZDSUNNU0ZBbFBfRzlTdXRhOU84dGJSdnpsblZTNnd1Rmc?oc=5",
+      "published_at": "Sun, 20 Dec 2026 07:26:00 GMT",
+      "publisher": "연합뉴스TV",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:트럼프",
+      "title": "대만, 트럼프 '반도체 생산지 대만·중국 혼용' 발언에 공개 반발",
+      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBUOE5sS2pPaFdJTGtLNmtEMzFBdW5KNUc3UmhNZ0Qxd0JGWVBHSjM0REM2VlZ3ZWUzWmgtQ2tlOGJVS2R5UVdEQ1RmRGdrREMxVWxpSFV4ME52TllTU3MtckVuV1NfTmVOSWdRblRYWEl6MTdVcFHSAXZBVV95cUxPTWF0d1ItT0pKOTlqYVFyUXRBR1lQQldKcFdfUkpSd1RjY3NJcENIMkdxVjhtNzJVOTlSS2JuV012Q0JLMld2OGx4Ni04el9tcU04cnRLVGZNVWFNS2FjeWI0ZWdHYzNZRUhRV2h2bGtuRkNPa25n?oc=5",
+      "published_at": "Sun, 20 Dec 2026 07:23:51 GMT",
+      "publisher": "MBC 뉴스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:트럼프",
+      "title": "트럼프, 김정은 만나러 갔다간...핵 도미노 전쟁 시작된다 [자막뉴스]",
+      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBBZHZGR3l5V2pmdDZRWUJPZncycEROTmcwbFhRY1E2WDRJb3RtQl9HZWVXUU9sMGVpek1obG9OQUw3UURmUkpvUXNZUktQU0tjYS0wdzg4WG81YXJEOXc?oc=5",
+      "published_at": "Sun, 20 Dec 2026 06:07:00 GMT",
+      "publisher": "YTN",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:트럼프",
+      "title": "대만, 트럼프 '반도체 생산지 대만·중국 혼용' 발언에 반발",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQbGlMel8zNGNxY0xoN3RSTnNLUVFjR3ZxeTlabFdNaGxzd1ZGbGdhVnh3RUx2NWU4WnVGb1Yzc1Rrbm1jYlI5eEd0bjIxOFY1OGlVVmFScWhvek9IM2pDQklxVEhTTmxzMFlmdkJxUTFISW9qMjR2NmlLTlJEUHJFRg?oc=5",
+      "published_at": "Sun, 20 Dec 2026 07:06:08 GMT",
+      "publisher": "연합뉴스",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1437,14 +1847,6 @@
       "discovery_source": "google_news_rss"
     },
     {
-      "topic": "dynamic:페루",
-      "title": "李대통령, 미국·페루 순방 마치고 귀국길...한미 안보협력 후속 과제",
-      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1DUWh0Zm5ZZHVfUVFZWDNPZXNnNmoyb3AxUVB0SjlqNkpjYUJKTUl5UmVnOEZBS3FRaHRRdGFOUUppTzJ2dzVuZlB2YU9vWF96N2dnMWI2VmVOclQ0bDBjeFZDOE91VWc?oc=5",
-      "published_at": "Sun, 20 Dec 2026 01:38:24 GMT",
-      "publisher": "M이코노미뉴스",
-      "discovery_source": "google_news_rss"
-    },
-    {
       "topic": "dynamic:귀국길",
       "title": "이 대통령, G20·한미정상회담 등 일정 마치고 귀국길",
       "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9PNXU2aWJiak9xQm0weDktUm0zb2tUUUdfV1VCalh6RkVDUGJxaDdjZndld3V6OUJWWTlnSF9ZRmwxTnNIck1yQ0d1elg0TzFySUJZOFhzdzFtSjJfeXBGbUxTdEhhQnM?oc=5",
@@ -1477,22 +1879,6 @@
       "discovery_source": "google_news_rss"
     },
     {
-      "topic": "dynamic:마치고",
-      "title": "李, 순방 마치고 무거운 귀국… 정국 수습 ‘국정 동력’ 가른다",
-      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9SX0pRcXdvNmxGOVBPQmh1a21YMm1aUDdxQXdiR2hpLUdNRkZ4V1JGVzFRcTZmOFFqdHZsLTBGNjhZUXlHVW5sZlpZdzlyY1RoVDV4cmVPd3N4bElqdU5KcjY2alNRWGVwSWY1OERR?oc=5",
-      "published_at": "Sun, 20 Dec 2026 08:57:38 GMT",
-      "publisher": "아시아투데이",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:마치고",
-      "title": "李대통령, 마이애미서 순방 기자단과 즉석 차담회…순방 마치고 귀국길",
-      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1Wam1nMnYtaExYTWxNSENYMEcwZWxSUi1YTDZJUV9mZElXTG1ldjZIcTUxdGNuYU9FWjkwcVlvSl9ETl9US3F2UXg3WmVuSUNzdjVJYQ?oc=5",
-      "published_at": "Sun, 20 Dec 2026 04:59:00 GMT",
-      "publisher": "이투데이",
-      "discovery_source": "google_news_rss"
-    },
-    {
       "topic": "dynamic:정상회담",
       "title": "국힘 \"한미 정상회담, 안보 불안만 남아‥마러라고 참사\"",
       "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBuS0VNTXdicVkxb01EYlY3bG9MN1FYWXVBYk9yRjJIald5ZnE1Wndqckx2YmRaWHRDV0Zla1RWZFU3cGtNcW9RMlNTcjMzd3Q4RFR6N2MyN3ZObXZaY1NuNFNaS1ZuVjJIc2NZRTlKZGFUN0NWMW1VTzNR0gF6QVVfeXFMTnR1SlI1eWdSTll6d1lUWFhGLWduUDlrQ1NDaXM3Y2NZcEs5ay1wV0g4VVVLWTB4RHhlNjVhZTFuTUVqQ3haX2l0eVNTVEZuUjlUajdZTW50ODBITG9xSDk5cU1mT1hBT1ZHR0l6RUI2ckpPM0EtMUwtRlE?oc=5",
@@ -1522,14 +1908,6 @@
       "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE1nV09lS2REdGhBY0NJaWdvRi1pMWZQTy1XZHRfbFZzWlBqclM5UWk2M214SGZHUU9LVE5VMWdycFlMY0FsRFlDYkxLOXZfQQ?oc=5",
       "published_at": "Sun, 20 Dec 2026 04:37:59 GMT",
       "publisher": "전자신문",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:정상회담",
-      "title": "[한미정상회담] \"트럼프 '철수 압박'에 안보 불확실성↑…핵잠 로드맵 아쉬워\"",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9zb05sZjRPUFNZV2djUWJ3V3Z2ZW5kUXJNT1dJWXZDUlh1RGVVM2R1VnZEWGZaTXJsaFNzbVdQVW1qcnM3dk11X3pUQ1B5LUcyYnRiYUtrZlg5UnR3TjF3T9IBYEFVX3lxTE9zb05sZjRPUFNZV2djUWJ3V3Z2ZW5kUXJNT1dJWXZDUlh1RGVVM2R1VnZEWGZaTXJsaFNzbVdQVW1qcnM3dk11X3pUQ1B5LUcyYnRiYUtrZlg5UnR3TjF3Tw?oc=5",
-      "published_at": "Sun, 20 Dec 2026 03:02:19 GMT",
-      "publisher": "연합뉴스",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1574,6 +1952,14 @@
     },
     {
       "topic": "dynamic:정상회담",
+      "title": "한·페루 정상회담 확대회담 - 사진 | 멀티미디어",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE4yemhja05YQTM2SmNnbEo2bHNTLTloeHVxbjFNemRpSkVpVm5TZUlUcG5lTVpUX2VCc24wYXE4U3ZSbkNCazJRcjlGM0VrWDBLUTFCYzFNdEV2dU0tM1VEWkpGZ2hjanNrMFE?oc=5",
+      "published_at": "Sat, 19 Dec 2026 22:38:21 GMT",
+      "publisher": "대한민국 정책브리핑",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:정상회담",
       "title": "홍준표 “그게 한미 정상회담?···굴종적인 항복선언”",
       "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTFBWQV9WekJSLVRqRHlqbnZJNzRLVjZWZkwwRFBycHU1aUpYR0owejBNWVhNQnFBd3JHVEg0TzR5TEVHY0JhdlM4R2dtLWRkYk95M0JDOVlTX0lWZVRPbGc?oc=5",
       "published_at": "Sun, 20 Dec 2026 10:13:00 GMT",
@@ -1581,11 +1967,27 @@
       "discovery_source": "google_news_rss"
     },
     {
-      "topic": "dynamic:정상회담",
-      "title": "한·페루 정상회담 확대회담 - 사진 | 멀티미디어",
-      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE4yemhja05YQTM2SmNnbEo2bHNTLTloeHVxbjFNemRpSkVpVm5TZUlUcG5lTVpUX2VCc24wYXE4U3ZSbkNCazJRcjlGM0VrWDBLUTFCYzFNdEV2dU0tM1VEWkpGZ2hjanNrMFE?oc=5",
-      "published_at": "Sat, 19 Dec 2026 22:38:21 GMT",
-      "publisher": "대한민국 정책브리핑",
+      "topic": "dynamic:마치고",
+      "title": "李, 순방 마치고 무거운 귀국… 정국 수습 ‘국정 동력’ 가른다",
+      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9SX0pRcXdvNmxGOVBPQmh1a21YMm1aUDdxQXdiR2hpLUdNRkZ4V1JGVzFRcTZmOFFqdHZsLTBGNjhZUXlHVW5sZlpZdzlyY1RoVDV4cmVPd3N4bElqdU5KcjY2alNRWGVwSWY1OERR?oc=5",
+      "published_at": "Sun, 20 Dec 2026 08:57:38 GMT",
+      "publisher": "아시아투데이",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:마치고",
+      "title": "李대통령, 마이애미서 순방 기자단과 즉석 차담회…순방 마치고 귀국길",
+      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1Wam1nMnYtaExYTWxNSENYMEcwZWxSUi1YTDZJUV9mZElXTG1ldjZIcTUxdGNuYU9FWjkwcVlvSl9ETl9US3F2UXg3WmVuSUNzdjVJYQ?oc=5",
+      "published_at": "Sun, 20 Dec 2026 04:59:00 GMT",
+      "publisher": "이투데이",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:마치고",
+      "title": "李대통령, 미국·페루 순방 마치고 귀국길...한미 안보협력 후속 과제",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1DUWh0Zm5ZZHVfUVFZWDNPZXNnNmoyb3AxUVB0SjlqNkpjYUJKTUl5UmVnOEZBS3FRaHRRdGFOUUppTzJ2dzVuZlB2YU9vWF96N2dnMWI2VmVOclQ0bDBjeFZDOE91VWc?oc=5",
+      "published_at": "Sun, 20 Dec 2026 01:38:24 GMT",
+      "publisher": "M이코노미뉴스",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1606,18 +2008,34 @@
     },
     {
       "topic": "dynamic:한미",
-      "title": "한미 비관세장벽 합의 이행 논의…통상본부장 \"디지털 규제 오해 해소\"",
-      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9yY08zTm5jYjhJSm1KR3JYeTJXOWVDMjJVc1NkS3FzaVBDVDJQZHg5clR5ZTNGc2pHVnhDYXUzY1p2VUhjamdfRnpoZnJCRUFvY3U4VHZad3RScXJzYWl4WE43THdWNTl00gFuQVVfeXFMUHBzQ1BRNzctWVVqYzdZNXZuaHd0aVlmUHYxdFBpS05GMi16QzhzaW1GbEp5ZjJ4QTZnY3N3SWRYakNINnlZU1VRRXI5Y1JQQXNaeGl5ZTdDS29TWnRodXp2Y0xwZnd0LXA1X0Y1amc?oc=5",
-      "published_at": "Sun, 20 Dec 2026 05:53:15 GMT",
-      "publisher": "머니투데이",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:한미",
       "title": "美·페루 순방 마친 李 대통령…한미관계 새 국면 맞나",
       "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9OdVpoTGpkUVQwOTc5M1NPNzgzQUtPQWpHUk4yMFdTNTdPUERlR3dCSDI4N2RjY2RONXJ2TlRmQzVRY1ZYNW5kb08yTmlDUEdnX1haR0U0R0tVM1hJQlBYODc3YlRsUmFhemJ5dGdHSQ?oc=5",
       "published_at": "Sun, 20 Dec 2026 01:41:23 GMT",
       "publisher": "전남일보|진일보",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:무역적자",
+      "title": "'관세 15%' 넘어 '무역적자' 청구서…통상당국 2라운드 협상",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQZmVSdFNZcjJ6Vnl6WmY0RTB2S2IyNi1BaHZmQXVVc1Q2YnJJTXc3VTE2Q0ZwX3kxMXJVQktxRnprcjNuNkVZenRTU0dpTXRneEtXR0R5WmZnMUNsNXNac0Rwa0VDWWJ1RGlwNkNiTk0wT2JmaUtmU1hNSWM1ZWxTdQ?oc=5",
+      "published_at": "Sun, 20 Dec 2026 10:49:41 GMT",
+      "publisher": "이데일리",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:무역적자",
+      "title": "러트닉까지 막판 투입한 美…무역적자 압박에 李 ‘1770억弗 투자’ 강조",
+      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFB2cXllTXdmemVmR1pZRGo5eHdsbEdpekpnTzRDTlNNLWdENEdVQndGTmRhbXVUM3pCZmJHc2JVWFRVMUFZVk5COEg5NzV1TEZ0VGfSAVNBVV95cUxPT2licU1HV056NVFwOEhsb01qME1PQWpyZGY3SmpKQVFuRWt1TlA0bnZKcVc4RGtndnd2T0UzemRyNG9GYmU3N3QwT2RYWUJfbTZRbw?oc=5",
+      "published_at": "Sun, 20 Dec 2026 05:28:11 GMT",
+      "publisher": "서울경제",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:무역적자",
+      "title": "트럼프, 한미동맹에 '안보 청구서' 꺼냈다…무역적자 900억달러 압박",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFAwdjAyNU8zWHJ0Yzk1dkNkSkMtN20ta0pXYzRIcUxheE1yc0poYUkxeTRJUjZQamdSM2cwS2xRMFNaYmxFZ0FkcUljaUtiaFBNeVE1QWwyNWRDVkFILUc2Ym96Tm5WYVhwYlIzeA?oc=5",
+      "published_at": "Sun, 20 Dec 2026 03:37:13 GMT",
+      "publisher": "프라임경제",
       "discovery_source": "google_news_rss"
     }
   ],
@@ -1627,70 +2045,88 @@
     "한국 증시 오늘 새 공시 수주 계약 정책 변화",
     "미국 증시 금리 환율 원자재 변화 한국 증시 영향",
     "대통령 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응",
-    "순방 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응",
     "트럼프 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응",
+    "순방 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응",
+    "무역적자 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응",
     "페루 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응",
     "귀국길 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응",
     "정상회담 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응",
-    "마치고 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응",
-    "한미 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응"
+    "마치고 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응"
   ],
   "dynamic_query_terms": [
-    "트럼프",
     "순방",
-    "무역적자",
+    "트럼프",
     "페루",
     "귀국길",
-    "마치고",
     "정상회담",
-    "한미"
+    "마치고",
+    "한미",
+    "무역적자"
   ],
   "hot_topic_candidates": [
     {
-      "term": "순방",
-      "count": 31,
-      "publisher_count": 23,
-      "independent_story_count_estimate": 22,
-      "syndication_ratio_estimate": 0.29,
+      "term": "트럼프",
+      "count": 34,
+      "publisher_count": 24,
+      "independent_story_count_estimate": 32,
+      "syndication_ratio_estimate": 0.059,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 33,
-      "delta": -2,
-      "score": 85,
+      "previous_count": 28,
+      "delta": 6,
+      "score": 98,
+      "examples": [
+        "홍준표 “트럼프 별장 소환돼 청구서 강요받는 한국 대통령…그게 정상회담인가”",
+        "[일요와이드] 트럼프 ’주한미군 철수’ 압박…’북미 회담’ 또 꺼내",
+        "\"트럼프, 또 거래주의 접근으로\"…한·미 정상회담 평가"
+      ],
+      "article_velocity": 6,
+      "hot_score": 202
+    },
+    {
+      "term": "순방",
+      "count": 30,
+      "publisher_count": 22,
+      "independent_story_count_estimate": 22,
+      "syndication_ratio_estimate": 0.267,
+      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+      "previous_count": 31,
+      "delta": -1,
+      "score": 82,
       "examples": [
         "李대통령, 5박9일 순방 마치고 귀국…인사 논란·지지율 하락 등 내치 시험대",
         "순방 동행 기자단과 간담회 하는 이재명 대통령",
         "이 대통령, 성과 속 과제 남긴 순방 마무리...내치 '산적'"
       ],
       "article_velocity": 0,
-      "hot_score": 143
+      "hot_score": 140
     },
     {
-      "term": "트럼프",
-      "count": 28,
-      "publisher_count": 23,
-      "independent_story_count_estimate": 27,
-      "syndication_ratio_estimate": 0.036,
+      "term": "무역적자",
+      "count": 21,
+      "publisher_count": 19,
+      "independent_story_count_estimate": 20,
+      "syndication_ratio_estimate": 0.048,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 33,
-      "delta": -5,
-      "score": 79,
+      "previous_count": 18,
+      "delta": 3,
+      "score": 64,
       "examples": [
-        "홍준표 “트럼프 별장 소환돼 청구서 강요받는 한국 대통령…그게 정상회담인가”",
-        "[일요와이드] 트럼프 ’주한미군 철수’ 압박…’북미 회담’ 또 꺼내",
-        "\"트럼프, 또 거래주의 접근으로\"…한·미 정상회담 평가"
+        "핵잠·전작권 ‘속도’ 공감했지만…트럼프 ‘무역적자’ 새 청구서 내밀었다",
+        "트럼프 ‘무역적자 청구서’ 압박 속 핵잠 등 안보협의 진전 요구한 이 대통령…‘동상이몽’ 정상회담",
+        "[한미 정상회담]“무역적자 900억달러” 청구서…韓, 반도체 신규 투자·美 에너지 구매 제시"
       ],
-      "article_velocity": 0,
-      "hot_score": 155
+      "article_velocity": 3,
+      "hot_score": 131
     },
     {
       "term": "페루",
       "count": 21,
       "publisher_count": 20,
-      "independent_story_count_estimate": 15,
-      "syndication_ratio_estimate": 0.286,
+      "independent_story_count_estimate": 16,
+      "syndication_ratio_estimate": 0.238,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 22,
-      "delta": -1,
+      "previous_count": 21,
+      "delta": 0,
       "score": 62,
       "examples": [
         "이 대통령, 미·페루 순방 마치고 귀국길···동행기자단과 ‘벤치 소통’",
@@ -1698,169 +2134,151 @@
         "순방 마무리한 이 대통령 귀국길…G20 참석, 페루 방문 이어 한미 정상회담"
       ],
       "article_velocity": 0,
-      "hot_score": 106
+      "hot_score": 109
     },
     {
       "term": "귀국길",
-      "count": 21,
-      "publisher_count": 19,
+      "count": 20,
+      "publisher_count": 18,
       "independent_story_count_estimate": 11,
-      "syndication_ratio_estimate": 0.476,
+      "syndication_ratio_estimate": 0.45,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
       "previous_count": 21,
-      "delta": 0,
-      "score": 61,
+      "delta": -1,
+      "score": 58,
       "examples": [
         "이 대통령, G20·한미정상회담 등 미주 순방 마치고 귀국길",
         "미주 순방 마치고 귀국길 오늘 이 대통령…올해 정상외교 마무리",
         "이 대통령, 미·페루 순방 마치고 귀국길···동행기자단과 ‘벤치 소통’"
       ],
       "article_velocity": 0,
-      "hot_score": 92
+      "hot_score": 89
     },
     {
       "term": "정상회담",
-      "count": 22,
-      "publisher_count": 17,
-      "independent_story_count_estimate": 22,
+      "count": 21,
+      "publisher_count": 16,
+      "independent_story_count_estimate": 21,
       "syndication_ratio_estimate": 0.0,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
       "previous_count": 22,
-      "delta": 0,
-      "score": 61,
+      "delta": -1,
+      "score": 58,
       "examples": [
         "국힘 “李대통령, 골프 아닌 정상회담 준비했어야…마러라고 참사”",
-        "이재명 대통령, 페루와 정상회담… 경제·방산·첨단기술 아우르는 미래협력 확대, 15개 협정·MOU 체결",
-        "한-미 정상회담 마친 이 대통령, 플로리다 습지 공원 산책…순방 마무리"
+        "한-미 정상회담 마친 이 대통령, 플로리다 습지 공원 산책…순방 마무리",
+        "이재명 대통령, 페루와 정상회담… 경제·방산·첨단기술 아우르는 미래협력 확대, 15개 협정·MOU 체결"
       ],
       "article_velocity": 0,
-      "hot_score": 122
+      "hot_score": 116
     },
     {
       "term": "마치고",
-      "count": 21,
-      "publisher_count": 18,
+      "count": 20,
+      "publisher_count": 17,
       "independent_story_count_estimate": 10,
-      "syndication_ratio_estimate": 0.524,
+      "syndication_ratio_estimate": 0.5,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
       "previous_count": 21,
-      "delta": 0,
-      "score": 60,
+      "delta": -1,
+      "score": 57,
       "examples": [
         "李대통령, 5박9일 순방 마치고 귀국…인사 논란·지지율 하락 등 내치 시험대",
         "이 대통령, G20·한미정상회담 등 미주 순방 마치고 귀국길",
         "미주 순방 마치고 귀국길 오늘 이 대통령…올해 정상외교 마무리"
       ],
       "article_velocity": 0,
-      "hot_score": 87
+      "hot_score": 84
     },
     {
       "term": "한미",
-      "count": 20,
-      "publisher_count": 17,
-      "independent_story_count_estimate": 20,
+      "count": 18,
+      "publisher_count": 15,
+      "independent_story_count_estimate": 18,
       "syndication_ratio_estimate": 0.0,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 21,
-      "delta": -1,
-      "score": 57,
+      "previous_count": 20,
+      "delta": -2,
+      "score": 51,
       "examples": [
+        "한미 비관세장벽 합의 이행 논의…통상본부장 \"디지털 규제 오해 해소\"",
         "경제외교 넓히고 '한미 정상화'…통상은 과제",
-        "순방 마무리한 이 대통령 귀국길…G20 참석, 페루 방문 이어 한미 정상회담",
-        "[한미 정상회담]“무역적자 900억달러” 청구서…韓, 반도체 신규 투자·美 에너지 구매 제시"
+        "순방 마무리한 이 대통령 귀국길…G20 참석, 페루 방문 이어 한미 정상회담"
       ],
       "article_velocity": 0,
-      "hot_score": 114
+      "hot_score": 102
     },
     {
-      "term": "무역적자",
-      "count": 18,
-      "publisher_count": 17,
-      "independent_story_count_estimate": 17,
-      "syndication_ratio_estimate": 0.056,
+      "term": "반도체",
+      "count": 13,
+      "publisher_count": 13,
+      "independent_story_count_estimate": 12,
+      "syndication_ratio_estimate": 0.077,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 22,
-      "delta": -4,
-      "score": 53,
+      "previous_count": 8,
+      "delta": 5,
+      "score": 44,
       "examples": [
-        "핵잠·전작권 ‘속도’ 공감했지만…트럼프 ‘무역적자’ 새 청구서 내밀었다",
-        "트럼프 ‘무역적자 청구서’ 압박 속 핵잠 등 안보협의 진전 요구한 이 대통령…‘동상이몽’ 정상회담",
-        "[한미 정상회담]“무역적자 900억달러” 청구서…韓, 반도체 신규 투자·美 에너지 구매 제시"
+        "[2026결산/반도체] 사상 최대 실적 쓴 K-반도체… `HBM4·비메모리·인프라` 3色 승부수",
+        "[기획] 수출 절반이 반도체…‘한쪽 엔진’에 의존하는 한국경제",
+        "마러라고, 반도체 흑자의 역설…삼성·SK 1770억달러 카드"
       ],
-      "article_velocity": 0,
-      "hot_score": 103
+      "article_velocity": 5,
+      "hot_score": 95
+    },
+    {
+      "term": "규제",
+      "count": 11,
+      "publisher_count": 11,
+      "independent_story_count_estimate": 11,
+      "syndication_ratio_estimate": 0.0,
+      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+      "previous_count": 0,
+      "delta": 11,
+      "score": 44,
+      "examples": [
+        "美 의회, 바이오시밀러 규제 완화 추진...국내 기업 기회 넓어질까",
+        "통상본부장 이어 공정위 간부도 방미…美 디지털 규제 압박 대응",
+        "[ZD브리핑] 'AI 해커' 막는 에이전틱 AI 공개...한국 플랫폼 규제 국제 지수 첫 발표"
+      ],
+      "article_velocity": 11,
+      "hot_score": 110
     },
     {
       "term": "달러",
       "count": 14,
-      "publisher_count": 12,
+      "publisher_count": 13,
       "independent_story_count_estimate": 14,
       "syndication_ratio_estimate": 0.0,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 17,
-      "delta": -3,
-      "score": 40,
+      "previous_count": 14,
+      "delta": 0,
+      "score": 41,
       "examples": [
         "트럼프 행정부, 민주당 반대에도 이스라엘에 60억 달러 무기판매 강행",
         "Z세대의 피클 열풍을 800만 달러 규모의 사업으로 키워낸 절친들",
         "日 금리 뛰자 뒤집힌 '엔캐리'…달러 빌려 엔화로 바꾼다"
       ],
       "article_velocity": 0,
-      "hot_score": 80
+      "hot_score": 82
     },
     {
-      "term": "핵잠",
-      "count": 11,
-      "publisher_count": 11,
-      "independent_story_count_estimate": 10,
-      "syndication_ratio_estimate": 0.091,
-      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 12,
-      "delta": -1,
-      "score": 33,
-      "examples": [
-        "핵잠·전작권 ‘속도’ 공감했지만…트럼프 ‘무역적자’ 새 청구서 내밀었다",
-        "트럼프 ‘무역적자 청구서’ 압박 속 핵잠 등 안보협의 진전 요구한 이 대통령…‘동상이몽’ 정상회담",
-        "트럼프, 주한미군 빌미로 ‘무역적자 청구서’⋯ 핵잠·전작권 논의는 속도 내기로"
-      ],
-      "article_velocity": 0,
-      "hot_score": 63
-    },
-    {
-      "term": "철수",
-      "count": 10,
+      "term": "청구서",
+      "count": 12,
       "publisher_count": 10,
-      "independent_story_count_estimate": 10,
-      "syndication_ratio_estimate": 0.0,
+      "independent_story_count_estimate": 11,
+      "syndication_ratio_estimate": 0.083,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 9,
-      "delta": 1,
-      "score": 31,
+      "previous_count": 10,
+      "delta": 2,
+      "score": 36,
       "examples": [
-        "[일요와이드] 트럼프 ’주한미군 철수’ 압박…’북미 회담’ 또 꺼내",
-        "\"무역적자 해결 못하면 미군 철수\"…트럼프, 한국에 '초강수'",
-        "트럼프“무역적자 해소 안 되면 미군 철수”⋯ 시작부터 통상 압박"
+        "홍준표 “트럼프 별장 소환돼 청구서 강요받는 한국 대통령…그게 정상회담인가”",
+        "5박 8일 순방 마친 이 대통령…한중 관계 개선에도 무거운 '트럼프 청구서'",
+        "핵잠·전작권 ‘속도’ 공감했지만…트럼프 ‘무역적자’ 새 청구서 내밀었다"
       ],
-      "article_velocity": 1,
-      "hot_score": 64
-    },
-    {
-      "term": "마무리",
-      "count": 11,
-      "publisher_count": 9,
-      "independent_story_count_estimate": 10,
-      "syndication_ratio_estimate": 0.091,
-      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 11,
-      "delta": 0,
-      "score": 31,
-      "examples": [
-        "이 대통령, 성과 속 과제 남긴 순방 마무리...내치 '산적'",
-        "이 대통령, 미주 순방 마무리…한미관계 개선 속 통상·안보 과제",
-        "이 대통령, 마이애미 현지서 청와대 출입기자단과 소통…순방 마무리"
-      ],
-      "article_velocity": 0,
-      "hot_score": 59
+      "article_velocity": 2,
+      "hot_score": 73
     }
   ],
   "sector_selection": {
