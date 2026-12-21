@@ -1,11 +1,12 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-22T00:41:21.946781+09:00",
+  "generated_at": "2026-12-22T00:51:57.948924+09:00",
   "purpose": "10분 비AI 시장·뉴스 단서 센서. :00/:30 A/B Supervisor의 탐색 힌트이며 사실 확정 엔진이 아님.",
   "source_status": {
     "google_news:kr_market_broad": {
-      "status": "error",
-      "error": "HTTPError"
+      "status": "empty",
+      "count": 0,
+      "auto_repair": "retry_without_when_filter"
     },
     "google_news:kr_market_flow": {
       "status": "ok",
@@ -39,7 +40,7 @@
     },
     "google_news:kr_bio_health": {
       "status": "ok",
-      "count": 3,
+      "count": 4,
       "auto_repair": null
     },
     "google_news:kr_defense_shipbuilding": {
@@ -54,7 +55,7 @@
     },
     "google_news:global_diplomacy_summit": {
       "status": "ok",
-      "count": 24,
+      "count": 25,
       "auto_repair": null
     },
     "google_news:us_macro_rates": {
@@ -78,9 +79,8 @@
       "auto_repair": null
     },
     "google_news:europe_debt_ecb": {
-      "status": "ok",
-      "count": 1,
-      "auto_repair": null
+      "status": "error",
+      "error": "HTTPError"
     },
     "google_news:global_ai_tech": {
       "status": "empty",
@@ -102,20 +102,20 @@
       "count": 4,
       "term": "트럼프"
     },
-    "google_news:dynamic:반도체": {
-      "status": "error",
-      "error": "HTTPError",
-      "term": "반도체"
-    },
     "google_news:dynamic:귀국": {
       "status": "ok",
-      "count": 8,
+      "count": 9,
       "term": "귀국"
     },
     "google_news:dynamic:무역적자": {
-      "status": "ok",
-      "count": 19,
+      "status": "error",
+      "error": "HTTPError",
       "term": "무역적자"
+    },
+    "google_news:dynamic:반도체": {
+      "status": "ok",
+      "count": 20,
+      "term": "반도체"
     },
     "google_news:dynamic:규제": {
       "status": "ok",
@@ -153,9 +153,9 @@
     }
   },
   "source_summary": {
-    "ok_or_partial": 23,
+    "ok_or_partial": 22,
     "failed": 2,
-    "degraded": 2
+    "degraded": 3
   },
   "naver_indices": {
     "KOSPI": "5,290.34",
@@ -169,29 +169,44 @@
     "kr_diplomacy_summit": 29,
     "kr_semiconductor_ai": 23,
     "kr_energy_power": 3,
-    "kr_bio_health": 3,
+    "kr_bio_health": 4,
     "kr_defense_shipbuilding": 2,
     "global_market": 28,
-    "global_diplomacy_summit": 23,
+    "global_diplomacy_summit": 24,
     "us_macro_rates": 1,
     "global_energy_middle_east": 1,
     "us_china_trade_ai": 3,
     "japan_boj_fx": 2,
-    "europe_debt_ecb": 1,
-    "dynamic:순방": 9,
+    "dynamic:순방": 10,
     "dynamic:트럼프": 2,
-    "dynamic:무역적자": 10,
-    "dynamic:규제": 7,
+    "dynamic:반도체": 19,
+    "dynamic:규제": 6,
     "dynamic:마치고": 2,
-    "dynamic:임웅순": 3
+    "dynamic:임웅순": 7
   },
   "trending_terms": [
+    {
+      "term": "반도체",
+      "count": 36,
+      "publisher_count": 32,
+      "independent_story_count_estimate": 32,
+      "syndication_ratio_estimate": 0.111,
+      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+      "previous_count": 20,
+      "delta": 16,
+      "score": 120,
+      "examples": [
+        "미 대중 ‘반도체 규제 강화 5종’ 상원 통과···“동맹국도 이행 의무화” 한국 기업 불확실성 커지나",
+        "미 의회, 대중 반도체 수출 규제 강화…한국도 영향",
+        "美 반도체 수출통제 용산까지⋯한국 컴퓨터 조립업체도 제재"
+      ]
+    },
     {
       "term": "대통령",
       "count": 35,
       "publisher_count": 23,
-      "independent_story_count_estimate": 20,
-      "syndication_ratio_estimate": 0.429,
+      "independent_story_count_estimate": 21,
+      "syndication_ratio_estimate": 0.4,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
       "previous_count": 35,
       "delta": 0,
@@ -204,14 +219,14 @@
     },
     {
       "term": "순방",
-      "count": 28,
-      "publisher_count": 21,
+      "count": 27,
+      "publisher_count": 20,
       "independent_story_count_estimate": 14,
-      "syndication_ratio_estimate": 0.5,
+      "syndication_ratio_estimate": 0.481,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
       "previous_count": 28,
-      "delta": 0,
-      "score": 77,
+      "delta": -1,
+      "score": 74,
       "examples": [
         "이재명 대통령, 순방 마치고 귀국",
         "[뉴스초점] 이 대통령, 순방 마무리…美국방수권법 처리 무산",
@@ -236,50 +251,18 @@
     },
     {
       "term": "귀국",
-      "count": 25,
-      "publisher_count": 18,
+      "count": 24,
+      "publisher_count": 17,
       "independent_story_count_estimate": 12,
-      "syndication_ratio_estimate": 0.52,
+      "syndication_ratio_estimate": 0.5,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
       "previous_count": 25,
-      "delta": 0,
-      "score": 68,
+      "delta": -1,
+      "score": 65,
       "examples": [
         "이재명 대통령, 순방 마치고 귀국",
         "이재명 대통령, G20·페루·한미 정상회담 마치고 귀국",
         "이 대통령, 5박9일 순방 마치고 귀국… 외교 성과 구체화·국내 현안 산적"
-      ]
-    },
-    {
-      "term": "무역적자",
-      "count": 23,
-      "publisher_count": 16,
-      "independent_story_count_estimate": 14,
-      "syndication_ratio_estimate": 0.391,
-      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 23,
-      "delta": 0,
-      "score": 62,
-      "examples": [
-        "임웅순 외교 “트럼프 무역적자 제기, 팩트시트 이행 영향 없도록 검토”",
-        "임웅순 \"트럼프 제기한 무역적자, JFS 이행에 영향 없도록 검토\"",
-        "임웅순 신임 외교 \"美 트럼프, 무역적자 문제제기...JFS로 해소 기대한 듯\""
-      ]
-    },
-    {
-      "term": "반도체",
-      "count": 20,
-      "publisher_count": 19,
-      "independent_story_count_estimate": 19,
-      "syndication_ratio_estimate": 0.05,
-      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 20,
-      "delta": 0,
-      "score": 59,
-      "examples": [
-        "미 대중 ‘반도체 규제 강화 5종’ 상원 통과···“동맹국도 이행 의무화” 한국 기업 불확실성 커지나",
-        "미 의회, 대중 반도체 수출 규제 강화…한국도 영향",
-        "美 반도체 수출통제 용산까지⋯한국 컴퓨터 조립업체도 제재"
       ]
     },
     {
@@ -299,15 +282,31 @@
       ]
     },
     {
-      "term": "마치고",
+      "term": "무역적자",
       "count": 19,
-      "publisher_count": 16,
+      "publisher_count": 14,
+      "independent_story_count_estimate": 11,
+      "syndication_ratio_estimate": 0.421,
+      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+      "previous_count": 23,
+      "delta": -4,
+      "score": 52,
+      "examples": [
+        "임웅순 외교 “트럼프 무역적자 제기, 팩트시트 이행 영향 없도록 검토”",
+        "임웅순 \"트럼프 제기한 무역적자, JFS 이행에 영향 없도록 검토\"",
+        "임웅순 신임 외교 \"美 트럼프, 무역적자 문제제기...JFS로 해소 기대한 듯\""
+      ]
+    },
+    {
+      "term": "마치고",
+      "count": 18,
+      "publisher_count": 15,
       "independent_story_count_estimate": 5,
-      "syndication_ratio_estimate": 0.737,
+      "syndication_ratio_estimate": 0.722,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
       "previous_count": 19,
-      "delta": 0,
-      "score": 54,
+      "delta": -1,
+      "score": 51,
       "examples": [
         "이재명 대통령, 순방 마치고 귀국",
         "이재명 대통령, G20·페루·한미 정상회담 마치고 귀국",
@@ -316,18 +315,34 @@
     },
     {
       "term": "임웅순",
-      "count": 18,
-      "publisher_count": 14,
-      "independent_story_count_estimate": 9,
-      "syndication_ratio_estimate": 0.5,
+      "count": 15,
+      "publisher_count": 12,
+      "independent_story_count_estimate": 7,
+      "syndication_ratio_estimate": 0.533,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
       "previous_count": 18,
-      "delta": 0,
-      "score": 50,
+      "delta": -3,
+      "score": 42,
       "examples": [
         "임웅순 외교 “트럼프 무역적자 제기, 팩트시트 이행 영향 없도록 검토”",
         "임웅순 \"트럼프 제기한 무역적자, JFS 이행에 영향 없도록 검토\"",
         "임웅순 신임 외교 \"美 트럼프, 무역적자 문제제기...JFS로 해소 기대한 듯\""
+      ]
+    },
+    {
+      "term": "영향",
+      "count": 13,
+      "publisher_count": 9,
+      "independent_story_count_estimate": 6,
+      "syndication_ratio_estimate": 0.538,
+      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+      "previous_count": 14,
+      "delta": -1,
+      "score": 35,
+      "examples": [
+        "미 의회, 대중 반도체 수출 규제 강화…한국도 영향",
+        "임웅순 외교 “트럼프 무역적자 제기, 팩트시트 이행 영향 없도록 검토”",
+        "임웅순 \"트럼프 제기한 무역적자, JFS 이행에 영향 없도록 검토\""
       ]
     },
     {
@@ -337,9 +352,9 @@
       "independent_story_count_estimate": 12,
       "syndication_ratio_estimate": 0.0,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 0,
-      "delta": 12,
-      "score": 46,
+      "previous_count": 12,
+      "delta": 0,
+      "score": 34,
       "examples": [
         "코스피, 2.72% 상승한 5,290.34 마감…원·달러 환율, 3거래일 연속 하락",
         "2030년 2.8조 달러 반도체 대전…'대외 불확실성' 커진 삼전닉스",
@@ -347,63 +362,15 @@
       ]
     },
     {
-      "term": "영향",
-      "count": 14,
-      "publisher_count": 9,
-      "independent_story_count_estimate": 6,
-      "syndication_ratio_estimate": 0.571,
-      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 14,
-      "delta": 0,
-      "score": 37,
-      "examples": [
-        "미 의회, 대중 반도체 수출 규제 강화…한국도 영향",
-        "임웅순 외교 “트럼프 무역적자 제기, 팩트시트 이행 영향 없도록 검토”",
-        "임웅순 \"트럼프 제기한 무역적자, JFS 이행에 영향 없도록 검토\""
-      ]
-    },
-    {
-      "term": "없도록",
-      "count": 14,
-      "publisher_count": 9,
-      "independent_story_count_estimate": 5,
-      "syndication_ratio_estimate": 0.643,
-      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 14,
-      "delta": 0,
-      "score": 37,
-      "examples": [
-        "임웅순 외교 “트럼프 무역적자 제기, 팩트시트 이행 영향 없도록 검토”",
-        "임웅순 \"트럼프 제기한 무역적자, JFS 이행에 영향 없도록 검토\"",
-        "닻 올린 2기 안보진용…\"트럼프 제기 무역적자, 안보 영향 없도록\""
-      ]
-    },
-    {
-      "term": "이행에",
-      "count": 10,
-      "publisher_count": 6,
-      "independent_story_count_estimate": 4,
-      "syndication_ratio_estimate": 0.6,
-      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 0,
-      "delta": 10,
-      "score": 36,
-      "examples": [
-        "임웅순 \"트럼프 제기한 무역적자, JFS 이행에 영향 없도록 검토\"",
-        "임웅순 외교 취임 \"트럼프 제기 '무역적자' JFS 이행에 차질 없게\"…\"일하는 방식 바꿔야\"",
-        "임웅순 \"미국 무역적자, JFS 이행에 영향 없도록 검토\""
-      ]
-    },
-    {
       "term": "검토",
-      "count": 13,
+      "count": 12,
       "publisher_count": 9,
       "independent_story_count_estimate": 4,
-      "syndication_ratio_estimate": 0.692,
+      "syndication_ratio_estimate": 0.667,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
       "previous_count": 13,
-      "delta": 0,
-      "score": 35,
+      "delta": -1,
+      "score": 33,
       "examples": [
         "PJM, 전력위기 시 데이터센터 공급 차단도 검토",
         "임웅순 외교 “트럼프 무역적자 제기, 팩트시트 이행 영향 없도록 검토”",
@@ -427,19 +394,35 @@
       ]
     },
     {
-      "term": "JFS",
+      "term": "없도록",
       "count": 12,
       "publisher_count": 8,
       "independent_story_count_estimate": 4,
       "syndication_ratio_estimate": 0.667,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 12,
-      "delta": 0,
+      "previous_count": 14,
+      "delta": -2,
       "score": 32,
       "examples": [
+        "임웅순 외교 “트럼프 무역적자 제기, 팩트시트 이행 영향 없도록 검토”",
         "임웅순 \"트럼프 제기한 무역적자, JFS 이행에 영향 없도록 검토\"",
-        "임웅순 \"트럼프 관심사는 무역적자…JFS 차질 없도록 검토\"",
-        "임웅순 외교 취임 \"트럼프 제기 '무역적자' JFS 이행에 차질 없게\"…\"일하는 방식 바꿔야\""
+        "닻 올린 2기 안보진용…\"트럼프 제기 무역적자, 안보 영향 없도록\""
+      ]
+    },
+    {
+      "term": "AI",
+      "count": 8,
+      "publisher_count": 8,
+      "independent_story_count_estimate": 8,
+      "syndication_ratio_estimate": 0.0,
+      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+      "previous_count": 0,
+      "delta": 8,
+      "score": 32,
+      "examples": [
+        "규제 허물고 AI 성과 전산업에 이식…신성장 동력 창출 [재계 리더십의 진화]",
+        "英 이코노미스트 선정 한국 경제성과 세계 2위...AI 반도체 특수",
+        "[2026 반도체·AI 10대 뉴스] 삼성전자·SK하이닉스 분기 이익 190조···AI가 바꾼 반도체 지형"
       ]
     },
     {
@@ -449,9 +432,9 @@
       "independent_story_count_estimate": 10,
       "syndication_ratio_estimate": 0.0,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 9,
-      "delta": 1,
-      "score": 31,
+      "previous_count": 10,
+      "delta": 0,
+      "score": 30,
       "examples": [
         "한·미 정상회담 - 사진 | 멀티미디어",
         "[뉴스 다이브] 한미 정상회담 집중 분석!",
@@ -459,51 +442,67 @@
       ]
     },
     {
-      "term": "이재명",
-      "count": 10,
-      "publisher_count": 8,
-      "independent_story_count_estimate": 4,
-      "syndication_ratio_estimate": 0.6,
-      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 10,
-      "delta": 0,
-      "score": 28,
-      "examples": [
-        "이재명 대통령, 순방 마치고 귀국",
-        "이재명 대통령, G20·페루·한미 정상회담 마치고 귀국",
-        "이재명 대통령 순방 깜놀 진실은?..이재명 대통령, 노무현 못이룬 꿈 해냈다"
-      ]
-    },
-    {
-      "term": "수출",
+      "term": "상원",
       "count": 7,
       "publisher_count": 7,
-      "independent_story_count_estimate": 7,
-      "syndication_ratio_estimate": 0.0,
+      "independent_story_count_estimate": 5,
+      "syndication_ratio_estimate": 0.286,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
       "previous_count": 0,
       "delta": 7,
       "score": 28,
       "examples": [
-        "미 의회, 대중 반도체 수출 규제 강화…한국도 영향",
-        "[출근길 브리핑-12월 21일] 한은 지방 이전 갈등·2027 경제정책방향·반도체 수출 질주·동물병원 표준영수증 22일 시범도입·부채증명서 5000원에 한 번에",
+        "미 대중 ‘반도체 규제 강화 5종’ 상원 통과···“동맹국도 이행 의무화” 한국 기업 불확실성 커지나",
+        "美상원, 中반도체 장비 수출통제 강화…HBM용 TC본더까지 명시",
+        "美 상원, 첨단 AI칩 수출통제 법안 가결… 발효시 韓도 영향권"
+      ]
+    },
+    {
+      "term": "경제",
+      "count": 7,
+      "publisher_count": 7,
+      "independent_story_count_estimate": 6,
+      "syndication_ratio_estimate": 0.143,
+      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+      "previous_count": 0,
+      "delta": 7,
+      "score": 28,
+      "examples": [
+        "세종 경제·사회단체 \"한국은행 본점 세종 이전해야\" 한목소리",
+        "코리아넷뉴스 - 한미 정상 마러라고에서 정상회담···안보·경제 협력 논의",
         "韓 경제 세계 2위로 끌어올린 반도체…수출 절반도 넘겼다"
       ]
     },
     {
-      "term": "한미",
-      "count": 9,
-      "publisher_count": 9,
-      "independent_story_count_estimate": 9,
-      "syndication_ratio_estimate": 0.0,
+      "term": "SK하이닉스",
+      "count": 7,
+      "publisher_count": 7,
+      "independent_story_count_estimate": 6,
+      "syndication_ratio_estimate": 0.143,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 9,
-      "delta": 0,
+      "previous_count": 0,
+      "delta": 7,
+      "score": 28,
+      "examples": [
+        "SK하이닉스, 국장만큼 코인 선물 거래…차트로 본 99% 추격전 '규제 딜레마'",
+        "[2026 반도체·AI 10대 뉴스] 삼성전자·SK하이닉스 분기 이익 190조···AI가 바꾼 반도체 지형",
+        "韓, 英이코노미스트 선정 올해 경제 성적 2위…삼성·SK하이닉스 수혜"
+      ]
+    },
+    {
+      "term": "페루",
+      "count": 7,
+      "publisher_count": 6,
+      "independent_story_count_estimate": 5,
+      "syndication_ratio_estimate": 0.286,
+      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+      "previous_count": 0,
+      "delta": 7,
       "score": 27,
       "examples": [
-        "한미 통상협상 새 국면…투자 넘어 무역흑자 압박",
-        "[뉴스 다이브] 한미 정상회담 집중 분석!",
-        "이재명 대통령, G20·페루·한미 정상회담 마치고 귀국"
+        "이재명 대통령, G20·페루·한미 정상회담 마치고 귀국",
+        "이 대통령, 서울공항 도착... 미국·페루 순방 마무리",
+        "이 대통령 미국·페루 순방 마치고 귀국…공항에 한준호 안 나와"
       ]
     }
   ],
@@ -512,12 +511,12 @@
   "official_web_candidates": [],
   "public_batch_market": {
     "available": false,
-    "generated_at": "2026-12-22T00:41:17.920057+09:00",
+    "generated_at": "2026-12-22T00:51:28.648106+09:00",
     "status": "unavailable",
     "provider": "naver_public",
     "exact_1m_bars": false,
     "amount_method": "cumulative_trading_value_delta",
-    "elapsed_minutes_from_previous": 9.68653095,
+    "elapsed_minutes_from_previous": 10.178800816666667,
     "interval_leaders": [],
     "one_minute_samples_available": false,
     "minute_amount_exact": false,
@@ -544,169 +543,169 @@
     "minute_burst_leaders": [],
     "top10_share": null
   },
-  "item_count": 189,
+  "item_count": 203,
   "news_scan_target": 500,
   "query_group_count": 18,
-  "new_item_count": 35,
+  "new_item_count": 24,
   "new_items": [
     {
       "topic": "kr_policy_economy",
-      "title": "네이쳐러브메레 아기세탁세제 리필, 체리블라썸향, 1300ml, 4팩, 1세트",
-      "url": "https://news.google.com/rss/articles/CBMiQEFVX3lxTE1abUcyMWw5UmlfUkJIOG93Q056bzJGSGp6endyNkd1b2JOTXJJTnh1OUpqZTNOYlpoZGpkUURjek8?oc=5",
-      "published_at": "Mon, 21 Dec 2026 01:17:38 GMT",
-      "publisher": "toss.im",
+      "title": "세종 경제·사회단체 \"한국은행 본점 세종 이전해야\" 한목소리",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1HbDFiSlozLXhZRTQxbHd3eGItWUpzOGlkSDhIT1g3aW5VZkprMUhraE9scVdYaFpXZDFQLUU5MVBzSlFVb1pYdWNrR0lJbF90RVdLSks5WUg5Rm1Xd0g4MThOaUYtTDNvQkNPYg?oc=5",
+      "published_at": "Mon, 21 Dec 2026 00:21:17 GMT",
+      "publisher": "뉴스엔톡",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_diplomacy_summit",
+      "title": "이 대통령 “성실히 세금 내는 국민, 억울하지 않게”···국세청장→총리→대통령 잇따라 ‘역외탈세 엄정 대응’",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE96TkVXdm1fVEVtLTczS3RSaVVzX210NnNpemFiT0J6aXY1ZmRLMXdWdUdEbVFyRV9yU1lCTUZMYTJMcENMY0JIQWd5eFh6eDhDM0VRaER1V01oZ9IBX0FVX3lxTE9UNnFnMlR2TVNYT1NUTUh4UGdhd19QSF9IQnJQQ05kN2dlWWN5bVF3c0VCbmh3ZlN4cXRjOHNuMWYtYlByZUZrckV6V3c5LWl3MVM5Yl9ibDlhenJjV0l3?oc=5",
+      "published_at": "Mon, 21 Dec 2026 15:31:00 GMT",
+      "publisher": "경향신문",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_diplomacy_summit",
+      "title": "[김대중 칼럼] 31%짜리 두 대통령의 한국 거래",
+      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQaWJsRmZXWEhWRk50OVdDb2NSbGFRbmwxZXRtUDJoTHVxVWdYUVAtaFJXdWpsdzJpVkdQQzFGeHQ1YmVZLTA0QmpsMTN0Umw5U1BrS0lFbDhVLXlGWkZ5QkVJVkQ1dEFkS1RFSWc0T0VpOG5Ldy1tSENPTEVCWDZiczFB?oc=5",
+      "published_at": "Mon, 21 Dec 2026 14:57:00 GMT",
+      "publisher": "조선일보",
       "discovery_source": "google_news_rss"
     },
     {
       "topic": "kr_semiconductor_ai",
-      "title": "KB증권 “메모리 공급 부족 2028년까지 지속…삼성전자·SK하이닉스 최선호주”",
-      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9hXzRwUktaazJhM0lhdFVwc1ZsdnNwcnlzZkExdjVGcFVOUldGdExsTmpIYU1XMktBZmh6TG8tNkFWMEl4VXd3S0JCQWZLWldnRXU5dUllTGVXel9menA3SDl5OHliZkRsSjcxWldjWdIBckFVX3lxTE1GYnlMVDhYUW9RS1c1VVRMaWw5Ny1KMlB4bC1NX05aV05fUUEycmcxR01peFNRWG1sdm5GVXZRcjBya0k5by00Wkd6cTQ5dkRLejdpdEZ6eVQwMGM2VzEtNzdsN25NNVdBbFVMb2NraUJ1dw?oc=5",
-      "published_at": "Sun, 20 Dec 2026 22:39:13 GMT",
-      "publisher": "팝콘뉴스",
+      "title": "[아듀 2026] AI가 바꾼 메모리 시장…호황 속 증설 딜레마",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE8yN3VPM1JYWlRfZUhOMTR1Q0x6aEsyN1pHWTlnU3lmZ0ZVOXZFNGQzZHlySkpZVFdBZ1hmYTdfTlV6dUdkc05JXzM1MzFLdEFfdkUzWnpVZklyOHFsWnNob0VhZ1JKd2ZNdmpfcHpMZ3HSAXRBVV95cUxOV2k3cFFpM0R2STFuV2JXT3l0TGRFUVFWay1BY1g5NHlGZHdNUV85dWgtWlhCZVdhcU93SnNhcHVJMXNiZTY4XzczVnNtYXZEU3ViVi0wUnpqbWdMZGl2U3BoN2dfeEl1aWhyNWUxY3o1TEhsSg?oc=5",
+      "published_at": "Mon, 21 Dec 2026 08:03:49 GMT",
+      "publisher": "IT조선",
       "discovery_source": "google_news_rss"
     },
     {
       "topic": "kr_bio_health",
-      "title": "[송년특집] K-제약바이오, 시장에서 성과를 증명하다①",
-      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE0zUl82empOWGhJNWE2VHoyYVpoQkM0UFdkdFdGQnB2Q1ZrSDZ4TE1Vbl9TcG1kSFp0d3JXTUhwR0xLeVNHM3VWYUlha2QxYmNXOXlsOTYyby11NjlnNElKc09HUFMwQmV0S3J3?oc=5",
-      "published_at": "Sun, 20 Dec 2026 20:59:02 GMT",
-      "publisher": "메디칼업저버",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "kr_bio_health",
-      "title": "[연말 특집②] 2027년 ‘정미년 붉은 양의 해’…제약바이오 ‘양띠 경영인’ 누구?",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE9MWnhpa0lvQjRRRWd2V0V1RU12bC05NzRhd28xQzBJNlpCTkdNRUF5UG1QUVh1Y0VrNzR4WmlHS1JvRE9QTXZmcS1xdkVnVl9MZ0xmUGx6MmtCNU03blh6akM4eGtOUGI1dmplMdIBcEFVX3lxTFBBVEFmSjBkQUY3N3RYeFk0M0FPcUVSTTR6S0dyMjY2ODlzNEctc2ZLbFd3NUdNVW9BQk1jME5LdnVLTjlEd3lMQXRkSXdHYnM1ZEdNaTVjZDBaRlRuRmVLdWlQNWo3dlM5MHNlUVR4dEE?oc=5",
-      "published_at": "Sun, 20 Dec 2026 21:20:00 GMT",
-      "publisher": "더바이오",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "kr_bio_health",
-      "title": "임상 문턱 앞둔 세포치료제... 왜 유전체 마크로젠이 먼저 치고 나왔나",
-      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE01NHBVRDg2b09jMFZJRnhrNXhpOW51eUlraHA1d250cy1jOTVoS19UR29yUDhaN1dWN2JQTTVlSXphYkdzMEdkUWlOTUx1eDRZVnQ4T2VvQmdLc09oTVBLcS1VTUxpN254ZW9xNmdpWnkxOWfSAXdBVV95cUxNUlpwV09naFVheFI1Y252NkJzQ2tadnVtTFdfbE9NVlRMcFVKSjJuUzViczB1c3FLbkFEN1VMS2R1ekxGamwwZDdiOURGWGl2MzJhRzhCTmlZRWZuR3J4OVNhM0JCc1RVUGhYYVp2UUotLVJEX1FWRQ?oc=5",
-      "published_at": "Mon, 21 Dec 2026 04:38:23 GMT",
-      "publisher": "핀포인트뉴스",
+      "title": "에이비엘바이오, 컴패스서 기술료 600만달러 수령…\"임상 2상 완료\"",
+      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9IaTdkdElSbXBaMHc3Wi1lQWtsSHY4V3JJVGxkMk1XZmxGOXRNLUktZWVRS0JUek1acmtSeFM3aFh5aGNqZjRqUjFMakk3eDRJdWdjdFNB?oc=5",
+      "published_at": "Mon, 21 Dec 2026 02:46:00 GMT",
+      "publisher": "바이오북미디어",
       "discovery_source": "google_news_rss"
     },
     {
       "topic": "global_market",
-      "title": "달러-원, 뉴욕장서 1,330원 초반대 거래",
-      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1jWHpERkgwbU9QU2xzcDBESWlnMkpSV3NCeTdpMWRpY2hvTmdoTTEtdjdvM0xwajBhaDRZeUpOWXN4YmQyZm1DTnNBRFJNSDFZM3NoTmtIVGRrWkVpeFBCdjlDekZZemJZU3BFTFNKTS0?oc=5",
-      "published_at": "Mon, 21 Dec 2026 14:25:37 GMT",
-      "publisher": "연합인포맥스",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "global_market",
-      "title": "앤트로픽, 나스닥 100 지수 편입…지수 비중 2% 안팎 예상",
-      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE0xdk90T0ZnMWlVaWtHTi1Cc0JuSW11N0NIdlhUSk00MU90S0hDU3BwWEp1TzR5MTc5aURaay1IYjF1ODRzU25RbjhuaG1uc3JicnpJUmJ6ODRlNnZYQzhpak5hWUFoSWtkSWVZYU1mWTVPUQ?oc=5",
-      "published_at": "Mon, 21 Dec 2026 15:23:36 GMT",
+      "title": "미 국채가 하락…증시 산타 랠리 기대감에 10년물 5%대 재진입",
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE45Y1NTU2RaZVZocDZsMXFOTGpocHJMZEktZHh4RUlwR3p6bUdtM212OE5uR3ZqMmdFNHRzSGw2b0JGbGlnbURlUUM4Q0dPN1BPa3Y0ck1zYUItSDR6QTZCYlpMM21CZ0FkWmhpSWtXOTdxQQ?oc=5",
+      "published_at": "Mon, 21 Dec 2026 13:50:48 GMT",
       "publisher": "KB Think",
       "discovery_source": "google_news_rss"
     },
     {
-      "topic": "global_market",
-      "title": "기자가 AI에 1천달러 주식 투자 맡겼더니…1/3 날렸다",
-      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQVWZuM3RPQlR4T0RIdXdOaG1UQzU4LWxvY3NDU3hRRG9ob1pTOXh5RWNfWWpWaEhEUW5Da3RWc1c0c0RDcHc5ZnBSY2lneWRhcUUyMzlPc195SFFsZ212Z1JZd3NBWmYtN0l1VFNYa3VHN01QbmlBZ2tJQmo2ZzRKemZB?oc=5",
-      "published_at": "Mon, 21 Dec 2026 13:10:00 GMT",
+      "topic": "dynamic:반도체",
+      "title": "영광군, 반도체·미래차·에너지로 새 산업지도 그린다",
+      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE04RGZsdnJUQlIyUHYwckpfWEFiaEVzQTlMU2UzZ3otZVZOMWtZLXJYUTUwNVZQUXRhMzdvS0ZlV2Z1bk9iMjlvYThlNW1OX054U2lFN1o5QTRxYzNDT1Z2ZG1B?oc=5",
+      "published_at": "Mon, 21 Dec 2026 14:06:21 GMT",
+      "publisher": "에너지경제신문",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:반도체",
+      "title": "월가, 오픈AI에 반도체 담보 대출 기간 단축 요구",
+      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNMWpmeTNfLW1HbTFYNXo4TEJ6dGtUOVVwZWMtTTZzUXhEck1YV3JWcUQwdWVWdkJ0aW0yYnVZYzBOM3R2TGhfWmRWRU55Mi1BcUJTamdNNnkxemRUakx0UlVMUHRpS1c5Q0tHMUtaXzFSTFVTMFBBSlNIQzJtcmhRSWVDOA?oc=5",
+      "published_at": "Mon, 21 Dec 2026 15:34:00 GMT",
+      "publisher": "조선일보",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:반도체",
+      "title": "[이병훈의 마켓 나우] 메모리 강국에서 종합반도체 강국으로",
+      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE8weFRBV29xaUtBcHRqWEFMU1puUTUySUx0OE5mUklZMW14bkNVY05fSUs2SUI3MnBVaWdDOWNKbGVGWDYxSUM5V0pYaFdwOEU4NXNXUzZn?oc=5",
+      "published_at": "Mon, 21 Dec 2026 15:04:00 GMT",
+      "publisher": "중앙일보",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:반도체",
+      "title": "반도체 최적화 맡겼더니 결혼 준비…오픈AI, 에이전트 테스트 중단",
+      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE41MTZnS25OdWJUN0ZOVDA2ZS14V3RUWWNlOENzSV9FLU50TUlwRzVVX1dkQWE2R3ZXM09VR1gzVE9mYkxBcW9aRGhFLVFLQQ?oc=5",
+      "published_at": "Mon, 21 Dec 2026 10:34:48 GMT",
+      "publisher": "전자신문",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:반도체",
+      "title": "中, 美상원 반도체 수출통제법 통과에 반발‥\"단호히 조치할 것\"",
+      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE90SHFVM0t1OS1ydl9UWnRPNGszWkF1OE1ZRGxySTVySWdIZWoxUUNuaHhLY3FZMkNhalJKeDdONlkweDZ6VHk2cjJJTDIyQzQ4UW5FdXlWc0syT1hrOW1TY0ljcXJEVUlmUjhlVWczQWNCS3hLUFHSAXZBVV95cUxQX0xlVmFEV3VnTTlDcHFORm5xZUNGcUxYMjVCM0ZaRm5lcFAwbTYzRFpYRG15WnJMSGZjbFFMS2hoSXpDdFc2TDFONWZoZ3pacnd3Y0s2VksxckRXX0hRZVJ3c21nTnNpMVZMa1haQkZtcTlIcmN3?oc=5",
+      "published_at": "Mon, 21 Dec 2026 08:45:48 GMT",
+      "publisher": "MBC 뉴스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:반도체",
+      "title": "빛깔 바꿔 정보 쓰고 지운다…차세대 광메모리 반도체 소재 개발",
+      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE95OGFNbmFiNTZBa1IwYVdIaDVIcVNrQmlCTWl3RWZiNHk1eUtFWVBieHNtOXlUeEdHbEpOQTVDSC1ocl9sT2ctaWpiTEZVblJhM0stYQ?oc=5",
+      "published_at": "Mon, 21 Dec 2026 04:34:00 GMT",
+      "publisher": "DongA Science",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:반도체",
+      "title": "반도체 장비 중국 반입 문턱 높이고, 통제 목록 확대…한국 ‘불똥’",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5qeHZXTVBLVTRFWFRDbUY1ME5WWVVWYnBESEVsNU11aDcyN1oxR0ZkVWpvMlp6c2xhWmFWVE5YSXZBRmtDX0tROEVrMlR5cjZ0RFVsYzZNYWlXUdIBX0FVX3lxTFB2X0xfSGo4VFhkeVhFbkpzWmlmS2poaDJKRXJqN1cxdnRvVnJLUy02RHowdVJwanR3dlNEaDVCeEZicm9RaDhPOXlVZzN2dVdQRF9IcGhxNk5ITVU5M1Zv?oc=5",
+      "published_at": "Mon, 21 Dec 2026 11:57:00 GMT",
+      "publisher": "경향신문",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:반도체",
+      "title": "[세계의 지도자들] 크리스토프 푸케와 ASML, 세계 반도체 산업의 운명을 쥔 기업",
+      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBxQ1E0SlNjTGxZZDRhYk1FZ25jRUpyWUdKeTlBTXRDVmJmX0xCZVNMaFU0V1ZiSXNNWmFwYWlNTG1pT2hDMjBPUXRVZThENE5UcmNZQ3dLbTA4YTRzelJMd3FvaFQzWjBMY1B2NGJtVQ?oc=5",
+      "published_at": "Mon, 21 Dec 2026 15:22:34 GMT",
+      "publisher": "강릉뉴스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:반도체",
+      "title": "800조 반도체 투자에도 전남광주 기업 ´사각지대´ 우려 커진다",
+      "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE4tOERxTnVWU3Q4VjgwSFZqM2w0c0hHVjZhVmFzaTFOeXYzN1F3Z2FnajhkQXdNYVlyYWpRWlRtc1lWRnB1YmRiVzMtR3E?oc=5",
+      "published_at": "Mon, 21 Dec 2026 09:21:00 GMT",
+      "publisher": "무등일보",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:반도체",
+      "title": "“섬진강물 반도체 클러스터에 보내면 우리는?”…하류 주민들 반발",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBpem1tVmRqZkNSRGwtZkdFWXl1V3JQZThsN3Y4REpzdDhlcWRTdUhyeU4zQzRUSUZaZDZFZ2pZSUxzX0NHUDBuSGdwQXFUdnV6eXAwbDRoVElEc0EzZjBuVnRUOU8?oc=5",
+      "published_at": "Mon, 21 Dec 2026 11:50:00 GMT",
       "publisher": "한겨레",
       "discovery_source": "google_news_rss"
     },
     {
-      "topic": "global_market",
-      "title": "원/달러 환율, 반도체 수출 훈풍에 3거래일째 하락…1,332.4원",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE54dHpPakhOSnU4YXZWZGNPTThib284aUpWRW9jR0JkaTZyamk3Y3RHVVQ0Z1ZHUnMxNnlrWXJUX0lpVEtUNjQySXY2eWZXSjVxUXVaS0VmWDlUMURTWklpMtIBYEFVX3lxTE54dHpPakhOSnU4YXZWZGNPTThib284aUpWRW9jR0JkaTZyamk3Y3RHVVQ0Z1ZHUnMxNnlrWXJUX0lpVEtUNjQySXY2eWZXSjVxUXVaS0VmWDlUMURTWklpMg?oc=5",
-      "published_at": "Mon, 21 Dec 2026 07:04:51 GMT",
-      "publisher": "연합뉴스",
+      "topic": "dynamic:반도체",
+      "title": "美 상원 반도체 수출통제법 통과에 中 강력 반발",
+      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5aSElFdVpfSTNVaDlQQkU3aE1rZ2RFZllqclNjQTl0Y1U1RFdsdVYtUWhibTkxYnZnNGJ5TEhhdmxaMDBVa0dHQnc4WG4xX05zN192b0g4YjVWVFNKdUtSVFNNSlhpc2NDdnhacW1n?oc=5",
+      "published_at": "Mon, 21 Dec 2026 14:56:32 GMT",
+      "publisher": "아시아투데이",
       "discovery_source": "google_news_rss"
     },
     {
-      "topic": "global_market",
-      "title": "뉴욕증시, 기술주 강세에 상승 출발…나스닥 0.73%↑",
-      "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxOTVh1QndsS0EtYTlqYzYyTmpwTy1pQ3FILXRLaDdwSUVyVTBfZnFoRGJPNjFoa1Jnb3pWWTVjQS1nSXFmNXBlcjJzOHozSk1FRUZJYkRKSW10YTBwamZOT1ptbUpuTnRCS2NRZHV5ZlRrNm1Jand2ckh0aUM2dWlDZ25MU1VjcEdRWDVhSERJOWtQcUxucUotOHN2ZTV2UdIBsgFBVV95cUxNb0w5bGNlZFJVUE1wX3hxTFo0Q1l6NHBkcmxSdmx5TWxRaENiNE9iLUhPWlFXRzI2ekxOcnNJdF8yVDQxQS1UVTZfeWVGU3ZmazB5MWd3S3FsTzBJbDY0dm02VXpvWkVVZ0N2SVpsX0tnUDRUMDIyUnItNEMzQXpja3hFOTNuc0I4cTN0NGZJM05aUEphQmpoNzdmdDF1cnhmc2dUSjZvYU5rWk90enh3LS1B?oc=5",
-      "published_at": "Mon, 21 Dec 2026 14:48:00 GMT",
-      "publisher": "Chosunbiz",
+      "topic": "dynamic:반도체",
+      "title": "美 반도체 수출통제법 상원 통과…中 뚫은 K소부장 타격 받나",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBfX1BXeXhEWmh6MWdCekY3Q0w1MHFHQVliLWhYUW9FQlJIdU5FOUpqcGg2ekxNU2dhdWhqZk5aMzlLamFyVk9zNnNaRUhIa0JmT1JCeHBUU3NiZw?oc=5",
+      "published_at": "Mon, 21 Dec 2026 08:39:53 GMT",
+      "publisher": "한국경제",
       "discovery_source": "google_news_rss"
     },
     {
-      "topic": "global_market",
-      "title": "AI 신약개발 테레이, 1.57억 달러 시리즈C 투자유치…엔비디아·제인 스트리트 참여",
-      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE43VUZVR3VSMW9PLUpodV9CbVNEQTdzRXk1bWJsdGJ2Vk5QNG5xSFpJUjFNSnlvOUNlQlplUWJpUm9WcTFxck5GRzJSOE92TkU?oc=5",
-      "published_at": "Mon, 21 Dec 2026 15:23:37 GMT",
-      "publisher": "와우테일",
+      "topic": "dynamic:반도체",
+      "title": "영광군, 반도체·미래차·에너지로 새로운 산업지도 그린다",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE42cGFVeFMzbG4tZ1NyLXZBVExRUXIzOVZ5emp2a0Jsekx1X0ZJbzdERW9KSWJhZmNybDZwVXZUMWgtMVduMElPNU5ENUpGMlktbmIzc2dSekpwY2tzNll3?oc=5",
+      "published_at": "Mon, 21 Dec 2026 09:24:47 GMT",
+      "publisher": "세계환경신문",
       "discovery_source": "google_news_rss"
     },
     {
-      "topic": "global_market",
-      "title": "미국 원유업체는 왜 유가가 올라도 시추 계획을 그대로 둘까요?",
-      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNVkFPMFFoYTZmSVUweUtEX1l2SWREYzJCbm8zdkpWT1htNU1xRVd5YUE4aWozUlFiUHotNW9DaUI5N3QtX0NYaDRxTHhMODVURUMwbG1BeEk2cFVQdDJJR20zVUNHQmYyWWJjVHlNZUN2YzdVdHlDeGRFamg3VDU0bmdSUUsxTC1ieUhtel9td3A?oc=5",
-      "published_at": "Mon, 21 Dec 2026 09:36:00 GMT",
-      "publisher": "네이버 프리미엄콘텐츠",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "global_market",
-      "title": "“나스닥100서 비기술주 덜어냈다”…우리자산운용, 기술주 집중 ETF 주목",
-      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1NWEdjSUE3X3I3WnRLYUd2TlFqMm01Umc5S1dFS0xqaXdTd2diUjI4c0lhekE4aVQ1RjNCVDk2bS1wZUtpYXJ0RHljLUNoQ0U2UXc?oc=5",
-      "published_at": "Mon, 21 Dec 2026 06:10:41 GMT",
-      "publisher": "매일경제 마켓",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "global_market",
-      "title": "타이거 우즈와 로리 매킬로이의 TMRW 스포츠, 12억 달러 기업가치 달성",
-      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQWDJTcjNGeXNzN2xvMXhkdmo4Z2pMaHVpS0ZRQUdYZjZWY256RHdfRC1kUVhDY2t4TE1DZDNVZy1mVnh5N2pzb0FxU3UtMVdHd3pyMm9BTHpOc09zSDMya1hSVGVzM3RzeHQzME91cEU0dXR1R0RsUzM2Tk5MdWszZVlXLWMxVW9LMUR1N3RDZ0l1WGNycmVQSm9zNDRHbkdqUEs0VExMWQ?oc=5",
-      "published_at": "Mon, 21 Dec 2026 13:34:47 GMT",
-      "publisher": "Hypebeast.KR",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "global_market",
-      "title": "21일 KOBC컨테이너운임종합지수(KCCI), 4508달러로 전주대비 252달러(5.9%) 상승",
-      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBEZnFiV2doVXlyVHBnOWQzZmp1VDhhOGowR2t1dEdUNFJXOUw1OUZFLXFGY3hlb004MkZpdHlPbExPNmp2Tk5OaG1HeE1MTTdpRVVOdFpETFVqMngweDN4ckFRNVRTTFRSLUk4eWxtbWxGenM?oc=5",
-      "published_at": "Mon, 21 Dec 2026 09:33:59 GMT",
-      "publisher": "쉬핑뉴스넷",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "global_market",
-      "title": "달러 인덱스106의 역풍… 금은 또 한 발 물러섰다",
-      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1oNlhHcENPejg1XzYweFVXa2VwVTAyWlpSQjZjbFNRcTRRUVJTVzl5WEQxNk1rQjd5RWtjMVBJblRNWkhuQ2o2MlJBck5wZHdKZUU5aHNB?oc=5",
-      "published_at": "Mon, 21 Dec 2026 01:13:01 GMT",
-      "publisher": "지디넷코리아",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "global_market",
-      "title": "LPGA 한국이 미국 일본을 압도한 ‘100만 달러 돌파’…역대 최다 기록 韓 10명 ＞ 美 7명 ＞ 日 6명 [오태식의 골프이야기]",
-      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE16MEhnb0VWTHAxTEJyaWxzMkZaeFVuVE5tSm16b3oyVC1CVEFDRmVLZzFNMURxMXZfb3FGSl80Q0xjTmx6S3ZkMl9jaUNhdlRTU3Bqd3dxVkpUOXo5Wnl2ejdsZkhsbXpRZld2WDVzRQ?oc=5",
-      "published_at": "Mon, 21 Dec 2026 13:21:23 GMT",
-      "publisher": "골프다이제스트코리아",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "global_market",
-      "title": "삼성액티브자산운용, ‘KoAct 미국S&P500액티브 ETF’ 상장",
-      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE1Sek16aHQ4SFdYd3NFN2FMZnFiSkZmcGlOZDJieGNVUWItcHkwUXJhRlF6eEpCdm1zZ0liNDhBeXdMQ1A3R29OR1Y0ZTZuWk5sNkh1VS1VTnZEUDBjaWZIcTBCWkxFdE9tczZLcXBpWmNGZw?oc=5",
-      "published_at": "Mon, 21 Dec 2026 09:03:57 GMT",
-      "publisher": "인더스트리뉴스",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "global_market",
-      "title": "[시세] 니어프로토콜(NEAR) 2.25달러 밀렸다…공격 악재 겹쳐",
-      "url": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE4wclI4WWk0Y21hOGdqYTlHZkNBUWdrUWkxOUduU1ZmNUhwN2RNcjZTNFVTeHN5ejNuNWpoYVVCeTFoTFduTGYzaUlR?oc=5",
-      "published_at": "Mon, 21 Dec 2026 13:09:49 GMT",
-      "publisher": "코인리더스",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "global_market",
-      "title": "[인도증시] 유가·달러 강세에 투자심리 위축, 하락...'해킹 이슈' 국영은행 지수 급락",
-      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9TSkpZQzFOTGZESVoxSURSWXRaZ1NEUGE3N2RiZVBZbGN1UDA1MnRIZ2ljZnNfbGVrLVFiWXZEN0JydEN4Y3BBcHNCNU1qZWE1OFZyeC1hUXptdUt3?oc=5",
-      "published_at": "Mon, 21 Dec 2026 10:50:00 GMT",
-      "publisher": "뉴스핌",
+      "topic": "dynamic:반도체",
+      "title": "최원 어보브반도체 대표, 9개월 만에 무보수 벗어났다",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE94dUthLWpqUlZmV0h6MGxLZ1Q5Q1VZRXdRMjdRZHo1RkVJMk9iZWRFLTZuMnloaWo3M2hhNmhBSU1ZdnMzSkVEcmpaR0VOcFU1VGp6UUZVWVpKQkUzOW84ZGFSVHo0UQ?oc=5",
+      "published_at": "Mon, 21 Dec 2026 08:12:47 GMT",
+      "publisher": "디일렉",
       "discovery_source": "google_news_rss"
     }
   ],
@@ -897,6 +896,14 @@
     },
     {
       "topic": "kr_policy_economy",
+      "title": "세종 경제·사회단체 \"한국은행 본점 세종 이전해야\" 한목소리",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1HbDFiSlozLXhZRTQxbHd3eGItWUpzOGlkSDhIT1g3aW5VZkprMUhraE9scVdYaFpXZDFQLUU5MVBzSlFVb1pYdWNrR0lJbF90RVdLSks5WUg5Rm1Xd0g4MThOaUYtTDNvQkNPYg?oc=5",
+      "published_at": "Mon, 21 Dec 2026 00:21:17 GMT",
+      "publisher": "뉴스엔톡",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_policy_economy",
       "title": "내주 정부 2027년 경제정책방향 발표…한은 금융안정보고서도",
       "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5LbmpPRExyeTlVQ3hVWWJ2UWg3b3VVUG15eFE2TTFIWHNRdnJpQUlqdzhCZzZ2dmZvRDAxVmI1S1RhSTNIUWJmWE02SjQzd21rLWc0OG1PRUpXNUpBZUxQdFlxMXZiSlE5?oc=5",
       "published_at": "Mon, 21 Dec 2026 04:32:58 GMT",
@@ -909,14 +916,6 @@
       "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFAyUE92ZUs4bTZZQ1NZQUF5VEN5UGFwUzczYzZ4UXFmSGZsbzlKZElqVkI2aFNtdXNoTUkzOVlhWmFmS0ZxNVlNV1llRFhPaGF4NUtERVQtX1JRNmVVS2ZsakJfZjBabmtFdHRxNDNB?oc=5",
       "published_at": "Mon, 21 Dec 2026 10:04:43 GMT",
       "publisher": "코리아포스트 한글판",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "kr_policy_economy",
-      "title": "네이쳐러브메레 아기세탁세제 리필, 체리블라썸향, 1300ml, 4팩, 1세트",
-      "url": "https://news.google.com/rss/articles/CBMiQEFVX3lxTE1abUcyMWw5UmlfUkJIOG93Q056bzJGSGp6endyNkd1b2JOTXJJTnh1OUpqZTNOYlpoZGpkUURjek8?oc=5",
-      "published_at": "Mon, 21 Dec 2026 01:17:38 GMT",
-      "publisher": "toss.im",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1049,6 +1048,14 @@
     },
     {
       "topic": "kr_diplomacy_summit",
+      "title": "이 대통령 “성실히 세금 내는 국민, 억울하지 않게”···국세청장→총리→대통령 잇따라 ‘역외탈세 엄정 대응’",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE96TkVXdm1fVEVtLTczS3RSaVVzX210NnNpemFiT0J6aXY1ZmRLMXdWdUdEbVFyRV9yU1lCTUZMYTJMcENMY0JIQWd5eFh6eDhDM0VRaER1V01oZ9IBX0FVX3lxTE9UNnFnMlR2TVNYT1NUTUh4UGdhd19QSF9IQnJQQ05kN2dlWWN5bVF3c0VCbmh3ZlN4cXRjOHNuMWYtYlByZUZrckV6V3c5LWl3MVM5Yl9ibDlhenJjV0l3?oc=5",
+      "published_at": "Mon, 21 Dec 2026 15:31:00 GMT",
+      "publisher": "경향신문",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_diplomacy_summit",
       "title": "코리아넷뉴스 - 한미 정상 마러라고에서 정상회담···안보·경제 협력 논의",
       "url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxNS1JCNHR3dHkzTEo0X1pmOXdHTGdQaVlaQ0hHTUtYLVd1dnFxRTY5Tl9QNW9VdENmNFZXT2gxRUJJdXFOLVBwMG5aaml1RWpSWGNrVVp0MDVCNEEzS3hVZ1JzR3ZKMk5BVTV4a24yWU9Hal93NGR5MXFhR2RmS3Fia2lJaTAtUEZwNlFjZGFUXzU5VUFGS0lXY2JCYjdLR0xqZmVaYk5yN2pvRWdsenVwMGw1WnJ5UEV0OU9maTBsMEdROUhYYkRnaWwxQ053Qlk0d3JWbF9uUWxpaXJaTThxeGR0Ri1NSmlvZGhBZThzQnVBeWdYMWc?oc=5",
       "published_at": "Mon, 21 Dec 2026 02:36:57 GMT",
@@ -1077,14 +1084,6 @@
       "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFAzUUJxOEZVa2lPOXVRWEhvNk05VFVqVjFhNmE4c0o1Vkl1eXotOWRYT0w3UzdpUEo0RE5xYk9IMWk0V1hhQkRzamJWTmZNM2Q5OU9odDBB?oc=5",
       "published_at": "Sun, 20 Dec 2026 23:50:57 GMT",
       "publisher": "중앙일보",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "kr_diplomacy_summit",
-      "title": "\"대통령 입장 밝혀라\" 개혁신당 손잡은 정점식...장동혁은 닷새간 도보투쟁",
-      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBhVE5ZVk40WnNvOFpMTlR4aGZNTi1NYnVVdlFneFFqc1h6WTE4d2Jpa2dfVTRpNVBOZDE1SUFyTGdrWVliX0Y1aVE0MGd0WWxnVnhqUnFqR3d5MVBSQU1hR25yTF9kOXhoRzI2NnZ6UXZwVXllMGc?oc=5",
-      "published_at": "Mon, 21 Dec 2026 08:57:00 GMT",
-      "publisher": "YTN",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1153,6 +1152,14 @@
     },
     {
       "topic": "kr_diplomacy_summit",
+      "title": "\"대통령 입장 밝혀라\" 개혁신당 손잡은 정점식...장동혁은 닷새간 도보투쟁",
+      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBhVE5ZVk40WnNvOFpMTlR4aGZNTi1NYnVVdlFneFFqc1h6WTE4d2Jpa2dfVTRpNVBOZDE1SUFyTGdrWVliX0Y1aVE0MGd0WWxnVnhqUnFqR3d5MVBSQU1hR25yTF9kOXhoRzI2NnZ6UXZwVXllMGc?oc=5",
+      "published_at": "Mon, 21 Dec 2026 08:57:00 GMT",
+      "publisher": "YTN",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_diplomacy_summit",
       "title": "이 대통령, 서울공항 도착... 미국·페루 순방 마무리",
       "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBuZDJmMHpKZEVUbk9lWU9OMkVpVGg2RFNqT2Z4eEVnR2J5SmFNeXBSdmptRm93LVJHLWMyVGVQWmZPb1RScjJYa0phOXJvcW9sVlp6cy1kV013X0M1NjVNay1FTG5zYkRqUm9zQ0ln0gFzQVVfeXFMTVdwdm1jWE1lelc1WllFdVhlTHgxUkJ1V0M5WmdrakpZUlF2aFV2N3RoRUU4THJZd0pXbUNuZVU0UUl2MG95azFvMGt4SlF4Z0RWZFpiLThxWWRBYnBqd3JrWGc3TEZWV0YzMDZzSGZqaWoyTQ?oc=5",
       "published_at": "Sun, 20 Dec 2026 22:19:00 GMT",
@@ -1165,6 +1172,14 @@
       "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBLU1o5U0drLWJWeXZMUW1SMmZ2Y1g5M2tQU2gzT3QyQ0wxY2E0d3Q5TG94bVJsUEtYczFUSFZqU2pmRDhNdEw1YXVIdDNsV3hGcUY1N0JoTlVJNGE1cVJyUmItMVBKNUFRRDhsMUZ1eGwxVzdW?oc=5",
       "published_at": "Sun, 20 Dec 2026 22:35:57 GMT",
       "publisher": "부산일보",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_diplomacy_summit",
+      "title": "[김대중 칼럼] 31%짜리 두 대통령의 한국 거래",
+      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQaWJsRmZXWEhWRk50OVdDb2NSbGFRbmwxZXRtUDJoTHVxVWdYUVAtaFJXdWpsdzJpVkdQQzFGeHQ1YmVZLTA0QmpsMTN0Umw5U1BrS0lFbDhVLXlGWkZ5QkVJVkQ1dEFkS1RFSWc0T0VpOG5Ldy1tSENPTEVCWDZiczFB?oc=5",
+      "published_at": "Mon, 21 Dec 2026 14:57:00 GMT",
+      "publisher": "조선일보",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1221,22 +1236,6 @@
       "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1jUWc3a1NnbE1NRl9WcTU2UlZSbnkyUWFacUREcXRGQmc2c2x1QzFuWS02MnlkLXEtb1dmSHFjYTFvMU1Ga1kxYWR6cnliR3BFWXZXRGlB?oc=5",
       "published_at": "Sun, 20 Dec 2026 22:27:00 GMT",
       "publisher": "위키트리",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "kr_diplomacy_summit",
-      "title": "이재명 대통령, 순방 마치고 귀국",
-      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5vQ2gzVnZTb3M4X3NqdzdhRTFqeUctcGdGQTZRbzdOUTJvLTBiOGRmaTh3SmJVZXQ3UnF1bHZmZlNUUDJjV3FDaUdHSElkeG5WRmVsWnFDaHhIZmZwN1dKM1g4ZlYyQmtNcGVuSUdLRdIBc0FVX3lxTE5KSHJFWTk2dXNNMnFOZmRpWTl1VkpWUWpKcXpEckFRcHhuMWhXQ3J4QVM1Y2hTYlZucnVXVkhESnlqVHdGUHowV0d0LTJQZVNhVDh6am01NHc2Z3doa09pdGR0UEh2NnVfUWhoZ2Y3RGZCQXM?oc=5",
-      "published_at": "Mon, 21 Dec 2026 01:38:08 GMT",
-      "publisher": "데일리한국",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "kr_diplomacy_summit",
-      "title": "이 대통령, 미국 등 순방 마치고 귀국‥한준호 대신 차관 마중",
-      "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5Wei12NmpIZXd4UzQycjR6V2VPOHBycGE4QnVTMHRNX0RITms4WDdaQy1lY1RuajRVNlVlZnhIbUxOWlBnVnA0Rk8zVFlBVHdoRHI2THcyczMxaS1QOUNNeHl3NlFpdDRzeUxnV2I4WnAzTWpOOUlvMWNB0gF6QVVfeXFMTWhFbk1YZW5FcEtiRS1fYkFFZF93d3UyWkduTnAzYWdHb2x3aG1QdXBpdUpQWThGalFGZmJ2WFZublVHRnFHNWxOSGFYMk40UGlCWmV2S1hGRHJLUmVBcUtZOElxb1NUbU1HeXdMQUJFUlotVU1XRzZmQXc?oc=5",
-      "published_at": "Sun, 20 Dec 2026 23:25:41 GMT",
-      "publisher": "MBC 뉴스",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1401,6 +1400,14 @@
     },
     {
       "topic": "kr_semiconductor_ai",
+      "title": "[아듀 2026] AI가 바꾼 메모리 시장…호황 속 증설 딜레마",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE8yN3VPM1JYWlRfZUhOMTR1Q0x6aEsyN1pHWTlnU3lmZ0ZVOXZFNGQzZHlySkpZVFdBZ1hmYTdfTlV6dUdkc05JXzM1MzFLdEFfdkUzWnpVZklyOHFsWnNob0VhZ1JKd2ZNdmpfcHpMZ3HSAXRBVV95cUxOV2k3cFFpM0R2STFuV2JXT3l0TGRFUVFWay1BY1g5NHlGZHdNUV85dWgtWlhCZVdhcU93SnNhcHVJMXNiZTY4XzczVnNtYXZEU3ViVi0wUnpqbWdMZGl2U3BoN2dfeEl1aWhyNWUxY3o1TEhsSg?oc=5",
+      "published_at": "Mon, 21 Dec 2026 08:03:49 GMT",
+      "publisher": "IT조선",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_semiconductor_ai",
       "title": "[2026년 재계 10대 뉴스] AI가 흔든 산업 지형…반도체 웃고 배터리·석화 재편",
       "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1ldTNVdTNkV29TUXd0WnBHRHNFbF92V2djb1ZTVDNCN3FkenNfWnZKUTZVR2ZEWTRsQ2ZlSGRwM0xuR05uaFl5bVg0SkJwdHR2TTdpWFV6RVFzQTVscXJ1c1ZJMTcyc1lMWnJz?oc=5",
       "published_at": "Mon, 21 Dec 2026 06:35:53 GMT",
@@ -1413,14 +1420,6 @@
       "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5zcWxEWHVFM3N0b184RlFQZFFUc09XckJWeW5WY1B5bjNBVHlKWG5JQUlpOTNPTktsd1lsVUo4aUNMdDA4c3RWQW8tVTlxVTJ6NEFPWjNyZVRIWEJ1R1ZUZtIBeEFVX3lxTFBiRm9QS0czR3ROX2NqcklJNU1pM3VENlhmOUZ6aXhzekxtLUVvY0U0RDYtTmw1a3Y0enRlbC1nZVhZRk9hX0FXZ1lZZGdZcndlUHkyYnIwQUd5MWFuVTlWa2M3TWVxaWdXeEVQRnh6STRDRnU3ZmhpZA?oc=5",
       "published_at": "Mon, 21 Dec 2026 03:56:52 GMT",
       "publisher": "뉴시스",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "kr_semiconductor_ai",
-      "title": "KB증권 “메모리 공급 부족 2028년까지 지속…삼성전자·SK하이닉스 최선호주”",
-      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9hXzRwUktaazJhM0lhdFVwc1ZsdnNwcnlzZkExdjVGcFVOUldGdExsTmpIYU1XMktBZmh6TG8tNkFWMEl4VXd3S0JCQWZLWldnRXU5dUllTGVXel9menA3SDl5OHliZkRsSjcxWldjWdIBckFVX3lxTE1GYnlMVDhYUW9RS1c1VVRMaWw5Ny1KMlB4bC1NX05aV05fUUEycmcxR01peFNRWG1sdm5GVXZRcjBya0k5by00Wkd6cTQ5dkRLejdpdEZ6eVQwMGM2VzEtNzdsN25NNVdBbFVMb2NraUJ1dw?oc=5",
-      "published_at": "Sun, 20 Dec 2026 22:39:13 GMT",
-      "publisher": "팝콘뉴스",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1469,6 +1468,14 @@
       "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE01NHBVRDg2b09jMFZJRnhrNXhpOW51eUlraHA1d250cy1jOTVoS19UR29yUDhaN1dWN2JQTTVlSXphYkdzMEdkUWlOTUx1eDRZVnQ4T2VvQmdLc09oTVBLcS1VTUxpN254ZW9xNmdpWnkxOWfSAXdBVV95cUxNUlpwV09naFVheFI1Y252NkJzQ2tadnVtTFdfbE9NVlRMcFVKSjJuUzViczB1c3FLbkFEN1VMS2R1ekxGamwwZDdiOURGWGl2MzJhRzhCTmlZRWZuR3J4OVNhM0JCc1RVUGhYYVp2UUotLVJEX1FWRQ?oc=5",
       "published_at": "Mon, 21 Dec 2026 04:38:23 GMT",
       "publisher": "핀포인트뉴스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_bio_health",
+      "title": "에이비엘바이오, 컴패스서 기술료 600만달러 수령…\"임상 2상 완료\"",
+      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE9IaTdkdElSbXBaMHc3Wi1lQWtsSHY4V3JJVGxkMk1XZmxGOXRNLUktZWVRS0JUek1acmtSeFM3aFh5aGNqZjRqUjFMakk3eDRJdWdjdFNB?oc=5",
+      "published_at": "Mon, 21 Dec 2026 02:46:00 GMT",
+      "publisher": "바이오북미디어",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1533,14 +1540,6 @@
       "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTE43VUZVR3VSMW9PLUpodV9CbVNEQTdzRXk1bWJsdGJ2Vk5QNG5xSFpJUjFNSnlvOUNlQlplUWJpUm9WcTFxck5GRzJSOE92TkU?oc=5",
       "published_at": "Mon, 21 Dec 2026 15:23:37 GMT",
       "publisher": "와우테일",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "global_market",
-      "title": "미국 원유업체는 왜 유가가 올라도 시추 계획을 그대로 둘까요?",
-      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNVkFPMFFoYTZmSVUweUtEX1l2SWREYzJCbm8zdkpWT1htNU1xRVd5YUE4aWozUlFiUHotNW9DaUI5N3QtX0NYaDRxTHhMODVURUMwbG1BeEk2cFVQdDJJR20zVUNHQmYyWWJjVHlNZUN2YzdVdHlDeGRFamg3VDU0bmdSUUsxTC1ieUhtel9td3A?oc=5",
-      "published_at": "Mon, 21 Dec 2026 09:36:00 GMT",
-      "publisher": "네이버 프리미엄콘텐츠",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1625,10 +1624,18 @@
     },
     {
       "topic": "global_market",
-      "title": "금값 12년 만에 뚝 떨어졌는데...한국은행은 왜 금을 사들였을까",
-      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNMUVNY3MwSmt1cmNIM2ZRazRXSkVJaTRHZ2ZJMWhzbllqWmw1YUp1ZWNfT0VZU2Z0QkF5bHA1NlA4TTNVVXpkTTl2QlhwbmFPMmFIN25CWUZPTklWLWE5cGItUkFhRFhaNHdiWlI4UEtJREk0VjFiZ205Tk5aU3RrRnNMbw?oc=5",
-      "published_at": "Mon, 21 Dec 2026 09:04:00 GMT",
-      "publisher": "조선일보",
+      "title": "미 국채가 하락…증시 산타 랠리 기대감에 10년물 5%대 재진입",
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE45Y1NTU2RaZVZocDZsMXFOTGpocHJMZEktZHh4RUlwR3p6bUdtM212OE5uR3ZqMmdFNHRzSGw2b0JGbGlnbURlUUM4Q0dPN1BPa3Y0ck1zYUItSDR6QTZCYlpMM21CZ0FkWmhpSWtXOTdxQQ?oc=5",
+      "published_at": "Mon, 21 Dec 2026 13:50:48 GMT",
+      "publisher": "KB Think",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "global_market",
+      "title": "[외환] 원/달러 환율 5.7원 내린 1,332.4원(15:30 기준가)",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE0xMC1qMGRSTzJoMFBpTWxVaHUtZkNQRmxWWnVUXzV2NFN6UGZUc1JmUzNsbmY2Wmk4c2FjRi1vNGlucF96dmFTazBZbFpJLXhCUDlpWThvZ0pnQVHSAWBBVV95cUxNd0hiRV9VbzQ2M2xVcTZoUng4N2JSa3ZyalJtYVNTTmo1TkptdXpXeVYxdW5fd0Fabjh4YnZMYWU5cVV3SXdCOGp0U1hCQzlBQllWd0QxLVA2eVo3U25TWmg?oc=5",
+      "published_at": "Mon, 21 Dec 2026 06:30:52 GMT",
+      "publisher": "연합뉴스",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1641,18 +1648,18 @@
     },
     {
       "topic": "global_market",
-      "title": "미 달러화 약세…산타랠리 기대감 속 위험선호 확산",
-      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE4teURRM29OQnVlSnJLOFFxdUdKRTNlVnVGOTY1bnZVa3psaVlQS2pQeHIyelRGRHhGdzJfb3JraW91TjNScEtvOTBHOV9KejcteGFLWGZkYVZFZ1h0ei0tQTVtNUd0SkdDVXUxOHFTOHU5QQ?oc=5",
-      "published_at": "Mon, 21 Dec 2026 12:50:39 GMT",
-      "publisher": "KB Think",
+      "title": "금값 12년 만에 뚝 떨어졌는데...한국은행은 왜 금을 사들였을까",
+      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNMUVNY3MwSmt1cmNIM2ZRazRXSkVJaTRHZ2ZJMWhzbllqWmw1YUp1ZWNfT0VZU2Z0QkF5bHA1NlA4TTNVVXpkTTl2QlhwbmFPMmFIN25CWUZPTklWLWE5cGItUkFhRFhaNHdiWlI4UEtJREk0VjFiZ205Tk5aU3RrRnNMbw?oc=5",
+      "published_at": "Mon, 21 Dec 2026 09:04:00 GMT",
+      "publisher": "조선일보",
       "discovery_source": "google_news_rss"
     },
     {
       "topic": "global_market",
-      "title": "[외환] 원/달러 환율 5.7원 내린 1,332.4원(15:30 기준가)",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE0xMC1qMGRSTzJoMFBpTWxVaHUtZkNQRmxWWnVUXzV2NFN6UGZUc1JmUzNsbmY2Wmk4c2FjRi1vNGlucF96dmFTazBZbFpJLXhCUDlpWThvZ0pnQVHSAWBBVV95cUxNd0hiRV9VbzQ2M2xVcTZoUng4N2JSa3ZyalJtYVNTTmo1TkptdXpXeVYxdW5fd0Fabjh4YnZMYWU5cVV3SXdCOGp0U1hCQzlBQllWd0QxLVA2eVo3U25TWmg?oc=5",
-      "published_at": "Mon, 21 Dec 2026 06:30:52 GMT",
-      "publisher": "연합뉴스",
+      "title": "미 달러화 약세…산타랠리 기대감 속 위험선호 확산",
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE4teURRM29OQnVlSnJLOFFxdUdKRTNlVnVGOTY1bnZVa3psaVlQS2pQeHIyelRGRHhGdzJfb3JraW91TjNScEtvOTBHOV9KejcteGFLWGZkYVZFZ1h0ei0tQTVtNUd0SkdDVXUxOHFTOHU5QQ?oc=5",
+      "published_at": "Mon, 21 Dec 2026 12:50:39 GMT",
+      "publisher": "KB Think",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1793,10 +1800,10 @@
     },
     {
       "topic": "global_diplomacy_summit",
-      "title": "또 트럼프 청구서 “무역적자 지속땐 주한미군 떠나야 할 것”",
-      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBlc2xlMHl2T2tldlRFMnJQUEJvVHZuZU9qcU9sbzhrS0J5NDhHNlhXV2xUdERjam93RjdOcWJpYnlnaVlkMDFhdmVLS2dxQWxobllab0lxc1BQUXZnZU1NVVgxMkkxdkNJRGx0UmtlWVRrTjJmZm1B0gFmQVVfeXFMTlQ4dGpBeFMzLWVmcEIxSTRZT3YzSXJzNlFzd0pyZEFkRk1nQllOSldOQjE1RW1VVzdrMVByUUhwelc1X0ZsX01MQ0tsZlljcmItSlc4M2tEVFdIS1JTRk91ajBTcXNR?oc=5",
-      "published_at": "Sun, 20 Dec 2026 19:30:00 GMT",
-      "publisher": "동아일보",
+      "title": "이 대통령, 트럼프와 정상회담 마무리…무역·안보 현안 지속 협의",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBDTU9FbW9VRmh2ZW15YUtkeHZ6a3lWZk9ZcGdxVU1WZktFSmRxa19yMEFTaFNDV3VXUU5EOU4yaFhzMkVNWnBianVoMUM5V0gxTEtDcnZlRGxSU29yYmRTWGQwM2tiMENw?oc=5",
+      "published_at": "Mon, 21 Dec 2026 14:07:22 GMT",
+      "publisher": "여론과뉴스",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1809,10 +1816,10 @@
     },
     {
       "topic": "global_diplomacy_summit",
-      "title": "이 대통령, 트럼프와 정상회담 마무리…무역·안보 현안 지속 협의",
-      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBDTU9FbW9VRmh2ZW15YUtkeHZ6a3lWZk9ZcGdxVU1WZktFSmRxa19yMEFTaFNDV3VXUU5EOU4yaFhzMkVNWnBianVoMUM5V0gxTEtDcnZlRGxSU29yYmRTWGQwM2tiMENw?oc=5",
-      "published_at": "Mon, 21 Dec 2026 14:07:22 GMT",
-      "publisher": "여론과뉴스",
+      "title": "임웅순 \"트럼프 제기한 무역적자, JFS 이행에 영향 없도록 검토\"(종합)",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE8zZ1VrTHZ6dU96TmhxNkpHeXc5dXNneFdIQmtvU3BpaE5SMmxOeFAwQU40aU0wb0VncXN6alczLTNpaDJSSTJueG1nNF9yZ2RXb1hlX1daY1BGZnPSAWBBVV95cUxNQzBFcVA5b3I0Tk94dzhBXzZqMmVKbXZFbkdPVGxMNkJPMTdzS0pMbGh1NDlhbjBLb3lEUjZlcnlmNU1NQjNXelhaYmg3aHFILWtIRENKUXA5TnhzSXd6N0w?oc=5",
+      "published_at": "Mon, 21 Dec 2026 07:33:28 GMT",
+      "publisher": "연합뉴스",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1820,6 +1827,14 @@
       "title": "李대통령, 핵잠·전작권 진전 속…날아든 트럼프 '통상·투자 청구서'",
       "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1IVWctZ3dsQkpCWkhjQW1pUjhYMkJ3Y2Z5blZ1UGxOWHBTczkzdHhoMm03OFZYbnhLR1Y4eVNJS3BkenlKc1U3T01xa25NUGh1TVVYZGtpalJORGNrQ0l1RjFVcFpId19MM1JlUNIBckFVX3lxTFBCb0szQm5UQV8xa2h6Vzl6OUNUaklEUWNqbzRfVVgzRDZxaFAyY0dsZklIZk01V1NtV1dmc2F6RjV1blFhc05OUnJQdjN6bUNGdHZ5Vjh1ZmMyekg0UGw2Y2lGSG1aaDVsSkRGSUtUNllUZw?oc=5",
       "published_at": "Mon, 21 Dec 2026 08:09:27 GMT",
+      "publisher": "머니투데이",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "global_diplomacy_summit",
+      "title": "'역대급 무역흑자'의 역설…트럼프 압박에 통상당국 비상",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9SRUpJZDhBaWdEaHoya1gwTHhoc2xfckNJbGpCYXg4WTZvdm53LUlDUHlzcUFiTlVDODNWQzVLaXprRkVwVy02SDBmMkxrTndTalRyTmt1dlQxSl9hTzVVRmR6QXlLcllMbVJV0gFwQVVfeXFMTk9uQThIS1pfLXhJRVMzRTN1QlotUHFJMDJqOFJ6QWRoSnpJTW9mU2ZnVEJ1TVB3R0ltT2JIRzFEZHJUTXh1MF82SHB6dXVlUzFjTWpNbkZUMTdnV0pBdlF3b1NSakw1NjFEOGIwT3dnRw?oc=5",
+      "published_at": "Mon, 21 Dec 2026 04:07:48 GMT",
       "publisher": "머니투데이",
       "discovery_source": "google_news_rss"
     },
@@ -1833,10 +1848,10 @@
     },
     {
       "topic": "global_diplomacy_summit",
-      "title": "'역대급 무역흑자'의 역설…트럼프 압박에 통상당국 비상",
-      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9SRUpJZDhBaWdEaHoya1gwTHhoc2xfckNJbGpCYXg4WTZvdm53LUlDUHlzcUFiTlVDODNWQzVLaXprRkVwVy02SDBmMkxrTndTalRyTmt1dlQxSl9hTzVVRmR6QXlLcllMbVJV0gFwQVVfeXFMTk9uQThIS1pfLXhJRVMzRTN1QlotUHFJMDJqOFJ6QWRoSnpJTW9mU2ZnVEJ1TVB3R0ltT2JIRzFEZHJUTXh1MF82SHB6dXVlUzFjTWpNbkZUMTdnV0pBdlF3b1NSakw1NjFEOGIwT3dnRw?oc=5",
-      "published_at": "Mon, 21 Dec 2026 04:07:48 GMT",
-      "publisher": "머니투데이",
+      "title": "또 트럼프 청구서 “무역적자 지속땐 주한미군 떠나야 할 것”",
+      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBlc2xlMHl2T2tldlRFMnJQUEJvVHZuZU9qcU9sbzhrS0J5NDhHNlhXV2xUdERjam93RjdOcWJpYnlnaVlkMDFhdmVLS2dxQWxobllab0lxc1BQUXZnZU1NVVgxMkkxdkNJRGx0UmtlWVRrTjJmZm1B0gFmQVVfeXFMTlQ4dGpBeFMzLWVmcEIxSTRZT3YzSXJzNlFzd0pyZEFkRk1nQllOSldOQjE1RW1VVzdrMVByUUhwelc1X0ZsX01MQ0tsZlljcmItSlc4M2tEVFdIS1JTRk91ajBTcXNR?oc=5",
+      "published_at": "Sun, 20 Dec 2026 19:30:00 GMT",
+      "publisher": "동아일보",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1952,14 +1967,6 @@
       "discovery_source": "google_news_rss"
     },
     {
-      "topic": "europe_debt_ecb",
-      "title": "[2027년 ECB 통화정책·금리·유로화] 예금금리 3% 가나…고물가 고착화 주목",
-      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1hU0RFZmVMZjMzREFpNUVMdnYyWXVJbEZLa2lwdFBhTGNQcTlETFlQRTZ3WVNPeDA3bVR4UktVQzNLMDZtYWQ5OTNvdXJwaEpEZ0NrMFpEWjF6SWlmdU01am5Kakc0aUR1WXBkWUtMRUU?oc=5",
-      "published_at": "Mon, 21 Dec 2026 03:00:07 GMT",
-      "publisher": "연합인포맥스",
-      "discovery_source": "google_news_rss"
-    },
-    {
       "topic": "dynamic:순방",
       "title": "순방 마친 李 산적한 현안에 국정동력 고심",
       "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9YdHhWUFpGRVRYSW0yNVpTeUxTQUJJU3NBZnIybWs1ekFwMGtTZzBCWGUyUVJwb1VaYm9kUTZWSGg4SDlvNEhlY3U4T3pJZHo0c2Z5SFVJQWEwQQ?oc=5",
@@ -2009,6 +2016,14 @@
     },
     {
       "topic": "dynamic:순방",
+      "title": "이 대통령, 미국 등 순방 마치고 귀국‥한준호 대신 차관 마중",
+      "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5Wei12NmpIZXd4UzQycjR6V2VPOHBycGE4QnVTMHRNX0RITms4WDdaQy1lY1RuajRVNlVlZnhIbUxOWlBnVnA0Rk8zVFlBVHdoRHI2THcyczMxaS1QOUNNeHl3NlFpdDRzeUxnV2I4WnAzTWpOOUlvMWNB0gF6QVVfeXFMTWhFbk1YZW5FcEtiRS1fYkFFZF93d3UyWkduTnAzYWdHb2x3aG1QdXBpdUpQWThGalFGZmJ2WFZublVHRnFHNWxOSGFYMk40UGlCWmV2S1hGRHJLUmVBcUtZOElxb1NUbU1HeXdMQUJFUlotVU1XRzZmQXc?oc=5",
+      "published_at": "Sun, 20 Dec 2026 23:25:41 GMT",
+      "publisher": "MBC 뉴스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:순방",
       "title": "이 대통령, 5박 9일 미국·페루 순방 후 귀국",
       "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1ZYmt6Q2RXb2NLUFNoSTFyVW51ajBXem5TN3pJM21weXNfSkc5V0hqblk3anEwUUUzeU5KbzdXVFplS0I2YWFudWszWnZFdVRPZlhBcWdnQkJob3VidXVtOHF1NkJ6ZUE?oc=5",
       "published_at": "Mon, 21 Dec 2026 00:47:00 GMT",
@@ -2048,83 +2063,155 @@
       "discovery_source": "google_news_rss"
     },
     {
-      "topic": "dynamic:무역적자",
-      "title": "[단독] \"무역적자\" 한국이 덜 사서? 미 정부 통계 따져보니…",
-      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9MU01pekRlb0RJaFg5Q19fVTdMX0VTMkhLaUpveWRObjhXX2lmMUc1dXdtOHF2Nm9VcGJONHNiM0ZXWGhWb2lSXy1WY3NlMF93bDBWQw?oc=5",
-      "published_at": "Mon, 21 Dec 2026 11:06:00 GMT",
-      "publisher": "JTBC",
+      "topic": "dynamic:반도체",
+      "title": "영광군, 반도체·미래차·에너지로 새 산업지도 그린다",
+      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE04RGZsdnJUQlIyUHYwckpfWEFiaEVzQTlMU2UzZ3otZVZOMWtZLXJYUTUwNVZQUXRhMzdvS0ZlV2Z1bk9iMjlvYThlNW1OX054U2lFN1o5QTRxYzNDT1Z2ZG1B?oc=5",
+      "published_at": "Mon, 21 Dec 2026 14:06:21 GMT",
+      "publisher": "에너지경제신문",
       "discovery_source": "google_news_rss"
     },
     {
-      "topic": "dynamic:무역적자",
-      "title": "임웅순 \"미국 무역적자, JFS 이행에 영향 없도록 검토\"",
-      "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTFA5VjIwTDduTUxQTG9HMlFyalFEVHdJOHF0VDdlal8yY2RqYTFnUnJNZnZlYXdlUmJjZGlnanVpTXlPTXEzT01XWjhNS05IczZPdTdEczNyYVNIZ3hnU1dUZFZXcmVrS2NEcGZwcldIaXB1WU1GN0Vkai130gF6QVVfeXFMTkVwdFBsZkMzQ09Qc0x0OXhwdzJhdGx3XzhCeDJaa2FrM0xuXzdwVFZwOVQzYkU1Zld5Q2dFMzFWODR2NTdadUN0WURIYWpNaUdadVhXSDgteWEwUTR2TTlMMnl0NThON0tBOEx2cjU0YUVXQ0Nld1FCV2c?oc=5",
-      "published_at": "Mon, 21 Dec 2026 06:54:58 GMT",
-      "publisher": "MBC 뉴스",
+      "topic": "dynamic:반도체",
+      "title": "월가, 오픈AI에 반도체 담보 대출 기간 단축 요구",
+      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNMWpmeTNfLW1HbTFYNXo4TEJ6dGtUOVVwZWMtTTZzUXhEck1YV3JWcUQwdWVWdkJ0aW0yYnVZYzBOM3R2TGhfWmRWRU55Mi1BcUJTamdNNnkxemRUakx0UlVMUHRpS1c5Q0tHMUtaXzFSTFVTMFBBSlNIQzJtcmhRSWVDOA?oc=5",
+      "published_at": "Mon, 21 Dec 2026 15:34:00 GMT",
+      "publisher": "조선일보",
       "discovery_source": "google_news_rss"
     },
     {
-      "topic": "dynamic:무역적자",
-      "title": "임웅순 “무역적자가 안보합의 이행에 영향 미치지 않을 방안 검토”",
-      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5SOFMtdnJEc1ZsbndITUxZdGtXbHJUcU14dGs1VUZaWllxVGxBbHVCdUhrMFBGRUZfQlBUcmFZYUYzclRRWG9Zc0RWSXFvVXBnRUJlQlBB?oc=5",
-      "published_at": "Mon, 21 Dec 2026 07:16:54 GMT",
+      "topic": "dynamic:반도체",
+      "title": "[이병훈의 마켓 나우] 메모리 강국에서 종합반도체 강국으로",
+      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE8weFRBV29xaUtBcHRqWEFMU1puUTUySUx0OE5mUklZMW14bkNVY05fSUs2SUI3MnBVaWdDOWNKbGVGWDYxSUM5V0pYaFdwOEU4NXNXUzZn?oc=5",
+      "published_at": "Mon, 21 Dec 2026 15:04:00 GMT",
       "publisher": "중앙일보",
       "discovery_source": "google_news_rss"
     },
     {
-      "topic": "dynamic:무역적자",
-      "title": "임웅순 장관 \"美 무역적자 제기, 기존 한·미 합의 이행에 영향 없도록 하겠다\"",
-      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE03WjJFeUl1SndnMWFaMmVMZW1rN2NRM2Q1OXBjVnZsZzkyb1RXWXBaaEJ1aTljUnVvUjRuR3pVSTRHVHpJeWJTWGNtREhDWURuelBzcXFQX3FBLWVK?oc=5",
-      "published_at": "Mon, 21 Dec 2026 07:22:00 GMT",
+      "topic": "dynamic:반도체",
+      "title": "반도체 최적화 맡겼더니 결혼 준비…오픈AI, 에이전트 테스트 중단",
+      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE41MTZnS25OdWJUN0ZOVDA2ZS14V3RUWWNlOENzSV9FLU50TUlwRzVVX1dkQWE2R3ZXM09VR1gzVE9mYkxBcW9aRGhFLVFLQQ?oc=5",
+      "published_at": "Mon, 21 Dec 2026 10:34:48 GMT",
+      "publisher": "전자신문",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:반도체",
+      "title": "中, 美상원 반도체 수출통제법 통과에 반발‥\"단호히 조치할 것\"",
+      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE90SHFVM0t1OS1ydl9UWnRPNGszWkF1OE1ZRGxySTVySWdIZWoxUUNuaHhLY3FZMkNhalJKeDdONlkweDZ6VHk2cjJJTDIyQzQ4UW5FdXlWc0syT1hrOW1TY0ljcXJEVUlmUjhlVWczQWNCS3hLUFHSAXZBVV95cUxQX0xlVmFEV3VnTTlDcHFORm5xZUNGcUxYMjVCM0ZaRm5lcFAwbTYzRFpYRG15WnJMSGZjbFFMS2hoSXpDdFc2TDFONWZoZ3pacnd3Y0s2VksxckRXX0hRZVJ3c21nTnNpMVZMa1haQkZtcTlIcmN3?oc=5",
+      "published_at": "Mon, 21 Dec 2026 08:45:48 GMT",
+      "publisher": "MBC 뉴스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:반도체",
+      "title": "빛깔 바꿔 정보 쓰고 지운다…차세대 광메모리 반도체 소재 개발",
+      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE95OGFNbmFiNTZBa1IwYVdIaDVIcVNrQmlCTWl3RWZiNHk1eUtFWVBieHNtOXlUeEdHbEpOQTVDSC1ocl9sT2ctaWpiTEZVblJhM0stYQ?oc=5",
+      "published_at": "Mon, 21 Dec 2026 04:34:00 GMT",
+      "publisher": "DongA Science",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:반도체",
+      "title": "반도체 장비 중국 반입 문턱 높이고, 통제 목록 확대…한국 ‘불똥’",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5qeHZXTVBLVTRFWFRDbUY1ME5WWVVWYnBESEVsNU11aDcyN1oxR0ZkVWpvMlp6c2xhWmFWVE5YSXZBRmtDX0tROEVrMlR5cjZ0RFVsYzZNYWlXUdIBX0FVX3lxTFB2X0xfSGo4VFhkeVhFbkpzWmlmS2poaDJKRXJqN1cxdnRvVnJLUy02RHowdVJwanR3dlNEaDVCeEZicm9RaDhPOXlVZzN2dVdQRF9IcGhxNk5ITVU5M1Zv?oc=5",
+      "published_at": "Mon, 21 Dec 2026 11:57:00 GMT",
+      "publisher": "경향신문",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:반도체",
+      "title": "[세계의 지도자들] 크리스토프 푸케와 ASML, 세계 반도체 산업의 운명을 쥔 기업",
+      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBxQ1E0SlNjTGxZZDRhYk1FZ25jRUpyWUdKeTlBTXRDVmJmX0xCZVNMaFU0V1ZiSXNNWmFwYWlNTG1pT2hDMjBPUXRVZThENE5UcmNZQ3dLbTA4YTRzelJMd3FvaFQzWjBMY1B2NGJtVQ?oc=5",
+      "published_at": "Mon, 21 Dec 2026 15:22:34 GMT",
+      "publisher": "강릉뉴스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:반도체",
+      "title": "800조 반도체 투자에도 전남광주 기업 ´사각지대´ 우려 커진다",
+      "url": "https://news.google.com/rss/articles/CBMiTEFVX3lxTE4tOERxTnVWU3Q4VjgwSFZqM2w0c0hHVjZhVmFzaTFOeXYzN1F3Z2FnajhkQXdNYVlyYWpRWlRtc1lWRnB1YmRiVzMtR3E?oc=5",
+      "published_at": "Mon, 21 Dec 2026 09:21:00 GMT",
+      "publisher": "무등일보",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:반도체",
+      "title": "“섬진강물 반도체 클러스터에 보내면 우리는?”…하류 주민들 반발",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTFBpem1tVmRqZkNSRGwtZkdFWXl1V3JQZThsN3Y4REpzdDhlcWRTdUhyeU4zQzRUSUZaZDZFZ2pZSUxzX0NHUDBuSGdwQXFUdnV6eXAwbDRoVElEc0EzZjBuVnRUOU8?oc=5",
+      "published_at": "Mon, 21 Dec 2026 11:50:00 GMT",
+      "publisher": "한겨레",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:반도체",
+      "title": "[亞증시-종합] 일제히 상승…美 반도체 규제 우려에도 정책 기대",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9jbUg3ZjQwMURMcHBwOWlkX2lQOV80VWU4MXpiNGRMdklFNXF4eWlrbVdPX245T2x4ekdFUkgxUEtBcDNQTG82eWZCcjE1TUhIaHExRTRxelRBUFZwWDlTN2FLaEpmNW16TXQtWFFlWVI?oc=5",
+      "published_at": "Mon, 21 Dec 2026 10:33:14 GMT",
+      "publisher": "연합인포맥스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:반도체",
+      "title": "美 상원 반도체 수출통제법 통과에 中 강력 반발",
+      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5aSElFdVpfSTNVaDlQQkU3aE1rZ2RFZllqclNjQTl0Y1U1RFdsdVYtUWhibTkxYnZnNGJ5TEhhdmxaMDBVa0dHQnc4WG4xX05zN192b0g4YjVWVFNKdUtSVFNNSlhpc2NDdnhacW1n?oc=5",
+      "published_at": "Mon, 21 Dec 2026 14:56:32 GMT",
+      "publisher": "아시아투데이",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:반도체",
+      "title": "美 반도체 수출통제법 상원 통과…中 뚫은 K소부장 타격 받나",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBfX1BXeXhEWmh6MWdCekY3Q0w1MHFHQVliLWhYUW9FQlJIdU5FOUpqcGg2ekxNU2dhdWhqZk5aMzlLamFyVk9zNnNaRUhIa0JmT1JCeHBUU3NiZw?oc=5",
+      "published_at": "Mon, 21 Dec 2026 08:39:53 GMT",
+      "publisher": "한국경제",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:반도체",
+      "title": "영광군, 반도체·미래차·에너지로 새로운 산업지도 그린다",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE42cGFVeFMzbG4tZ1NyLXZBVExRUXIzOVZ5emp2a0Jsekx1X0ZJbzdERW9KSWJhZmNybDZwVXZUMWgtMVduMElPNU5ENUpGMlktbmIzc2dSekpwY2tzNll3?oc=5",
+      "published_at": "Mon, 21 Dec 2026 09:24:47 GMT",
+      "publisher": "세계환경신문",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:반도체",
+      "title": "최원 어보브반도체 대표, 9개월 만에 무보수 벗어났다",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE94dUthLWpqUlZmV0h6MGxLZ1Q5Q1VZRXdRMjdRZHo1RkVJMk9iZWRFLTZuMnloaWo3M2hhNmhBSU1ZdnMzSkVEcmpaR0VOcFU1VGp6UUZVWVpKQkUzOW84ZGFSVHo0UQ?oc=5",
+      "published_at": "Mon, 21 Dec 2026 08:12:47 GMT",
+      "publisher": "디일렉",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:반도체",
+      "title": "美, 대중 반도체 수출통제 확대…동맹국 장비까지 겨냥",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9KbTQ0NEIzRWxlcVJnU0xmTEtZVXhZdVh5RHdDSG9YQjc3STF4NHFoNGI0SVZMZGNHdmFEdTVRZnA0d3hWOGp5bmtvUlNYbU9fTlBITk1lTmtraHV2ZXNzVHowcS03elJ6?oc=5",
+      "published_at": "Mon, 21 Dec 2026 12:20:11 GMT",
+      "publisher": "www.ebn.co.kr",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:반도체",
+      "title": "싱가포르 \"美반도체 안보 이해\"…메가스피드 재조사 착수",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9qZ2FGbGdHcFhJQmVsckNxV3dyMGliY0VBdjZuN2JmTTg3Z0lvVU5BbjZETUFtVVVsVHBvUExnTEE2emlpeDI0WmIxZ3RRdmJ6M2dyRzlmZ2lVZGPSAWBBVV95cUxOZDNOOVJkLTVWZDkzODB4NUlkZlRNaEdJeVVRTmJ4MV8wUVpLNHhhTkl4WE42ZTludDVFTzZlaTdkeW9jRDFRT1A3X2xieE8zMjI4S3JHN3dKQ3FfQ2cwd3Q?oc=5",
+      "published_at": "Mon, 21 Dec 2026 05:35:31 GMT",
+      "publisher": "연합뉴스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:반도체",
+      "title": "中, 美상원 반도체 수출통제법 통과에 반발…\"단호히 조치할 것\"",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE56TzF3TElNQ2xlU3poNHZKdWdJUjlIclU2eWZwdm1qaHpfeGJkMHRWa3diV3F3cnRnQlFrb0lSVzNZcU9iMXpuRkx2bmhHbjNLd3MtVlQtTDVDMGvSAWBBVV95cUxOYllqdHBHVmZWQkNaOGlnb3FFYUNIci15cEhySjlMTDFwV2dUY1JwWlBrSFFrMjZrejRWTmpPNlBxa282bldGN3d5N2l5TzlyeWxKekdZMFVDajN3eFZYY3M?oc=5",
+      "published_at": "Mon, 21 Dec 2026 08:16:19 GMT",
+      "publisher": "연합뉴스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:반도체",
+      "title": "[뉴욕증시 프리뷰] 美 주가지수 선물 상승…반도체·빅테크 강세에 '산타 랠리' 기대",
+      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE1sZnNsYk41RnphMnhudVB5aVVwUGpVUWpTZE03TGNmcVZzVzhwdUxWRzVaclRVQ0xMVVN3dl9JaldJYTJEQ0tLOGMxSTZCVkZWTENzYkEycDlHZC1j?oc=5",
+      "published_at": "Mon, 21 Dec 2026 12:29:00 GMT",
       "publisher": "뉴스핌",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:무역적자",
-      "title": "임웅순 “무역적자가 JFS 이행 차질 없도록”",
-      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE8tWUhobmtMS0FqTExuZHF5YW9TdWhneXVwYkg1c3otMXIzZms3VjN6T1pQVk13Nkw4MGRRc2tvUkJvUV8wVmNXWkNXNm1IX09pODE0TDRHU2E?oc=5",
-      "published_at": "Mon, 21 Dec 2026 09:46:53 GMT",
-      "publisher": "국민일보",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:무역적자",
-      "title": "임웅순 외교 \"한미 무역적자 문제 해결과 JFS 이행은 별개\"(종합)",
-      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5nTGZNR3Q3cFVwTmp6VVBkUnJhT1B3b1FoWlFoM1hXekUxUGdTRlQzZWpIa1hUb2R0WTY3T25iWFRxYzZfSy1sYy1JX3ZjUkNsWWVocEs0Rml1NnJBcTdBSXg0NVdKMzg?oc=5",
-      "published_at": "Mon, 21 Dec 2026 07:43:35 GMT",
-      "publisher": "뉴스1",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:무역적자",
-      "title": "임웅순 \"트럼프 제기한 무역적자, JFS 이행에 영향 없도록 검토\"(종합)",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE8zZ1VrTHZ6dU96TmhxNkpHeXc5dXNneFdIQmtvU3BpaE5SMmxOeFAwQU40aU0wb0VncXN6alczLTNpaDJSSTJueG1nNF9yZ2RXb1hlX1daY1BGZnPSAWBBVV95cUxNQzBFcVA5b3I0Tk94dzhBXzZqMmVKbXZFbkdPVGxMNkJPMTdzS0pMbGh1NDlhbjBLb3lEUjZlcnlmNU1NQjNXelhaYmg3aHFILWtIRENKUXA5TnhzSXd6N0w?oc=5",
-      "published_at": "Mon, 21 Dec 2026 07:33:28 GMT",
-      "publisher": "연합뉴스",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:무역적자",
-      "title": "임웅순 외교부 장관 취임식…\"무역적자, JFS 이행에 영향 없도록 검토\"",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9EeEFBQkJIZmJfdHdZdURRTlFHd0llN3pnREhhSG81OVZKbDV4VlVtaFpGcUVmWlhSVDJhT3gxdXF3OW5TMTFNOGJvUndqU005ZGllU0dxNFBFTDg?oc=5",
-      "published_at": "Mon, 21 Dec 2026 06:57:51 GMT",
-      "publisher": "연합뉴스",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:무역적자",
-      "title": "임웅순 외교부 장관 취임식…\"무역적자, JFS 이행에 영향 없도록 검토\"",
-      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNVHFPNS10ZmcxY3B0MmQ4bExndHhacXlxSHV1Rlc3aTdXTjBxZnRhTGwxWnN2cWM0elhGUXNxcWlmTTNRWjlnLXc2ck1vcjRVVVhlMHRsMzZqSldWZmRtX29vbkhyV1EyMlNqancyLXhsZ2tLekl2Z0x5d29pcVd6TmFn?oc=5",
-      "published_at": "Mon, 21 Dec 2026 06:57:51 GMT",
-      "publisher": "연합뉴스",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:무역적자",
-      "title": "무역적자 줄일 에너지 수입…실제 가능성 따져보니",
-      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE5vTFJrcjJIaklWaVlmUFNKUWhMMWl4QUszWjZDWFgzcXJValJFUDZlc1R5Wk5nUzIzVjF5V2ZwQ3hJbTMtNUhFYUxXZ3pfcXoxa2k5ag?oc=5",
-      "published_at": "Sun, 20 Dec 2026 23:41:00 GMT",
-      "publisher": "JTBC",
       "discovery_source": "google_news_rss"
     },
     {
@@ -2133,14 +2220,6 @@
       "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBGVHV1RlZTSVNYcGJIYzZTTmRSdHViNEhyYW5DUEtHakRaaUdFbm0zZFZPVHF6eWRBWHo3SmVwSkRzbHE1VFloN2g1ZW9EWmVRUUFpYUdrOWFUX19zZTVPd1dTNnZoZjRDMWJfLUtrekNUcmppVnfSAWZBVV95cUxNYU5IenA3dzZiMXZqY05hZktJaGFBTFVETlRhbW9RYWFJejJRUWZkUHRMT1dJald2RnkxWk15RTRYS2V4S0EyTFBla2laZE9jZEN0VFgzVXNMUkJuTm5uM1BPVENVY3c?oc=5",
       "published_at": "Mon, 21 Dec 2026 14:27:00 GMT",
       "publisher": "동아일보",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:규제",
-      "title": "[亞증시-종합] 일제히 상승…美 반도체 규제 우려에도 정책 기대",
-      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9jbUg3ZjQwMURMcHBwOWlkX2lQOV80VWU4MXpiNGRMdklFNXF4eWlrbVdPX245T2x4ekdFUkgxUEtBcDNQTG82eWZCcjE1TUhIaHExRTRxelRBUFZwWDlTN2FLaEpmNW16TXQtWFFlWVI?oc=5",
-      "published_at": "Mon, 21 Dec 2026 10:33:14 GMT",
-      "publisher": "연합인포맥스",
       "discovery_source": "google_news_rss"
     },
     {
@@ -2209,10 +2288,34 @@
     },
     {
       "topic": "dynamic:임웅순",
+      "title": "임웅순 \"미국 무역적자, JFS 이행에 영향 없도록 검토\"",
+      "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTFA5VjIwTDduTUxQTG9HMlFyalFEVHdJOHF0VDdlal8yY2RqYTFnUnJNZnZlYXdlUmJjZGlnanVpTXlPTXEzT01XWjhNS05IczZPdTdEczNyYVNIZ3hnU1dUZFZXcmVrS2NEcGZwcldIaXB1WU1GN0Vkai130gF6QVVfeXFMTkVwdFBsZkMzQ09Qc0x0OXhwdzJhdGx3XzhCeDJaa2FrM0xuXzdwVFZwOVQzYkU1Zld5Q2dFMzFWODR2NTdadUN0WURIYWpNaUdadVhXSDgteWEwUTR2TTlMMnl0NThON0tBOEx2cjU0YUVXQ0Nld1FCV2c?oc=5",
+      "published_at": "Mon, 21 Dec 2026 06:54:58 GMT",
+      "publisher": "MBC 뉴스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:임웅순",
+      "title": "임웅순 외교부 장관 취임식…\"무역적자, JFS 이행에 영향 없도록 검토\"",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9EeEFBQkJIZmJfdHdZdURRTlFHd0llN3pnREhhSG81OVZKbDV4VlVtaFpGcUVmWlhSVDJhT3gxdXF3OW5TMTFNOGJvUndqU005ZGllU0dxNFBFTDg?oc=5",
+      "published_at": "Mon, 21 Dec 2026 06:57:51 GMT",
+      "publisher": "연합뉴스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:임웅순",
       "title": "임웅순 외교부 장관 취임식…\"무역적자, JFS 이행에 영향 없도록 검토\"",
       "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOZHlfdnI0TUd6bUFkcFY3ZGR5MW4yN09BRzBFdnI4a0MwV3JZck9KdmQzb0xXcm96Ty0xa0liSUJibEV4eWhqYklYcWhRUlh0WWU0bTJoaTJBRlA0aHFLejEyendWRzFtdHl0eDA4QkpRZFZKNllsVDBtM19lbkhDN2NR?oc=5",
       "published_at": "Mon, 21 Dec 2026 06:57:51 GMT",
       "publisher": "연합뉴스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:임웅순",
+      "title": "임웅순 “무역적자가 안보합의 이행에 영향 미치지 않을 방안 검토”",
+      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5SOFMtdnJEc1ZsbndITUxZdGtXbHJUcU14dGs1VUZaWllxVGxBbHVCdUhrMFBGRUZfQlBUcmFZYUYzclRRWG9Zc0RWSXFvVXBnRUJlQlBB?oc=5",
+      "published_at": "Mon, 21 Dec 2026 07:16:54 GMT",
+      "publisher": "중앙일보",
       "discovery_source": "google_news_rss"
     },
     {
@@ -2222,6 +2325,14 @@
       "published_at": "Mon, 21 Dec 2026 07:06:00 GMT",
       "publisher": "KBS 뉴스",
       "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:임웅순",
+      "title": "임웅순 장관 \"美 무역적자 제기, 기존 한·미 합의 이행에 영향 없도록 하겠다\"",
+      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE03WjJFeUl1SndnMWFaMmVMZW1rN2NRM2Q1OXBjVnZsZzkyb1RXWXBaaEJ1aTljUnVvUjRuR3pVSTRHVHpJeWJTWGNtREhDWURuelBzcXFQX3FBLWVK?oc=5",
+      "published_at": "Mon, 21 Dec 2026 07:22:00 GMT",
+      "publisher": "뉴스핌",
+      "discovery_source": "google_news_rss"
     }
   ],
   "handoff_queries": [
@@ -2229,43 +2340,61 @@
     "코스피 코스닥 거래대금 상위 상승률 상위 공시 뉴스",
     "한국 증시 오늘 새 공시 수주 계약 정책 변화",
     "미국 증시 금리 환율 원자재 변화 한국 증시 영향",
+    "반도체 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응",
     "대통령 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응",
     "순방 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응",
     "트럼프 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응",
     "귀국 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응",
-    "무역적자 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응",
-    "반도체 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응",
     "규제 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응",
+    "무역적자 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응",
     "마치고 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응"
   ],
   "dynamic_query_terms": [
     "순방",
     "트럼프",
-    "반도체",
     "귀국",
     "무역적자",
+    "반도체",
     "규제",
     "마치고",
     "임웅순"
   ],
   "hot_topic_candidates": [
     {
+      "term": "반도체",
+      "count": 36,
+      "publisher_count": 32,
+      "independent_story_count_estimate": 32,
+      "syndication_ratio_estimate": 0.111,
+      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+      "previous_count": 20,
+      "delta": 16,
+      "score": 120,
+      "examples": [
+        "미 대중 ‘반도체 규제 강화 5종’ 상원 통과···“동맹국도 이행 의무화” 한국 기업 불확실성 커지나",
+        "미 의회, 대중 반도체 수출 규제 강화…한국도 영향",
+        "美 반도체 수출통제 용산까지⋯한국 컴퓨터 조립업체도 제재"
+      ],
+      "article_velocity": 16,
+      "hot_score": 260
+    },
+    {
       "term": "순방",
-      "count": 28,
-      "publisher_count": 21,
+      "count": 27,
+      "publisher_count": 20,
       "independent_story_count_estimate": 14,
-      "syndication_ratio_estimate": 0.5,
+      "syndication_ratio_estimate": 0.481,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
       "previous_count": 28,
-      "delta": 0,
-      "score": 77,
+      "delta": -1,
+      "score": 74,
       "examples": [
         "이재명 대통령, 순방 마치고 귀국",
         "[뉴스초점] 이 대통령, 순방 마무리…美국방수권법 처리 무산",
         "이 대통령, 5박9일 순방 마치고 귀국… 외교 성과 구체화·국내 현안 산적"
       ],
       "article_velocity": 0,
-      "hot_score": 112
+      "hot_score": 109
     },
     {
       "term": "트럼프",
@@ -2287,57 +2416,21 @@
     },
     {
       "term": "귀국",
-      "count": 25,
-      "publisher_count": 18,
+      "count": 24,
+      "publisher_count": 17,
       "independent_story_count_estimate": 12,
-      "syndication_ratio_estimate": 0.52,
+      "syndication_ratio_estimate": 0.5,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
       "previous_count": 25,
-      "delta": 0,
-      "score": 68,
+      "delta": -1,
+      "score": 65,
       "examples": [
         "이재명 대통령, 순방 마치고 귀국",
         "이재명 대통령, G20·페루·한미 정상회담 마치고 귀국",
         "이 대통령, 5박9일 순방 마치고 귀국… 외교 성과 구체화·국내 현안 산적"
       ],
       "article_velocity": 0,
-      "hot_score": 97
-    },
-    {
-      "term": "무역적자",
-      "count": 23,
-      "publisher_count": 16,
-      "independent_story_count_estimate": 14,
-      "syndication_ratio_estimate": 0.391,
-      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 23,
-      "delta": 0,
-      "score": 62,
-      "examples": [
-        "임웅순 외교 “트럼프 무역적자 제기, 팩트시트 이행 영향 없도록 검토”",
-        "임웅순 \"트럼프 제기한 무역적자, JFS 이행에 영향 없도록 검토\"",
-        "임웅순 신임 외교 \"美 트럼프, 무역적자 문제제기...JFS로 해소 기대한 듯\""
-      ],
-      "article_velocity": 0,
-      "hot_score": 97
-    },
-    {
-      "term": "반도체",
-      "count": 20,
-      "publisher_count": 19,
-      "independent_story_count_estimate": 19,
-      "syndication_ratio_estimate": 0.05,
-      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 20,
-      "delta": 0,
-      "score": 59,
-      "examples": [
-        "미 대중 ‘반도체 규제 강화 5종’ 상원 통과···“동맹국도 이행 의무화” 한국 기업 불확실성 커지나",
-        "미 의회, 대중 반도체 수출 규제 강화…한국도 영향",
-        "美 반도체 수출통제 용산까지⋯한국 컴퓨터 조립업체도 제재"
-      ],
-      "article_velocity": 0,
-      "hot_score": 115
+      "hot_score": 94
     },
     {
       "term": "규제",
@@ -2358,40 +2451,76 @@
       "hot_score": 107
     },
     {
-      "term": "마치고",
+      "term": "무역적자",
       "count": 19,
-      "publisher_count": 16,
-      "independent_story_count_estimate": 5,
-      "syndication_ratio_estimate": 0.737,
-      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 19,
-      "delta": 0,
-      "score": 54,
-      "examples": [
-        "이재명 대통령, 순방 마치고 귀국",
-        "이재명 대통령, G20·페루·한미 정상회담 마치고 귀국",
-        "이 대통령, 5박9일 순방 마치고 귀국… 외교 성과 구체화·국내 현안 산적"
-      ],
-      "article_velocity": 0,
-      "hot_score": 66
-    },
-    {
-      "term": "임웅순",
-      "count": 18,
       "publisher_count": 14,
-      "independent_story_count_estimate": 9,
-      "syndication_ratio_estimate": 0.5,
+      "independent_story_count_estimate": 11,
+      "syndication_ratio_estimate": 0.421,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 18,
-      "delta": 0,
-      "score": 50,
+      "previous_count": 23,
+      "delta": -4,
+      "score": 52,
       "examples": [
         "임웅순 외교 “트럼프 무역적자 제기, 팩트시트 이행 영향 없도록 검토”",
         "임웅순 \"트럼프 제기한 무역적자, JFS 이행에 영향 없도록 검토\"",
         "임웅순 신임 외교 \"美 트럼프, 무역적자 문제제기...JFS로 해소 기대한 듯\""
       ],
       "article_velocity": 0,
-      "hot_score": 73
+      "hot_score": 80
+    },
+    {
+      "term": "마치고",
+      "count": 18,
+      "publisher_count": 15,
+      "independent_story_count_estimate": 5,
+      "syndication_ratio_estimate": 0.722,
+      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+      "previous_count": 19,
+      "delta": -1,
+      "score": 51,
+      "examples": [
+        "이재명 대통령, 순방 마치고 귀국",
+        "이재명 대통령, G20·페루·한미 정상회담 마치고 귀국",
+        "이 대통령, 5박9일 순방 마치고 귀국… 외교 성과 구체화·국내 현안 산적"
+      ],
+      "article_velocity": 0,
+      "hot_score": 63
+    },
+    {
+      "term": "임웅순",
+      "count": 15,
+      "publisher_count": 12,
+      "independent_story_count_estimate": 7,
+      "syndication_ratio_estimate": 0.533,
+      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+      "previous_count": 18,
+      "delta": -3,
+      "score": 42,
+      "examples": [
+        "임웅순 외교 “트럼프 무역적자 제기, 팩트시트 이행 영향 없도록 검토”",
+        "임웅순 \"트럼프 제기한 무역적자, JFS 이행에 영향 없도록 검토\"",
+        "임웅순 신임 외교 \"美 트럼프, 무역적자 문제제기...JFS로 해소 기대한 듯\""
+      ],
+      "article_velocity": 0,
+      "hot_score": 60
+    },
+    {
+      "term": "영향",
+      "count": 13,
+      "publisher_count": 9,
+      "independent_story_count_estimate": 6,
+      "syndication_ratio_estimate": 0.538,
+      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+      "previous_count": 14,
+      "delta": -1,
+      "score": 35,
+      "examples": [
+        "미 의회, 대중 반도체 수출 규제 강화…한국도 영향",
+        "임웅순 외교 “트럼프 무역적자 제기, 팩트시트 이행 영향 없도록 검토”",
+        "임웅순 \"트럼프 제기한 무역적자, JFS 이행에 영향 없도록 검토\""
+      ],
+      "article_velocity": 0,
+      "hot_score": 49
     },
     {
       "term": "달러",
@@ -2400,70 +2529,52 @@
       "independent_story_count_estimate": 12,
       "syndication_ratio_estimate": 0.0,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 0,
-      "delta": 12,
-      "score": 46,
+      "previous_count": 12,
+      "delta": 0,
+      "score": 34,
       "examples": [
         "코스피, 2.72% 상승한 5,290.34 마감…원·달러 환율, 3거래일 연속 하락",
         "2030년 2.8조 달러 반도체 대전…'대외 불확실성' 커진 삼전닉스",
         "원/달러 환율, 반도체 수출 훈풍에 3거래일째 하락…1,332.4원"
       ],
-      "article_velocity": 12,
-      "hot_score": 116
+      "article_velocity": 0,
+      "hot_score": 68
     },
     {
-      "term": "영향",
-      "count": 14,
+      "term": "검토",
+      "count": 12,
       "publisher_count": 9,
-      "independent_story_count_estimate": 6,
-      "syndication_ratio_estimate": 0.571,
+      "independent_story_count_estimate": 4,
+      "syndication_ratio_estimate": 0.667,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 14,
-      "delta": 0,
-      "score": 37,
+      "previous_count": 13,
+      "delta": -1,
+      "score": 33,
       "examples": [
-        "미 의회, 대중 반도체 수출 규제 강화…한국도 영향",
+        "PJM, 전력위기 시 데이터센터 공급 차단도 검토",
         "임웅순 외교 “트럼프 무역적자 제기, 팩트시트 이행 영향 없도록 검토”",
         "임웅순 \"트럼프 제기한 무역적자, JFS 이행에 영향 없도록 검토\""
       ],
       "article_velocity": 0,
-      "hot_score": 50
+      "hot_score": 42
     },
     {
-      "term": "없도록",
-      "count": 14,
-      "publisher_count": 9,
-      "independent_story_count_estimate": 5,
-      "syndication_ratio_estimate": 0.643,
+      "term": "한준호",
+      "count": 11,
+      "publisher_count": 10,
+      "independent_story_count_estimate": 4,
+      "syndication_ratio_estimate": 0.636,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 14,
+      "previous_count": 11,
       "delta": 0,
-      "score": 37,
+      "score": 32,
       "examples": [
-        "임웅순 외교 “트럼프 무역적자 제기, 팩트시트 이행 영향 없도록 검토”",
-        "임웅순 \"트럼프 제기한 무역적자, JFS 이행에 영향 없도록 검토\"",
-        "닻 올린 2기 안보진용…\"트럼프 제기 무역적자, 안보 영향 없도록\""
+        "李대통령, 순방 마치고 귀국…공항엔 한준호 대신 행안차관",
+        "李대통령, 순방 마치고 귀국…공항엔 한준호 대신 행안차관이(종합2보)",
+        "이 대통령, 5박9일 순방 마치고 귀국…환영행사에 한준호 불참"
       ],
       "article_velocity": 0,
-      "hot_score": 47
-    },
-    {
-      "term": "이행에",
-      "count": 10,
-      "publisher_count": 6,
-      "independent_story_count_estimate": 4,
-      "syndication_ratio_estimate": 0.6,
-      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 0,
-      "delta": 10,
-      "score": 36,
-      "examples": [
-        "임웅순 \"트럼프 제기한 무역적자, JFS 이행에 영향 없도록 검토\"",
-        "임웅순 외교 취임 \"트럼프 제기 '무역적자' JFS 이행에 차질 없게\"…\"일하는 방식 바꿔야\"",
-        "임웅순 \"미국 무역적자, JFS 이행에 영향 없도록 검토\""
-      ],
-      "article_velocity": 10,
-      "hot_score": 74
+      "hot_score": 43
     }
   ],
   "sector_selection": {
