@@ -1,337 +1,9 @@
 {
   "schema_version": 2,
-  "updated_at": "2026-12-21T17:43:18.763616+09:00",
+  "updated_at": "2026-12-21T17:53:20.224976+09:00",
   "batch_size": 3,
   "sensor_interval_minutes": 10,
   "observations": [
-    {
-      "schema_version": 2,
-      "observation_id": "obs-20261220T211627+0900-50623289415-1",
-      "observed_at": "2026-12-20T21:16:27.246580+09:00",
-      "slot_at": "2026-12-20T21:10:00+09:00",
-      "slot_key": "2026-12-20T21:10+0900",
-      "sensor_interval_minutes": 10,
-      "slot_source": "dispatch_input",
-      "slot_start_delay_seconds": 48.464,
-      "slot_delay_seconds": 387.24658,
-      "source": {
-        "repository": "juhwan7/stock-autoresearch",
-        "workflow": "10분 감독 관측 큐",
-        "event_name": "workflow_dispatch",
-        "run_id": "50623289415",
-        "run_attempt": "1",
-        "head_sha": "a4c9fbe9da0653a0e80b4595214c4cc679d059a3",
-        "ref_name": "main"
-      },
-      "queue": {
-        "batch_size": 3,
-        "pending_before_append": 120,
-        "last_processed_observation_id": "obs-20260928T183221+0900-36403930052-1",
-        "last_processed_slot": "2026-09-28T18:30:00+09:00",
-        "pending_after_append": 120
-      },
-      "validation": {
-        "status": "ok",
-        "compile": "ok",
-        "pytest": "ok",
-        "diff_check": "ok"
-      },
-      "steps": {
-        "toss_fetch": "success",
-        "toss_summary": "success",
-        "health": "success",
-        "dashboard": "success",
-        "market_discovery": "success",
-        "public_batch_market": "success",
-        "market_sensor_repair": "success",
-        "risk_sensor_repair": "success",
-        "regression_refresh": "success"
-      },
-      "health": {
-        "status": "NOTICE",
-        "generated_at": "2026-12-20T21:15:59.236344+09:00",
-        "issues": [
-          {
-            "component": "risk",
-            "code": "calendar-empty",
-            "severity": "INFO",
-            "message": "가까운 주요 일정이 없거나 일정 데이터가 비어 있음"
-          },
-          {
-            "component": "macro",
-            "code": "unavailable",
-            "severity": "NOTICE",
-            "message": "매크로 runtime은 생성됐지만 실제 시장값이 비어 있음"
-          },
-          {
-            "component": "discovery",
-            "code": "google-news-degraded",
-            "severity": "NOTICE",
-            "message": "Google News 탐색 27/27개 그룹이 비어 있거나 오류"
-          }
-        ]
-      },
-      "regression": {
-        "status": "COLLECTING",
-        "generated_at": "2026-12-20T12:15:58.780527+00:00",
-        "quarantine_count": 0,
-        "rolled_back_count": 0
-      },
-      "market_discovery": {
-        "generated_at": "2026-12-20T21:12:12.865581+09:00",
-        "item_count": 0,
-        "new_item_count": 0,
-        "topic_counts": {},
-        "trending_terms": [],
-        "new_dart_filings": [],
-        "official_web_candidates": [],
-        "toss_market": {
-          "available": true,
-          "captured_at": "2026-11-21T21:10:45.033729+09:00",
-          "top_turnover": [],
-          "minute_burst_leaders": [],
-          "top10_share": null
-        },
-        "sector_selection": {
-          "mode": "dynamic",
-          "fixed_sector_whitelist": false,
-          "rule": "현재 뉴스 반복도·출처 다양성·정량 시장 반응을 조합해 :00/:30 A/B Supervisor가 주도 섹터를 선택"
-        },
-        "naver_indices": {
-          "KOSPI": "5,150.48",
-          "KOSDAQ": "746.92",
-          "KOSPI200": "790.88"
-        },
-        "source_summary": {
-          "ok_or_partial": 1,
-          "failed": 27,
-          "degraded": 0
-        },
-        "top_new_items": [],
-        "handoff_queries": [
-          "한국 증시 오늘 주도 섹터 거래대금 상위 이유",
-          "코스피 코스닥 거래대금 상위 상승률 상위 공시 뉴스",
-          "한국 증시 오늘 새 공시 수주 계약 정책 변화",
-          "미국 증시 금리 환율 원자재 변화 한국 증시 영향"
-        ]
-      },
-      "public_batch_market": {
-        "generated_at": "2026-12-20T21:11:42.204838+09:00",
-        "status": "unavailable",
-        "provider": "naver_public",
-        "exact_1m_bars": false,
-        "elapsed_minutes_from_previous": 10.40794245,
-        "interval_leaders": [],
-        "one_minute_samples_available": false,
-        "minute_amount_exact": false,
-        "minute_amount_method": "price_x_minute_volume_scaled_to_interval_total",
-        "minute_sample_ticker_count": 0,
-        "current_top50_count": 0,
-        "tracked_universe_count": 0,
-        "dropped_from_current_top50_count": 0,
-        "tracked_outside_top50_with_samples": 0,
-        "minute_samples_by_ticker": {},
-        "limitations": [
-          "네이버 공개 read-only 시세 기반으로 API 계약이 예고 없이 바뀔 수 있음",
-          "GitHub Actions 실행 지연에 따라 관측 간격이 정확히 10분이 아닐 수 있음",
-          "당일 실제 체결이 확인된 Top50만 신규 편입하며 휴장일·개장 전 이전 거래일 순위는 제외",
-          "당일 한 번이라도 거래대금 Top50에 진입한 종목은 순위 밖으로 밀려나도 장 마감까지 계속 추적",
-          "최근 10개 1분 표본의 거래대금은 가격×분당 거래량 기반 근사치이며 정확 체결대금 합산값이 아님",
-          "10분 누적 거래대금 차분은 분 단위 근사치의 합계 교차검증과 보정에 사용"
-        ]
-      },
-      "market": {
-        "generated_at": "2026-12-20T21:15:57.862107+09:00",
-        "source_status": "outside_domestic_monitor_window",
-        "provider": "provider_chain",
-        "fallback_used": null,
-        "historical_fallback_available": true
-      },
-      "market_recent_sessions": {
-        "updated_at": "2026-09-26T12:50:00+09:00",
-        "basis": "verified_close",
-        "korea": [
-          {
-            "date": "2026-09-23",
-            "status": "closed",
-            "kospi": {
-              "close": 7080.92,
-              "change_pct": 0.9
-            },
-            "kosdaq": {
-              "close": 844.48,
-              "change_pct": 1.21
-            },
-            "flows_krw_100m": {
-              "foreign": -5047,
-              "institution": 3169,
-              "individual": -14396
-            },
-            "note": "추석 연휴 직전 마지막 거래일",
-            "source": "연합뉴스/Investing.com"
-          },
-          {
-            "date": "2026-09-22",
-            "status": "closed",
-            "kospi": {
-              "close": 7017.91,
-              "change_pct": 0.15
-            },
-            "kosdaq": {
-              "close": 834.38,
-              "change_pct": -0.23
-            },
-            "flows_krw_100m": {
-              "foreign": 850,
-              "institution": -1190,
-              "individual": -16089
-            },
-            "note": "장중 2%대 상승 후 상승폭 축소",
-            "source": "연합뉴스"
-          },
-          {
-            "date": "2026-09-21",
-            "status": "closed",
-            "kospi": {
-              "close": 7007.72,
-              "change_pct": 1.65
-            },
-            "kosdaq": {
-              "close": 836.27,
-              "change_pct": 1.11
-            },
-            "flows_krw_100m": {
-              "foreign": -1603,
-              "institution": 14924,
-              "individual": -29790
-            },
-            "note": "반도체 강세로 7천선 회복",
-            "source": "연합뉴스"
-          }
-        ],
-        "us": [
-          {
-            "date": "2026-09-25",
-            "status": "closed",
-            "sp500": {
-              "close": 7743.41,
-              "change_pct": 0.51
-            },
-            "nasdaq": {
-              "close": 27068.72,
-              "change_pct": 0.48
-            },
-            "dow": {
-              "close": 51828.62,
-              "change_pct": 0.93
-            },
-            "note": "AI 기술주 강세",
-            "source": "Reuters/시장 종가 데이터"
-          },
-          {
-            "date": "2026-09-24",
-            "status": "closed",
-            "sp500": {
-              "close": 7704.13,
-              "change_pct": -0.02
-            },
-            "nasdaq": {
-              "close": 26939.37,
-              "change_pct": 0.01
-            },
-            "dow": {
-              "close": 51349.98,
-              "change_pct": -0.31
-            },
-            "note": "금리·유가 부담 속 혼조",
-            "source": "FRED/시장 종가 데이터"
-          },
-          {
-            "date": "2026-09-23",
-            "status": "closed",
-            "sp500": {
-              "close": 7706.03,
-              "change_pct": -0.75
-            },
-            "nasdaq": {
-              "close": 26936.04,
-              "change_pct": -1.13
-            },
-            "dow": {
-              "close": 51511.59,
-              "change_pct": -0.68
-            },
-            "note": "장기금리 상승으로 위험자산 압박",
-            "source": "FRED/시장 종가 데이터"
-          }
-        ],
-        "holiday_notes": [
-          {
-            "market": "KR",
-            "from": "2026-09-24",
-            "to": "2026-09-27",
-            "reason": "추석 연휴"
-          }
-        ]
-      },
-      "toss": {
-        "available": true,
-        "captured_at": "2026-11-21T21:10:45.033729+09:00",
-        "collector": {
-          "subscription_count": 0,
-          "rejected_count": 0,
-          "last_message_at": null,
-          "last_universe_refresh": "2026-11-21T21:10:45.033729+09:00"
-        }
-      },
-      "user_feedback": {
-        "pending_count": 0,
-        "latest_pending_comment_id": null
-      },
-      "git": {
-        "head_sha": "a4c9fbe9da0653a0e80b4595214c4cc679d059a3",
-        "latest_commit_changed_files": [
-          "data/discovery/archive/2026-12-20.jsonl",
-          "data/discovery/archive/index.json",
-          "data/discovery/latest.json",
-          "data/health/latest.json",
-          "data/health/state.json",
-          "data/macro/current.json",
-          "data/market/runtime.json",
-          "data/news/fast-path-state.json",
-          "data/news/issue-digest.json",
-          "data/providers/naver_batch/history.json",
-          "data/providers/naver_batch/latest.json",
-          "data/providers/toss/fetch_runtime.json",
-          "data/providers/toss/status.json",
-          "data/regression/history/2026-12-20.jsonl",
-          "data/regression/latest.json",
-          "data/risk/calendar_live.json",
-          "data/risk/latest.json",
-          "data/risk/runtime.json",
-          "data/risk/state.json",
-          "data/supervisor/queue/2026-12-20.jsonl",
-          "data/supervisor/recent.json",
-          "data/supervisor/windows/2026-12-20/2100-A.json",
-          "data/supervisor/windows/latest-A.json"
-        ]
-      },
-      "previous_workflow_run": {
-        "id": 50622265808,
-        "name": "10분 감독 관측 큐",
-        "event": "workflow_dispatch",
-        "status": "completed",
-        "conclusion": "success",
-        "created_at": "2026-12-20T12:00:22Z",
-        "updated_at": "2026-12-20T12:10:24Z",
-        "html_url": "https://github.com/juhwan7/stock-autoresearch/actions/runs/50622265808",
-        "head_sha": "43a23149fbfb57fe4fb5a6b9ac66c8f6481c2b1c"
-      },
-      "hypothesis_verification": {
-        "due": []
-      },
-      "signals": []
-    },
     {
       "schema_version": 2,
       "observation_id": "obs-20261220T212204+0900-50624333051-1",
@@ -87724,6 +87396,768 @@
         "updated_at": "2026-12-21T08:40:26Z",
         "html_url": "https://github.com/juhwan7/stock-autoresearch/actions/runs/50760648925",
         "head_sha": "a94d9ca893aa6e1c90a76f2fd419300a1b91933b"
+      },
+      "hypothesis_verification": {
+        "due": []
+      },
+      "signals": [
+        "health:CRITICAL",
+        "discovery:degraded",
+        "market:toss_snapshot_unavailable"
+      ]
+    },
+    {
+      "schema_version": 2,
+      "observation_id": "obs-20261221T175320+0900-50763792531-1",
+      "observed_at": "2026-12-21T17:53:20.224976+09:00",
+      "slot_at": "2026-12-21T17:50:00+09:00",
+      "slot_key": "2026-12-21T17:50+0900",
+      "sensor_interval_minutes": 10,
+      "slot_source": "dispatch_input",
+      "slot_start_delay_seconds": 33.511,
+      "slot_delay_seconds": 200.224976,
+      "source": {
+        "repository": "juhwan7/stock-autoresearch",
+        "workflow": "10분 감독 관측 큐",
+        "event_name": "workflow_dispatch",
+        "run_id": "50763792531",
+        "run_attempt": "1",
+        "head_sha": "8f4cf478622a49d0645ac7c757266fbdcac6c905",
+        "ref_name": "main"
+      },
+      "queue": {
+        "batch_size": 3,
+        "pending_before_append": 120,
+        "last_processed_observation_id": "obs-20260928T183221+0900-36403930052-1",
+        "last_processed_slot": "2026-09-28T18:30:00+09:00",
+        "pending_after_append": 120
+      },
+      "validation": {
+        "status": "ok",
+        "compile": "ok",
+        "pytest": "ok",
+        "diff_check": "ok"
+      },
+      "steps": {
+        "toss_fetch": "success",
+        "toss_summary": "success",
+        "health": "success",
+        "dashboard": "success",
+        "market_discovery": "success",
+        "public_batch_market": "success",
+        "market_sensor_repair": "success",
+        "risk_sensor_repair": "success",
+        "regression_refresh": "success"
+      },
+      "health": {
+        "status": "CRITICAL",
+        "generated_at": "2026-12-21T17:52:53.300085+09:00",
+        "issues": [
+          {
+            "component": "market",
+            "code": "toss-collector-unavailable",
+            "severity": "CRITICAL",
+            "message": "NXT 시간대용 토스 Collector 스냅샷을 사용할 수 없음"
+          },
+          {
+            "component": "risk",
+            "code": "calendar-empty",
+            "severity": "INFO",
+            "message": "가까운 주요 일정이 없거나 일정 데이터가 비어 있음"
+          },
+          {
+            "component": "macro",
+            "code": "unavailable",
+            "severity": "CRITICAL",
+            "message": "매크로 runtime은 생성됐지만 실제 시장값이 비어 있음"
+          }
+        ]
+      },
+      "regression": {
+        "status": "COLLECTING",
+        "generated_at": "2026-12-21T08:52:52.529534+00:00",
+        "quarantine_count": 0,
+        "rolled_back_count": 0
+      },
+      "market_discovery": {
+        "generated_at": "2026-12-21T17:52:38.688200+09:00",
+        "item_count": 214,
+        "new_item_count": 21,
+        "topic_counts": {
+          "kr_market_flow": 3,
+          "kr_corporate_events": 5,
+          "kr_policy_economy": 29,
+          "kr_diplomacy_summit": 30,
+          "kr_semiconductor_ai": 21,
+          "kr_energy_power": 3,
+          "kr_bio_health": 2,
+          "kr_defense_shipbuilding": 2,
+          "global_market": 29,
+          "global_diplomacy_summit": 26,
+          "global_energy_middle_east": 1,
+          "us_china_trade_ai": 2,
+          "japan_boj_fx": 1,
+          "europe_debt_ecb": 1,
+          "dynamic:반도체": 20,
+          "dynamic:순방": 7,
+          "dynamic:마치고": 3,
+          "dynamic:AI": 20,
+          "dynamic:무역적자": 7,
+          "dynamic:달러": 2
+        },
+        "trending_terms": [
+          {
+            "term": "반도체",
+            "count": 39,
+            "publisher_count": 31,
+            "independent_story_count_estimate": 35,
+            "syndication_ratio_estimate": 0.103,
+            "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+            "previous_count": 37,
+            "delta": 2,
+            "score": 111,
+            "examples": [
+              "임박해진 미 대중국 반도체 수출통제 강화에…한국 기업 경영 불확실성 커지나",
+              "美 반도체 수출통제 용산까지⋯한국 컴퓨터 조립업체도 제재",
+              "코스피, 5170선 강세…美 반도체 규제 변수"
+            ]
+          },
+          {
+            "term": "대통령",
+            "count": 34,
+            "publisher_count": 23,
+            "independent_story_count_estimate": 18,
+            "syndication_ratio_estimate": 0.471,
+            "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+            "previous_count": 35,
+            "delta": -1,
+            "score": 91,
+            "examples": [
+              "이재명 대통령, 순방 마치고 귀국",
+              "[뉴스초점] 이 대통령, 순방 마무리…美국방수권법 처리 무산",
+              "홍준표 “트럼프 별장 소환돼 청구서 강요받는 한국 대통령…그게 정상회담인가”"
+            ]
+          },
+          {
+            "term": "순방",
+            "count": 27,
+            "publisher_count": 19,
+            "independent_story_count_estimate": 12,
+            "syndication_ratio_estimate": 0.556,
+            "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+            "previous_count": 29,
+            "delta": -2,
+            "score": 73,
+            "examples": [
+              "이재명 대통령, 순방 마치고 귀국",
+              "[뉴스초점] 이 대통령, 순방 마무리…美국방수권법 처리 무산",
+              "李대통령, 순방 마치고 귀국…공항엔 한준호 대신 행안차관"
+            ]
+          },
+          {
+            "term": "귀국",
+            "count": 27,
+            "publisher_count": 19,
+            "independent_story_count_estimate": 12,
+            "syndication_ratio_estimate": 0.556,
+            "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+            "previous_count": 28,
+            "delta": -1,
+            "score": 73,
+            "examples": [
+              "이재명 대통령, 순방 마치고 귀국",
+              "이재명 대통령, G20·페루·한미 정상회담 마치고 귀국",
+              "李대통령, 순방 마치고 귀국…공항엔 한준호 대신 행안차관"
+            ]
+          },
+          {
+            "term": "AI",
+            "count": 24,
+            "publisher_count": 20,
+            "independent_story_count_estimate": 24,
+            "syndication_ratio_estimate": 0.0,
+            "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+            "previous_count": 24,
+            "delta": 0,
+            "score": 68,
+            "examples": [
+              "규제 허물고 AI 성과 전산업에 이식…신성장 동력 창출 [재계 리더십의 진화]",
+              "英 이코노미스트 선정 한국 경제성과 세계 2위...AI 반도체 특수",
+              "[2026 반도체·AI 10대 뉴스] 삼성전자·SK하이닉스 분기 이익 190조···AI가 바꾼 반도체 지형"
+            ]
+          },
+          {
+            "term": "트럼프",
+            "count": 24,
+            "publisher_count": 19,
+            "independent_story_count_estimate": 20,
+            "syndication_ratio_estimate": 0.167,
+            "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+            "previous_count": 24,
+            "delta": 0,
+            "score": 67,
+            "examples": [
+              "홍준표 “트럼프 별장 소환돼 청구서 강요받는 한국 대통령…그게 정상회담인가”",
+              "임웅순 \"트럼프 제기한 무역적자, JFS 이행에 영향 없도록 검토\"",
+              "임웅순 신임 외교 \"美 트럼프, 무역적자 문제제기...JFS로 해소 기대한 듯\""
+            ]
+          },
+          {
+            "term": "마치고",
+            "count": 23,
+            "publisher_count": 20,
+            "independent_story_count_estimate": 7,
+            "syndication_ratio_estimate": 0.696,
+            "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+            "previous_count": 24,
+            "delta": -1,
+            "score": 66,
+            "examples": [
+              "이재명 대통령, 순방 마치고 귀국",
+              "이재명 대통령, G20·페루·한미 정상회담 마치고 귀국",
+              "李대통령, 순방 마치고 귀국…공항엔 한준호 대신 행안차관"
+            ]
+          },
+          {
+            "term": "무역적자",
+            "count": 19,
+            "publisher_count": 14,
+            "independent_story_count_estimate": 13,
+            "syndication_ratio_estimate": 0.316,
+            "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+            "previous_count": 19,
+            "delta": 0,
+            "score": 52,
+            "examples": [
+              "임웅순 \"트럼프 제기한 무역적자, JFS 이행에 영향 없도록 검토\"",
+              "임웅순 신임 외교 \"美 트럼프, 무역적자 문제제기...JFS로 해소 기대한 듯\"",
+              "산업계 부담 키운 한·미 정상회담…무역적자 다시 꺼낸 트럼프"
+            ]
+          },
+          {
+            "term": "달러",
+            "count": 16,
+            "publisher_count": 15,
+            "independent_story_count_estimate": 15,
+            "syndication_ratio_estimate": 0.062,
+            "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+            "previous_count": 15,
+            "delta": 1,
+            "score": 48,
+            "examples": [
+              "코스피, 2.72% 상승한 5,290.34 마감…원·달러 환율, 3거래일 연속 하락",
+              "2030년 2.8조 달러 반도체 대전…'대외 불확실성' 커진 삼전닉스",
+              "달러 인덱스106의 역풍… 금은 또 한 발 물러섰다"
+            ]
+          },
+          {
+            "term": "임웅순",
+            "count": 14,
+            "publisher_count": 12,
+            "independent_story_count_estimate": 8,
+            "syndication_ratio_estimate": 0.429,
+            "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+            "previous_count": 15,
+            "delta": -1,
+            "score": 40,
+            "examples": [
+              "임웅순 \"트럼프 제기한 무역적자, JFS 이행에 영향 없도록 검토\"",
+              "임웅순 신임 외교 \"美 트럼프, 무역적자 문제제기...JFS로 해소 기대한 듯\"",
+              "임웅순 \"트럼프 관심사는 무역적자…JFS 차질 없도록 검토\""
+            ]
+          },
+          {
+            "term": "한준호",
+            "count": 13,
+            "publisher_count": 12,
+            "independent_story_count_estimate": 5,
+            "syndication_ratio_estimate": 0.615,
+            "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+            "previous_count": 12,
+            "delta": 1,
+            "score": 39,
+            "examples": [
+              "李대통령, 순방 마치고 귀국…공항엔 한준호 대신 행안차관",
+              "이 대통령 미국·페루 순방 마치고 귀국…공항에 한준호 안 나와",
+              "이 대통령, 5박9일 순방 마치고 귀국…환영행사에 한준호 불참"
+            ]
+          },
+          {
+            "term": "규제",
+            "count": 12,
+            "publisher_count": 11,
+            "independent_story_count_estimate": 12,
+            "syndication_ratio_estimate": 0.0,
+            "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+            "previous_count": 11,
+            "delta": 1,
+            "score": 36,
+            "examples": [
+              "\"약사·한약사 협의체 연내 출범…약국 명칭 규제 내년으로\"",
+              "IMO 탄소규제 2030년 시행 추진…“규제 확정 기다렸다 선박 발주하면 늦는다”",
+              "버섯 따낸 배지는 ‘자원’…“폐기물 규제 대상서 제외해야”"
+            ]
+          },
+          {
+            "term": "SK하이닉스",
+            "count": 9,
+            "publisher_count": 9,
+            "independent_story_count_estimate": 7,
+            "syndication_ratio_estimate": 0.222,
+            "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+            "previous_count": 0,
+            "delta": 9,
+            "score": 36,
+            "examples": [
+              "[2026 반도체·AI 10대 뉴스] 삼성전자·SK하이닉스 분기 이익 190조···AI가 바꾼 반도체 지형",
+              "韓, 英이코노미스트 선정 올해 경제 성적 2위…삼성·SK하이닉스 수혜",
+              "이코노미스트 \"韓, 올해 경제 성적 2위\"…삼성·SK하이닉스 덕"
+            ]
+          },
+          {
+            "term": "검토",
+            "count": 12,
+            "publisher_count": 10,
+            "independent_story_count_estimate": 6,
+            "syndication_ratio_estimate": 0.5,
+            "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+            "previous_count": 12,
+            "delta": 0,
+            "score": 34,
+            "examples": [
+              "집값 내려도 대출 관리 지속…금융당국 총량규제 개선 검토",
+              "PJM, 전력위기 시 데이터센터 공급 차단도 검토",
+              "임웅순 \"트럼프 제기한 무역적자, JFS 이행에 영향 없도록 검토\""
+            ]
+          },
+          {
+            "term": "영향",
+            "count": 9,
+            "publisher_count": 7,
+            "independent_story_count_estimate": 4,
+            "syndication_ratio_estimate": 0.556,
+            "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+            "previous_count": 0,
+            "delta": 9,
+            "score": 34,
+            "examples": [
+              "임웅순 \"트럼프 제기한 무역적자, JFS 이행에 영향 없도록 검토\"",
+              "임웅순 신임 외교 \"트럼프 최대 관심은 '무역적자'…JFS 영향 없도록 검토\"(종합)",
+              "임웅순 \"트럼프 제기 '무역적자', 한미 조인트팩트시트 이행 영향 없도록 검토\""
+            ]
+          },
+          {
+            "term": "JFS",
+            "count": 9,
+            "publisher_count": 7,
+            "independent_story_count_estimate": 3,
+            "syndication_ratio_estimate": 0.667,
+            "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+            "previous_count": 0,
+            "delta": 9,
+            "score": 34,
+            "examples": [
+              "임웅순 \"트럼프 제기한 무역적자, JFS 이행에 영향 없도록 검토\"",
+              "임웅순 \"트럼프 관심사는 무역적자…JFS 차질 없도록 검토\"",
+              "임웅순 신임 외교 \"트럼프 최대 관심은 '무역적자'…JFS 영향 없도록 검토\"(종합)"
+            ]
+          },
+          {
+            "term": "이재명",
+            "count": 11,
+            "publisher_count": 9,
+            "independent_story_count_estimate": 5,
+            "syndication_ratio_estimate": 0.545,
+            "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+            "previous_count": 11,
+            "delta": 0,
+            "score": 31,
+            "examples": [
+              "이재명 대통령, 순방 마치고 귀국",
+              "이재명 대통령, G20·페루·한미 정상회담 마치고 귀국",
+              "이재명 대통령 순방 마치고 귀국…한미 후속조치·국내 현안 ‘동시 시험대’"
+            ]
+          },
+          {
+            "term": "페루",
+            "count": 10,
+            "publisher_count": 9,
+            "independent_story_count_estimate": 7,
+            "syndication_ratio_estimate": 0.3,
+            "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+            "previous_count": 11,
+            "delta": -1,
+            "score": 29,
+            "examples": [
+              "이재명 대통령, G20·페루·한미 정상회담 마치고 귀국",
+              "이 대통령, 서울공항 도착... 미국·페루 순방 마무리",
+              "이 대통령 미국·페루 순방 마치고 귀국…공항에 한준호 안 나와"
+            ]
+          },
+          {
+            "term": "청구서",
+            "count": 7,
+            "publisher_count": 7,
+            "independent_story_count_estimate": 7,
+            "syndication_ratio_estimate": 0.0,
+            "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+            "previous_count": 0,
+            "delta": 7,
+            "score": 28,
+            "examples": [
+              "홍준표 “트럼프 별장 소환돼 청구서 강요받는 한국 대통령…그게 정상회담인가”",
+              "또 트럼프 청구서 “무역적자 지속땐 주한미군 떠나야 할 것”",
+              "트럼프 “무역적자 계속 땐 미군 철수”…더 비싼 청구서 내밀었다"
+            ]
+          },
+          {
+            "term": "삼성전자",
+            "count": 7,
+            "publisher_count": 7,
+            "independent_story_count_estimate": 7,
+            "syndication_ratio_estimate": 0.0,
+            "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+            "previous_count": 0,
+            "delta": 7,
+            "score": 28,
+            "examples": [
+              "코스피 급반등.. 삼성전자 급등에 SK하이닉스도 질주 > 뉴스",
+              "[2026 반도체·AI 10대 뉴스] 삼성전자·SK하이닉스 분기 이익 190조···AI가 바꾼 반도체 지형",
+              "KB證 “메모리 품귀 2028년까지 간다…삼성전자·SK하이닉스 수혜 지속”"
+            ]
+          }
+        ],
+        "new_dart_filings": [],
+        "official_web_candidates": [],
+        "toss_market": {
+          "available": true,
+          "captured_at": "2026-11-21T21:10:45.033729+09:00",
+          "top_turnover": [],
+          "minute_burst_leaders": [],
+          "top10_share": null
+        },
+        "sector_selection": {
+          "mode": "dynamic",
+          "fixed_sector_whitelist": false,
+          "rule": "현재 뉴스 반복도·출처 다양성·정량 시장 반응을 조합해 :00/:30 A/B Supervisor가 주도 섹터를 선택"
+        },
+        "naver_indices": {
+          "KOSPI": "5,290.34",
+          "KOSDAQ": "759.19",
+          "KOSPI200": "813.95"
+        },
+        "source_summary": {
+          "ok_or_partial": 23,
+          "failed": 0,
+          "degraded": 4
+        },
+        "top_new_items": [
+          {
+            "topic": "kr_policy_economy",
+            "title": "버섯 따낸 배지는 ‘자원’…“폐기물 규제 대상서 제외해야”",
+            "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1KNFBPalhhNjR5U1hmNzh4Ry1tOTVBaHVNeVpBcndONFMzZy1xX3NHSml5eTJwVWlCRVZ0TzA0bDNvUzdQTFQtTVUxSUMtV1ZFTVRPbkFKaFVFUQ?oc=5",
+            "published_at": "Mon, 21 Dec 2026 08:37:00 GMT",
+            "publisher": "농민신문",
+            "discovery_source": "google_news_rss"
+          },
+          {
+            "topic": "kr_policy_economy",
+            "title": "한은 이익금, 서민금융에 쓰자는 정부 구상에..한은 \"통화정책 대상 아냐\"",
+            "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE52S1FxUVBrNExaZkJqZlQ4aXNLZ0VYRXpXbzMtclNTVm54YlpXQWQwTFQtNEpqaWlOX3RWNllqWFdkaDJUV0cwTzZtdVVBNG1zbUo3SHlpeEo5dw?oc=5",
+            "published_at": "Mon, 21 Dec 2026 07:02:05 GMT",
+            "publisher": "파이낸셜뉴스",
+            "discovery_source": "google_news_rss"
+          },
+          {
+            "topic": "kr_diplomacy_summit",
+            "title": "[정치브리핑] 이재명 대통령 29.3% 첫 20%대…민주당 최저치·연말 정국 대치",
+            "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFB3VVRfUkIxdDBHcGZMdFYtWFBwVVQwQmw0dXdfN2hEYlluTFV1T1h4dzhVOXU0eUVSNnJRZmdQeVF1c08wWWdJSFVsVk96YjZGTlRQdFFPUTd5TjBzQlJYQ0JCcGZuT0cxMlE5U19yVQ?oc=5",
+            "published_at": "Mon, 21 Dec 2026 08:39:58 GMT",
+            "publisher": "강릉뉴스",
+            "discovery_source": "google_news_rss"
+          },
+          {
+            "topic": "kr_diplomacy_summit",
+            "title": "한준호, 李 대통령 귀국행사 불참…'지지율 책임론'에 말 아껴",
+            "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBNcTM4RE0yb0g5bzlCN253OHhwcjljMk15Y09ncVFIY1pRQjE2dEhtVVpjWmNRM3J4cDZQc0ladFlfcWtuTjNSOXZic3Z4ZGNEaklySE1HZHRQdw?oc=5",
+            "published_at": "Mon, 21 Dec 2026 02:31:25 GMT",
+            "publisher": "한국경제",
+            "discovery_source": "google_news_rss"
+          },
+          {
+            "topic": "kr_semiconductor_ai",
+            "title": "KB證 “메모리 품귀 2028년까지 간다…삼성전자·SK하이닉스 수혜 지속”",
+            "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBWTzg0SHAtWWQxOG43aFNVRFl1LUg1VnAxQUIwRV9BZGJqSUtLdVczeEdDWnBNZVYwbG52YnZOWS1wMEw2bmtzdUJDUFdPUUszbVUtR0FWQ1p5bXRIRy1Pc2pRMEE5LXdpT05XaWFn?oc=5",
+            "published_at": "Sun, 20 Dec 2026 22:34:00 GMT",
+            "publisher": "이투데이",
+            "discovery_source": "google_news_rss"
+          },
+          {
+            "topic": "global_diplomacy_summit",
+            "title": "트럼프, 무역 협상 중 주한미군 28,500명 철수 위협",
+            "url": "https://news.google.com/rss/articles/CBMitAJBVV95cUxPYWdwZk9YU2pvbGZ4VkxFY3UzTmYzcDFoaDZfbl9ic0w3bWQ0WENRWHNBU3NGbHFocDJLaF9qQW5JRjI2YnNzQlBYTmxYenc0d2NKRzJoOUdoMWk0MGVCMEUyWXFxNmdKelQybzJmeWFPRmdQcjdhTmVQTnlLb2hoQzgwS1BpdGg5Y1UtbVd3b0NRc1ljLW9yLURfVmhPNkJaZEhxd04xbktUTUp0am1Ea2tiWHljYjNTak03V2pFZW9sT1pUX0hrWndySE9obXAtSWZOVENXSUlWTnFhcTVNN1VXdlZEaTdHWnJQRXRwampiRnNPaU5ZLWpnYnhPNGJ3VU9weUhFYy1CUVlYMUphNnpzTEFsT3o5cXZUWmJsOWE3Y0p4TmNMVnhLSlZjTFJwYTVGdg?oc=5",
+            "published_at": "Mon, 21 Dec 2026 08:20:00 GMT",
+            "publisher": "IDNFinancials",
+            "discovery_source": "google_news_rss"
+          },
+          {
+            "topic": "global_energy_middle_east",
+            "title": "중동 전쟁 속 예상 밖 승자?…유가 급등에 웃는 러시아",
+            "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE1tS3dRMDVNbDNsU00zUkNxOHNYeDdEME9PaEx4RHFlazNyMEhNajNNRHZoMU11TzFueVBWM1g0dVRyR192WlJxdUNLb1doVTZnWXc?oc=5",
+            "published_at": "Mon, 21 Dec 2026 07:08:48 GMT",
+            "publisher": "JTBC",
+            "discovery_source": "google_news_rss"
+          },
+          {
+            "topic": "dynamic:반도체",
+            "title": "전남광주교육청, 반도체 인재양성 이끌 교원 전문성 강화 > 뉴스",
+            "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9RamVpVm5TR0p4R25pOGlKWm53UWNGeHlKU2puSjIzcUJPNTBQYTlHME1fR1ZHRG9WVDlUMWhmdkswZkJOZnVyQl9lZw?oc=5",
+            "published_at": "Mon, 21 Dec 2026 08:39:08 GMT",
+            "publisher": "더코리아",
+            "discovery_source": "google_news_rss"
+          },
+          {
+            "topic": "dynamic:반도체",
+            "title": "美 반도체 수출통제법 통과…중국 뚫은 K소부장 타격 받나",
+            "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBfX1BXeXhEWmh6MWdCekY3Q0w1MHFHQVliLWhYUW9FQlJIdU5FOUpqcGg2ekxNU2dhdWhqZk5aMzlLamFyVk9zNnNaRUhIa0JmT1JCeHBUU3NiZw?oc=5",
+            "published_at": "Mon, 21 Dec 2026 08:39:53 GMT",
+            "publisher": "한국경제",
+            "discovery_source": "google_news_rss"
+          },
+          {
+            "topic": "dynamic:반도체",
+            "title": "싱가포르, 엔비디아 반도체 중국 밀반입 의혹 메가스피드 재조사",
+            "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9yUkRGV0tPNW5ycU11R0V5UTVvaHVULThZNVA0YmdjV2NYWXNuUzh4ek80bzBLbXdPejQxUHRQNXlORGlHa3pTem8xWmR0cGVOOExpWWlvV1ZwM2FDd1ZNM2JBbTJRUERxaXliSkZha3g4OEN3ZHfSAXZBVV95cUxQWU5Kai0xcERuOEpZbnNOT0JCSGpLQkZEYV9uRy1PcDRzemV2R05RcVNtZjFxRmU5TzFLOHVuc18tVzRkRHBnQkRKcF9Pb0VwdGlVZkxTb1BkaGh6UERnY3ZxZUx4endKb2VLSVhmQ0I3dy1kRHdn?oc=5",
+            "published_at": "Mon, 21 Dec 2026 05:50:38 GMT",
+            "publisher": "MBC 뉴스",
+            "discovery_source": "google_news_rss"
+          }
+        ],
+        "handoff_queries": [
+          "한국 증시 오늘 주도 섹터 거래대금 상위 이유",
+          "코스피 코스닥 거래대금 상위 상승률 상위 공시 뉴스",
+          "한국 증시 오늘 새 공시 수주 계약 정책 변화",
+          "미국 증시 금리 환율 원자재 변화 한국 증시 영향",
+          "반도체 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응",
+          "대통령 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응",
+          "순방 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응",
+          "귀국 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응",
+          "AI 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응",
+          "트럼프 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응",
+          "마치고 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응",
+          "무역적자 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응"
+        ]
+      },
+      "public_batch_market": {
+        "generated_at": "2026-12-21T17:51:19.391000+09:00",
+        "status": "warming_or_gap",
+        "provider": "naver_public",
+        "exact_1m_bars": false,
+        "elapsed_minutes_from_previous": 10.008857483333333,
+        "interval_leaders": [],
+        "one_minute_samples_available": false,
+        "minute_amount_exact": false,
+        "minute_amount_method": "price_x_minute_volume_scaled_to_interval_total",
+        "minute_sample_ticker_count": 0,
+        "current_top50_count": 50,
+        "tracked_universe_count": 93,
+        "dropped_from_current_top50_count": 43,
+        "tracked_outside_top50_with_samples": 0,
+        "minute_samples_by_ticker": {},
+        "limitations": [
+          "네이버 공개 read-only 시세 기반으로 API 계약이 예고 없이 바뀔 수 있음",
+          "GitHub Actions 실행 지연에 따라 관측 간격이 정확히 10분이 아닐 수 있음",
+          "당일 실제 체결이 확인된 Top50만 신규 편입하며 휴장일·개장 전 이전 거래일 순위는 제외",
+          "당일 한 번이라도 거래대금 Top50에 진입한 종목은 순위 밖으로 밀려나도 장 마감까지 계속 추적",
+          "최근 10개 1분 표본의 거래대금은 가격×분당 거래량 기반 근사치이며 정확 체결대금 합산값이 아님",
+          "10분 누적 거래대금 차분은 분 단위 근사치의 합계 교차검증과 보정에 사용"
+        ]
+      },
+      "market": {
+        "generated_at": "2026-12-21T17:52:51.048152+09:00",
+        "source_status": "toss_snapshot_unavailable",
+        "provider": "toss",
+        "fallback_used": false,
+        "historical_fallback_available": true
+      },
+      "market_recent_sessions": {
+        "updated_at": "2026-09-26T12:50:00+09:00",
+        "basis": "verified_close",
+        "korea": [
+          {
+            "date": "2026-09-23",
+            "status": "closed",
+            "kospi": {
+              "close": 7080.92,
+              "change_pct": 0.9
+            },
+            "kosdaq": {
+              "close": 844.48,
+              "change_pct": 1.21
+            },
+            "flows_krw_100m": {
+              "foreign": -5047,
+              "institution": 3169,
+              "individual": -14396
+            },
+            "note": "추석 연휴 직전 마지막 거래일",
+            "source": "연합뉴스/Investing.com"
+          },
+          {
+            "date": "2026-09-22",
+            "status": "closed",
+            "kospi": {
+              "close": 7017.91,
+              "change_pct": 0.15
+            },
+            "kosdaq": {
+              "close": 834.38,
+              "change_pct": -0.23
+            },
+            "flows_krw_100m": {
+              "foreign": 850,
+              "institution": -1190,
+              "individual": -16089
+            },
+            "note": "장중 2%대 상승 후 상승폭 축소",
+            "source": "연합뉴스"
+          },
+          {
+            "date": "2026-09-21",
+            "status": "closed",
+            "kospi": {
+              "close": 7007.72,
+              "change_pct": 1.65
+            },
+            "kosdaq": {
+              "close": 836.27,
+              "change_pct": 1.11
+            },
+            "flows_krw_100m": {
+              "foreign": -1603,
+              "institution": 14924,
+              "individual": -29790
+            },
+            "note": "반도체 강세로 7천선 회복",
+            "source": "연합뉴스"
+          }
+        ],
+        "us": [
+          {
+            "date": "2026-09-25",
+            "status": "closed",
+            "sp500": {
+              "close": 7743.41,
+              "change_pct": 0.51
+            },
+            "nasdaq": {
+              "close": 27068.72,
+              "change_pct": 0.48
+            },
+            "dow": {
+              "close": 51828.62,
+              "change_pct": 0.93
+            },
+            "note": "AI 기술주 강세",
+            "source": "Reuters/시장 종가 데이터"
+          },
+          {
+            "date": "2026-09-24",
+            "status": "closed",
+            "sp500": {
+              "close": 7704.13,
+              "change_pct": -0.02
+            },
+            "nasdaq": {
+              "close": 26939.37,
+              "change_pct": 0.01
+            },
+            "dow": {
+              "close": 51349.98,
+              "change_pct": -0.31
+            },
+            "note": "금리·유가 부담 속 혼조",
+            "source": "FRED/시장 종가 데이터"
+          },
+          {
+            "date": "2026-09-23",
+            "status": "closed",
+            "sp500": {
+              "close": 7706.03,
+              "change_pct": -0.75
+            },
+            "nasdaq": {
+              "close": 26936.04,
+              "change_pct": -1.13
+            },
+            "dow": {
+              "close": 51511.59,
+              "change_pct": -0.68
+            },
+            "note": "장기금리 상승으로 위험자산 압박",
+            "source": "FRED/시장 종가 데이터"
+          }
+        ],
+        "holiday_notes": [
+          {
+            "market": "KR",
+            "from": "2026-09-24",
+            "to": "2026-09-27",
+            "reason": "추석 연휴"
+          }
+        ]
+      },
+      "toss": {
+        "available": true,
+        "captured_at": "2026-11-21T21:10:45.033729+09:00",
+        "collector": {
+          "subscription_count": 0,
+          "rejected_count": 0,
+          "last_message_at": null,
+          "last_universe_refresh": "2026-11-21T21:10:45.033729+09:00"
+        }
+      },
+      "user_feedback": {
+        "pending_count": 0,
+        "latest_pending_comment_id": null
+      },
+      "git": {
+        "head_sha": "8f4cf478622a49d0645ac7c757266fbdcac6c905",
+        "latest_commit_changed_files": [
+          "data/discovery/archive/2026-12-21.jsonl",
+          "data/discovery/archive/index.json",
+          "data/discovery/latest.json",
+          "data/health/latest.json",
+          "data/health/state.json",
+          "data/macro/current.json",
+          "data/market/runtime.json",
+          "data/news/fast-path-state.json",
+          "data/news/issue-digest.json",
+          "data/providers/naver_batch/history.json",
+          "data/providers/naver_batch/latest.json",
+          "data/providers/naver_batch/sessions/2026-12-21.json",
+          "data/providers/toss/fetch_runtime.json",
+          "data/providers/toss/status.json",
+          "data/regression/history/2026-12-21.jsonl",
+          "data/regression/latest.json",
+          "data/risk/calendar_live.json",
+          "data/risk/latest.json",
+          "data/risk/runtime.json",
+          "data/risk/state.json",
+          "data/supervisor/queue/2026-12-21.jsonl",
+          "data/supervisor/recent.json"
+        ]
+      },
+      "previous_workflow_run": {
+        "id": 50762226570,
+        "name": "10분 감독 관측 큐",
+        "event": "workflow_dispatch",
+        "status": "completed",
+        "conclusion": "success",
+        "created_at": "2026-12-21T08:40:22Z",
+        "updated_at": "2026-12-21T08:50:24Z",
+        "html_url": "https://github.com/juhwan7/stock-autoresearch/actions/runs/50762226570",
+        "head_sha": "7682766bf769f42fa4cf00a1db3e799bbd996bf6"
       },
       "hypothesis_verification": {
         "due": []
