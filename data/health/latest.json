@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-25T14:52:15.457752+09:00",
+  "generated_at": "2026-12-25T15:01:41.357489+09:00",
   "status": "CRITICAL",
-  "issue_count": 6,
+  "issue_count": 7,
   "issues": [
     {
       "component": "public_batch",
@@ -9,7 +9,7 @@
       "severity": "CRITICAL",
       "message": "6분 공개 시세 배치 상태: unavailable",
       "recovery": "네이버 공개 랭킹/폴링 fallback을 재시도하고 반복되면 1시간 AI가 parser를 수정",
-      "consecutive": "42"
+      "consecutive": "43"
     },
     {
       "component": "market",
@@ -17,15 +17,15 @@
       "severity": "CRITICAL",
       "message": "국내시장 데이터 인증정보가 준비되지 않음",
       "recovery": "HELP_NEEDED의 시장 데이터 Secret/Collector 항목 확인",
-      "consecutive": "36"
+      "consecutive": "37"
     },
     {
       "component": "toss",
       "code": "snapshot-stale",
       "severity": "CRITICAL",
-      "message": "Toss snapshot이 오래됨: 48581.5분",
+      "message": "Toss snapshot이 오래됨: 48590.9분",
       "recovery": "Collector 프로세스와 snapshot 전달 workflow의 갱신 상태 확인",
-      "consecutive": "42"
+      "consecutive": "43"
     },
     {
       "component": "toss",
@@ -33,7 +33,7 @@
       "severity": "CRITICAL",
       "message": "Toss WebSocket 활성 구독 정보가 비어 있음",
       "recovery": "거래대금 랭킹 조회와 trade:kr 구독 선언 상태 확인",
-      "consecutive": "42"
+      "consecutive": "43"
     },
     {
       "component": "risk",
@@ -49,14 +49,23 @@
       "severity": "CRITICAL",
       "message": "매크로 runtime은 생성됐지만 실제 시장값이 비어 있음",
       "recovery": "provider 연결을 재시도하고 지속되면 1시간 AI 감독이 소스 경로를 수정",
-      "consecutive": "11322"
+      "consecutive": "11323"
+    },
+    {
+      "component": "discovery",
+      "code": "google-news-degraded",
+      "severity": "NOTICE",
+      "message": "Google News 탐색 13/26개 그룹이 비어 있거나 오류",
+      "recovery": "broad fallback이 성공하면 보조 경보로 유지. fallback까지 실패하면 검색식/소스를 수정",
+      "consecutive": "1"
     }
   ],
   "consecutive": {
-    "toss:subscription-empty": 42,
-    "public_batch:stale-or-degraded": 42,
-    "market:credentials": 36,
-    "macro:unavailable": 11322,
-    "toss:snapshot-stale": 42
+    "discovery:google-news-degraded": 1,
+    "toss:subscription-empty": 43,
+    "toss:snapshot-stale": 43,
+    "public_batch:stale-or-degraded": 43,
+    "market:credentials": 37,
+    "macro:unavailable": 11323
   }
 }
