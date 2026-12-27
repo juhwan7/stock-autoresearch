@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-27T19:01:58.287637+09:00",
+  "generated_at": "2026-12-27T19:11:24.425879+09:00",
   "purpose": "10분 비AI 시장·뉴스 단서 센서. :00/:30 A/B Supervisor의 탐색 힌트이며 사실 확정 엔진이 아님.",
   "source_status": {
     "google_news:kr_market_broad": {
@@ -34,8 +34,9 @@
       "auto_repair": null
     },
     "google_news:kr_energy_power": {
-      "status": "error",
-      "error": "HTTPError"
+      "status": "ok",
+      "count": 2,
+      "auto_repair": "retry_without_when_filter"
     },
     "google_news:kr_bio_health": {
       "status": "empty",
@@ -43,12 +44,13 @@
       "auto_repair": "retry_without_when_filter"
     },
     "google_news:kr_defense_shipbuilding": {
-      "status": "error",
-      "error": "HTTPError"
+      "status": "empty",
+      "count": 0,
+      "auto_repair": "retry_without_when_filter"
     },
     "google_news:global_market": {
       "status": "ok",
-      "count": 25,
+      "count": 24,
       "auto_repair": null
     },
     "google_news:global_diplomacy_summit": {
@@ -91,15 +93,15 @@
       "count": 0,
       "auto_repair": "retry_without_when_filter"
     },
-    "google_news:dynamic:휴전": {
-      "status": "ok",
-      "count": 18,
-      "term": "휴전"
-    },
     "google_news:dynamic:공격": {
       "status": "ok",
       "count": 19,
       "term": "공격"
+    },
+    "google_news:dynamic:휴전": {
+      "status": "ok",
+      "count": 18,
+      "term": "휴전"
     },
     "google_news:dynamic:미사일": {
       "status": "ok",
@@ -123,13 +125,13 @@
     },
     "google_news:dynamic:성탄": {
       "status": "ok",
-      "count": 5,
+      "count": 4,
       "term": "성탄"
     },
-    "google_news:dynamic:성탄절": {
+    "google_news:dynamic:반도체": {
       "status": "ok",
-      "count": 2,
-      "term": "성탄절"
+      "count": 20,
+      "term": "반도체"
     },
     "naver_news_api": {
       "status": "needs_credentials"
@@ -152,9 +154,9 @@
     }
   },
   "source_summary": {
-    "ok_or_partial": 17,
-    "failed": 2,
-    "degraded": 8
+    "ok_or_partial": 18,
+    "failed": 0,
+    "degraded": 9
   },
   "naver_indices": {
     "KOSPI": "5,246.43",
@@ -166,49 +168,83 @@
     "kr_policy_economy": 22,
     "kr_diplomacy_summit": 15,
     "kr_semiconductor_ai": 14,
-    "global_market": 25,
+    "kr_energy_power": 2,
+    "global_market": 24,
     "global_diplomacy_summit": 10,
     "us_macro_rates": 1,
     "us_china_trade_ai": 2,
-    "dynamic:휴전": 16,
-    "dynamic:공격": 16,
-    "dynamic:미사일": 12,
+    "dynamic:공격": 19,
+    "dynamic:휴전": 13,
+    "dynamic:미사일": 13,
     "dynamic:끝나자": 10,
     "dynamic:AI": 20,
-    "dynamic:우크라": 2,
-    "dynamic:성탄절": 1
+    "dynamic:우크라": 1,
+    "dynamic:성탄": 1,
+    "dynamic:반도체": 18
   },
   "trending_terms": [
     {
-      "term": "공격",
-      "count": 25,
+      "term": "반도체",
+      "count": 28,
       "publisher_count": 21,
-      "independent_story_count_estimate": 19,
-      "syndication_ratio_estimate": 0.24,
+      "independent_story_count_estimate": 27,
+      "syndication_ratio_estimate": 0.036,
+      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+      "previous_count": 13,
+      "delta": 15,
+      "score": 92,
+      "examples": [
+        "[비전 인사이트] 반도체 초격차, 기술은 키우고 규제는 걷어내라",
+        "코스피, 산타랠리 기대에도 반도체 규제 부담…연말 수급 변수",
+        "반도체 143.3, 자동차·부품 62.8… 수출 전망 격차 확대"
+      ]
+    },
+    {
+      "term": "공격",
+      "count": 26,
+      "publisher_count": 22,
+      "independent_story_count_estimate": 17,
+      "syndication_ratio_estimate": 0.346,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
       "previous_count": 25,
-      "delta": 0,
-      "score": 71,
+      "delta": 1,
+      "score": 75,
       "examples": [
-        "러 성탄휴전 끝나자 우크라 공격…\"北미사일 사용\"",
-        "성탄절 휴전 끝나자마자 '쾅!'...러, 우크라 수도 공격",
-        "성탄절 휴전 끝나자 다시 미사일… 러, 우크라 수도 키이우 공격"
+        "[쇼츠] 쿠바 공격 임박?…코앞에 미군 자산 집결",
+        "\"러 北미사일로 우크라 공격\"…쿠바도 긴장 고조",
+        "호주 기업·기관 잇단 해킹... 정부 “공개된 공격 거의 모두 해외 범죄 조직 소행”"
+      ]
+    },
+    {
+      "term": "AI",
+      "count": 23,
+      "publisher_count": 18,
+      "independent_story_count_estimate": 23,
+      "syndication_ratio_estimate": 0.0,
+      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+      "previous_count": 19,
+      "delta": 4,
+      "score": 68,
+      "examples": [
+        "[2027 경제전망] ① 한국 경제 3.4∼4.0% 성장…AI·금리가 변수",
+        "월가 \"2028년부터 AI 투자 둔화\"…삼전닉스 공급계약 5년→7년 : 네이버 블로그",
+        "AI·HBM 수요에 반도체 호황 계속…2028년 전망 엇갈려"
       ]
     },
     {
       "term": "휴전",
       "count": 23,
       "publisher_count": 21,
-      "independent_story_count_estimate": 18,
-      "syndication_ratio_estimate": 0.217,
+      "independent_story_count_estimate": 17,
+      "syndication_ratio_estimate": 0.261,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 25,
-      "delta": -2,
+      "previous_count": 23,
+      "delta": 0,
       "score": 67,
       "examples": [
         "‘AI 칩 봉쇄법’에 흔들리는 무역 휴전… 中, ‘희토류 전면 금지’ 카드 빼드나",
-        "성탄절 휴전 끝나자마자 '쾅!'...러, 우크라 수도 공격",
-        "성탄 휴전 끝나자 러 공습…나토 영공도 침범"
+        "성탄절 휴전 끝나자 다시 미사일… 러, 우크라 수도 키이우 공격",
+        "러, 성탄 휴전 직후 우크라 공격…3000개 건물 난방·수돗물 공급 중단"
       ]
     },
     {
@@ -222,8 +258,8 @@
       "delta": 0,
       "score": 62,
       "examples": [
-        "러 성탄휴전 끝나자 우크라 공격…\"北미사일 사용\"",
         "성탄절 휴전 끝나자 다시 미사일… 러, 우크라 수도 키이우 공격",
+        "러 성탄휴전 끝나자 우크라 공격…\"北미사일 사용\"",
         "러, 성탄 휴전 종료 직후 우크라 공격‥\"북한산 미사일 사용\""
       ]
     },
@@ -234,45 +270,29 @@
       "independent_story_count_estimate": 13,
       "syndication_ratio_estimate": 0.316,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 21,
-      "delta": -2,
+      "previous_count": 19,
+      "delta": 0,
       "score": 54,
       "examples": [
+        "성탄절 휴전 끝나자 다시 미사일… 러, 우크라 수도 키이우 공격",
         "러 성탄휴전 끝나자 우크라 공격…\"北미사일 사용\"",
-        "성탄 휴전 끝나자 러 공습…나토 영공도 침범",
-        "성탄절 휴전 끝나자 다시 미사일… 러, 우크라 수도 키이우 공격"
-      ]
-    },
-    {
-      "term": "AI",
-      "count": 19,
-      "publisher_count": 15,
-      "independent_story_count_estimate": 19,
-      "syndication_ratio_estimate": 0.0,
-      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 21,
-      "delta": -2,
-      "score": 53,
-      "examples": [
-        "[2027 경제전망] ① 한국 경제 3.4∼4.0% 성장…AI·금리가 변수",
-        "월가 \"2028년부터 AI 투자 둔화\"…삼전닉스 공급계약 5년→7년 : 네이버 블로그",
-        "AI 시대 한국은 무엇으로 먹고살까…3대 메가프로젝트에 담긴 승부수"
+        "성탄 휴전 끝나자 러 공습…나토 영공도 침범"
       ]
     },
     {
       "term": "우크라",
-      "count": 16,
+      "count": 17,
       "publisher_count": 15,
       "independent_story_count_estimate": 13,
-      "syndication_ratio_estimate": 0.188,
+      "syndication_ratio_estimate": 0.235,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
       "previous_count": 16,
-      "delta": 0,
-      "score": 47,
+      "delta": 1,
+      "score": 50,
       "examples": [
-        "러 성탄휴전 끝나자 우크라 공격…\"北미사일 사용\"",
-        "성탄절 휴전 끝나자마자 '쾅!'...러, 우크라 수도 공격",
-        "성탄절 휴전 끝나자 다시 미사일… 러, 우크라 수도 키이우 공격"
+        "\"러 北미사일로 우크라 공격\"…쿠바도 긴장 고조",
+        "성탄절 휴전 끝나자 다시 미사일… 러, 우크라 수도 키이우 공격",
+        "러, 성탄 휴전 직후 우크라 공격…3000개 건물 난방·수돗물 공급 중단"
       ]
     },
     {
@@ -286,53 +306,53 @@
       "delta": 0,
       "score": 43,
       "examples": [
-        "성탄 휴전 끝나자 러 공습…나토 영공도 침범",
         "러, 성탄 휴전 직후 우크라 공격…3000개 건물 난방·수돗물 공급 중단",
+        "성탄 휴전 끝나자 러 공습…나토 영공도 침범",
         "러, 성탄 휴전 종료 직후 우크라 공격‥\"북한산 미사일 사용\""
       ]
     },
     {
-      "term": "반도체",
-      "count": 13,
-      "publisher_count": 13,
-      "independent_story_count_estimate": 13,
+      "term": "연말",
+      "count": 8,
+      "publisher_count": 7,
+      "independent_story_count_estimate": 8,
       "syndication_ratio_estimate": 0.0,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 13,
-      "delta": 0,
-      "score": 39,
+      "previous_count": 0,
+      "delta": 8,
+      "score": 31,
       "examples": [
-        "[비전 인사이트] 반도체 초격차, 기술은 키우고 규제는 걷어내라",
-        "코스피, 산타랠리 기대에도 반도체 규제 부담…연말 수급 변수",
-        "반도체 143.3, 자동차·부품 62.8… 수출 전망 격차 확대"
+        "연말·연초 잇단 美 규제 시한…K-반도체 긴장감 고조",
+        "한국주택금융공사 경기동부지사, 연말 나눔 활동 전개",
+        "코스피, 산타랠리 기대에도 반도체 규제 부담…연말 수급 변수"
       ]
     },
     {
       "term": "성탄절",
-      "count": 11,
-      "publisher_count": 11,
-      "independent_story_count_estimate": 9,
-      "syndication_ratio_estimate": 0.182,
+      "count": 10,
+      "publisher_count": 10,
+      "independent_story_count_estimate": 7,
+      "syndication_ratio_estimate": 0.3,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 13,
-      "delta": -2,
-      "score": 33,
+      "previous_count": 11,
+      "delta": -1,
+      "score": 30,
       "examples": [
-        "성탄절 휴전 끝나자마자 '쾅!'...러, 우크라 수도 공격",
         "성탄절 휴전 끝나자 다시 미사일… 러, 우크라 수도 키이우 공격",
-        "러시아, 성탄절 휴전 끝나자 우크라 10개 지역 공습...내년 징집 확대"
+        "러시아, 성탄절 휴전 끝나자 우크라 10개 지역 공습...내년 징집 확대",
+        "성탄절 휴전 끝나자마자 '쾅!'...러, 우크라 수도 공격"
       ]
     },
     {
       "term": "달러",
-      "count": 11,
-      "publisher_count": 11,
-      "independent_story_count_estimate": 11,
+      "count": 10,
+      "publisher_count": 10,
+      "independent_story_count_estimate": 10,
       "syndication_ratio_estimate": 0.0,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
       "previous_count": 11,
-      "delta": 0,
-      "score": 33,
+      "delta": -1,
+      "score": 30,
       "examples": [
         "SK하이닉스, AI·반도체 펀드에 최대 100억 달러 출자",
         "엔비디아, 올해만 700억 달러 투자...AI의 '중앙은행'",
@@ -340,35 +360,19 @@
       ]
     },
     {
-      "term": "사용",
-      "count": 7,
-      "publisher_count": 7,
-      "independent_story_count_estimate": 3,
-      "syndication_ratio_estimate": 0.571,
+      "term": "대통령",
+      "count": 10,
+      "publisher_count": 9,
+      "independent_story_count_estimate": 9,
+      "syndication_ratio_estimate": 0.1,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 0,
-      "delta": 7,
-      "score": 28,
+      "previous_count": 9,
+      "delta": 1,
+      "score": 30,
       "examples": [
-        "러 성탄휴전 끝나자 우크라 공격…\"北미사일 사용\"",
-        "러, 성탄 휴전 종료 직후 우크라 공격‥\"북한산 미사일 사용\"",
-        "러, 성탄 휴전 끝나자마자 우크라 공격…\"북한산 미사일도 사용\"(종합)"
-      ]
-    },
-    {
-      "term": "공습",
-      "count": 7,
-      "publisher_count": 7,
-      "independent_story_count_estimate": 6,
-      "syndication_ratio_estimate": 0.143,
-      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 0,
-      "delta": 7,
-      "score": 28,
-      "examples": [
-        "성탄 휴전 끝나자 러 공습…나토 영공도 침범",
-        "러시아, 성탄절 휴전 끝나자 우크라 10개 지역 공습...내년 징집 확대",
-        "러, 휴전 끝나자 우크라 공습 … 나토 영공도 침범"
+        "인도 떠난 이 대통령, 공항에서 받은 마지막 선물은? [이런뉴스]",
+        "이 대통령 “핵잠 건조 시작”, 대미 안보협상 속도 내야",
+        "李 대통령 \"변화엔 늘 기득권 반발…국민께 약속한 일 해내야\""
       ]
     },
     {
@@ -385,22 +389,6 @@
         "성탄절 휴전 끝나자 다시 미사일… 러, 우크라 수도 키이우 공격",
         "러, 성탄 휴전 끝나자마자 키이우 공격...\"북한산 미사일 사용\"",
         "러, 성탄 휴전 끝나자 키이우 공습… 젤렌스키 \"북한제 미사일 동원\""
-      ]
-    },
-    {
-      "term": "대통령",
-      "count": 9,
-      "publisher_count": 8,
-      "independent_story_count_estimate": 8,
-      "syndication_ratio_estimate": 0.111,
-      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 9,
-      "delta": 0,
-      "score": 26,
-      "examples": [
-        "인도 떠난 이 대통령, 공항에서 받은 마지막 선물은? [이런뉴스]",
-        "이 대통령 “핵잠 건조 시작”, 대미 안보협상 속도 내야",
-        "李 대통령 \"변화엔 늘 기득권 반발…국민께 약속한 일 해내야\""
       ]
     },
     {
@@ -436,7 +424,23 @@
       ]
     },
     {
-      "term": "잇단",
+      "term": "북한산",
+      "count": 6,
+      "publisher_count": 6,
+      "independent_story_count_estimate": 4,
+      "syndication_ratio_estimate": 0.333,
+      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+      "previous_count": 0,
+      "delta": 6,
+      "score": 24,
+      "examples": [
+        "러, 성탄 휴전 종료 직후 우크라 공격‥\"북한산 미사일 사용\"",
+        "러, 성탄 휴전 끝나자마자 우크라 공격…\"북한산 미사일도 사용\"(종합)",
+        "러, 성탄 휴전 끝나자마자 키이우 공격...\"북한산 미사일 사용\""
+      ]
+    },
+    {
+      "term": "드론",
       "count": 6,
       "publisher_count": 6,
       "independent_story_count_estimate": 3,
@@ -446,57 +450,57 @@
       "delta": 6,
       "score": 24,
       "examples": [
-        "[기획] 경주·베이징·선전 잇단 정상회담…한중 수교 35주년, 협력의 새 지평 연다",
-        "호주 기업·기관 잇단 해킹... 정부 “공개된 공격 거의 모두 해외 범죄 조직 소행”",
+        "성탄절 휴전 끝나자 나토 영공까지…러 드론, 폴란드에 추락",
+        "성탄 전후 나토 영공 집중출몰한 러시아 드론·미사일…유럽 긴장 고조",
         "성탄연휴 나토 상공에 러 드론·미사일 잇단 출몰‥유럽 결집"
       ]
     },
     {
-      "term": "SK하이닉스",
-      "count": 6,
-      "publisher_count": 6,
+      "term": "잇단",
+      "count": 7,
+      "publisher_count": 7,
+      "independent_story_count_estimate": 4,
+      "syndication_ratio_estimate": 0.429,
+      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+      "previous_count": 6,
+      "delta": 1,
+      "score": 22,
+      "examples": [
+        "연말·연초 잇단 美 규제 시한…K-반도체 긴장감 고조",
+        "[기획] 경주·베이징·선전 잇단 정상회담…한중 수교 35주년, 협력의 새 지평 연다",
+        "호주 기업·기관 잇단 해킹... 정부 “공개된 공격 거의 모두 해외 범죄 조직 소행”"
+      ]
+    },
+    {
+      "term": "사용",
+      "count": 7,
+      "publisher_count": 7,
+      "independent_story_count_estimate": 3,
+      "syndication_ratio_estimate": 0.571,
+      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+      "previous_count": 7,
+      "delta": 0,
+      "score": 21,
+      "examples": [
+        "러 성탄휴전 끝나자 우크라 공격…\"北미사일 사용\"",
+        "러, 성탄 휴전 종료 직후 우크라 공격‥\"북한산 미사일 사용\"",
+        "러, 성탄 휴전 끝나자마자 우크라 공격…\"북한산 미사일도 사용\"(종합)"
+      ]
+    },
+    {
+      "term": "공습",
+      "count": 7,
+      "publisher_count": 7,
       "independent_story_count_estimate": 6,
-      "syndication_ratio_estimate": 0.0,
+      "syndication_ratio_estimate": 0.143,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 0,
-      "delta": 6,
-      "score": 24,
+      "previous_count": 7,
+      "delta": 0,
+      "score": 21,
       "examples": [
-        "내년 더 번다는 삼성전자·SK하이닉스, 목표가는 왜 내렸나",
-        "SK하이닉스, 8단으로 공급 병목 뚫는다..차세대 HBM4E 먼저 양산",
-        "SK하이닉스, HBM4E 조기 양산…1위 수성전"
-      ]
-    },
-    {
-      "term": "핵잠",
-      "count": 5,
-      "publisher_count": 5,
-      "independent_story_count_estimate": 5,
-      "syndication_ratio_estimate": 0.0,
-      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 0,
-      "delta": 5,
-      "score": 20,
-      "examples": [
-        "이 대통령 “핵잠 건조 시작”, 대미 안보협상 속도 내야",
-        "이 대통령 “핵잠 건조 절차 이미 시작”···한·미 핵 연료 공급 논의는 아직",
-        "이 대통령 \"한미 실무자간 핵연료 공급절차 협의만 남아…서둘러 핵잠 건조해야\""
-      ]
-    },
-    {
-      "term": "트럼프",
-      "count": 5,
-      "publisher_count": 5,
-      "independent_story_count_estimate": 5,
-      "syndication_ratio_estimate": 0.0,
-      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 0,
-      "delta": 5,
-      "score": 20,
-      "examples": [
-        "트럼프 '칩 수출 통제법' 서명 임박 … 새해 벽두 '미중 무역전쟁' 또 터지나",
-        "반도체 슈퍼사이클 덕 5년 만에 역전된 韓美 무역통계…트럼프 뿔났다",
-        "트럼프 관세 장벽 뚫은 K-푸드, 새해엔 미국인 일상 공략...\"가짜 한식 추방\""
+        "성탄 휴전 끝나자 러 공습…나토 영공도 침범",
+        "러시아, 성탄절 휴전 끝나자 우크라 10개 지역 공습...내년 징집 확대",
+        "러, 휴전 끝나자 우크라 공습 … 나토 영공도 침범"
       ]
     }
   ],
@@ -505,12 +509,12 @@
   "official_web_candidates": [],
   "public_batch_market": {
     "available": false,
-    "generated_at": "2026-12-27T19:01:26.113255+09:00",
+    "generated_at": "2026-12-27T19:11:18.643254+09:00",
     "status": "unavailable",
     "provider": "naver_public",
     "exact_1m_bars": false,
     "amount_method": "cumulative_trading_value_delta",
-    "elapsed_minutes_from_previous": 9.927860366666666,
+    "elapsed_minutes_from_previous": 9.875499983333333,
     "interval_leaders": [],
     "one_minute_samples_available": false,
     "minute_amount_exact": false,
@@ -537,65 +541,169 @@
     "minute_burst_leaders": [],
     "top10_share": null
   },
-  "item_count": 168,
+  "item_count": 187,
   "news_scan_target": 500,
   "query_group_count": 18,
-  "new_item_count": 7,
+  "new_item_count": 31,
   "new_items": [
     {
-      "topic": "kr_semiconductor_ai",
-      "title": "메모리 현물가 급락에도 낙관론…삼성·SK 호실적 이어갈까",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5zVHhKUnp1bXJxV1pOdVRObnplZjJxNWlLTDNnZ0o4WDU0WDlkb3l3QV9UMFlITlRMb3lGU3EyNzJiaVlOVnh0d0JZZ0JaeFJOeEduVk4wbHpqd3A4UkNsSQ?oc=5",
-      "published_at": "Sun, 27 Dec 2026 06:13:55 GMT",
-      "publisher": "메트로신문",
+      "topic": "kr_policy_economy",
+      "title": "연말·연초 잇단 美 규제 시한…K-반도체 긴장감 고조",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9JT2ducDYyVV9VMmo4azRhdU1jelg2NVYzVllwMzYzTUozV3pIamlfNlZ4aUNzdzNfSWJ6OWVONWhSbXBiLWJWUDUyTDNlWC1xWUxnZlVCYTN5UmM3dFdMdDl4Nmo?oc=5",
+      "published_at": "Sun, 27 Dec 2026 04:00:00 GMT",
+      "publisher": "매일일보",
       "discovery_source": "google_news_rss"
     },
     {
       "topic": "kr_semiconductor_ai",
-      "title": "中 반도체 소재·장비 공급망 자립 가속...한국은?",
-      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBza0Jic29sR2w3MTlXeE9ZQVV2VmdkUktJNVU4NGpkUmlaOTZpV3dsNVF0ckQ5c1RMUDBSVFlaWE9LcElzSzhGVmZwcGwtQ3I4cnBma2l2RENqdmZGcF90dlNVei1kRmU0bVBGQkdVVdIBc0FVX3lxTE9rdEVObHBBOEtxWEJvYVdTOXF1OHVUdzktUVFWME5jZnRxUWIxb2xXbk5KQUE5Nk1RX3Bmb212RVhMcTlSRm1zUlk2c2NOUF9GMHhSZUpxM0RpR1R6WHJIWDNRa3dUUEhrTFVnMEdnWXhmZzQ?oc=5",
-      "published_at": "Sat, 26 Dec 2026 23:56:41 GMT",
-      "publisher": "초이스경제",
+      "title": "AI·HBM 수요에 반도체 호황 계속…2028년 전망 엇갈려",
+      "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBsanZnY3pJc3M5NXBuMzkzZm5xUXFqQzBxNnNmbWhVOHNqTnAtejMyVjdBRi1xQmVMMWdYeW1NNHhrS2t4VFBRbU5vMA?oc=5",
+      "published_at": "Sat, 26 Dec 2026 21:13:00 GMT",
+      "publisher": "재경일보",
       "discovery_source": "google_news_rss"
     },
     {
-      "topic": "dynamic:휴전",
-      "title": "中 \"대미 무역장벽 조사 완료\"…무역휴전 연장 사흘 만",
-      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5zc0x3NzFMYTl5YjFSUlNSMFlMcWhjR3doWUFvQmhpOUVGUzVucHFBNjVEYjFFTTBocjZaVVJXeHk4RF9wUUxpcVg0ZkVVS0tuME0wYVFkUDVnY29mM0E?oc=5",
-      "published_at": "Sun, 27 Dec 2026 09:49:39 GMT",
-      "publisher": "뉴스1",
+      "topic": "kr_semiconductor_ai",
+      "title": "희망 2027｜WSTS,내년 반도체 44% 성장...2조6000억달러 전망",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1YNEVKcU5TTHBITktZU1F6ZFFneVIzUVJ4WXdyeldTMHlaeXJTWFhkeTFfd2l3NG5wLUJRZjQySjVGWXBSNzFQS0VFRnpmYWh6SVY5TzdMWTJEOTlGZWNkTlhfV05UUVl3dXc?oc=5",
+      "published_at": "Sun, 27 Dec 2026 06:12:56 GMT",
+      "publisher": "OBC 뉴스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_energy_power",
+      "title": "'정승일號' SK이노베이션, 정유·배터리 사업 재편…성장축은 'AI 전력'",
+      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFA5Tmp3M0FfSl9MRldiamZXY0tIYWtMWEEwQkxRUDFLZ01Gd3FZc2FSY0RCN3BqYWdrOGZleFh2dklkUVNfWHljTXhGT2lCWFhaWkpKUnVnRV96X2RlT3VGcEZUVkNEcWdlUEFKT3ZiaTdZcUJBdDlvZdIBeEFVX3lxTFA5Tmp3M0FfSl9MRldiamZXY0tIYWtMWEEwQkxRUDFLZ01Gd3FZc2FSY0RCN3BqYWdrOGZleFh2dklkUVNfWHljTXhGT2lCWFhaWkpKUnVnRV96X2RlT3VGcEZUVkNEcWdlUEFKT3ZiaTdZcUJBdDlvZQ?oc=5",
+      "published_at": "Fri, 25 Dec 2026 05:10:24 GMT",
+      "publisher": "뉴시스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_energy_power",
+      "title": "SK이노베이션, 정유·배터리 재편해 AI 전력시장 공략",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE0tSks3WVlNQWVxU1l5ZmI0Z2NueGZfd2ttcV9USFBQUnFTUU9YS182RmFQcDBnSFYyRE1RWGdZLVVNQzhwSUZTUXlnZWhrRnNJbkRMUVRKMGxycHYtallpWkxUZ3M3TjI4N3FERw?oc=5",
+      "published_at": "Fri, 25 Dec 2026 08:20:14 GMT",
+      "publisher": "스페셜경제",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "global_market",
+      "title": "씨티, Grupo Aeromexico 커버리지 개시, 투자의견 ‘매수’…목표주가 27달러 제시",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBxZ3p3VEtjWmxRVnl0eHJIcXdsNXVuS1R1MEdVN1poSGZHWG83QTJXNFl2ZjJHRy00OE9fRHgteWhjd05CbWtOQ2txVldacnhsVTl2OGJOYWNkeDhiX1pEQVdvMW9qVnZzU05lQg?oc=5",
+      "published_at": "Sun, 27 Dec 2026 03:00:07 GMT",
+      "publisher": "TradingView",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:공격",
+      "title": "[사진]안드레예바, '파워 넘치는 공격'",
+      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQOE1nYlFlem9zMDUxalI4M2hlMURpZGRPNldJYVFvMmVZT0VsaXlXYmotTzNxd3hvOXFMVngyQXN1ZkJqOURuLXZpX1pyZW90Sl9icG8xUTB1OUFfM090NXdRdHpIZTgxbE9DQ3hFU1YwNEZsSFVDVUFlZTV0NlozTGtKUEpEbWpI?oc=5",
+      "published_at": "Sun, 27 Dec 2026 06:21:00 GMT",
+      "publisher": "조선일보",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:공격",
+      "title": "젤렌스키 대통령, \"러시아의 대규모 공격 준비 포착\"",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9TSFFaZjFUSTNjeUpYNXQyR1liZjlDaTR4Z2lGSzRoMXJFWDNVMFlpQkJJa25MVXBtb2JBdWJSSll5Qy1zRUR0ZVBKeGdZUVl0ZmlQSDdIclgxVjcyNWFzUnJTeWE?oc=5",
+      "published_at": "Sun, 27 Dec 2026 03:56:42 GMT",
+      "publisher": "NHKニュース",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:미사일",
+      "title": "\"러 北미사일로 우크라 공격\"…쿠바도 긴장 고조",
+      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9UWWxsYi01SnhrMHg3NS01dTZjVUtibDFfWTZwNEY4RkRUelVmc3hkNHhVY0d4WkYtbkY3TzBKb2tkOTF1Z2RSMFhneGEtaDFKS2JhTmk3a0IxUGdpNmQ4c0VnZUZiZk1ENzlfcXpuQTNpOXRr?oc=5",
+      "published_at": "Sun, 27 Dec 2026 05:22:27 GMT",
+      "publisher": "연합뉴스 한민족센터",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:AI",
+      "title": "50m 거리 세차장 걸어가라던 ‘모두의 AI’…“오류 개선”",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9ScmROdDAtdTBDQUF4WmlpcXN6X0tZWTVabnk5aF9JajFKUGtlSXNqeElEV0lKTjJ2M1JpamVmVnM5N2ZqLUg4dmZnLTRzY1VQMS1pcjBKeUxtRkE?oc=5",
+      "published_at": "Sun, 27 Dec 2026 09:51:00 GMT",
+      "publisher": "KBS 뉴스",
       "discovery_source": "google_news_rss"
     },
     {
       "topic": "dynamic:AI",
       "title": "세차장에 걸어가라던 '모두의 AI'…답변 오류 개선 나서",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE43X3FTRlE5ZTRUZVF6enFfRDZXcXNhTGtOanlqQXRaTFppc0w1cnRKQVJhLXlxXzRfcExiZmF0Mi1TbVVKclBHVTYzbGNmc3pMdWZlS2JiaENkVEXSAWBBVV95cUxNMlBBZUIyVXBzUll4R3BEcUVhdnpBZzQwUkI1a0hNMVNtSks5LWVHamw5M294SnVRbWZWWENpbzdMaDBCR01zUS1ldk1Bd2VQVXBXLXJFb0l5TUZnVlpFQnk?oc=5",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE0yUEFlQjJVcHNSWXhHcERxRWF2ekFnNDBSQjVrSE0xU21KSzktZUdqbDkzb3hKdVFtZlZYQ2lvN0xoMEJHTXNRLWV2TUF3ZVBVcFctckVvSXlNRmdWWkVCedIBYEFVX3lxTE0yUEFlQjJVcHNSWXhHcERxRWF2ekFnNDBSQjVrSE0xU21KSzktZUdqbDkzb3hKdVFtZlZYQ2lvN0xoMEJHTXNRLWV2TUF3ZVBVcFctckVvSXlNRmdWWkVCeQ?oc=5",
       "published_at": "Sun, 27 Dec 2026 08:39:45 GMT",
       "publisher": "연합뉴스",
       "discovery_source": "google_news_rss"
     },
     {
       "topic": "dynamic:AI",
-      "title": "\"AI가 미공개 아이디어 무단 활용... 연구실에서 클로드 안 쓰겠다\"",
-      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1sMG8tMUpLVmZtYXpoZHQzcGZoTE43bjVKYmd2RHl4eU1xRUZqMlRtSG94eFU2UVJlcTE5b2FwazRicjRjQ3ZOekdBS3VWN0VOa2pfRGdIci1kczFvMW9OZndJZHpNV2lkTkk2NkluLWRBS1XSAXNBVV95cUxNbDBvLTFKS1ZmbWF6aGR0M3BmaExON241SmJndkR5eHlNcUVGajJUbUhveHhVNlFSZXExOW9hcGs0YnI0Y0N2TnpHQUt1VjdFTmtqX0RnSHItZHMxbzFvTmZ3SWR6TVdpZE5JNjZJbi1kQUtV?oc=5",
-      "published_at": "Sun, 27 Dec 2026 07:50:00 GMT",
+      "title": "[단독] 李 “목숨줄”이라는 ‘모두의 AI’…‘미국 GPT’로 이미지 생성",
+      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5ubkVxS1ByWkxzdVltdmwwU1Vqa0h6dFZLWldyS2F4NkgyVDhveGFUUE8tejdlT0dxaW01OTVrOFBZTk9xdE1VMFZvZVA4NXFzeWFfRlZDNXBJcGpBY1pPcFJrdm9ZMDE4cll2akdrb9IBc0FVX3lxTE1jdnBYbFVGd0dmemVBeERwTUNIcHpoSWtKdWhibXR4WjVyMnFzUWE1dlRVLS0xazE0MTNuZ2ZHZUtuaUV2NlJWRkR2czg3NmZ5NjRPMmZWdDU3NEFxcGlqQVpFUWtDazV1a0QwbTRuY1ljR3M?oc=5",
+      "published_at": "Sun, 27 Dec 2026 09:56:42 GMT",
+      "publisher": "시사저널",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:AI",
+      "title": "[경남대 AI·SW 융합전문대학원] (하) 제조현장의 난제, AI로 해결",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1WblZDN0gyNzB1YmRFUnVFa0hydFdOZnpsUmtaSkJDSXNiNG1QOXhZSkIyWWh3VndLandZZm1PNmZJcjRiZWFFanY4WDdETFkxRUVhQ1BtVUVXdw?oc=5",
+      "published_at": "Sun, 27 Dec 2026 09:48:03 GMT",
+      "publisher": "경남신문",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:반도체",
+      "title": "“삼전닉스? 안 가요”…연·고대 반도체학과 60% 수시 등록 포기 [이런뉴스]",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9CNWozdUMzUEU1WFhyVHh4SFozTkhPcDFTNXNCYl92dGtWRWpYR3BvVzFqN3B1YUFVVzZ5cW1fUWFOS2Q0Z2tITEh4dVBtdkowRkNBM3lnbzZYTzhGbU1OOTFSX200QQ?oc=5",
+      "published_at": "Sun, 27 Dec 2026 00:28:42 GMT",
+      "publisher": "KBS 뉴스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:반도체",
+      "title": "천안 반도체 검사공장 신축 현장서 노동자 2명 추락사",
+      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE0tVkFiWlpLemZxQnltX3ZCSlkzT1RWX2ZMajk5WmVaU1pFN0QzdFhQZUJxY203Ymk0T0R4Zzk0MTNSMFlEWU9ySXk3VjNhbVlyVlpZRTJtLWVnOS1vY1Q4UXNKM1V5QlYzVExCMlZqS3d0d0l1LVR1StIBeEFVX3lxTFBYcEFjendFcE80Ym5RU19LV3p0cDBMaGZzWGpQWmhZTUxlWlVwMzNtOVd6RzFqSHBUaVlaV0tJOWZSa0RlZ2p4aWlpVm5MbTNfQ09oNmxGTUR3eXJTbnVSRkUwLWMxYWpRR1FIcU9LeXRkeDEwTkZZXw?oc=5",
+      "published_at": "Sun, 27 Dec 2026 06:26:42 GMT",
+      "publisher": "MBC 뉴스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:반도체",
+      "title": "충북과학고, 현직 연구원에게 듣는 반도체 산업과 미래 진로 : 네이버 블로그",
+      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxONTNFQ3JaUWdWeTBUTjBZVVFaWWg4MC0zTUhfTlVBaEgxUHh5RHE1OFdQaUNVQ3pTLXRLZTRvNjBPYjFIclFaR2kzWWFzcjhxaDR2Rkd0UUs1V1NSOTNFOHB6R3lEM0lJVWxiSHkwSGVhTGRZc2tpdDR1aGtpY0tZT0dZR0xIRzJCN1kxT3VKMA?oc=5",
+      "published_at": "Sun, 27 Dec 2026 10:00:37 GMT",
+      "publisher": "Naver Blog",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:반도체",
+      "title": "[단독] ‘긍정왕’ 노무라의 변심?…“새해 반도체 랠리는 어렵다”",
+      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBaN19uLXJiYXpBNXQ0d01pNWlDdmhiREhTSUpoQWlZNHk0czdxX0ZIMXVaOS1lbFBQd0JoODNZTGNNZ1p6TlpheEdKTElkcHNUSVE?oc=5",
+      "published_at": "Sun, 27 Dec 2026 05:25:52 GMT",
+      "publisher": "매일경제",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:반도체",
+      "title": "SK하이닉스에 엔비디아까지…반도체 허브된 멕시코",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE83cGwyeDFxaTBqenFMeGFWUjQ2RlpuVUZQWlRCRGhUcmdPMjRCLWJVNjJzY2ZqWncxaXdmdDlXWTctMm9qSkxrTk5CcUctYnNkRmlCN3c4OFV0UQ?oc=5",
+      "published_at": "Sun, 27 Dec 2026 05:00:02 GMT",
+      "publisher": "한국경제",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:반도체",
+      "title": "새해에도 믿을 건 반도체… 1분기 반도체 경기전망 최고치 경신",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE4tUGZRbS1kMzktVFVjM0Ffd2phUVFwdFVSRmxPNG9tMTRqdnBYamxjMjRVMjQybExfcEM2Z3U3UXRfR2lDNThrOS1BM1QxbVI3eTg5YVVmQUlNZ0hLR0lWQUJNQVdYNWZVRWU2d1JtREdIVW_SAXNBVV95cUxOLVBmUW0tZDM5LVRVYzNBX3dqYVFRcHRVUkZsTzRvbTE0anZwWGpsYzI0VTI0MmxMX3BDNmd1N1F0X0dpQzU4azktQTNUMW1SN3k4OWFVZkFJTWdIS0dJVkFCTUFXWDVmVUVlNndSbURHSFVv?oc=5",
+      "published_at": "Sun, 27 Dec 2026 06:50:00 GMT",
       "publisher": "한국일보",
       "discovery_source": "google_news_rss"
     },
     {
-      "topic": "dynamic:AI",
-      "title": "[해양수산칼럼] 두 마리 토끼 잡는 해양산업 AI 대전환",
-      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQZmpFYmVsb1F0endOa0dMT3hZNkR6SXdRNHNFUmdEU29jYVZnRVlNb0w3ZlJ6STBSY04tYk9iOVNoenhhTmc5LWJpNkRGajFta0VNd1RlUlJTQ24wLUYxY2xwYnBaUjU3N25UV3hSbVBEemJwMzNTQzZXemlKa1phYjJpTVFRN0dXSUpySDJYYi1ZQk0?oc=5",
-      "published_at": "Sun, 27 Dec 2026 09:52:00 GMT",
-      "publisher": "국제신문",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:AI",
-      "title": "SK하이닉스, 차세대 AI 메모리 ‘HBM4E’ 조기 양산…핀당 16Gbps 이상 구현",
-      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1ydlVXa2VPV0xjb1AteDRHWnVnbHBtRVJzV1hrNVhTeFB3cnROOVZ1aTR6emNPYzFxcDRIWWdaQm9zdmxHcThXQk1oZ1p0QldQU2NRZ1hnRkQ3bEhrLTJlcU12aDNWaGM?oc=5",
-      "published_at": "Sun, 27 Dec 2026 10:00:14 GMT",
-      "publisher": "인공지능신문",
+      "topic": "dynamic:반도체",
+      "title": "[경기 산업의 새 ‘물길’] 3. 염색공장서 반도체까지…달라진 공업용 물 수요",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBBdTFZbVJnalhfTGZhR0VUazZfcXBvSENYYUEyd0wyWjNKQk1ZOHYyQ1JpSnBEREk2bEdXMEFlZGM2RmVVc2phWVB6SUVLY0I4ZTk2am9INDZKVnlPcllSaGFBal9VUzZKazVqOXNrQXk?oc=5",
+      "published_at": "Sun, 27 Dec 2026 08:34:00 GMT",
+      "publisher": "인천일보",
       "discovery_source": "google_news_rss"
     }
   ],
@@ -622,14 +730,6 @@
       "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE5tdUFGQm5fZWNOZGpjVDM0a0F1dDZ5OGxaNl83MkxWN2JrVEFRY1Atd05EenZlRkJOckk1V1hDbk5lQkhWTE1PaTRZdkpFVEdzUlJMbDh6RzhfUQ?oc=5",
       "published_at": "Sun, 27 Dec 2026 07:44:01 GMT",
       "publisher": "한국경제",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "kr_policy_economy",
-      "title": "유전자교정협의회 \"한국 규제, 글로벌과 불일치…수출·경쟁력 악영향”",
-      "url": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPQjh6MG5uREtGeld0b1Z3Sk5rMVhtVzhkbnhOa1dVXzY2TU5wX1lWbVZXaWhIT3VienFQWUxocUg1b1ZIYVlmd0dWM1FVSnBlbXhFcmRWdFFVNnlWNzluTVRWbHpILVY2aTctR01qTXRzM01EQVRYM0tkSDJXOWpNQUpuektvcl9tTlB6MTRlSzYtb1l2eTlJRTdpcjBobFdXSzBsY0RmSG5jd01qdWhCRTlUQ0F6YWUxckFmMFE0VTNVd1p3dEJjMWxYaw?oc=5",
-      "published_at": "Sun, 27 Dec 2026 02:23:01 GMT",
-      "publisher": "약업닷컴",
       "discovery_source": "google_news_rss"
     },
     {
@@ -690,6 +790,14 @@
     },
     {
       "topic": "kr_policy_economy",
+      "title": "연말·연초 잇단 美 규제 시한…K-반도체 긴장감 고조",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9JT2ducDYyVV9VMmo4azRhdU1jelg2NVYzVllwMzYzTUozV3pIamlfNlZ4aUNzdzNfSWJ6OWVONWhSbXBiLWJWUDUyTDNlWC1xWUxnZlVCYTN5UmM3dFdMdDl4Nmo?oc=5",
+      "published_at": "Sun, 27 Dec 2026 04:00:00 GMT",
+      "publisher": "매일일보",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_policy_economy",
       "title": "한은 \"내년 통화정책, 물가안정에 방점\"",
       "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE11Vko3WUJINVMyNzVSVXhxVGwwWFZJS2pUWUxuaTFxVS16V2lxNVUzdlkwMWEtQVFtaUUxeVVaTmlneUZ5NGNsYkdTNHN2WXdzZy1FeW03Njc3ckFUMGM2bnRzVTlUYnNUU2c?oc=5",
       "published_at": "Sun, 27 Dec 2026 03:00:00 GMT",
@@ -714,18 +822,18 @@
     },
     {
       "topic": "kr_policy_economy",
-      "title": "아성산업개발, 대전 중촌동 자원봉사협의회에 냉장고·세제 기증",
-      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE0zN0dEV0NFVGJiRURyTG95V3I5Z25vMzFyQXJlN2JaeDc0OENNRElta2ZxWlB4d3MyZjYxdkRyRy1CZlBDdngxcDVQTHdLUXZuOG1TU0JjZzBfUDZSNHJDX0pRUjl3MTZoeEE?oc=5",
-      "published_at": "Sun, 27 Dec 2026 05:05:18 GMT",
-      "publisher": "충청매일",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "kr_policy_economy",
       "title": "에이전트·커머스로 맞붙는 네이버·카카오…청소년 SNS 규제도 탄력",
       "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBUWmFyY0JMWlJ2Q1BlUXBTaG5Kb3F6S0VUcjZEcWJoN3RQQXJkUWFnUEotY05QNEU3Tnd3LUpLeHNYcTBqT1BXN211cW9HWmtLcXNLTzR3?oc=5",
       "published_at": "Sun, 27 Dec 2026 00:19:33 GMT",
       "publisher": "지디넷코리아",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_policy_economy",
+      "title": "아성산업개발, 대전 중촌동 자원봉사협의회에 냉장고·세제 기증",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE0zN0dEV0NFVGJiRURyTG95V3I5Z25vMzFyQXJlN2JaeDc0OENNRElta2ZxWlB4d3MyZjYxdkRyRy1CZlBDdngxcDVQTHdLUXZuOG1TU0JjZzBfUDZSNHJDX0pRUjl3MTZoeEE?oc=5",
+      "published_at": "Sun, 27 Dec 2026 05:05:18 GMT",
+      "publisher": "충청매일",
       "discovery_source": "google_news_rss"
     },
     {
@@ -850,14 +958,6 @@
     },
     {
       "topic": "kr_diplomacy_summit",
-      "title": "이 대통령 \"전월세 씨 늘고 있다\"...한동훈 \"해외 순방 자주 가더니\"",
-      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBpdmhaNlhQN0lwMV9qc0ZvWGdIX0YweEVoc21VOHhmZ3BLdXRZTDJSZ0I0Zmc2ZS10Qk02cDNNdmdieDFISzl2U2dldUJHVXVlUXc?oc=5",
-      "published_at": "Sat, 26 Dec 2026 15:01:52 GMT",
-      "publisher": "JTBC",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "kr_diplomacy_summit",
       "title": "한미 외교장관 첫 통화... 韓은 안보 협상 재개 美는 동맹 현대화 각각 방점",
       "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5JSl8xSVV3alZvekRsMlF4NlB1UHlISkJxNHAxOHFJQUM2djRyV3EzTUV6M3UzMU8teUdmUjNpamxNT0dkVFpaeE1PaXU5UmNlYWVKRkJlNDR0R095X2trRkYwRlpPZVhYTkFRYURR0gFzQVVfeXFMTTVuUE40d1BVTXl4TE1rTGY3V3V3N1ctbXQ0RjVrUkNpTTgtczg2QlVvWmNnckpTWFQ5SVVhaDVkQ1h6b3I2NGNrVVQ0SU9iVTJTQU04b3o0MWJwTWxmTU94Qk5JUUF1RDhhcGxNc21uSDFDWQ?oc=5",
       "published_at": "Sun, 27 Dec 2026 07:40:00 GMT",
@@ -874,18 +974,26 @@
     },
     {
       "topic": "kr_diplomacy_summit",
-      "title": "한미 정상회담 후폭풍… 1월 301조 관세 분수령 오나",
-      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBDZ2tLeEgxVHp1TWd4MkpHT2swa3MwazJjYjJEazlndTBEcmpqd0U4VTJVMzZfb2tQem9LdTNuZVVTNkEycEVrWG1VRXF5WExUSmd2eFpyZHpVWW5LUzl2WkVCYWItM2VxbUE?oc=5",
-      "published_at": "Sun, 27 Dec 2026 00:00:00 GMT",
-      "publisher": "천지일보",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "kr_diplomacy_summit",
       "title": "李 대통령 \"변화엔 늘 기득권 반발…국민께 약속한 일 해내야\"",
       "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE4yWGxuN21kMS15REJic2tkNkZiV0JxcDFSZTZsRGMyLTF0XzhfS0JEbjlSeVlkZVFweGpBVzJCQVJLVjRwRTJmUUpnSQ?oc=5",
       "published_at": "Sun, 27 Dec 2026 06:27:35 GMT",
       "publisher": "아이뉴스24",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_diplomacy_summit",
+      "title": "이 대통령 \"전월세 씨 늘고 있다\"...한동훈 \"해외 순방 자주 가더니\"",
+      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBpdmhaNlhQN0lwMV9qc0ZvWGdIX0YweEVoc21VOHhmZ3BLdXRZTDJSZ0I0Zmc2ZS10Qk02cDNNdmdieDFISzl2U2dldUJHVXVlUXc?oc=5",
+      "published_at": "Sat, 26 Dec 2026 15:01:52 GMT",
+      "publisher": "JTBC",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_diplomacy_summit",
+      "title": "한미 정상회담 후폭풍… 1월 301조 관세 분수령 오나",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBDZ2tLeEgxVHp1TWd4MkpHT2swa3MwazJjYjJEazlndTBEcmpqd0U4VTJVMzZfb2tQem9LdTNuZVVTNkEycEVrWG1VRXF5WExUSmd2eFpyZHpVWW5LUzl2WkVCYWItM2VxbUE?oc=5",
+      "published_at": "Sun, 27 Dec 2026 00:00:00 GMT",
+      "publisher": "천지일보",
       "discovery_source": "google_news_rss"
     },
     {
@@ -938,18 +1046,18 @@
     },
     {
       "topic": "kr_semiconductor_ai",
-      "title": "SK하이닉스, 8단으로 공급 병목 뚫는다..차세대 HBM4E 먼저 양산",
-      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5IWmlQTlhGbzNoVTA0Mzg0SGVBWU1oRGIxQ2FsN05heExMWG5BZkhTSDZrRjNSOU5fZXBtSVVFSHBGeVJvZ3JpNlhxcmt1akJSNkE?oc=5",
-      "published_at": "Sun, 27 Dec 2026 03:02:32 GMT",
-      "publisher": "한국정경신문",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "kr_semiconductor_ai",
       "title": "[2027 경제전망] ② 반도체 호황 내년까지 간다…2028년은 갈림길",
       "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE8tdUVsYnJXa1U4M1I4dk9LaXJZbUMyYWotSmtOVVc4RzREeGxrTzA2elZWa0d6NVoxWU5GUEgyUWljUThqYWV5eFZmSHZwSGVqY3JvdzdadkVITGfSAWBBVV95cUxQRk9iTG9YTFc3bDVNSm9qd1hqQ0diNTktZUlRWnB2aXc3NGRYcUpRTFBvZFl6N3ZRdzd6cXRYTVNDRXBaNWZZcTc5bWNMODFZR2V4SE9lb0hxenlmV2tvZzc?oc=5",
       "published_at": "Sat, 26 Dec 2026 20:47:03 GMT",
       "publisher": "연합뉴스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_semiconductor_ai",
+      "title": "SK하이닉스, 8단으로 공급 병목 뚫는다..차세대 HBM4E 먼저 양산",
+      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5IWmlQTlhGbzNoVTA0Mzg0SGVBWU1oRGIxQ2FsN05heExMWG5BZkhTSDZrRjNSOU5fZXBtSVVFSHBGeVJvZ3JpNlhxcmt1akJSNkE?oc=5",
+      "published_at": "Sun, 27 Dec 2026 03:02:32 GMT",
+      "publisher": "한국정경신문",
       "discovery_source": "google_news_rss"
     },
     {
@@ -962,6 +1070,14 @@
     },
     {
       "topic": "kr_semiconductor_ai",
+      "title": "AI·HBM 수요에 반도체 호황 계속…2028년 전망 엇갈려",
+      "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBsanZnY3pJc3M5NXBuMzkzZm5xUXFqQzBxNnNmbWhVOHNqTnAtejMyVjdBRi1xQmVMMWdYeW1NNHhrS2t4VFBRbU5vMA?oc=5",
+      "published_at": "Sat, 26 Dec 2026 21:13:00 GMT",
+      "publisher": "재경일보",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_semiconductor_ai",
       "title": "국내 주요 경제연구기관장들 “반도체 호황 내년 지속 ‘만장일치’…2028년은 낙관·신중 팽팽”",
       "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5PRGZXNEloQWwycW5YRWpMX0NCaFpqTzdsR2YtZjNVWng4NWxJcGsyZHBuOS1HRlJWSnJrOWVRQ2NLUm5NVkhtNkhGR1JWR3ZpREtKcmFaRTRIU0JBLWN0Ni1JTkwtSkdLWVE?oc=5",
       "published_at": "Sun, 27 Dec 2026 06:47:48 GMT",
@@ -970,18 +1086,18 @@
     },
     {
       "topic": "kr_semiconductor_ai",
-      "title": "메모리 현물가 급락에도 낙관론…삼성·SK 호실적 이어갈까",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5zVHhKUnp1bXJxV1pOdVRObnplZjJxNWlLTDNnZ0o4WDU0WDlkb3l3QV9UMFlITlRMb3lGU3EyNzJiaVlOVnh0d0JZZ0JaeFJOeEduVk4wbHpqd3A4UkNsSQ?oc=5",
-      "published_at": "Sun, 27 Dec 2026 06:13:55 GMT",
-      "publisher": "메트로신문",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "kr_semiconductor_ai",
       "title": "AI 시대 한국은 무엇으로 먹고살까…3대 메가프로젝트에 담긴 승부수",
       "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1QR21tbVFWMTVrRkp5QU9Ua084Smh5OTM2emRCbDA5YTd6dnlPdW83Zjh3ZnR4OFRYMmJkNUQ1a0NvZHhCXzJMNFFTSWFOVE9RdjFaU2VB?oc=5",
       "published_at": "Sun, 27 Dec 2026 00:41:02 GMT",
       "publisher": "지디넷코리아",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_semiconductor_ai",
+      "title": "美 대중 규제 강화, K-반도체, 기대·우려 교차",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5xN21jTDdpallUX001Nzl0TS1RcEhQc2JYVlh4VVllaTZkVkxxbDFzRnE0SHFuZHk3SGVQNlBVRlRBU3U1YlVJa1JCN01kOXhJa24tcDZoNV9lRHU3VnhOTQ?oc=5",
+      "published_at": "Sun, 27 Dec 2026 05:30:35 GMT",
+      "publisher": "메트로신문",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1002,18 +1118,10 @@
     },
     {
       "topic": "kr_semiconductor_ai",
-      "title": "中 반도체 소재·장비 공급망 자립 가속...한국은?",
-      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBza0Jic29sR2w3MTlXeE9ZQVV2VmdkUktJNVU4NGpkUmlaOTZpV3dsNVF0ckQ5c1RMUDBSVFlaWE9LcElzSzhGVmZwcGwtQ3I4cnBma2l2RENqdmZGcF90dlNVei1kRmU0bVBGQkdVVdIBc0FVX3lxTE9rdEVObHBBOEtxWEJvYVdTOXF1OHVUdzktUVFWME5jZnRxUWIxb2xXbk5KQUE5Nk1RX3Bmb212RVhMcTlSRm1zUlk2c2NOUF9GMHhSZUpxM0RpR1R6WHJIWDNRa3dUUEhrTFVnMEdnWXhmZzQ?oc=5",
-      "published_at": "Sat, 26 Dec 2026 23:56:41 GMT",
-      "publisher": "초이스경제",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "kr_semiconductor_ai",
-      "title": "美 대중 규제 강화, K-반도체, 기대·우려 교차",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE5xN21jTDdpallUX001Nzl0TS1RcEhQc2JYVlh4VVllaTZkVkxxbDFzRnE0SHFuZHk3SGVQNlBVRlRBU3U1YlVJa1JCN01kOXhJa24tcDZoNV9lRHU3VnhOTQ?oc=5",
-      "published_at": "Sun, 27 Dec 2026 05:30:35 GMT",
-      "publisher": "메트로신문",
+      "title": "희망 2027｜WSTS,내년 반도체 44% 성장...2조6000억달러 전망",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1YNEVKcU5TTHBITktZU1F6ZFFneVIzUVJ4WXdyeldTMHlaeXJTWFhkeTFfd2l3NG5wLUJRZjQySjVGWXBSNzFQS0VFRnpmYWh6SVY5TzdMWTJEOTlGZWNkTlhfV05UUVl3dXc?oc=5",
+      "published_at": "Sun, 27 Dec 2026 06:12:56 GMT",
+      "publisher": "OBC 뉴스",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1022,6 +1130,22 @@
       "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE5Wb1NLZlp6Y0dqREtsQW1Cakp1cEsyemxHb2FUd0lGM1Z4TmhKdHBuMkI0MDZjUEJ4UGNidFlwZ2dZYmVncDZzWGF0QQ?oc=5",
       "published_at": "Sun, 27 Dec 2026 06:07:58 GMT",
       "publisher": "재경일보",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_energy_power",
+      "title": "'정승일號' SK이노베이션, 정유·배터리 사업 재편…성장축은 'AI 전력'",
+      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTFA5Tmp3M0FfSl9MRldiamZXY0tIYWtMWEEwQkxRUDFLZ01Gd3FZc2FSY0RCN3BqYWdrOGZleFh2dklkUVNfWHljTXhGT2lCWFhaWkpKUnVnRV96X2RlT3VGcEZUVkNEcWdlUEFKT3ZiaTdZcUJBdDlvZdIBeEFVX3lxTFA5Tmp3M0FfSl9MRldiamZXY0tIYWtMWEEwQkxRUDFLZ01Gd3FZc2FSY0RCN3BqYWdrOGZleFh2dklkUVNfWHljTXhGT2lCWFhaWkpKUnVnRV96X2RlT3VGcEZUVkNEcWdlUEFKT3ZiaTdZcUJBdDlvZQ?oc=5",
+      "published_at": "Fri, 25 Dec 2026 05:10:24 GMT",
+      "publisher": "뉴시스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_energy_power",
+      "title": "SK이노베이션, 정유·배터리 재편해 AI 전력시장 공략",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE0tSks3WVlNQWVxU1l5ZmI0Z2NueGZfd2ttcV9USFBQUnFTUU9YS182RmFQcDBnSFYyRE1RWGdZLVVNQzhwSUZTUXlnZWhrRnNJbkRMUVRKMGxycHYtallpWkxUZ3M3TjI4N3FERw?oc=5",
+      "published_at": "Fri, 25 Dec 2026 08:20:14 GMT",
+      "publisher": "스페셜경제",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1050,18 +1174,18 @@
     },
     {
       "topic": "global_market",
-      "title": "비트코인, 다시 5만 달러 아래로…\"3개월 내 저점 경신 가능성\"",
-      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFB6QUl6NDBQQ1I0SXViamxpN1VKVHM4ZkVIMVIydDY1QVNlUV91YXJpZ2V3MnU4MkV6cHlLajE0WkdBUWd6ZE1fS2owNzlzbWtEenFwQUN3?oc=5",
-      "published_at": "Sun, 27 Dec 2026 01:33:46 GMT",
-      "publisher": "지디넷코리아",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "global_market",
       "title": "S&P500 실적 '아직까지는'…엔비디아·마이크론에 달렸다",
       "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPZDk1MVpOc1NCTFlPSGctZU9ZN0NhSEk0LXNQWFZ3X2xERVR4VDcwQlJEOEVkRnRqVnotUmpFcnhzM1JTU3E1STFtMUtyYmVDYVo2SkYyS2RZbVl2WnBLUGROc3FGZ3RnTDNtNTkxeWZtSThtUTBuX3AtSjYxUHNtQQ?oc=5",
       "published_at": "Sun, 27 Dec 2026 08:10:02 GMT",
       "publisher": "이데일리",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "global_market",
+      "title": "비트코인, 다시 5만 달러 아래로…\"3개월 내 저점 경신 가능성\"",
+      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFB6QUl6NDBQQ1I0SXViamxpN1VKVHM4ZkVIMVIydDY1QVNlUV91YXJpZ2V3MnU4MkV6cHlLajE0WkdBUWd6ZE1fS2owNzlzbWtEenFwQUN3?oc=5",
+      "published_at": "Sun, 27 Dec 2026 01:33:46 GMT",
+      "publisher": "지디넷코리아",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1082,6 +1206,14 @@
     },
     {
       "topic": "global_market",
+      "title": "[뉴욕증시 브리핑] 다우존스 0.86% 오르며 50,539.15…반도체주는 수출 통제 우려에 약세",
+      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBLWl83V2VFY3Bvc0JvS3RmSTU0NlR1bXJlZmV4RUlraElOaWQwOXZDaDl3M0MyRDBPMnppQ1A5bDFwVVlxUjFHRnNLMDVfREk?oc=5",
+      "published_at": "Sun, 27 Dec 2026 08:41:01 GMT",
+      "publisher": "센머니",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "global_market",
       "title": "저점서 40% 뛴 스페이스X, 2027년엔 2조 달러 '몸값' 증명할까?",
       "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNNHFwS3F3cFN3WGd3cmJOTmg0TmNDQnM1aG1KUzhCVWN5UVg1WjVtb3pzZDIwWkdOZ2tXRkF1NjVfa19wdndmU2hiVXhjT24yT2tSb1Z1NkJaa1prVjR5enlrZEliaW1laVlBTVhud2FfWUZvTWN5dkpYbkJ2Q2NIbjhR?oc=5",
       "published_at": "Sun, 27 Dec 2026 04:47:20 GMT",
@@ -1090,10 +1222,10 @@
     },
     {
       "topic": "global_market",
-      "title": "[뉴욕증시 브리핑] 다우존스 0.86% 오르며 50,539.15…반도체주는 수출 통제 우려에 약세",
-      "url": "https://news.google.com/rss/articles/CBMiT0FVX3lxTFBLWl83V2VFY3Bvc0JvS3RmSTU0NlR1bXJlZmV4RUlraElOaWQwOXZDaDl3M0MyRDBPMnppQ1A5bDFwVVlxUjFHRnNLMDVfREk?oc=5",
-      "published_at": "Sun, 27 Dec 2026 08:41:01 GMT",
-      "publisher": "센머니",
+      "title": "씨티, Grupo Aeromexico 커버리지 개시, 투자의견 ‘매수’…목표주가 27달러 제시",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBxZ3p3VEtjWmxRVnl0eHJIcXdsNXVuS1R1MEdVN1poSGZHWG83QTJXNFl2ZjJHRy00OE9fRHgteWhjd05CbWtOQ2txVldacnhsVTl2OGJOYWNkeDhiX1pEQVdvMW9qVnZzU05lQg?oc=5",
+      "published_at": "Sun, 27 Dec 2026 03:00:07 GMT",
+      "publisher": "TradingView",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1130,6 +1262,14 @@
     },
     {
       "topic": "global_market",
+      "title": "마이크론, 2026년 주가 166% 급등…285달러에서 760달러로 도약",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBwa0pnYkRfUHVNRTNuMFhldHhaSWlVUjBnS0lkeTFtOXN0cEdWdzRpMDF5bGtoOFdSSzhtcHROc0dlVmF2TkJicXFRNlE0R0E5VVVmNEJoYXpMVXB2ZVhpbEtuRlZMb1U?oc=5",
+      "published_at": "Sun, 27 Dec 2026 03:49:07 GMT",
+      "publisher": "제민일보",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "global_market",
       "title": "[IF투자전략] 원·달러 환율 1200원 시대가 온다면… 대한항공과 현대차의 다른 셈법",
       "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE93VFRXT19kUlJabEQtc1prQW9jaGNoa2p2ODF5Z0tFMFlCbzVSWW1oNGVGZi1PVFlieDhMVWFYRlhkWFhQdzRvb3pZRjE1ZzRiWTh2NERRREJaRkN5dEMyQQ?oc=5",
       "published_at": "Sun, 27 Dec 2026 03:27:00 GMT",
@@ -1142,14 +1282,6 @@
       "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE1RRlNsV0pxcGxhcXAzaFllVVBsX2JNekQwWXBvejdrdXMzcmtrbnBYQkw1dFU3ZW90MjBuNGdCNzNSbWlWSERraHNVSUNsRGlqQktYMFByQmdEV0FiWVNvbXh4eVhoZ2xK?oc=5",
       "published_at": "Sun, 27 Dec 2026 04:43:43 GMT",
       "publisher": "대구일보",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "global_market",
-      "title": "마이크론, 2026년 주가 166% 급등…285달러에서 760달러로 도약",
-      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBwa0pnYkRfUHVNRTNuMFhldHhaSWlVUjBnS0lkeTFtOXN0cEdWdzRpMDF5bGtoOFdSSzhtcHROc0dlVmF2TkJicXFRNlE0R0E5VVVmNEJoYXpMVXB2ZVhpbEtuRlZMb1U?oc=5",
-      "published_at": "Sun, 27 Dec 2026 03:49:07 GMT",
-      "publisher": "제민일보",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1206,22 +1338,6 @@
       "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNaDBiZTJjam9mb3BJMUF0SXVkMXJibThVVWwyYlhBbk9HRXJaQ19KR3NlZTQ0dzE1M3FxTmhPYjJfVDBNTDdXTUNnT2J3dkNWWXZidzRqNXJtMURUbG1KTkZSS3pRdXJNaXRKUExWU3p3bGVMZ3kxMlpvWmc2ZUo1OWYtWdIBlwFBVV95cUxPOGRuRFZ3RUZsSkZDV0J6UnFxWEd0ZjBMZzBCYS13ckZfX3dKdmRJUlBESk9kVFVjQUMxdkJkWmtIbUhqN2NMbDZlQjZmU0Z3SXptblk3RFQxUGVadVlNT0NtdzI1akxwelJ3dk1HamdmclBhN0VBcjhEUk1obnBabk9fcGgxWHVEV21ZUXY4cEJ1ckhJdnlR?oc=5",
       "published_at": "Sun, 27 Dec 2026 04:40:00 GMT",
       "publisher": "Chosunbiz",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "global_market",
-      "title": "원·달러 환율, 내년 상반기 1200원대 갈까",
-      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9iVnkyNkJyc1Z6UDF6UTVLYzRPSUpHNGpHSjJPNkFJSjZGUDVfbmwzRXJ6Y2RnTFA3aWlfRFBRUE0wR0JTRWFrUFlNSGNvXzE4S1cyRGcyLXRhVUNfN3duWA?oc=5",
-      "published_at": "Sun, 27 Dec 2026 00:41:33 GMT",
-      "publisher": "메트로신문",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "global_market",
-      "title": "[외환-주간] 송구영신(送舊迎新)…14조원 배당과 새 환율의 기준",
-      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE01YzJ4dVNnbkdEMHVESFNTVkJOd3NZWnB5OHZpOWZaSGZ1eXlFT0wxeUxLb1hBSHBWbFhaZ243eUtkZHBEUWdhUzhlWnpWbEx0WXNUSG5Ob2pscnY4Qm1wVnhOcXRrR19zMHZyUHlkTF9Gdw?oc=5",
-      "published_at": "Sun, 27 Dec 2026 04:00:00 GMT",
-      "publisher": "KB Think",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1329,7 +1445,103 @@
       "discovery_source": "google_news_rss"
     },
     {
-      "topic": "dynamic:휴전",
+      "topic": "dynamic:공격",
+      "title": "[쇼츠] 쿠바 공격 임박?…코앞에 미군 자산 집결",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBDTmc2NUNqREtHSjZ0UUhFV2U0MV8wUEhnX29Hd0RreDF4MExpay1YWTdNWlJGT3NNaExIR2xQamJrWjVZcXBtelpxMFRaaGlSaldZcVlmNTB3OVHSAWBBVV95cUxOLVZJV1FYVUl1emRZdldacVFreFR1S1BlMm1uUnpQNmxuamdoclN2QjBqbXNBcTBfcjNWTkZUSHdhclZ6SDZwWHVuNHM0RjZiTklSOTVQN2ZPbDFvS3k3Uk8?oc=5",
+      "published_at": "Sun, 27 Dec 2026 06:29:29 GMT",
+      "publisher": "연합뉴스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:공격",
+      "title": "\"러 北미사일로 우크라 공격\"…쿠바도 긴장 고조",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBNelc1RkxlRjdFdFIwcFA4Mm1ndGI1VEdBRGY5TVZIdU1mVmJqWlY1NGgza2t3b2VYNjY1UE5fNVZhVlAyY3F0MHplTlZVV1JVbDVYUFBVMGJLYy14b29MUlBxYTQtX3M?oc=5",
+      "published_at": "Sun, 27 Dec 2026 05:22:00 GMT",
+      "publisher": "연합뉴스TV",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:공격",
+      "title": "코인베이스, 해킹 공격에 회사 자금 일부 탈취",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9uRkVNWFpOZFJhY0JxeU85cnItU1Qxc2lNRlhydlVYd1l3YWYwZ2kwdzQyUmdrVWRkNVYtSFdqcTdrUEVhU2ZPYTB2OTh5UDltSmZNRUNwbnNUSGhreGwwTW83d2p3c18zWFE?oc=5",
+      "published_at": "Sun, 27 Dec 2026 07:50:28 GMT",
+      "publisher": "천지일보",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:공격",
+      "title": "유럽파 김민수·엄지성 나란히 3경기 연속 공격포인트",
+      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE92RnltaWl2WDVmdWFXcnkwQ1ZjbksyMzdHRlowaldtZV9mbHpWcWJ2N3Fxck9LSzVqVGVCN1EzZFl2UGlGUUNYN3JadXg4TjV0c21mQ1hjbl9SbXFUbVotS2tzaXpZT2Q3bC1TQ3hxN1VXOVlZ?oc=5",
+      "published_at": "Sun, 27 Dec 2026 05:26:52 GMT",
+      "publisher": "부산일보",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:공격",
+      "title": "호주 기업·기관 잇단 해킹... 정부 “공개된 공격 거의 모두 해외 범죄 조직 소행”",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9VZUUtak91T3hodEIwa3pnS282RGpFWXg1MXdaYUZFMWlBeHZJSG43aV9CS0lpUU9TM1dRWFdQajhEM2tMOW9iQzNRQnRnVlNLazVBNzljeE92RTZ5ZWhkbjlXbjBIZ29aVWZF?oc=5",
+      "published_at": "Sun, 27 Dec 2026 00:32:09 GMT",
+      "publisher": "보안뉴스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:공격",
+      "title": "성탄절 휴전 끝나자 다시 미사일… 러, 우크라 수도 키이우 공격",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBuaklxNHJDVDVFVnM1V1pleTZfRmswektUVXpBX2Mtak5CMFBLbUhZUDJMb1JWa2o5R2ItVFllbW9KR2I5ZjYtRUN0b1dFTmtNZG1VNmhtc1QxRFZEYVlhekJFZjA3R2JrdEYtNg?oc=5",
+      "published_at": "Sun, 27 Dec 2026 08:36:46 GMT",
+      "publisher": "샌드타임즈",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:공격",
+      "title": "러, 성탄 휴전 직후 우크라 공격…3000개 건물 난방·수돗물 공급 중단",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBuOWl5WDNuTzZyMGpkUWdjSXJZNkpWcHdEeVVqWUtBVWdNckNUdlhwaC01REZNaVVfOEhiUEhrX2dpV2NYLU43T1pDYVZWWU9rNEhXb3NNSFNKRFZxaHg3bGNONDBsejFWWjBn0gFvQVVfeXFMTWZPYndsZzFnMGszVVk4VF80MlBRODlkSkkteFBqMll3d3V0eUliWUZHWExFZnJIbG05Z19rN080RVBMbk1zdDQ1NlI3RkJtTTNlQTZTYlpmXzdiSS1VZy05UHliV3BZRUYzM1dYWkFZ?oc=5",
+      "published_at": "Sun, 27 Dec 2026 07:30:00 GMT",
+      "publisher": "자유일보",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:공격",
+      "title": "예멘 정부군 “후티 반군, 피란민 대피 학교 공격…7명 사망”",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1jTlg2NVc2SENzQzZuYldxaGFIN1JzMlktTFptOExNcjBBUThjTWdNNS10clpWM3RNb1JxYnc5bkU1ZG9Mb2JoN1lmQlFkMnZBZE1jNE1PZHoyR3czVXNpNWNCa2RVaGQ3TGZMSTU3U3NlLXPSAWZBVV95cUxPVS1MT0FtWUFXaUdKZVhtS1FyZnViZzFZcTU3V2pXQVh0RnhQUHlQSjV0WGpaOUlWSkRfWXBaVkVjYjlJYkZ4dlQ1aUl3eEhPeDJjd1Joel8zTkktOGJNaWZleThvOWc?oc=5",
+      "published_at": "Sat, 26 Dec 2026 22:07:03 GMT",
+      "publisher": "동아일보",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:공격",
+      "title": "엄지성, 시즌 5호 도움·3경기 연속 공격포인트",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9wYXpLWnloT3NGay1tYXhDZUgwaHVTVTVKWGtOaFhUNEl5MkVzQVpURWNaeUc2dnVDUXpjeXZkeExDaXB5a09aazlqTkZfLVp0T2o4aW5ZRHc3X1k?oc=5",
+      "published_at": "Sun, 27 Dec 2026 05:40:07 GMT",
+      "publisher": "경기일보",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:공격",
+      "title": "엄지성 3경기 연속 공격포인트… 스완지, 울버햄프턴과 2-2 무승부",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5qNXJZSUVmbi0yeHNBNFkzZl9OeFNRMTkwd3RXaHNKRl9HX2hUYnd3Z2ZpV2I1MDBIR0ZGVWhPQUh6QjFHbEw1eDMxNjBmdXdpNWNkalhWOTdEUjN6UXd2eENfbF9BeEtRN1E?oc=5",
+      "published_at": "Sun, 27 Dec 2026 06:04:46 GMT",
+      "publisher": "경북도민일보",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:공격",
+      "title": "김민수 3경기 연속 골·엄지성 3경기 연속 공격포인트",
+      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFB2WmRGM2tWVTNad3FPUlhiRjBYRjkwR05xbFZBRGVoZEt0dFFnbUc0QndQQTFwYjVNN2pQakxFaUsxd3ptTEdKMUEtQ2h2WHVhUFVpSW5HWWV3WkRSU0lsNHpB?oc=5",
+      "published_at": "Sun, 27 Dec 2026 03:42:01 GMT",
+      "publisher": "매일신문",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:공격",
+      "title": "[사진]안드레예바, '파워 넘치는 공격'",
+      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQOE1nYlFlem9zMDUxalI4M2hlMURpZGRPNldJYVFvMmVZT0VsaXlXYmotTzNxd3hvOXFMVngyQXN1ZkJqOURuLXZpX1pyZW90Sl9icG8xUTB1OUFfM090NXdRdHpIZTgxbE9DQ3hFU1YwNEZsSFVDVUFlZTV0NlozTGtKUEpEbWpI?oc=5",
+      "published_at": "Sun, 27 Dec 2026 06:21:00 GMT",
+      "publisher": "조선일보",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:공격",
       "title": "러 성탄휴전 끝나자 우크라 공격…\"北미사일 사용\"",
       "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE15d1ktVVhTamlLYmU2N0dfc1c4OF9tRHVhVTVqN2xvNWltbVo2T0hnaUhlM182aGZMUVhnc3NVeFBMYVh2YU1SRG9PNVJvZkYwc3hydEN2M0tNNWNQMkltRXoyN0E1Unc?oc=5",
       "published_at": "Sun, 27 Dec 2026 03:52:00 GMT",
@@ -1337,11 +1549,51 @@
       "discovery_source": "google_news_rss"
     },
     {
-      "topic": "dynamic:휴전",
-      "title": "성탄절 휴전 끝나자마자 '쾅!'...러, 우크라 수도 공격",
-      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE8wT2RobFo3YlJJemNybE5wNHlEeXpWUFN4c0U5Yi1xbVcxTE1ETU0xUVR1THh5UVFfVDI2VzBBZ2lnYUgwbVB4a2hYT2ptcmo4clFfOWpKYWI4RjRvN3I5ZElMcXJubjVm0gFuQVVfeXFMTm9vMmFYdHVDQ3EtMVVvdUgxcXE0dGM5a2RpSmtRVlNoZTJlOXhTWUttVnVBUzdXSkdGTXd3SGFoQTBseE5EbXpIaV9GR0lBTUNLTU1DN2hrUl8zMEhwY0NGNEx4NVZ6TmFQMkV5SkE?oc=5",
-      "published_at": "Sun, 27 Dec 2026 08:46:04 GMT",
-      "publisher": "머니투데이",
+      "topic": "dynamic:공격",
+      "title": "[영상] 美 해상기지함·공중급유기 전진 배치…트럼프, 쿠바 공격할까",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE92dUZtZkNacVd4bnhJUWRlUEJUM0xCYXloUXlMbUVRUG9kVlU4VDdneTZHOEFhTF9VVklUbUtSQWcwcElPZWxJeGxFbU1PSFhoT1Jsa0FaejZ3Z3PSAWBBVV95cUxPR1pibGxreVhfejZLNVZIY2lIb3ZVSWpZaVU4ZHFXRkgzaXU0MFl2cjNxQWx5ZW5VbHBhQkYtVHl3RzVxUEFWSEpEWlVrUGRuVzlHOVVNVHJ1MmRCZW5jaE8?oc=5",
+      "published_at": "Sun, 27 Dec 2026 04:31:17 GMT",
+      "publisher": "연합뉴스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:공격",
+      "title": "오리온 협력사 포털·내부 시스템 외부 공격 받아… 개인정보 2440건 유출",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9rdjNoc3dGVmN1SGJSUUY2eFF4VG42UzlXWEcxaDgtLTFuVzdDdk1EVE0tRkZNcjFwM3dOYUp4NU4xTGd4cHgyRnozOTJ1aVUyQmtZaWkxUUc5SWRaVWxreFRRNXVxWDRkVFE?oc=5",
+      "published_at": "Sun, 27 Dec 2026 07:55:07 GMT",
+      "publisher": "천지일보",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:공격",
+      "title": "엄지성, 시즌 5호 도움…3경기 연속 공격포인트",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBxNndEZ0Rub3BueGppbV94c1hLUEN5RzNUV0x0dnlSUFRPeDVUWElmdTBaQm1ETG56dmNKcXcxTEdkNlJHbGg1eGdyR3gzSF9mVnNremMtelVaamREUE5OUGxPMTBNWWM?oc=5",
+      "published_at": "Sun, 27 Dec 2026 06:04:00 GMT",
+      "publisher": "연합뉴스TV",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:공격",
+      "title": "젤렌스키 대통령, \"러시아의 대규모 공격 준비 포착\"",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9TSFFaZjFUSTNjeUpYNXQyR1liZjlDaTR4Z2lGSzRoMXJFWDNVMFlpQkJJa25MVXBtb2JBdWJSSll5Qy1zRUR0ZVBKeGdZUVl0ZmlQSDdIclgxVjcyNWFzUnJTeWE?oc=5",
+      "published_at": "Sun, 27 Dec 2026 03:56:42 GMT",
+      "publisher": "NHKニュース",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:공격",
+      "title": "“김민수는 볼만 잡으면 일단 공격 모드 ON, 그게 마음에 든다” 매키니스 레인저스 감독의 극찬, “골은 노력의 보상”",
+      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1tejEwRUhwTUZMNkJTMFhRNXV6cXJ3b2JGYlNtNk9NX1U3aFFMSU1PNjliRk5veVpaMFcwLXF6NS1NYVBHcUJDeU8zT0tnT09qYThrc2hXT2pGMzFKdTQ2NGxUWDdJQmdUeFBZQkZ3?oc=5",
+      "published_at": "Sun, 27 Dec 2026 06:09:58 GMT",
+      "publisher": "베스트일레븐",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:공격",
+      "title": "[사진]안드레예바, '파워 넘치는 공격'",
+      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOOXB3bEJZMUhkbEl2c2lWM2VVdzA0Q0hlRmVtakk5eWozeXdPeVEwTlY4enRBNzRJaXFtSlFsM1o3MzNlRVItUVVTVU1pdTdKRnJoNjQtT3NoRVFqYk1XNlVWaUlsV2J4SHVWVGVRanQ5bFU1X3dteEZQdnYxdms0RnJxZTZuUHhR0gGcAUFVX3lxTE5JZmRsMWlhV21mZXBKcUwzX3gwOEJiczlyWTNRVFM1a3dtaEZhX3hkODQtdjB5a3BON2Q0bk95QWUzZGtXc3FuVXFEWjlMaXJXdk9yZnpIZUtEZmNBd1VkR1BodnpuZWpEZGc2OF82Q1NVWW1TdHotN05RaGdSTi1iOXhJbzFkT1JSWnNZd2F1dVVBY2JFaW5ncG5FSA?oc=5",
+      "published_at": "Sun, 27 Dec 2026 06:23:00 GMT",
+      "publisher": "Chosunbiz",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1350,22 +1602,6 @@
       "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE8zSXllMVBjNzdlc1BBSDRTRkh1OUJRX0lWRUU2cXZabHprV1lYU1BKTnFCdDI3d3UwUktLWS0zTy1wR183RHRzUVNwYXlmTW40Qzh3RG5OX2NpTVB2dkNYeW5vdmM?oc=5",
       "published_at": "Sun, 27 Dec 2026 03:06:26 GMT",
       "publisher": "매일일보",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:휴전",
-      "title": "성탄절 휴전 끝나자 다시 미사일… 러, 우크라 수도 키이우 공격",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBuaklxNHJDVDVFVnM1V1pleTZfRmswektUVXpBX2Mtak5CMFBLbUhZUDJMb1JWa2o5R2ItVFllbW9KR2I5ZjYtRUN0b1dFTmtNZG1VNmhtc1QxRFZEYVlhekJFZjA3R2JrdEYtNg?oc=5",
-      "published_at": "Sun, 27 Dec 2026 08:36:46 GMT",
-      "publisher": "샌드타임즈",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:휴전",
-      "title": "러, 성탄 휴전 직후 우크라 공격…3000개 건물 난방·수돗물 공급 중단",
-      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBuOWl5WDNuTzZyMGpkUWdjSXJZNkpWcHdEeVVqWUtBVWdNckNUdlhwaC01REZNaVVfOEhiUEhrX2dpV2NYLU43T1pDYVZWWU9rNEhXb3NNSFNKRFZxaHg3bGNONDBsejFWWjBn0gFvQVVfeXFMTWZPYndsZzFnMGszVVk4VF80MlBRODlkSkkteFBqMll3d3V0eUliWUZHWExFZnJIbG05Z19rN080RVBMbk1zdDQ1NlI3RkJtTTNlQTZTYlpmXzdiSS1VZy05UHliV3BZRUYzM1dYWkFZ?oc=5",
-      "published_at": "Sun, 27 Dec 2026 07:30:00 GMT",
-      "publisher": "자유일보",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1418,6 +1654,14 @@
     },
     {
       "topic": "dynamic:휴전",
+      "title": "성탄절 휴전 끝나자마자 '쾅!'...러, 우크라 수도 공격",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE8wT2RobFo3YlJJemNybE5wNHlEeXpWUFN4c0U5Yi1xbVcxTE1ETU0xUVR1THh5UVFfVDI2VzBBZ2lnYUgwbVB4a2hYT2ptcmo4clFfOWpKYWI4RjRvN3I5ZElMcXJubjVm0gFuQVVfeXFMTm9vMmFYdHVDQ3EtMVVvdUgxcXE0dGM5a2RpSmtRVlNoZTJlOXhTWUttVnVBUzdXSkdGTXd3SGFoQTBseE5EbXpIaV9GR0lBTUNLTU1DN2hrUl8zMEhwY0NGNEx4NVZ6TmFQMkV5SkE?oc=5",
+      "published_at": "Sat, 26 Dec 2026 22:44:20 GMT",
+      "publisher": "머니투데이",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:휴전",
       "title": "러시아, 성탄절 휴전 종료 직후 우크라이나 공습 재개",
       "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE43RV85dHQ5Q3M4TkQySWFPZ0JVMUV3U0Z5YVpiYWV3cWppSl9RUDRXQ1VNSmNYcjhEME1hUVFTUzlJR2NXa01kOXVEdGVtOThk0gFTQVVfeXFMUFFjMENoczlWaVVlaVpjdDNuMnM5cW5qT1F6ZVl2S2RPRmdUYjRudlBicmEtTXBLcHpicURENnBsclVmTGlkcm5rUlBlWXlFa2pYd3c?oc=5",
       "published_at": "Sat, 26 Dec 2026 14:39:02 GMT",
@@ -1426,18 +1670,18 @@
     },
     {
       "topic": "dynamic:휴전",
-      "title": "‘26일 0시’ 되자마자 펑…성탄 끝나자 휴전도 깨졌다",
-      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE84VTFWXzJRMm84OHFNT1ZnLTh4V19mRERGSEpPOG1YMUduNW5qV3oyYU9xVXB1RUx2bHYyWXpCOFZoSmxqSk5DR0NkclB1T0dfSHlhLQ?oc=5",
-      "published_at": "Sat, 26 Dec 2026 10:41:00 GMT",
-      "publisher": "JTBC",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:휴전",
       "title": "성탄절 휴전 끝나자 나토 영공까지…러 드론, 폴란드에 추락",
       "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9KNWtGUjJ0Z1FPV3FoRnpPT1hVNkpaY1RmdGtGejRrVXRPbW1iNXFCVFlmclgtSXo0U0RvNDFPcnp6MDh2cW1XUFV4M1VmZms1UGVpUGtnSGdvMEtuZGE2UXA2UzdiaTg1RHZn?oc=5",
       "published_at": "Sun, 27 Dec 2026 05:29:58 GMT",
       "publisher": "이데일리",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:휴전",
+      "title": "‘26일 0시’ 되자마자 펑…성탄 끝나자 휴전도 깨졌다",
+      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE84VTFWXzJRMm84OHFNT1ZnLTh4V19mRERGSEpPOG1YMUduNW5qV3oyYU9xVXB1RUx2bHYyWXpCOFZoSmxqSk5DR0NkclB1T0dfSHlhLQ?oc=5",
+      "published_at": "Sat, 26 Dec 2026 10:41:00 GMT",
+      "publisher": "JTBC",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1457,131 +1701,11 @@
       "discovery_source": "google_news_rss"
     },
     {
-      "topic": "dynamic:공격",
-      "title": "[쇼츠] 쿠바 공격 임박?…코앞에 미군 자산 집결",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBDTmc2NUNqREtHSjZ0UUhFV2U0MV8wUEhnX29Hd0RreDF4MExpay1YWTdNWlJGT3NNaExIR2xQamJrWjVZcXBtelpxMFRaaGlSaldZcVlmNTB3OVHSAWBBVV95cUxOLVZJV1FYVUl1emRZdldacVFreFR1S1BlMm1uUnpQNmxuamdoclN2QjBqbXNBcTBfcjNWTkZUSHdhclZ6SDZwWHVuNHM0RjZiTklSOTVQN2ZPbDFvS3k3Uk8?oc=5",
-      "published_at": "Sun, 27 Dec 2026 06:29:29 GMT",
-      "publisher": "연합뉴스",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:공격",
+      "topic": "dynamic:미사일",
       "title": "\"러 北미사일로 우크라 공격\"…쿠바도 긴장 고조",
-      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBNelc1RkxlRjdFdFIwcFA4Mm1ndGI1VEdBRGY5TVZIdU1mVmJqWlY1NGgza2t3b2VYNjY1UE5fNVZhVlAyY3F0MHplTlZVV1JVbDVYUFBVMGJLYy14b29MUlBxYTQtX3M?oc=5",
-      "published_at": "Sun, 27 Dec 2026 05:22:00 GMT",
-      "publisher": "연합뉴스TV",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:공격",
-      "title": "코인베이스, 해킹 공격에 회사 자금 일부 탈취",
-      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9uRkVNWFpOZFJhY0JxeU85cnItU1Qxc2lNRlhydlVYd1l3YWYwZ2kwdzQyUmdrVWRkNVYtSFdqcTdrUEVhU2ZPYTB2OTh5UDltSmZNRUNwbnNUSGhreGwwTW83d2p3c18zWFE?oc=5",
-      "published_at": "Sun, 27 Dec 2026 07:50:28 GMT",
-      "publisher": "천지일보",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:공격",
-      "title": "유럽파 김민수·엄지성 나란히 3경기 연속 공격포인트",
-      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE92RnltaWl2WDVmdWFXcnkwQ1ZjbksyMzdHRlowaldtZV9mbHpWcWJ2N3Fxck9LSzVqVGVCN1EzZFl2UGlGUUNYN3JadXg4TjV0c21mQ1hjbl9SbXFUbVotS2tzaXpZT2Q3bC1TQ3hxN1VXOVlZ?oc=5",
-      "published_at": "Sun, 27 Dec 2026 05:26:52 GMT",
-      "publisher": "부산일보",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:공격",
-      "title": "호주 기업·기관 잇단 해킹... 정부 “공개된 공격 거의 모두 해외 범죄 조직 소행”",
-      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9VZUUtak91T3hodEIwa3pnS282RGpFWXg1MXdaYUZFMWlBeHZJSG43aV9CS0lpUU9TM1dRWFdQajhEM2tMOW9iQzNRQnRnVlNLazVBNzljeE92RTZ5ZWhkbjlXbjBIZ29aVWZF?oc=5",
-      "published_at": "Sun, 27 Dec 2026 00:32:09 GMT",
-      "publisher": "보안뉴스",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:공격",
-      "title": "예멘 정부군 “후티 반군, 피란민 대피 학교 공격…7명 사망”",
-      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1jTlg2NVc2SENzQzZuYldxaGFIN1JzMlktTFptOExNcjBBUThjTWdNNS10clpWM3RNb1JxYnc5bkU1ZG9Mb2JoN1lmQlFkMnZBZE1jNE1PZHoyR3czVXNpNWNCa2RVaGQ3TGZMSTU3U3NlLXPSAWZBVV95cUxPVS1MT0FtWUFXaUdKZVhtS1FyZnViZzFZcTU3V2pXQVh0RnhQUHlQSjV0WGpaOUlWSkRfWXBaVkVjYjlJYkZ4dlQ1aUl3eEhPeDJjd1Joel8zTkktOGJNaWZleThvOWc?oc=5",
-      "published_at": "Sat, 26 Dec 2026 22:07:03 GMT",
-      "publisher": "동아일보",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:공격",
-      "title": "엄지성, 시즌 5호 도움·3경기 연속 공격포인트",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9wYXpLWnloT3NGay1tYXhDZUgwaHVTVTVKWGtOaFhUNEl5MkVzQVpURWNaeUc2dnVDUXpjeXZkeExDaXB5a09aazlqTkZfLVp0T2o4aW5ZRHc3X1k?oc=5",
-      "published_at": "Sun, 27 Dec 2026 05:40:07 GMT",
-      "publisher": "경기일보",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:공격",
-      "title": "엄지성 3경기 연속 공격포인트… 스완지, 울버햄프턴과 2-2 무승부",
-      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5qNXJZSUVmbi0yeHNBNFkzZl9OeFNRMTkwd3RXaHNKRl9HX2hUYnd3Z2ZpV2I1MDBIR0ZGVWhPQUh6QjFHbEw1eDMxNjBmdXdpNWNkalhWOTdEUjN6UXd2eENfbF9BeEtRN1E?oc=5",
-      "published_at": "Sun, 27 Dec 2026 06:04:46 GMT",
-      "publisher": "경북도민일보",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:공격",
-      "title": "김민수 3경기 연속 골·엄지성 3경기 연속 공격포인트",
-      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFB2WmRGM2tWVTNad3FPUlhiRjBYRjkwR05xbFZBRGVoZEt0dFFnbUc0QndQQTFwYjVNN2pQakxFaUsxd3ptTEdKMUEtQ2h2WHVhUFVpSW5HWWV3WkRSU0lsNHpB?oc=5",
-      "published_at": "Sun, 27 Dec 2026 03:42:01 GMT",
-      "publisher": "매일신문",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:공격",
-      "title": "[영상] 美 해상기지함·공중급유기 전진 배치…트럼프, 쿠바 공격할까",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE92dUZtZkNacVd4bnhJUWRlUEJUM0xCYXloUXlMbUVRUG9kVlU4VDdneTZHOEFhTF9VVklUbUtSQWcwcElPZWxJeGxFbU1PSFhoT1Jsa0FaejZ3Z3PSAWBBVV95cUxPR1pibGxreVhfejZLNVZIY2lIb3ZVSWpZaVU4ZHFXRkgzaXU0MFl2cjNxQWx5ZW5VbHBhQkYtVHl3RzVxUEFWSEpEWlVrUGRuVzlHOVVNVHJ1MmRCZW5jaE8?oc=5",
-      "published_at": "Sun, 27 Dec 2026 04:31:17 GMT",
-      "publisher": "연합뉴스",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:공격",
-      "title": "오리온 협력사 포털·내부 시스템 외부 공격 받아… 개인정보 2440건 유출",
-      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE9rdjNoc3dGVmN1SGJSUUY2eFF4VG42UzlXWEcxaDgtLTFuVzdDdk1EVE0tRkZNcjFwM3dOYUp4NU4xTGd4cHgyRnozOTJ1aVUyQmtZaWkxUUc5SWRaVWxreFRRNXVxWDRkVFE?oc=5",
-      "published_at": "Sun, 27 Dec 2026 07:55:07 GMT",
-      "publisher": "천지일보",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:공격",
-      "title": "엄지성, 시즌 5호 도움…3경기 연속 공격포인트",
-      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBxNndEZ0Rub3BueGppbV94c1hLUEN5RzNUV0x0dnlSUFRPeDVUWElmdTBaQm1ETG56dmNKcXcxTEdkNlJHbGg1eGdyR3gzSF9mVnNremMtelVaamREUE5OUGxPMTBNWWM?oc=5",
-      "published_at": "Sun, 27 Dec 2026 06:04:00 GMT",
-      "publisher": "연합뉴스TV",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:공격",
-      "title": "“김민수는 볼만 잡으면 일단 공격 모드 ON, 그게 마음에 든다” 매키니스 레인저스 감독의 극찬, “골은 노력의 보상”",
-      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1tejEwRUhwTUZMNkJTMFhRNXV6cXJ3b2JGYlNtNk9NX1U3aFFMSU1PNjliRk5veVpaMFcwLXF6NS1NYVBHcUJDeU8zT0tnT09qYThrc2hXT2pGMzFKdTQ2NGxUWDdJQmdUeFBZQkZ3?oc=5",
-      "published_at": "Sun, 27 Dec 2026 06:09:58 GMT",
-      "publisher": "베스트일레븐",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:공격",
-      "title": "김민수·엄지성, 공격포인트…대표팀 자원들, 영국서 맹활약",
-      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9KQ0JfTDhmSWFsLUxPQ3RqcHNHX3ZkejVrRFNXMmFQY2hpTVdwNDh2bU9lbFlqcTB5UnNhRlBuVnRjQWF1ejNKLUhMTFhvNV9uZXdlRlBtb2ZLUVpxeDBqQmIwVDI2VHRpaUpzTEtn?oc=5",
-      "published_at": "Sun, 27 Dec 2026 04:49:45 GMT",
-      "publisher": "아시아투데이",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:공격",
-      "title": "[사진]안드레예바, '파워 넘치는 공격'",
-      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOOXB3bEJZMUhkbEl2c2lWM2VVdzA0Q0hlRmVtakk5eWozeXdPeVEwTlY4enRBNzRJaXFtSlFsM1o3MzNlRVItUVVTVU1pdTdKRnJoNjQtT3NoRVFqYk1XNlVWaUlsV2J4SHVWVGVRanQ5bFU1X3dteEZQdnYxdms0RnJxZTZuUHhR0gGcAUFVX3lxTE5JZmRsMWlhV21mZXBKcUwzX3gwOEJiczlyWTNRVFM1a3dtaEZhX3hkODQtdjB5a3BON2Q0bk95QWUzZGtXc3FuVXFEWjlMaXJXdk9yZnpIZUtEZmNBd1VkR1BodnpuZWpEZGc2OF82Q1NVWW1TdHotN05RaGdSTi1iOXhJbzFkT1JSWnNZd2F1dVVBY2JFaW5ncG5FSA?oc=5",
-      "published_at": "Sun, 27 Dec 2026 06:23:00 GMT",
-      "publisher": "Chosunbiz",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:공격",
-      "title": "친이란 이라크 민병대 \"쿠웨이트 미군기지 공격\"",
-      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE9BYTAzRERrMGdqWHlTQmxfb2Q2bUgwelQ2b2NQLWRmQmFpa0ttdHFJdmU5Q3dSRm5rUC1INms1SWFTM3J6NXBWR2ZoVS1QbmY5RGpOaXYzOHc4bUdWYU82MDJKcThtYm830gFuQVVfeXFMTUdDcExJcEd0UldJNlBwZmFaQklOQzN0bmc4bGZ4MTcyMjdqNlJES0QxUnUwbE5vSXlFbEpoRFZ3d3JIU25nNDhaN0ZmSXdNa3JDQlpteXlPb2ZNZXh1UU1GVnNsd2dPZmkzcWtwLXc?oc=5",
-      "published_at": "Sun, 27 Dec 2026 02:35:05 GMT",
-      "publisher": "머니투데이",
+      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9UWWxsYi01SnhrMHg3NS01dTZjVUtibDFfWTZwNEY4RkRUelVmc3hkNHhVY0d4WkYtbkY3TzBKb2tkOTF1Z2RSMFhneGEtaDFKS2JhTmk3a0IxUGdpNmQ4c0VnZUZiZk1ENzlfcXpuQTNpOXRr?oc=5",
+      "published_at": "Sun, 27 Dec 2026 05:22:27 GMT",
+      "publisher": "연합뉴스 한민족센터",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1634,18 +1758,18 @@
     },
     {
       "topic": "dynamic:미사일",
-      "title": "2차대전 이후 처음 미사일 격추한 핀란드…러 군용기 또 나타났다",
-      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE1KdzFCOGJPYWt5Q09adlBvTnVacHdoaGFiYUtkMTZQMjFxS1RVbndzYjFDQkpkR1ZpVGtmZGVEdGVzRGI1R1dHWF85ZU43Zw?oc=5",
-      "published_at": "Sun, 27 Dec 2026 00:34:36 GMT",
-      "publisher": "전자신문",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:미사일",
       "title": "우크라 “러, 북한제 탄도미사일로 키이우 발전소 공습”…아파트 최소 3,000곳 난방 끊겨",
       "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE92Mk5WUmVNTkxGUWRKYkhnVHpKb2JVZW0zZEtzYUYydkdncVJwUHM2RVBaNEdjQlR2clNuTlVOd21DNW9MUUFCYTdqX18tQkhjQlpBTmRn?oc=5",
       "published_at": "Sun, 27 Dec 2026 08:30:00 GMT",
       "publisher": "위키트리",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:미사일",
+      "title": "2차대전 이후 처음 미사일 격추한 핀란드…러 군용기 또 나타났다",
+      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE1KdzFCOGJPYWt5Q09adlBvTnVacHdoaGFiYUtkMTZQMjFxS1RVbndzYjFDQkpkR1ZpVGtmZGVEdGVzRGI1R1dHWF85ZU43Zw?oc=5",
+      "published_at": "Sun, 27 Dec 2026 00:34:36 GMT",
+      "publisher": "전자신문",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1658,18 +1782,18 @@
     },
     {
       "topic": "dynamic:미사일",
-      "title": "성탄 연휴 나토 상공에 러 드론·미사일 잇단 출몰",
-      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE45bTU3LTFLMTRwOTkzQTJjZERiQnpXRFEzZEJKVGNacktySGxUZVkybV9aU1BoODBuX3JlVFNrVmdZTmhMRVNadnRQbGU4OGhuTmZqTnVzellGVGE1eEJZd0R2R0Q4eG8?oc=5",
-      "published_at": "Sun, 27 Dec 2026 00:07:00 GMT",
-      "publisher": "연합뉴스TV",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:미사일",
       "title": "젤렌스키 \"러시아가 북한산 탄도미사일로 키이우 발전소 공격\"… \"요격미사일 PAC-3·PAC-2 공급이 절대적 우선순위\"",
       "url": "https://news.google.com/rss/articles/CBMickFVX3lxTFBDdXBxNmhYd0NidWtNM1JPblZwUzBMak5GZ2pmQjNWSlpYS2ZiZjc5NWlNRGhCQkFtV3p0QlNkZ1ZEY2wwcV8wTmhnV2tYdXl5b2NaYVc5V2FCdDk0LWNCMmRCdUpNU3FpaWhkMm5KMDhsUQ?oc=5",
       "published_at": "Sun, 27 Dec 2026 01:40:21 GMT",
       "publisher": "www.newscenterkorea.com",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:미사일",
+      "title": "성탄 연휴 나토 상공에 러 드론·미사일 잇단 출몰",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE45bTU3LTFLMTRwOTkzQTJjZERiQnpXRFEzZEJKVGNacktySGxUZVkybV9aU1BoODBuX3JlVFNrVmdZTmhMRVNadnRQbGU4OGhuTmZqTnVzellGVGE1eEJZd0R2R0Q4eG8?oc=5",
+      "published_at": "Sun, 27 Dec 2026 00:07:00 GMT",
+      "publisher": "연합뉴스TV",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1762,14 +1886,6 @@
     },
     {
       "topic": "dynamic:AI",
-      "title": "세차장에 걸어가라던 '모두의 AI'…답변 오류 개선 나서",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE43X3FTRlE5ZTRUZVF6enFfRDZXcXNhTGtOanlqQXRaTFppc0w1cnRKQVJhLXlxXzRfcExiZmF0Mi1TbVVKclBHVTYzbGNmc3pMdWZlS2JiaENkVEXSAWBBVV95cUxNMlBBZUIyVXBzUll4R3BEcUVhdnpBZzQwUkI1a0hNMVNtSks5LWVHamw5M294SnVRbWZWWENpbzdMaDBCR01zUS1ldk1Bd2VQVXBXLXJFb0l5TUZnVlpFQnk?oc=5",
-      "published_at": "Sun, 27 Dec 2026 08:39:45 GMT",
-      "publisher": "연합뉴스",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:AI",
       "title": "AI가 만들어낸 가짜 논문 인용 급증...동료 평가도 절반 가까이 놓쳐",
       "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5ZOVYxTHZpUVF0OVNmQ2tEQ1dVTXR2Z0lBZnpTZWxQUHlVSU9oRHFObGloNXdpTTlxMGwwb0hXTWlWTWliT2hRbUt3dkgwRzczNDN3eVFrTEg0WkVlSXduLWJfczRrSmpxV2c?oc=5",
       "published_at": "Sun, 27 Dec 2026 07:52:01 GMT",
@@ -1790,6 +1906,22 @@
       "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOZU9BSWcwckJ0QjU4S0dNS2tMVEh5bzJ4T1NMaExIaVAyLWxHcTQ5RU5OYXh3M1Q0YVNYM3lhYVJ1NlVqQ0ZGNFpaU05CdTBkQlFBSGRHblJDbUVTSkROUlRRYnNwWnFxbzNINmZxNW5HT0cyRDczZGxDSWxFWXNsb0ln?oc=5",
       "published_at": "Sun, 27 Dec 2026 08:30:00 GMT",
       "publisher": "한겨레",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:AI",
+      "title": "50m 거리 세차장 걸어가라던 ‘모두의 AI’…“오류 개선”",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9ScmROdDAtdTBDQUF4WmlpcXN6X0tZWTVabnk5aF9JajFKUGtlSXNqeElEV0lKTjJ2M1JpamVmVnM5N2ZqLUg4dmZnLTRzY1VQMS1pcjBKeUxtRkE?oc=5",
+      "published_at": "Sun, 27 Dec 2026 09:51:00 GMT",
+      "publisher": "KBS 뉴스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:AI",
+      "title": "세차장에 걸어가라던 '모두의 AI'…답변 오류 개선 나서",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE0yUEFlQjJVcHNSWXhHcERxRWF2ekFnNDBSQjVrSE0xU21KSzktZUdqbDkzb3hKdVFtZlZYQ2lvN0xoMEJHTXNRLWV2TUF3ZVBVcFctckVvSXlNRmdWWkVCedIBYEFVX3lxTE0yUEFlQjJVcHNSWXhHcERxRWF2ekFnNDBSQjVrSE0xU21KSzktZUdqbDkzb3hKdVFtZlZYQ2lvN0xoMEJHTXNRLWV2TUF3ZVBVcFctckVvSXlNRmdWWkVCeQ?oc=5",
+      "published_at": "Sun, 27 Dec 2026 08:39:45 GMT",
+      "publisher": "연합뉴스",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1826,6 +1958,14 @@
     },
     {
       "topic": "dynamic:AI",
+      "title": "[단독] 李 “목숨줄”이라는 ‘모두의 AI’…‘미국 GPT’로 이미지 생성",
+      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE5ubkVxS1ByWkxzdVltdmwwU1Vqa0h6dFZLWldyS2F4NkgyVDhveGFUUE8tejdlT0dxaW01OTVrOFBZTk9xdE1VMFZvZVA4NXFzeWFfRlZDNXBJcGpBY1pPcFJrdm9ZMDE4cll2akdrb9IBc0FVX3lxTE1jdnBYbFVGd0dmemVBeERwTUNIcHpoSWtKdWhibXR4WjVyMnFzUWE1dlRVLS0xazE0MTNuZ2ZHZUtuaUV2NlJWRkR2czg3NmZ5NjRPMmZWdDU3NEFxcGlqQVpFUWtDazV1a0QwbTRuY1ljR3M?oc=5",
+      "published_at": "Sun, 27 Dec 2026 09:56:42 GMT",
+      "publisher": "시사저널",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:AI",
       "title": "가전·부품 경쟁력으로 시너지… LG, AI로봇 상용화 드라이브",
       "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE9RMUFIaE9yOVpmeVJ5Y1d4Q3E3QjNsMU93SkhVZEJ5bm1qMXFCNlNVQWZOWklKekpfWjJCWEFUeGFxWjF3VVIteXpCd2xydVkwbFVhWTRYRkxSbTBacVB4UExkNWtMbXp1Ymh4dGRB?oc=5",
       "published_at": "Sun, 27 Dec 2026 08:36:34 GMT",
@@ -1850,18 +1990,18 @@
     },
     {
       "topic": "dynamic:AI",
-      "title": "전남광주통합특별시, 공무원이 주도하는 ‘AI행정 대전환’ 본격화 ‘2030 AI행정혁신 로드맵’ 수립…전 부서로 AI 활용 확산",
-      "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE1hY2NOc0FHSUdBTGVwV1lfMEdsVm5tSDZ4TFpXcHd1aTlVTlFJZjFLQ1B1b282M1BFc1VFNlN4TTk0bWtEcmxxMmZlYw?oc=5",
-      "published_at": "Sun, 27 Dec 2026 09:36:48 GMT",
-      "publisher": "더코리아",
+      "title": "[경남대 AI·SW 융합전문대학원] (하) 제조현장의 난제, AI로 해결",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1WblZDN0gyNzB1YmRFUnVFa0hydFdOZnpsUmtaSkJDSXNiNG1QOXhZSkIyWWh3VndLandZZm1PNmZJcjRiZWFFanY4WDdETFkxRUVhQ1BtVUVXdw?oc=5",
+      "published_at": "Sun, 27 Dec 2026 09:48:03 GMT",
+      "publisher": "경남신문",
       "discovery_source": "google_news_rss"
     },
     {
       "topic": "dynamic:AI",
-      "title": "[해양수산칼럼] 두 마리 토끼 잡는 해양산업 AI 대전환",
-      "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQZmpFYmVsb1F0endOa0dMT3hZNkR6SXdRNHNFUmdEU29jYVZnRVlNb0w3ZlJ6STBSY04tYk9iOVNoenhhTmc5LWJpNkRGajFta0VNd1RlUlJTQ24wLUYxY2xwYnBaUjU3N25UV3hSbVBEemJwMzNTQzZXemlKa1phYjJpTVFRN0dXSUpySDJYYi1ZQk0?oc=5",
-      "published_at": "Sun, 27 Dec 2026 09:52:00 GMT",
-      "publisher": "국제신문",
+      "title": "SK하이닉스, 차세대 AI 메모리 ‘HBM4E’ 조기 양산…핀당 16Gbps 이상 구현",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1ydlVXa2VPV0xjb1AteDRHWnVnbHBtRVJzV1hrNVhTeFB3cnROOVZ1aTR6emNPYzFxcDRIWWdaQm9zdmxHcThXQk1oZ1p0QldQU2NRZ1hnRkQ3bEhrLTJlcU12aDNWaGM?oc=5",
+      "published_at": "Sun, 27 Dec 2026 10:00:14 GMT",
+      "publisher": "인공지능신문",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1898,22 +2038,6 @@
     },
     {
       "topic": "dynamic:AI",
-      "title": "SK하이닉스, 차세대 AI 메모리 ‘HBM4E’ 조기 양산…핀당 16Gbps 이상 구현",
-      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1ydlVXa2VPV0xjb1AteDRHWnVnbHBtRVJzV1hrNVhTeFB3cnROOVZ1aTR6emNPYzFxcDRIWWdaQm9zdmxHcThXQk1oZ1p0QldQU2NRZ1hnRkQ3bEhrLTJlcU12aDNWaGM?oc=5",
-      "published_at": "Sun, 27 Dec 2026 10:00:14 GMT",
-      "publisher": "인공지능신문",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:AI",
-      "title": "AI칩 막은 미국, 이번엔 중국의 ‘AI 학습 데이터’도 뺏는다",
-      "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxNLWlDUlU5LXg3SFk1eHNEQkpHTm1qNHdoM043aldmM2t0ZGZSN1R6a0ZEQnJSdDlpbzRhRDNoQ25lTGVlaUlIMXdtN3l1RUF2M3Y1QkY1cUhNWEtXeVc2d0FrcnlaUXEtRUdtRF9Ld0JWRVZJZk13NU9OSzBpYkJ2WVNSdw?oc=5",
-      "published_at": "Sun, 27 Dec 2026 07:02:00 GMT",
-      "publisher": "조선일보",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:AI",
       "title": "엔비디아, 코딩 AI로 'GPT-에이다' 영상 재현...3D 제작 도구 공개",
       "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE03N0JEQkFxdHk4Mjd3UW42RUtzdnRRa3I0dFNlZFZ1RzdCSnJMbjdZSldTZDFIYlBkSkY3SmpjWEJLaG4wVE5sZkw2RXZwQVFqOFg1N21aSExWekh0ZkN0dlhja2JvSDI3VFE?oc=5",
       "published_at": "Sun, 27 Dec 2026 08:34:17 GMT",
@@ -1929,7 +2053,7 @@
       "discovery_source": "google_news_rss"
     },
     {
-      "topic": "dynamic:우크라",
+      "topic": "dynamic:성탄",
       "title": "러 성탄휴전 끝나자 우크라 공격…\"北미사일 사용\"",
       "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9CS3BvTHVBSGJadVV5ZVMxWHhDbUNUSUM0N0xsSnF3blZMNUF0TUdaQnNkd2hWOUFKYkhfNHQtQno3MzZpYjJ3LWVsZnpyenNOVUFYdWd3eWlMcmRQNjR3SDFOcVhZeGk0WkEyYnZLUUFjOEM0?oc=5",
       "published_at": "Sun, 27 Dec 2026 03:53:00 GMT",
@@ -1937,11 +2061,147 @@
       "discovery_source": "google_news_rss"
     },
     {
-      "topic": "dynamic:성탄절",
-      "title": "타코마서 성탄절 가족 모임이 칼부림으로…2명 찔리고 2명 추가 공격 시도",
-      "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE9vTEFvTDdJN3NEUTJRNWNuUWxjQkw3eE9mV1lXdHVHRHVhUkhDbElVR21uMC1HbTFsTWxIcy04c2RGNjUxcnZVZkVvZw?oc=5",
-      "published_at": "Sun, 27 Dec 2026 06:57:35 GMT",
-      "publisher": "시애틀N",
+      "topic": "dynamic:반도체",
+      "title": "“삼전닉스? 안 가요”…연·고대 반도체학과 60% 수시 등록 포기 [이런뉴스]",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9CNWozdUMzUEU1WFhyVHh4SFozTkhPcDFTNXNCYl92dGtWRWpYR3BvVzFqN3B1YUFVVzZ5cW1fUWFOS2Q0Z2tITEh4dVBtdkowRkNBM3lnbzZYTzhGbU1OOTFSX200QQ?oc=5",
+      "published_at": "Sun, 27 Dec 2026 00:28:42 GMT",
+      "publisher": "KBS 뉴스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:반도체",
+      "title": "천안 반도체 검사공장 신축 현장서 노동자 2명 추락사",
+      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE0tVkFiWlpLemZxQnltX3ZCSlkzT1RWX2ZMajk5WmVaU1pFN0QzdFhQZUJxY203Ymk0T0R4Zzk0MTNSMFlEWU9ySXk3VjNhbVlyVlpZRTJtLWVnOS1vY1Q4UXNKM1V5QlYzVExCMlZqS3d0d0l1LVR1StIBeEFVX3lxTFBYcEFjendFcE80Ym5RU19LV3p0cDBMaGZzWGpQWmhZTUxlWlVwMzNtOVd6RzFqSHBUaVlaV0tJOWZSa0RlZ2p4aWlpVm5MbTNfQ09oNmxGTUR3eXJTbnVSRkUwLWMxYWpRR1FIcU9LeXRkeDEwTkZZXw?oc=5",
+      "published_at": "Sun, 27 Dec 2026 06:26:42 GMT",
+      "publisher": "MBC 뉴스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:반도체",
+      "title": "충북과학고, 현직 연구원에게 듣는 반도체 산업과 미래 진로 : 네이버 블로그",
+      "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxONTNFQ3JaUWdWeTBUTjBZVVFaWWg4MC0zTUhfTlVBaEgxUHh5RHE1OFdQaUNVQ3pTLXRLZTRvNjBPYjFIclFaR2kzWWFzcjhxaDR2Rkd0UUs1V1NSOTNFOHB6R3lEM0lJVWxiSHkwSGVhTGRZc2tpdDR1aGtpY0tZT0dZR0xIRzJCN1kxT3VKMA?oc=5",
+      "published_at": "Sun, 27 Dec 2026 10:00:37 GMT",
+      "publisher": "Naver Blog",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:반도체",
+      "title": "[단독] ‘긍정왕’ 노무라의 변심?…“새해 반도체 랠리는 어렵다”",
+      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFBaN19uLXJiYXpBNXQ0d01pNWlDdmhiREhTSUpoQWlZNHk0czdxX0ZIMXVaOS1lbFBQd0JoODNZTGNNZ1p6TlpheEdKTElkcHNUSVE?oc=5",
+      "published_at": "Sun, 27 Dec 2026 05:25:52 GMT",
+      "publisher": "매일경제",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:반도체",
+      "title": "SK하이닉스에 엔비디아까지…반도체 허브된 멕시코",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE83cGwyeDFxaTBqenFMeGFWUjQ2RlpuVUZQWlRCRGhUcmdPMjRCLWJVNjJzY2ZqWncxaXdmdDlXWTctMm9qSkxrTk5CcUctYnNkRmlCN3c4OFV0UQ?oc=5",
+      "published_at": "Sun, 27 Dec 2026 05:00:02 GMT",
+      "publisher": "한국경제",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:반도체",
+      "title": "새해에도 믿을 건 반도체… 1분기 반도체 경기전망 최고치 경신",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE4tUGZRbS1kMzktVFVjM0Ffd2phUVFwdFVSRmxPNG9tMTRqdnBYamxjMjRVMjQybExfcEM2Z3U3UXRfR2lDNThrOS1BM1QxbVI3eTg5YVVmQUlNZ0hLR0lWQUJNQVdYNWZVRWU2d1JtREdIVW_SAXNBVV95cUxOLVBmUW0tZDM5LVRVYzNBX3dqYVFRcHRVUkZsTzRvbTE0anZwWGpsYzI0VTI0MmxMX3BDNmd1N1F0X0dpQzU4azktQTNUMW1SN3k4OWFVZkFJTWdIS0dJVkFCTUFXWDVmVUVlNndSbURHSFVv?oc=5",
+      "published_at": "Sun, 27 Dec 2026 06:50:00 GMT",
+      "publisher": "한국일보",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:반도체",
+      "title": "[경기 산업의 새 ‘물길’] 3. 염색공장서 반도체까지…달라진 공업용 물 수요",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBBdTFZbVJnalhfTGZhR0VUazZfcXBvSENYYUEyd0wyWjNKQk1ZOHYyQ1JpSnBEREk2bEdXMEFlZGM2RmVVc2phWVB6SUVLY0I4ZTk2am9INDZKVnlPcllSaGFBal9VUzZKazVqOXNrQXk?oc=5",
+      "published_at": "Sun, 27 Dec 2026 08:34:00 GMT",
+      "publisher": "인천일보",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:반도체",
+      "title": "[사설]새해 반도체 빼곤 경기 빨간불, 비상한 대응으로 헤쳐나가길",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE45YU1zYnkxSTd0ODhUNHkzaEYtb2lNemU1NFBCVkt3ZDE3R0ZwZmgwcHl4cXNZUzN0Xzh0Rm1LaktUazJTMGh3Ylg0WjFkUEFvTzRnQlJuV1BnQdIBX0FVX3lxTE4tVFJnbkszdzczeXZqcllnV3dtRldDS0xMZF9GQjlwNE5SRnlnaFNGSDNqME1UYnAtelVDQWF4TUZMcV94SGgzNDd1d2lWcnZJQmV5NlNrZ2hibmJsVTVj?oc=5",
+      "published_at": "Sun, 27 Dec 2026 09:16:00 GMT",
+      "publisher": "경향신문",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:반도체",
+      "title": "“원자 사슬의 꼬임 방향 바뀌면 전류도 반전”... UNIST, 반도체 속 양자 기하학적 특성 규명",
+      "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE9BNXpHV2o1elRaZWxoWGItR0dqcTRXaTB0Z2E4RFhCLUJkNm9LLTRFbG5Eb043b2huaFcxbTlHWXlfSm15U3BxTA?oc=5",
+      "published_at": "Sun, 27 Dec 2026 07:18:00 GMT",
+      "publisher": "특허뉴스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:반도체",
+      "title": "[단독] 구광모 회장, 로봇용 반도체 추가 베팅…LG, 美 시마AI에 투자 단행",
+      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBnTU1ndEJSdjYwb21iRkxLU1hFZ0pULXpVX0VDOEUxS29vclVsdkJYbFpVaXE4OF9vanVQR2l4YXh4dWN1YzIxaGhKMGF4R3pGS1VxdS03OC1FU09xdjVZR2dOZDdyQjNYOVhDZzdn?oc=5",
+      "published_at": "Sun, 27 Dec 2026 07:26:34 GMT",
+      "publisher": "아시아투데이",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:반도체",
+      "title": "신연순 특별시의원, 반도체 투자유치에 걸맞은 지역 고용대책 마련 촉구 > 뉴스",
+      "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE5oNXc4R3dDREpfVTY0ZVVMT0hLZU5jNGFZYVBDNTlOWUxhNE5MSHhKN1Bnd0ZXZTJxdWRiTVN6NTBRWXY2STktd0lZcw?oc=5",
+      "published_at": "Sun, 27 Dec 2026 09:28:17 GMT",
+      "publisher": "더코리아",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:반도체",
+      "title": "천안 반도체 검사공장 신축 현장서 노동자 2명 추락해 사망",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBtSnpOcDJweTJOR3FzdFBmdktwY2lBdUh5RGtpaUFiYVJWV0FtTTR4TlVKWFVZOXpUb09Yclo3bW84TW5kY3BvMVFPeWIxVDQ1aGliV1lOclptOUnSAWBBVV95cUxQRHh1ZDhQVjFDV2dlcVVlRFp3aFQ5OTJ3eGIwNGtCeUFsTXNzc1g4c3h6MkZZTFI5bjVsUWhtNGJlSmVCejQyRl9EeEtTQTVncEJzWGwxT2xhUUJIc1lpcDU?oc=5",
+      "published_at": "Sun, 27 Dec 2026 05:33:43 GMT",
+      "publisher": "연합뉴스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:반도체",
+      "title": "美, 반도체 수출통제로 中 AI 추격 제동…기술 격차 더 벌어지나",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE12OGdoNmctcWcybS14VFpISjNzQW90Vm80MHE3VkVzRjV2NTllVXNQYmJtQlNKelp1c3pZc1Q4V2ZSTTVhRkJvTzhqVkF2UDhrT1REYTYySWxDYjA?oc=5",
+      "published_at": "Sun, 27 Dec 2026 05:12:32 GMT",
+      "publisher": "에너지경제신문",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:반도체",
+      "title": "경기도, 용인 반도체산단 주변 수질 합동 점검…“이상 징후 시 공동 대응”",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE8ya24zUVBTSTBheVM5eUczdjIxa3dsR3oyZUJuU1gwSWF3Ni1ubnVMTGRWbjdZYzQyMXVhTE9UNXhDZDJLVU16MDJrSnNVWTVuTjJ5NDgxSlNNYWc?oc=5",
+      "published_at": "Sun, 27 Dec 2026 08:56:00 GMT",
+      "publisher": "경기일보",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:반도체",
+      "title": "[인천아카데미 등대] 국방 반도체, 어떻게 육성할 것인가?",
+      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE9CVVpqR2k4QkpjN0ZrSk1tQ1ZFbWRoSnFDTW9obWtSamNtUXgweWYtSms4U0dyXy1IY3c3Y1MwNEY5dFh5S0IwV2dfSmJVcDZuUnpzbTZhTlBycjBrSklKSllmanFLWmVSQjg5REF2RQ?oc=5",
+      "published_at": "Sun, 27 Dec 2026 05:24:41 GMT",
+      "publisher": "기호일보",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:반도체",
+      "title": "\"그래도 의대\"…반도체학과 취업보장에도 60%가 등록 포기",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9CeTNlcEVENl96Ymh5Q092MGpsdVFUWDZYd3R6WVNybnZaR1BvRnduWk90X0hQSkExMmM4ZWxWek5DTXFtQ2ZKMXp6TUVFc29uRDlyczhWVGxrUQ?oc=5",
+      "published_at": "Sun, 27 Dec 2026 08:43:29 GMT",
+      "publisher": "한국경제",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:반도체",
+      "title": "전남광주 시민이 뽑은 최고 정책 호남 반도체 클러스터",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE4zMTQtdGhFWHc0WTBGWDA3b3BTaWhfa0lwTEtkZGFqc0xTNUR2MXNLMVlmOEdTZlFYMzlRWXJxcXQ3dVJiaTBWUWdOQ1BZU0JPQjAtOUVvWk94czjSAWBBVV95cUxNX3JPV3NBdkJLbkpFbjZoRUtHRXVLVU9FVm05dE9rZHQxRnRnWmtVTVRjRFpQUXpYQmI2QXZvc0ZLVzRjdjJ1bTQtbEcydGQ5Nmdva3pBMTlBd0t3YzQtZ2g?oc=5",
+      "published_at": "Sun, 27 Dec 2026 01:44:14 GMT",
+      "publisher": "연합뉴스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:반도체",
+      "title": "[뉴욕채권-주간] 반도체 중국 보복시 인플레 여파는…연말 유동성도 주목",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE11X3lzR0FSX3E1YlNSR3pkZEFWVkRwZF9rN2ZXUzlDa2Q4anB0VVZZTTdiNmprc0hMdWtYNGh3Y0duVk9hbjFWWndrY0FBMmRrOWlfRDB5ZHdZZkpQZXR6WWFfVkhWSHhtNWJzQnJtRjE?oc=5",
+      "published_at": "Sun, 27 Dec 2026 07:05:26 GMT",
+      "publisher": "연합인포맥스",
       "discovery_source": "google_news_rss"
     }
   ],
@@ -1950,61 +2210,97 @@
     "코스피 코스닥 거래대금 상위 상승률 상위 공시 뉴스",
     "한국 증시 오늘 새 공시 수주 계약 정책 변화",
     "미국 증시 금리 환율 원자재 변화 한국 증시 영향",
+    "반도체 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응",
     "공격 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응",
+    "AI 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응",
     "휴전 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응",
     "미사일 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응",
     "끝나자 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응",
-    "AI 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응",
     "우크라 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응",
-    "성탄 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응",
-    "반도체 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응"
+    "성탄 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응"
   ],
   "dynamic_query_terms": [
-    "휴전",
     "공격",
+    "휴전",
     "미사일",
     "끝나자",
     "AI",
     "우크라",
     "성탄",
-    "성탄절"
+    "반도체"
   ],
   "hot_topic_candidates": [
     {
-      "term": "공격",
-      "count": 25,
+      "term": "반도체",
+      "count": 28,
       "publisher_count": 21,
-      "independent_story_count_estimate": 19,
-      "syndication_ratio_estimate": 0.24,
+      "independent_story_count_estimate": 27,
+      "syndication_ratio_estimate": 0.036,
+      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+      "previous_count": 13,
+      "delta": 15,
+      "score": 92,
+      "examples": [
+        "[비전 인사이트] 반도체 초격차, 기술은 키우고 규제는 걷어내라",
+        "코스피, 산타랠리 기대에도 반도체 규제 부담…연말 수급 변수",
+        "반도체 143.3, 자동차·부품 62.8… 수출 전망 격차 확대"
+      ],
+      "article_velocity": 15,
+      "hot_score": 211
+    },
+    {
+      "term": "공격",
+      "count": 26,
+      "publisher_count": 22,
+      "independent_story_count_estimate": 17,
+      "syndication_ratio_estimate": 0.346,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
       "previous_count": 25,
-      "delta": 0,
-      "score": 71,
+      "delta": 1,
+      "score": 75,
       "examples": [
-        "러 성탄휴전 끝나자 우크라 공격…\"北미사일 사용\"",
-        "성탄절 휴전 끝나자마자 '쾅!'...러, 우크라 수도 공격",
-        "성탄절 휴전 끝나자 다시 미사일… 러, 우크라 수도 키이우 공격"
+        "[쇼츠] 쿠바 공격 임박?…코앞에 미군 자산 집결",
+        "\"러 北미사일로 우크라 공격\"…쿠바도 긴장 고조",
+        "호주 기업·기관 잇단 해킹... 정부 “공개된 공격 거의 모두 해외 범죄 조직 소행”"
       ],
-      "article_velocity": 0,
-      "hot_score": 124
+      "article_velocity": 1,
+      "hot_score": 125
+    },
+    {
+      "term": "AI",
+      "count": 23,
+      "publisher_count": 18,
+      "independent_story_count_estimate": 23,
+      "syndication_ratio_estimate": 0.0,
+      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+      "previous_count": 19,
+      "delta": 4,
+      "score": 68,
+      "examples": [
+        "[2027 경제전망] ① 한국 경제 3.4∼4.0% 성장…AI·금리가 변수",
+        "월가 \"2028년부터 AI 투자 둔화\"…삼전닉스 공급계약 5년→7년 : 네이버 블로그",
+        "AI·HBM 수요에 반도체 호황 계속…2028년 전망 엇갈려"
+      ],
+      "article_velocity": 4,
+      "hot_score": 144
     },
     {
       "term": "휴전",
       "count": 23,
       "publisher_count": 21,
-      "independent_story_count_estimate": 18,
-      "syndication_ratio_estimate": 0.217,
+      "independent_story_count_estimate": 17,
+      "syndication_ratio_estimate": 0.261,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 25,
-      "delta": -2,
+      "previous_count": 23,
+      "delta": 0,
       "score": 67,
       "examples": [
         "‘AI 칩 봉쇄법’에 흔들리는 무역 휴전… 中, ‘희토류 전면 금지’ 카드 빼드나",
-        "성탄절 휴전 끝나자마자 '쾅!'...러, 우크라 수도 공격",
-        "성탄 휴전 끝나자 러 공습…나토 영공도 침범"
+        "성탄절 휴전 끝나자 다시 미사일… 러, 우크라 수도 키이우 공격",
+        "러, 성탄 휴전 직후 우크라 공격…3000개 건물 난방·수돗물 공급 중단"
       ],
       "article_velocity": 0,
-      "hot_score": 119
+      "hot_score": 116
     },
     {
       "term": "미사일",
@@ -2017,8 +2313,8 @@
       "delta": 0,
       "score": 62,
       "examples": [
-        "러 성탄휴전 끝나자 우크라 공격…\"北미사일 사용\"",
         "성탄절 휴전 끝나자 다시 미사일… 러, 우크라 수도 키이우 공격",
+        "러 성탄휴전 끝나자 우크라 공격…\"北미사일 사용\"",
         "러, 성탄 휴전 종료 직후 우크라 공격‥\"북한산 미사일 사용\""
       ],
       "article_velocity": 0,
@@ -2031,52 +2327,34 @@
       "independent_story_count_estimate": 13,
       "syndication_ratio_estimate": 0.316,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 21,
-      "delta": -2,
+      "previous_count": 19,
+      "delta": 0,
       "score": 54,
       "examples": [
+        "성탄절 휴전 끝나자 다시 미사일… 러, 우크라 수도 키이우 공격",
         "러 성탄휴전 끝나자 우크라 공격…\"北미사일 사용\"",
-        "성탄 휴전 끝나자 러 공습…나토 영공도 침범",
-        "성탄절 휴전 끝나자 다시 미사일… 러, 우크라 수도 키이우 공격"
+        "성탄 휴전 끝나자 러 공습…나토 영공도 침범"
       ],
       "article_velocity": 0,
       "hot_score": 90
     },
     {
-      "term": "AI",
-      "count": 19,
-      "publisher_count": 15,
-      "independent_story_count_estimate": 19,
-      "syndication_ratio_estimate": 0.0,
-      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 21,
-      "delta": -2,
-      "score": 53,
-      "examples": [
-        "[2027 경제전망] ① 한국 경제 3.4∼4.0% 성장…AI·금리가 변수",
-        "월가 \"2028년부터 AI 투자 둔화\"…삼전닉스 공급계약 5년→7년 : 네이버 블로그",
-        "AI 시대 한국은 무엇으로 먹고살까…3대 메가프로젝트에 담긴 승부수"
-      ],
-      "article_velocity": 0,
-      "hot_score": 106
-    },
-    {
       "term": "우크라",
-      "count": 16,
+      "count": 17,
       "publisher_count": 15,
       "independent_story_count_estimate": 13,
-      "syndication_ratio_estimate": 0.188,
+      "syndication_ratio_estimate": 0.235,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
       "previous_count": 16,
-      "delta": 0,
-      "score": 47,
+      "delta": 1,
+      "score": 50,
       "examples": [
-        "러 성탄휴전 끝나자 우크라 공격…\"北미사일 사용\"",
-        "성탄절 휴전 끝나자마자 '쾅!'...러, 우크라 수도 공격",
-        "성탄절 휴전 끝나자 다시 미사일… 러, 우크라 수도 키이우 공격"
+        "\"러 北미사일로 우크라 공격\"…쿠바도 긴장 고조",
+        "성탄절 휴전 끝나자 다시 미사일… 러, 우크라 수도 키이우 공격",
+        "러, 성탄 휴전 직후 우크라 공격…3000개 건물 난방·수돗물 공급 중단"
       ],
-      "article_velocity": 0,
-      "hot_score": 85
+      "article_velocity": 1,
+      "hot_score": 90
     },
     {
       "term": "성탄",
@@ -2089,102 +2367,84 @@
       "delta": 0,
       "score": 43,
       "examples": [
-        "성탄 휴전 끝나자 러 공습…나토 영공도 침범",
         "러, 성탄 휴전 직후 우크라 공격…3000개 건물 난방·수돗물 공급 중단",
+        "성탄 휴전 끝나자 러 공습…나토 영공도 침범",
         "러, 성탄 휴전 종료 직후 우크라 공격‥\"북한산 미사일 사용\""
       ],
       "article_velocity": 0,
       "hot_score": 77
     },
     {
-      "term": "반도체",
-      "count": 13,
-      "publisher_count": 13,
-      "independent_story_count_estimate": 13,
+      "term": "연말",
+      "count": 8,
+      "publisher_count": 7,
+      "independent_story_count_estimate": 8,
       "syndication_ratio_estimate": 0.0,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 13,
-      "delta": 0,
-      "score": 39,
+      "previous_count": 0,
+      "delta": 8,
+      "score": 31,
       "examples": [
-        "[비전 인사이트] 반도체 초격차, 기술은 키우고 규제는 걷어내라",
-        "코스피, 산타랠리 기대에도 반도체 규제 부담…연말 수급 변수",
-        "반도체 143.3, 자동차·부품 62.8… 수출 전망 격차 확대"
+        "연말·연초 잇단 美 규제 시한…K-반도체 긴장감 고조",
+        "한국주택금융공사 경기동부지사, 연말 나눔 활동 전개",
+        "코스피, 산타랠리 기대에도 반도체 규제 부담…연말 수급 변수"
       ],
-      "article_velocity": 0,
+      "article_velocity": 8,
       "hot_score": 78
     },
     {
       "term": "성탄절",
-      "count": 11,
-      "publisher_count": 11,
-      "independent_story_count_estimate": 9,
-      "syndication_ratio_estimate": 0.182,
+      "count": 10,
+      "publisher_count": 10,
+      "independent_story_count_estimate": 7,
+      "syndication_ratio_estimate": 0.3,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 13,
-      "delta": -2,
-      "score": 33,
+      "previous_count": 11,
+      "delta": -1,
+      "score": 30,
       "examples": [
-        "성탄절 휴전 끝나자마자 '쾅!'...러, 우크라 수도 공격",
         "성탄절 휴전 끝나자 다시 미사일… 러, 우크라 수도 키이우 공격",
-        "러시아, 성탄절 휴전 끝나자 우크라 10개 지역 공습...내년 징집 확대"
+        "러시아, 성탄절 휴전 끝나자 우크라 10개 지역 공습...내년 징집 확대",
+        "성탄절 휴전 끝나자마자 '쾅!'...러, 우크라 수도 공격"
       ],
       "article_velocity": 0,
-      "hot_score": 60
+      "hot_score": 51
     },
     {
       "term": "달러",
-      "count": 11,
-      "publisher_count": 11,
-      "independent_story_count_estimate": 11,
+      "count": 10,
+      "publisher_count": 10,
+      "independent_story_count_estimate": 10,
       "syndication_ratio_estimate": 0.0,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
       "previous_count": 11,
-      "delta": 0,
-      "score": 33,
+      "delta": -1,
+      "score": 30,
       "examples": [
         "SK하이닉스, AI·반도체 펀드에 최대 100억 달러 출자",
         "엔비디아, 올해만 700억 달러 투자...AI의 '중앙은행'",
         "비트코인, 다시 5만 달러 아래로…\"3개월 내 저점 경신 가능성\""
       ],
       "article_velocity": 0,
-      "hot_score": 66
+      "hot_score": 60
     },
     {
-      "term": "사용",
-      "count": 7,
-      "publisher_count": 7,
-      "independent_story_count_estimate": 3,
-      "syndication_ratio_estimate": 0.571,
+      "term": "키이우",
+      "count": 9,
+      "publisher_count": 8,
+      "independent_story_count_estimate": 7,
+      "syndication_ratio_estimate": 0.222,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 0,
-      "delta": 7,
-      "score": 28,
+      "previous_count": 9,
+      "delta": 0,
+      "score": 26,
       "examples": [
-        "러 성탄휴전 끝나자 우크라 공격…\"北미사일 사용\"",
-        "러, 성탄 휴전 종료 직후 우크라 공격‥\"북한산 미사일 사용\"",
-        "러, 성탄 휴전 끝나자마자 우크라 공격…\"북한산 미사일도 사용\"(종합)"
+        "성탄절 휴전 끝나자 다시 미사일… 러, 우크라 수도 키이우 공격",
+        "러, 성탄 휴전 끝나자마자 키이우 공격...\"북한산 미사일 사용\"",
+        "러, 성탄 휴전 끝나자 키이우 공습… 젤렌스키 \"북한제 미사일 동원\""
       ],
-      "article_velocity": 7,
-      "hot_score": 58
-    },
-    {
-      "term": "공습",
-      "count": 7,
-      "publisher_count": 7,
-      "independent_story_count_estimate": 6,
-      "syndication_ratio_estimate": 0.143,
-      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 0,
-      "delta": 7,
-      "score": 28,
-      "examples": [
-        "성탄 휴전 끝나자 러 공습…나토 영공도 침범",
-        "러시아, 성탄절 휴전 끝나자 우크라 10개 지역 공습...내년 징집 확대",
-        "러, 휴전 끝나자 우크라 공습 … 나토 영공도 침범"
-      ],
-      "article_velocity": 7,
-      "hot_score": 67
+      "article_velocity": 0,
+      "hot_score": 46
     }
   ],
   "sector_selection": {
