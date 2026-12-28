@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-29T05:31:28.100008+09:00",
+  "generated_at": "2026-12-29T05:41:32.112063+09:00",
   "purpose": "10분 비AI 시장·뉴스 단서 센서. :00/:30 A/B Supervisor의 탐색 힌트이며 사실 확정 엔진이 아님.",
   "source_status": {
     "google_news:kr_market_broad": {
@@ -65,7 +65,7 @@
     },
     "google_news:global_energy_middle_east": {
       "status": "ok",
-      "count": 2,
+      "count": 3,
       "auto_repair": null
     },
     "google_news:us_china_trade_ai": {
@@ -79,8 +79,9 @@
       "auto_repair": null
     },
     "google_news:europe_debt_ecb": {
-      "status": "error",
-      "error": "HTTPError"
+      "status": "empty",
+      "count": 0,
+      "auto_repair": "retry_without_when_filter"
     },
     "google_news:global_ai_tech": {
       "status": "empty",
@@ -88,8 +89,9 @@
       "auto_repair": "retry_without_when_filter"
     },
     "google_news:commodities_shipping_supplychain": {
-      "status": "error",
-      "error": "HTTPError"
+      "status": "empty",
+      "count": 0,
+      "auto_repair": "retry_without_when_filter"
     },
     "google_news:dynamic:쿠바": {
       "status": "ok",
@@ -117,19 +119,19 @@
       "term": "공격"
     },
     "google_news:dynamic:경고": {
-      "status": "ok",
-      "count": 9,
+      "status": "error",
+      "error": "HTTPError",
       "term": "경고"
-    },
-    "google_news:dynamic:달러": {
-      "status": "ok",
-      "count": 20,
-      "term": "달러"
     },
     "google_news:dynamic:규제": {
       "status": "ok",
       "count": 15,
       "term": "규제"
+    },
+    "google_news:dynamic:달러": {
+      "status": "ok",
+      "count": 20,
+      "term": "달러"
     },
     "naver_news_api": {
       "status": "needs_credentials"
@@ -152,9 +154,9 @@
     }
   },
   "source_summary": {
-    "ok_or_partial": 23,
-    "failed": 2,
-    "degraded": 2
+    "ok_or_partial": 22,
+    "failed": 1,
+    "degraded": 4
   },
   "naver_indices": {
     "KOSPI": "5,139.09",
@@ -173,29 +175,44 @@
     "global_market": 28,
     "global_diplomacy_summit": 15,
     "us_macro_rates": 2,
-    "global_energy_middle_east": 2,
+    "global_energy_middle_east": 3,
     "us_china_trade_ai": 10,
     "japan_boj_fx": 2,
     "dynamic:쿠바": 13,
     "dynamic:반도체": 19,
-    "dynamic:트럼프": 4,
+    "dynamic:트럼프": 3,
     "dynamic:AI": 19,
-    "dynamic:공격": 15,
-    "dynamic:경고": 6,
-    "dynamic:달러": 3,
-    "dynamic:규제": 8
+    "dynamic:공격": 13,
+    "dynamic:규제": 8,
+    "dynamic:달러": 3
   },
   "trending_terms": [
     {
-      "term": "쿠바",
-      "count": 58,
-      "publisher_count": 23,
-      "independent_story_count_estimate": 48,
-      "syndication_ratio_estimate": 0.172,
+      "term": "반도체",
+      "count": 46,
+      "publisher_count": 35,
+      "independent_story_count_estimate": 43,
+      "syndication_ratio_estimate": 0.065,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 53,
-      "delta": 5,
-      "score": 144,
+      "previous_count": 47,
+      "delta": -1,
+      "score": 127,
+      "examples": [
+        "美 쿠바 공습에 반도체 규제까지…산타랠리 제동걸리나[월가 업&다운]",
+        "美 대중 반도체 규제 강화…국내 반도체·장비·AI 업계 셈법 복잡",
+        "AI 데이터센터가 무역적자 키웠다…HBM·반도체 장비주 주목"
+      ]
+    },
+    {
+      "term": "쿠바",
+      "count": 52,
+      "publisher_count": 23,
+      "independent_story_count_estimate": 45,
+      "syndication_ratio_estimate": 0.135,
+      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+      "previous_count": 58,
+      "delta": -6,
+      "score": 127,
       "examples": [
         "美 쿠바 공습에 반도체 규제까지…산타랠리 제동걸리나[월가 업&다운]",
         "트럼프, 쿠바 정밀 타격…방산주에 지정학적 긴장 프리미엄 붙나",
@@ -203,31 +220,15 @@
       ]
     },
     {
-      "term": "반도체",
-      "count": 47,
-      "publisher_count": 35,
-      "independent_story_count_estimate": 44,
-      "syndication_ratio_estimate": 0.064,
+      "term": "트럼프",
+      "count": 41,
+      "publisher_count": 26,
+      "independent_story_count_estimate": 36,
+      "syndication_ratio_estimate": 0.122,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
       "previous_count": 46,
-      "delta": 1,
-      "score": 130,
-      "examples": [
-        "美 쿠바 공습에 반도체 규제까지…산타랠리 제동걸리나[월가 업&다운]",
-        "[주간증시일정] FOMC 의사록·반도체 규제·배당락, 연말 수급과 CES 2027",
-        "美 대중 반도체 규제 강화…국내 반도체·장비·AI 업계 셈법 복잡"
-      ]
-    },
-    {
-      "term": "트럼프",
-      "count": 46,
-      "publisher_count": 27,
-      "independent_story_count_estimate": 37,
-      "syndication_ratio_estimate": 0.196,
-      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 43,
-      "delta": 3,
-      "score": 122,
+      "delta": -5,
+      "score": 108,
       "examples": [
         "트럼프, 칩통제법 서명 없이 발효 허용 방침…삼성전자·SK하이닉스 촉각",
         "트럼프, 쿠바 정밀 타격…방산주에 지정학적 긴장 프리미엄 붙나",
@@ -236,14 +237,14 @@
     },
     {
       "term": "AI",
-      "count": 32,
-      "publisher_count": 27,
-      "independent_story_count_estimate": 32,
+      "count": 31,
+      "publisher_count": 26,
+      "independent_story_count_estimate": 31,
       "syndication_ratio_estimate": 0.0,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 33,
+      "previous_count": 32,
       "delta": -1,
-      "score": 91,
+      "score": 88,
       "examples": [
         "인터엑스 주가 8% 상승…상장 첫날 기관 37만주 매도, 피지컬 AI 성장과 수급 변수",
         "美 대중 반도체 규제 강화…국내 반도체·장비·AI 업계 셈법 복잡",
@@ -252,14 +253,14 @@
     },
     {
       "term": "공격",
-      "count": 35,
-      "publisher_count": 16,
-      "independent_story_count_estimate": 31,
-      "syndication_ratio_estimate": 0.114,
+      "count": 31,
+      "publisher_count": 15,
+      "independent_story_count_estimate": 29,
+      "syndication_ratio_estimate": 0.065,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 33,
-      "delta": 2,
-      "score": 88,
+      "previous_count": 35,
+      "delta": -4,
+      "score": 77,
       "examples": [
         "[美 쿠바 공격] 달러 강세·비트코인 3% 넘게 하락…\"안전자산 선호 심리 확산\"",
         "트럼프, 쿠바 공습 후 추가 공격 경고…다우·S&P500·나스닥 약보합권",
@@ -267,35 +268,19 @@
       ]
     },
     {
-      "term": "경고",
-      "count": 22,
-      "publisher_count": 19,
-      "independent_story_count_estimate": 17,
-      "syndication_ratio_estimate": 0.227,
-      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 23,
-      "delta": -1,
-      "score": 63,
-      "examples": [
-        "靑, 한미회담 관련 허위 내용 확산에 경고... \"반복되면 법적 대응 검토\"",
-        "靑 “한미회담 허위뉴스 엄중 경고…반복하면 법적 대응\"",
-        "청와대, 순방 기자단 간담회 왜곡 지라시 유포에 “엄중 대응” 경고"
-      ]
-    },
-    {
       "term": "규제",
-      "count": 18,
-      "publisher_count": 16,
-      "independent_story_count_estimate": 16,
-      "syndication_ratio_estimate": 0.111,
+      "count": 19,
+      "publisher_count": 17,
+      "independent_story_count_estimate": 17,
+      "syndication_ratio_estimate": 0.105,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 17,
+      "previous_count": 18,
       "delta": 1,
-      "score": 53,
+      "score": 56,
       "examples": [
+        "한국지식재산연구원, 특허 해외 이전에도 규제 가능...“기술보호·성과활용 균형 필요”",
         "미국, 외국산 전력설비 규제 본격화…한국 수출 영향은",
-        "[안치홍 칼럼] ①중국이 먼저 밟은 '수수료 규제 3종 세트'… 한국 GA 시장, 구조적 생존위기 맞았다",
-        "[주간증시일정] FOMC 의사록·반도체 규제·배당락, 연말 수급과 CES 2027"
+        "[안치홍 칼럼] ①중국이 먼저 밟은 '수수료 규제 3종 세트'… 한국 GA 시장, 구조적 생존위기 맞았다"
       ]
     },
     {
@@ -311,19 +296,35 @@
       "examples": [
         "트럼프의 '900억 달러' 압박, 40년 전 미일 반도체협정이 떠오른다",
         "[아듀! 2026] K반도체가 쓴 수출 1조 달러 신화…양극화 해소는 '숙제'",
-        "[뉴욕 금가격] 위험회피 속 달러 강세에 하락…1.3%↓"
+        "[뉴욕 금가격] 위험회피 속 달러 강세에 하락…1.3%↓ |"
+      ]
+    },
+    {
+      "term": "경고",
+      "count": 16,
+      "publisher_count": 16,
+      "independent_story_count_estimate": 14,
+      "syndication_ratio_estimate": 0.125,
+      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+      "previous_count": 22,
+      "delta": -6,
+      "score": 48,
+      "examples": [
+        "靑, 한미회담 관련 허위 내용 확산에 경고... \"반복되면 법적 대응 검토\"",
+        "靑 “한미회담 허위뉴스 엄중 경고…반복하면 법적 대응\"",
+        "청와대, 순방 기자단 간담회 왜곡 지라시 유포에 “엄중 대응” 경고"
       ]
     },
     {
       "term": "대통령",
-      "count": 14,
-      "publisher_count": 13,
-      "independent_story_count_estimate": 13,
-      "syndication_ratio_estimate": 0.071,
+      "count": 15,
+      "publisher_count": 14,
+      "independent_story_count_estimate": 14,
+      "syndication_ratio_estimate": 0.067,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
       "previous_count": 14,
-      "delta": 0,
-      "score": 41,
+      "delta": 1,
+      "score": 45,
       "examples": [
         "2026 대통령 해외순방··· 정상외교, 국익 지평 넓혔다 : 네이버 블로그",
         "이 대통령 \"전월세 씨 늘고 있다\"...한동훈 \"해외 순방 자주 가더니\"",
@@ -332,14 +333,14 @@
     },
     {
       "term": "공습",
-      "count": 14,
+      "count": 12,
       "publisher_count": 10,
-      "independent_story_count_estimate": 11,
-      "syndication_ratio_estimate": 0.214,
+      "independent_story_count_estimate": 10,
+      "syndication_ratio_estimate": 0.167,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
       "previous_count": 14,
-      "delta": 0,
-      "score": 38,
+      "delta": -2,
+      "score": 34,
       "examples": [
         "트럼프 쿠바 공습 소식에 달러 강세 지속·가상화폐 가격 하락",
         "트럼프 쿠바 공습 소식에 달러강세·가상화폐 가격 하락",
@@ -353,29 +354,13 @@
       "independent_story_count_estimate": 10,
       "syndication_ratio_estimate": 0.231,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 12,
-      "delta": 1,
-      "score": 35,
+      "previous_count": 13,
+      "delta": 0,
+      "score": 34,
       "examples": [
         "美 쿠바 공습에 반도체 규제까지…산타랠리 제동걸리나[월가 업&다운]",
         "미 쿠바 공습에 원·달러 환율 1,340선 돌파",
         "쿠바 공습에 미·중 갈등까지…다시 힘받는 ‘킹달러’"
-      ]
-    },
-    {
-      "term": "추가",
-      "count": 11,
-      "publisher_count": 8,
-      "independent_story_count_estimate": 8,
-      "syndication_ratio_estimate": 0.273,
-      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 9,
-      "delta": 2,
-      "score": 32,
-      "examples": [
-        "[도쿄환시] 달러-엔 상승…BOJ 추가 금리인상 신중론",
-        "트럼프, 쿠바 공습 후 추가 공격 경고…다우·S&P500·나스닥 약보합권",
-        "일본은행, 엔화 약세에 인플레 우려 확대…추가 금리 인상 가능성"
       ]
     },
     {
@@ -385,29 +370,13 @@
       "independent_story_count_estimate": 10,
       "syndication_ratio_estimate": 0.0,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 9,
-      "delta": 1,
-      "score": 31,
+      "previous_count": 10,
+      "delta": 0,
+      "score": 30,
       "examples": [
         "트럼프, 칩통제법 서명 없이 발효 허용 방침…삼성전자·SK하이닉스 촉각",
         "트럼프, 대중 반도체 봉쇄법 서명 거부하고도 발효 허용…미중 무역휴전·한국 장비업계 150일 카운트다운",
         "트럼프, “對中 칩 수출통제법 서명 안 해…반도체 보호 권한 이미 있어”"
-      ]
-    },
-    {
-      "term": "환율",
-      "count": 8,
-      "publisher_count": 6,
-      "independent_story_count_estimate": 5,
-      "syndication_ratio_estimate": 0.375,
-      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 0,
-      "delta": 8,
-      "score": 30,
-      "examples": [
-        "미 쿠바 공습에 원·달러 환율 1,340선 돌파",
-        "쿠바 공습에 원/달러 환율 1,340원 넘어",
-        "원/달러 환율 1.7원 상승…장중 1,340원선 근접"
       ]
     },
     {
@@ -443,7 +412,7 @@
       ]
     },
     {
-      "term": "발효",
+      "term": "대만",
       "count": 7,
       "publisher_count": 7,
       "independent_story_count_estimate": 7,
@@ -453,25 +422,25 @@
       "delta": 7,
       "score": 28,
       "examples": [
-        "트럼프, 칩통제법 서명 없이 발효 허용 방침…삼성전자·SK하이닉스 촉각",
-        "SK하이닉스, HBM4E 양산 시작…美 수출통제법 1월 1일 발효 (12/28)",
-        "트럼프, 대중 반도체 봉쇄법 서명 거부하고도 발효 허용…미중 무역휴전·한국 장비업계 150일 카운트다운"
+        "‘반도체 수출통제’ 못막은 트럼프…中 달래려 대만 문제 꺼냈나",
+        "트럼프 “칩통제법 탓 중국의 대만 공격 불가피”…칩통제법 서명 방침 불투명",
+        "[글로벌 인사이트] 미중 무역휴전에도 반도체·AI 전선 확산…트럼프 “(칩통제법 강행되면) 중국, 대만 공격 불가피” 경고"
       ]
     },
     {
-      "term": "대응",
+      "term": "강세",
       "count": 7,
-      "publisher_count": 7,
+      "publisher_count": 6,
       "independent_story_count_estimate": 6,
       "syndication_ratio_estimate": 0.143,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
       "previous_count": 0,
       "delta": 7,
-      "score": 28,
+      "score": 27,
       "examples": [
-        "靑, 한미회담 관련 허위 내용 확산에 경고... \"반복되면 법적 대응 검토\"",
-        "靑 “한미회담 허위뉴스 엄중 경고…반복하면 법적 대응\"",
-        "청와대, 순방 기자단 간담회 왜곡 지라시 유포에 “엄중 대응” 경고"
+        "HBM 조정에도 장비주는 강세…한미반도체·원익IPS에 '쏠리는 시선'",
+        "트럼프 쿠바 공습 소식에 달러 강세 지속·가상화폐 가격 하락",
+        "[美 쿠바 공격] 달러 강세·비트코인 3% 넘게 하락…\"안전자산 선호 심리 확산\""
       ]
     },
     {
@@ -505,6 +474,38 @@
         "청와대 “이 대통령, 비공개 간담회 관련 허위·조작 뉴스 ‘받글’ 유포···강력한 법적 검토”",
         "靑, 이 대통령 순방 간담회 지라시 유포에 \"엄중 경고…강력한 법적 대책 검토\""
       ]
+    },
+    {
+      "term": "우려",
+      "count": 6,
+      "publisher_count": 6,
+      "independent_story_count_estimate": 6,
+      "syndication_ratio_estimate": 0.0,
+      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+      "previous_count": 0,
+      "delta": 6,
+      "score": 24,
+      "examples": [
+        "美 반도체 규제·AI 거품 우려…내년 아시아 증시 변동성 확대 전망",
+        "[종합] 美 대중 반도체법 내달 1일 발효 임박…미·중 충돌 재점화 우려 고조",
+        "일본은행, 엔화 약세에 인플레 우려 확대…추가 금리 인상 가능성"
+      ]
+    },
+    {
+      "term": "엄중",
+      "count": 6,
+      "publisher_count": 6,
+      "independent_story_count_estimate": 6,
+      "syndication_ratio_estimate": 0.0,
+      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+      "previous_count": 0,
+      "delta": 6,
+      "score": 24,
+      "examples": [
+        "靑 “한미회담 허위뉴스 엄중 경고…반복하면 법적 대응\"",
+        "청와대, 순방 기자단 간담회 왜곡 지라시 유포에 “엄중 대응” 경고",
+        "靑, 이 대통령 순방 간담회 지라시 유포에 \"엄중 경고…강력한 법적 대책 검토\""
+      ]
     }
   ],
   "dart_filings": [],
@@ -512,12 +513,12 @@
   "official_web_candidates": [],
   "public_batch_market": {
     "available": false,
-    "generated_at": "2026-12-29T05:31:23.374463+09:00",
+    "generated_at": "2026-12-29T05:41:27.615347+09:00",
     "status": "unavailable",
     "provider": "naver_public",
     "exact_1m_bars": false,
     "amount_method": "cumulative_trading_value_delta",
-    "elapsed_minutes_from_previous": 9.63480905,
+    "elapsed_minutes_from_previous": 10.070681400000002,
     "interval_leaders": [],
     "one_minute_samples_available": false,
     "minute_amount_exact": false,
@@ -544,89 +545,65 @@
     "minute_burst_leaders": [],
     "top10_share": null
   },
-  "item_count": 231,
+  "item_count": 223,
   "news_scan_target": 500,
   "query_group_count": 18,
-  "new_item_count": 10,
+  "new_item_count": 7,
   "new_items": [
     {
       "topic": "kr_policy_economy",
-      "title": "[주간증시일정] FOMC 의사록·반도체 규제·배당락, 연말 수급과 CES 2027",
-      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOT0QtMHdlajN2SVdMVzBRanBQVi1oN3NxM01wV0FXNkoyaWtwcFpaMzEyTlEyYk9hdGcxNjZ5TldlUXJCaGhwMnNXYWNKNWp5eWJXaTRKdjc4aFl6WkpwWFdHLVQzdkpLUFFkSzZTbzVlNTBZTkc5UkQ2NUxJd0ZiTGNzX3otbHNO?oc=5",
-      "published_at": "Sun, 27 Dec 2026 23:30:00 GMT",
-      "publisher": "네이버 프리미엄콘텐츠",
+      "title": "한국지식재산연구원, 특허 해외 이전에도 규제 가능...“기술보호·성과활용 균형 필요”",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBhc3NCLV93V1FhMmNodEpkQ2FFeHdmTHNTdnFqdGhaUWZIMnFVVFhRajRLOUxsUHliazRuMlVDWTY3Ump6R2d6RlRQZHBQY1pfdy1pY2UtNWhuZV9jWjhSZ0NJSE90elRmd1E?oc=5",
+      "published_at": "Mon, 28 Dec 2026 20:37:00 GMT",
+      "publisher": "비즈월드",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_policy_economy",
+      "title": "액티브X 퇴출·스타트업 규제 개선…오정택 과장, 대한민국 공무원상",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPZGtNVEVsTVY0TkUtRVY2OVcxM1FzQVhjOHp0el9DVUlUOWYwUzljWjBkYkttSWJraWlQZTRDblVqMkJsUUZFdFRCLXR6NlpPOE0yaWhWbzRnU1VzejVBVFRVVG90M2ZGS2wydUFMN2YzMmFOUlhFWjNtVEZRUEk1Xw?oc=5",
+      "published_at": "Mon, 28 Dec 2026 03:00:10 GMT",
+      "publisher": "이데일리",
       "discovery_source": "google_news_rss"
     },
     {
       "topic": "global_market",
-      "title": "[뉴욕 금가격] 위험회피 속 달러 강세에 하락…1.3%↓",
-      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBoVGpiUVpaZEJXaTd6MDhkZ3pzeWw1MWxSVDFIa1Jnb3YwYkxVZnQyZVJKa2NaRV9YR2xoSmFMOU54UUM5aFdLbWhyaUduS1diN29oWUVQYVF4X2o2ZEFIM0tUQ3R1TmtKWVJKNXZJSVM?oc=5",
-      "published_at": "Mon, 28 Dec 2026 18:48:29 GMT",
+      "title": "[뉴욕 금가격] 위험회피 속 달러 강세에 하락…1.3%↓ |",
+      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE96SkZRUUk0WHE1LVdJei13RW5HVWpIdEhmRC1YYUpPb25nVjVuczNLYW43Vk5iSzdxNjBoR0RaQ056VWMyZnFpdkZnZDZWR0p6TVB3R3FrTDRXYlNCdGp5TDJSOXFlWVhKWkotLTFZUkh2aXNT?oc=5",
+      "published_at": "Mon, 28 Dec 2026 18:57:28 GMT",
       "publisher": "연합인포맥스",
       "discovery_source": "google_news_rss"
     },
     {
       "topic": "global_market",
-      "title": "[월가 레이더] 美 반도체주 동반 하락…쿠바 공습에 나스닥 0.4%↓",
-      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9XS195TUNVcjFwMi1YektaTUkzMmxFTnRmU0hpM0kxREdlaE9adnllLWJISjFjN1FZTFR1WFNKc1BwTVZIbE9BWVplUzNfc19vcWNVNU1QU0huNDV5ZUY0?oc=5",
-      "published_at": "Mon, 28 Dec 2026 20:25:05 GMT",
-      "publisher": "포커스온경제",
+      "title": "강달러·금리 상승·AI 불확실성 삼중고… 2027년 亞 금융시장 4大 변수",
+      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQR2dhOTN0bFljTVRKRDdSLXJTZ1NYOGxUS2toZHdpcFdnMzBpUkt2cTlUYlJwWGhZQlFOV3JvNS1HcU5HZjZ6ZVZ1RGM1d1N1Z1E4QThpc24wN2owT3NfYWdXc1JQYVlONHZUaWgzS25mWl94WlkwZUxab0lVVm9QSkF3?oc=5",
+      "published_at": "Mon, 28 Dec 2026 20:35:00 GMT",
+      "publisher": "글로벌이코노믹",
       "discovery_source": "google_news_rss"
     },
     {
-      "topic": "global_market",
-      "title": "GLJ리서치, Sunrun 투자의견 ‘매도’·목표주가 4.63달러 유지",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5JX1NxUHZpUHdnY29IVmExbTdVeFNiYV9lcUFPZUFJelRza0kzWFVXY1lQY0ZXR1ZzTnFNb3AyYTc0aHdDVzlKTndlTWxBWlA3MWl2Q2lNZWpDeDFNVHJOYVNtM0dtb3RpUVRYVw?oc=5",
-      "published_at": "Mon, 28 Dec 2026 15:03:32 GMT",
-      "publisher": "TradingView",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "global_diplomacy_summit",
-      "title": "트럼프, “對中 칩 수출통제법 서명 안 해…반도체 보호 권한 이미 있어”",
-      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE04aXBNSk84czgzTWlTQTFONHAyMFpaZkRCMG5XVTRRSmxGVmt0eXE0a2NzWDY0SnB3WTRCR0I3cmVPRW1ZUE8yQklrYjdMbEVBbWF5QXp5bDZmV21ON0xxdllQajdZeld5VWtZSEwybkR3QQ?oc=5",
-      "published_at": "Mon, 28 Dec 2026 07:05:31 GMT",
-      "publisher": "인더스트리뉴스",
+      "topic": "global_energy_middle_east",
+      "title": "호르무즈 유조선 공격 계속…국제유가 91달러 안팎 보합",
+      "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBscGdyYzl6WTI5dkNiZG9nU0w4TkItV29YUnFlZFRhTk9ESFFwU1pqOVJrRVZ4MUZoMzRURmRNc21mNWIwcmZxdzUxUQ?oc=5",
+      "published_at": "Mon, 28 Dec 2026 06:37:13 GMT",
+      "publisher": "재경일보",
       "discovery_source": "google_news_rss"
     },
     {
       "topic": "dynamic:쿠바",
-      "title": "[美 쿠바 공격] 미, 65년만에 쿠바 군사작전…오랜 중남미 개입사",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE95T01ybEFzWVlzcmVjNjdUYUplNTkxenRyblV6bkotQVFFZFFrRnpEU3c4UFdsekdrN3NoRzRDY1Bhc05BVUF3alJMU2dOdHdjVk5SYnVrWHRWZ0HSAWBBVV95cUxPS015RFdVSkprd3JBTDhHRlc5dTN4YWd5eFFyOHppZWpsclloN3drclFQaGE0UENKWnBOcmVkQUY5R3RtaVBoNGxPcmxmMkR6Wng4ajRhd2F6SXZralhEMHk?oc=5",
-      "published_at": "Mon, 28 Dec 2026 12:22:52 GMT",
+      "title": "[美 쿠바 공격] 군복 입은 쿠바 대통령 \"美 공격않고 자위권도 포기안해\"(종합2보)",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBuQlNnRzRtRzQ2VTZuT09PVE8zT3RRTS02dHJzSjJwMDVBUmV5V2NCMjB0NVhJcGVWTEt0OV9Bbm13S2szTUd5TEVISjZidWVXeVNiZ1NIblpGbG_SAWBBVV95cUxOdnktMU1BdEVMVV9Qc29Obml5bE1hcDgzSmgxYjZsYzhaMGpCVzZEM0ZjSVJsZzFaZFJQN0swYXNjMXQzcGp1cWxVTjFzSjJBWnF3SWdQU0lHSlk3NWEyaHk?oc=5",
+      "published_at": "Mon, 28 Dec 2026 20:29:47 GMT",
       "publisher": "연합뉴스",
       "discovery_source": "google_news_rss"
     },
     {
-      "topic": "dynamic:반도체",
-      "title": "전남광주 올해 최고 정책은 ‘반도체 클러스터’ 조성",
-      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5NRkxRWHZjZmVTa2lmS1UzUnRTeXd1TVc4SU1SVFVKMkNZYmFaN2NPRXRlZm4xN2dCNlhHZGVxekFiZlZ1Ui1idmdJXzJYallyRldqdHlXQ056eDN0MTBheW5tN1VqZktRS1NwelFZUkI2ZWVtLXfSAWZBVV95cUxNUlR0cUx4ZXl5aC16M3ladjBaWWpMMG9XZUNXVXhWb2FzdUF4X293TWNpSE9tSndiYXNsWFB6dlhsb09ySTZWVHBXMDhuc3U0Q2VVa2lsMHpfRmsyMFlWTjlzMEItSnc?oc=5",
+      "topic": "dynamic:AI",
+      "title": "세상 물들인 ‘인간적 서사’… 최정상에 오른 ‘AI 음악’…",
+      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBLdjMtQjh3dHpITWNrdU5odEZZZ3Z5aUE5Ty1GVlU0X3RxdjZad19lNy1WZXBzOTAtRnlpWVB4NWhmYVY2UWNHRzRzd0pLQldiblNLZHlMM0RGMzlMMk95UUQzUi13ZWxQUkFSM3NEc1JlQ0FKWkHSAWZBVV95cUxNVl84REVVcTFZaTVNR3hrZm1NczJqaHo3MVV3RUNyeW9EY3J2WWE0NFAzX3RCVFpKSDhPS05WbXN3YTZPbjZuVUVDMEdjTjMwdW5YQno1OURKMm43Wmc4RkR4Y2U5cEE?oc=5",
       "published_at": "Mon, 28 Dec 2026 19:30:00 GMT",
       "publisher": "동아일보",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:트럼프",
-      "title": "[속보] 트럼프 \"쿠바 반격은 어리석은 짓…추가 공격은 불필요\"",
-      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBKOHA1azdUcWZSVG1KajNTVzQtNUJiOVRvdGhoMVhycDA2S1B6VmoxbldHcDQzakNVVEFOLXRJby1QQ3ZoaXk5eUpMWU15RlYtSDhiS01pc3ZnR09GREhCUFNYWC1DTFk?oc=5",
-      "published_at": "Mon, 28 Dec 2026 14:59:00 GMT",
-      "publisher": "연합뉴스TV",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:공격",
-      "title": "[美 쿠바 공격] 불과 140㎞ 美 앞마당…스페인 전쟁부터 130년 갈등",
-      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBVdmd6RlI1VTJ5Z0N5Uno2TTFIQThCaWdKckRBOTBieUNmall0eDlRTkJEY0sxNGpob1NQa1A1U1owT1ozd1dHYmdMS1Q0RDY2ZjVBcXVpQlJqQ3I4R3dodTEwdHFNa3lmMzFTVVB3MjJpLWE4?oc=5",
-      "published_at": "Mon, 28 Dec 2026 19:10:38 GMT",
-      "publisher": "연합뉴스 한민족센터",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:경고",
-      "title": "트럼프 \"쿠바 추가 공격 안해\"…보복시 대응 경고",
-      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFA1X3k5bUR6MU9QMzN1TFExVWhuY3RMaGEweUxxLTNxYXItVkNnSmhWYnd5SGZYRHBMQXVETk8tbXNzVlkwOEpwMkc5alBsTHB1bGVCdWx3VUd1U1V1WlBMYmV4RDMtT1U?oc=5",
-      "published_at": "Mon, 28 Dec 2026 09:27:00 GMT",
-      "publisher": "연합뉴스TV",
       "discovery_source": "google_news_rss"
     }
   ],
@@ -673,6 +650,14 @@
     },
     {
       "topic": "kr_policy_economy",
+      "title": "한국지식재산연구원, 특허 해외 이전에도 규제 가능...“기술보호·성과활용 균형 필요”",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBhc3NCLV93V1FhMmNodEpkQ2FFeHdmTHNTdnFqdGhaUWZIMnFVVFhRajRLOUxsUHliazRuMlVDWTY3Ump6R2d6RlRQZHBQY1pfdy1pY2UtNWhuZV9jWjhSZ0NJSE90elRmd1E?oc=5",
+      "published_at": "Mon, 28 Dec 2026 20:37:00 GMT",
+      "publisher": "비즈월드",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_policy_economy",
       "title": "美 쿠바 공습에 반도체 규제까지…산타랠리 제동걸리나[월가 업&다운]",
       "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE43V1IteGh4d1VzSXNrd2QwaC00ZHFKWENtQ2V1NTBRLTZfNU12OEV3NWtaakxLS05XZXNiY0hEZDlJRHBDNlR3UmhseTFPekhzcFVUblJZTFpKUQ?oc=5",
       "published_at": "Mon, 28 Dec 2026 13:44:55 GMT",
@@ -693,14 +678,6 @@
       "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE93Q2ZvLVo5S3BlYWFmbk0tMGJnaWNYUEJXc3pOMjNLeFZqX1ZScnU4VGkydDNCRmxjVW9KbGlCa3FLZ2lYSjJPaTVpdGFIWVpRMFBaMWJoaGVDUWxvUExVUmlFZTFzTGlFWXQzMnZuWDLSAXRBVV95cUxNR2FPNUh1LUN4Zzd1dGJVbDJKeXItSzFZdEZIQ0o0Nk1CWDhIYUdmR2Z0d3NuRVdRRHZLNFpkNFNEY20wR0FVa2VWZG92VVVwb256OGpmWjZidGJEX00zVHJtcUhVNHppdWx0NzV0akx2clhrTA?oc=5",
       "published_at": "Mon, 28 Dec 2026 07:50:00 GMT",
       "publisher": "스틸데일리",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "kr_policy_economy",
-      "title": "한은 등 금융기관 5곳 세종 이전…행정·금융정책 수도 도약 기대",
-      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE9ISzM5dFgxNVBsVjNKMzFwNTlkZzFRZjV5UEZtaWYydUtUX3drZ3liUUNmWjVNWnU5ZndmUzdlSmM3ZkM1ZmlKbGtfc2lzZw?oc=5",
-      "published_at": "Mon, 28 Dec 2026 07:15:56 GMT",
-      "publisher": "전자신문",
       "discovery_source": "google_news_rss"
     },
     {
@@ -785,14 +762,6 @@
     },
     {
       "topic": "kr_policy_economy",
-      "title": "[주간증시일정] FOMC 의사록·반도체 규제·배당락, 연말 수급과 CES 2027",
-      "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOT0QtMHdlajN2SVdMVzBRanBQVi1oN3NxM01wV0FXNkoyaWtwcFpaMzEyTlEyYk9hdGcxNjZ5TldlUXJCaGhwMnNXYWNKNWp5eWJXaTRKdjc4aFl6WkpwWFdHLVQzdkpLUFFkSzZTbzVlNTBZTkc5UkQ2NUxJd0ZiTGNzX3otbHNO?oc=5",
-      "published_at": "Sun, 27 Dec 2026 23:30:00 GMT",
-      "publisher": "네이버 프리미엄콘텐츠",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "kr_policy_economy",
       "title": "플라스틱 규제 강화 기대에도…세림B&G·한국팩키지 주가는 왜 주춤?",
       "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBPYmR5NnNWWEFhQjZVTW1uVlNJbjhUQTBpYUxnQUxGUW1TRWhIelNBaXo2RldmZVpacXRxRC1ELWk3OEtTVWdtanZMUXBpMHRfZnhObU50RXdWQlNuYklXR1ZWQWc4QldGWVh2QWpwdks3SzQ?oc=5",
       "published_at": "Mon, 28 Dec 2026 00:15:06 GMT",
@@ -825,10 +794,10 @@
     },
     {
       "topic": "kr_policy_economy",
-      "title": "[사설] 규제에 기관 유출까지…매립지나 가져갈 일이지",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBCNFF0dFUza0pJbS1iUHB6WkVrNWpDNkNTVWQzcVAxZE5mNmJrX0RQZ1d3aUloSTNXUkRXSVYxZGhCNzA5OVlyZVZyc1h3UU5TTDBWeEpXWmlXSXM?oc=5",
-      "published_at": "Mon, 28 Dec 2026 18:03:00 GMT",
-      "publisher": "경기일보",
+      "title": "한은 등 금융기관 5곳 세종 이전…행정·금융정책 수도 도약 기대",
+      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE9ISzM5dFgxNVBsVjNKMzFwNTlkZzFRZjV5UEZtaWYydUtUX3drZ3liUUNmWjVNWnU5ZndmUzdlSmM3ZkM1ZmlKbGtfc2lzZw?oc=5",
+      "published_at": "Mon, 28 Dec 2026 07:15:56 GMT",
+      "publisher": "전자신문",
       "discovery_source": "google_news_rss"
     },
     {
@@ -885,6 +854,14 @@
       "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBWODV3cXd1cTBOcXlMWUotNmM1cUItQVVrbDZQc2dIM0NqYk5Kd0NmM2ROQWZzMnduT2p3QkFOVWtvS0hRVUxCRjEzZFVTM1RRaUV6djV3?oc=5",
       "published_at": "Mon, 28 Dec 2026 03:05:00 GMT",
       "publisher": "위키트리",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_policy_economy",
+      "title": "액티브X 퇴출·스타트업 규제 개선…오정택 과장, 대한민국 공무원상",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPZGtNVEVsTVY0TkUtRVY2OVcxM1FzQVhjOHp0el9DVUlUOWYwUzljWjBkYkttSWJraWlQZTRDblVqMkJsUUZFdFRCLXR6NlpPOE0yaWhWbzRnU1VzejVBVFRVVG90M2ZGS2wydUFMN2YzMmFOUlhFWjNtVEZRUEk1Xw?oc=5",
+      "published_at": "Mon, 28 Dec 2026 03:00:10 GMT",
+      "publisher": "이데일리",
       "discovery_source": "google_news_rss"
     },
     {
@@ -977,18 +954,18 @@
     },
     {
       "topic": "kr_diplomacy_summit",
-      "title": "이재명 대통령, 한준호·강금실 등에 임명장 수여…임명 14일만",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5lOG5qOVpwR0YzWWd0YjUtc1gzQ1UwSkF2cFEzVF9oMzJhWGw0dWxfZXg2aUNqRElvb1VrWncxbl9OdjMxVEhuWFJSbmRaOFU3Skcxa2k3aVptQXc?oc=5",
-      "published_at": "Mon, 28 Dec 2026 05:45:12 GMT",
-      "publisher": "경기일보",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "kr_diplomacy_summit",
       "title": "靑 \"李대통령 마러라고 간담회 '허위·조작 뉴스' 엄중 경고\"",
       "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1uQlRzbmVwYnRlUDlzMkttcDIzS0N1WnRYX3kwM2FaaVNHREZmQ2NfS1NHM0pBOWV0d0t4cEhMcTNuZmZRMkVYLWlQbWg5UjBUYmM2VHBqUlFlb2VaeWpPX1JBdDEtbWVCbzVaXzBJS0c?oc=5",
       "published_at": "Mon, 28 Dec 2026 05:19:21 GMT",
       "publisher": "신아일보",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_diplomacy_summit",
+      "title": "이재명 대통령, 한준호·강금실 등에 임명장 수여…임명 14일만",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5lOG5qOVpwR0YzWWd0YjUtc1gzQ1UwSkF2cFEzVF9oMzJhWGw0dWxfZXg2aUNqRElvb1VrWncxbl9OdjMxVEhuWFJSbmRaOFU3Skcxa2k3aVptQXc?oc=5",
+      "published_at": "Mon, 28 Dec 2026 05:45:12 GMT",
+      "publisher": "경기일보",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1313,9 +1290,9 @@
     },
     {
       "topic": "global_market",
-      "title": "[뉴욕 금가격] 위험회피 속 달러 강세에 하락…1.3%↓",
-      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBoVGpiUVpaZEJXaTd6MDhkZ3pzeWw1MWxSVDFIa1Jnb3YwYkxVZnQyZVJKa2NaRV9YR2xoSmFMOU54UUM5aFdLbWhyaUduS1diN29oWUVQYVF4X2o2ZEFIM0tUQ3R1TmtKWVJKNXZJSVM?oc=5",
-      "published_at": "Mon, 28 Dec 2026 18:48:29 GMT",
+      "title": "[뉴욕 금가격] 위험회피 속 달러 강세에 하락…1.3%↓ |",
+      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE96SkZRUUk0WHE1LVdJei13RW5HVWpIdEhmRC1YYUpPb25nVjVuczNLYW43Vk5iSzdxNjBoR0RaQ056VWMyZnFpdkZnZDZWR0p6TVB3R3FrTDRXYlNCdGp5TDJSOXFlWVhKWkotLTFZUkh2aXNT?oc=5",
+      "published_at": "Mon, 28 Dec 2026 18:57:28 GMT",
       "publisher": "연합인포맥스",
       "discovery_source": "google_news_rss"
     },
@@ -1385,18 +1362,18 @@
     },
     {
       "topic": "global_market",
-      "title": "美 쿠바 공습에 미국채 소폭 강세…반도체 규제 겹쳐 주식선물 하락",
-      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5FOEFwNGRmTlRpSE96VmIwYlJ1NnFKQjY3M0ZBcTNJdUJzZGZTTXFFaHcwQ2RibEdHbWt5UzdOUk1vai16ZzRoQTI2ekRza3R4SExsT05xSjNkSlotSUtnOFRsaW9rWWk1djgwdDNYNms?oc=5",
-      "published_at": "Mon, 28 Dec 2026 15:27:43 GMT",
-      "publisher": "연합인포맥스",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "global_market",
       "title": "쿠바 공습에 원/달러 환율 1,340원 넘어",
       "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE13MWt5VnhsLXRIWkF3S09jUENyTC11T1NBM2RDUlZtYzNFcUNFR2VwcjZiWlRNRWdUbkRCX2hDcnl2V2ZHdVFuc09NTHVtSWtJQ0FmSmJOMUlPTl9hYm5yUWQzUUdSMDR5bEIzWGlMbEotYTNGVGfSAXZBVV95cUxNOEg4T2F0WWFfY3pNRVZaS2pRcWpWSGx2a0xOWHBwVXdNWlo1MUsxNWRpSjE5UlJBQllheXYwNDZsSW9PR0F2ZkxuNWk0VXVTb0hXcXVoRmp4ZXV3WWhyR2NqLTJtWTdkQzZoeWtDRVZrcW54NFRB?oc=5",
       "published_at": "Mon, 28 Dec 2026 08:17:18 GMT",
       "publisher": "MBC 뉴스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "global_market",
+      "title": "美 쿠바 공습에 미국채 소폭 강세…반도체 규제 겹쳐 주식선물 하락",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5FOEFwNGRmTlRpSE96VmIwYlJ1NnFKQjY3M0ZBcTNJdUJzZGZTTXFFaHcwQ2RibEdHbWt5UzdOUk1vai16ZzRoQTI2ekRza3R4SExsT05xSjNkSlotSUtnOFRsaW9rWWk1djgwdDNYNms?oc=5",
+      "published_at": "Mon, 28 Dec 2026 15:27:43 GMT",
+      "publisher": "연합인포맥스",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1457,6 +1434,14 @@
     },
     {
       "topic": "global_market",
+      "title": "[월가 레이더] 美 반도체주 동반 하락…쿠바 공습에 나스닥 0.4%↓",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9XS195TUNVcjFwMi1YektaTUkzMmxFTnRmU0hpM0kxREdlaE9adnllLWJISjFjN1FZTFR1WFNKc1BwTVZIbE9BWVplUzNfc19vcWNVNU1QU0huNDV5ZUY0?oc=5",
+      "published_at": "Mon, 28 Dec 2026 20:25:05 GMT",
+      "publisher": "포커스온경제",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "global_market",
       "title": "'달러 강제 매각설' 가짜 뉴스 최초 유포자 등 7명 공소청 송치",
       "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE95bEVBazgzV2k2NEtSVTkyc1YzSjRYeVM3eXBfTXlnSlZTdEw1dTJnQmRUQ0dSUThwOW5oQ1FBTGJWanVva29JVnJINi1zVWZwUFhqSEwzeWJScWhNdFNiQnNrZzJDY3RpMHlHcGtBVVR3LXdHRHMxYtIBeEFVX3lxTE9JOE5WSmdrNnNmT3otQlpUeUhpenZCb0Q1MWFIN2hsSFVyQVhIZzNsRzZSZnZjcmFYS09OTjFzMFo1c01iOUJpY21lM054OWU4cDZvLTUwWmFrYzNsUm5tZ2R1dEZseTQ2QzJQY0x6cTFUaFp6UFVQbg?oc=5",
       "published_at": "Mon, 28 Dec 2026 08:47:45 GMT",
@@ -1465,10 +1450,10 @@
     },
     {
       "topic": "global_market",
-      "title": "[월가 레이더] 美 반도체주 동반 하락…쿠바 공습에 나스닥 0.4%↓",
-      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE9XS195TUNVcjFwMi1YektaTUkzMmxFTnRmU0hpM0kxREdlaE9adnllLWJISjFjN1FZTFR1WFNKc1BwTVZIbE9BWVplUzNfc19vcWNVNU1QU0huNDV5ZUY0?oc=5",
-      "published_at": "Mon, 28 Dec 2026 20:25:05 GMT",
-      "publisher": "포커스온경제",
+      "title": "강달러·금리 상승·AI 불확실성 삼중고… 2027년 亞 금융시장 4大 변수",
+      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxQR2dhOTN0bFljTVRKRDdSLXJTZ1NYOGxUS2toZHdpcFdnMzBpUkt2cTlUYlJwWGhZQlFOV3JvNS1HcU5HZjZ6ZVZ1RGM1d1N1Z1E4QThpc24wN2owT3NfYWdXc1JQYVlONHZUaWgzS25mWl94WlkwZUxab0lVVm9QSkF3?oc=5",
+      "published_at": "Mon, 28 Dec 2026 20:35:00 GMT",
+      "publisher": "글로벌이코노믹",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1525,14 +1510,6 @@
       "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1iMkNsd1h5cjVPUGkzY3NYQWdvbHB3TUhaTU9PczJYYjVJUjh5UTVXOHp1VU1hbG5mN0hSWTQ4WEltNEpDcWQ2enA4S2pST01LVWdEdzFyWVNiRWVBUW9fZkptelZHSU9VYXVDTGlhZTVWQVVYdHfSAWZBVV95cUxOcm5EN1V3NjNwaGRvVHFTczRRZW1uQUQzalctUmtBMVJpTDAwc3VPZmpQWTFFTjdFdFJxRTdlT3N2eEJpdHBKUUwzWkhxSl9HOTdRb0poSzBKd21xVC03ZkxoU3RvbVE?oc=5",
       "published_at": "Mon, 28 Dec 2026 19:30:00 GMT",
       "publisher": "동아일보",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "global_market",
-      "title": "GLJ리서치, Sunrun 투자의견 ‘매도’·목표주가 4.63달러 유지",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5JX1NxUHZpUHdnY29IVmExbTdVeFNiYV9lcUFPZUFJelRza0kzWFVXY1lQY0ZXR1ZzTnFNb3AyYTc0aHdDVzlKTndlTWxBWlA3MWl2Q2lNZWpDeDFNVHJOYVNtM0dtb3RpUVRYVw?oc=5",
-      "published_at": "Mon, 28 Dec 2026 15:03:32 GMT",
-      "publisher": "TradingView",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1681,6 +1658,14 @@
     },
     {
       "topic": "global_energy_middle_east",
+      "title": "호르무즈 유조선 공격 계속…국제유가 91달러 안팎 보합",
+      "url": "https://news.google.com/rss/articles/CBMiS0FVX3lxTFBscGdyYzl6WTI5dkNiZG9nU0w4TkItV29YUnFlZFRhTk9ESFFwU1pqOVJrRVZ4MUZoMzRURmRNc21mNWIwcmZxdzUxUQ?oc=5",
+      "published_at": "Mon, 28 Dec 2026 06:37:13 GMT",
+      "publisher": "재경일보",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "global_energy_middle_east",
       "title": "이란 전쟁은 세계 에너지 지형을 바꾸고 있다.",
       "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPY2FpcVVPSE0xUkV0STlvV2lPRVZnejcxQTJRTnI3cFBxTU5IdlhkMmxEeWRiSXhVdmtIc2RXdFZqaXg5UmM3MDBaa2hVZ1lEMUQwT3htQ2gzSlhtRmlRdFZETW1admJZdFZONi1DQm9iU1lMSHNnTVp1QnNyN05HU2M1eHVsWUp5U1Jr?oc=5",
       "published_at": "Mon, 28 Dec 2026 03:55:38 GMT",
@@ -1809,9 +1794,9 @@
     },
     {
       "topic": "dynamic:쿠바",
-      "title": "[美 쿠바 공격] 미, 65년만에 쿠바 군사작전…오랜 중남미 개입사",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE95T01ybEFzWVlzcmVjNjdUYUplNTkxenRyblV6bkotQVFFZFFrRnpEU3c4UFdsekdrN3NoRzRDY1Bhc05BVUF3alJMU2dOdHdjVk5SYnVrWHRWZ0HSAWBBVV95cUxPS015RFdVSkprd3JBTDhHRlc5dTN4YWd5eFFyOHppZWpsclloN3drclFQaGE0UENKWnBOcmVkQUY5R3RtaVBoNGxPcmxmMkR6Wng4ajRhd2F6SXZralhEMHk?oc=5",
-      "published_at": "Mon, 28 Dec 2026 12:22:52 GMT",
+      "title": "트럼프 \"쿠바 정밀 타격…공격용 드론·미사일 제거\"(종합)",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9DRzl2eXh1dGNDZkpIcVN5ZzVSd0RxWmZnMl9FUnh0UWkyR0l6b01zcnBqbVY5aVpiMDhTS1lSY2NwUWtDQnJ0YnhXVHIwNHVCYmhyYUN3M21pTknSAWBBVV95cUxOQmxnekxDV2RhMzR4dlJYR2s1MlZLODNmMmFXOHBFaDJPR1QyUzNKVnp4M0s4d29iRGlCcElHWnRfVUdvdFBtaWRXT0JJVlJoY2E5cEo5SlFkT1JfZWdXbVg?oc=5",
+      "published_at": "Mon, 28 Dec 2026 07:34:45 GMT",
       "publisher": "연합뉴스",
       "discovery_source": "google_news_rss"
     },
@@ -1825,9 +1810,9 @@
     },
     {
       "topic": "dynamic:쿠바",
-      "title": "트럼프 \"쿠바 정밀 타격…공격용 드론·미사일 제거\"(종합)",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9DRzl2eXh1dGNDZkpIcVN5ZzVSd0RxWmZnMl9FUnh0UWkyR0l6b01zcnBqbVY5aVpiMDhTS1lSY2NwUWtDQnJ0YnhXVHIwNHVCYmhyYUN3M21pTknSAWBBVV95cUxOQmxnekxDV2RhMzR4dlJYR2s1MlZLODNmMmFXOHBFaDJPR1QyUzNKVnp4M0s4d29iRGlCcElHWnRfVUdvdFBtaWRXT0JJVlJoY2E5cEo5SlFkT1JfZWdXbVg?oc=5",
-      "published_at": "Mon, 28 Dec 2026 07:34:45 GMT",
+      "title": "[美 쿠바 공격] 美민주 \"군사적 모험주의\" 격앙…공화 지도부 \"불가피\" 엄호(종합)",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE04YlVCUTlEOUp4WDhaZ0hqaEJGMWZyQkFsaFpVN0lVUk5tT2VkS1BVLWw2NDl3X1hWX1JQWmY1bThJeXk3Nmp6ZDQwM05fVU9fNHcxVEFoM0xhRnPSAWBBVV95cUxPSFVSdzZOYkdITWxmR0xFMHF5bXVOYjhhUEpPWTB4eUpnRGx0amRveHJxRV9wR2N2TFFlRlE3eG1jMVQxUF9fZVJiVlJLT05reTFqVk1mdl9mMG5xN0ZaOW8?oc=5",
+      "published_at": "Mon, 28 Dec 2026 19:28:29 GMT",
       "publisher": "연합뉴스",
       "discovery_source": "google_news_rss"
     },
@@ -1857,9 +1842,9 @@
     },
     {
       "topic": "dynamic:쿠바",
-      "title": "[美 쿠바 공격] 美민주 \"군사적 모험주의\" 격앙…공화 지도부 \"불가피\" 엄호(종합)",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE04YlVCUTlEOUp4WDhaZ0hqaEJGMWZyQkFsaFpVN0lVUk5tT2VkS1BVLWw2NDl3X1hWX1JQWmY1bThJeXk3Nmp6ZDQwM05fVU9fNHcxVEFoM0xhRnPSAWBBVV95cUxPSFVSdzZOYkdITWxmR0xFMHF5bXVOYjhhUEpPWTB4eUpnRGx0amRveHJxRV9wR2N2TFFlRlE3eG1jMVQxUF9fZVJiVlJLT05reTFqVk1mdl9mMG5xN0ZaOW8?oc=5",
-      "published_at": "Mon, 28 Dec 2026 19:28:29 GMT",
+      "title": "[美 쿠바 공격] 군복 입은 쿠바 대통령 \"美 공격않고 자위권도 포기안해\"(종합2보)",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBuQlNnRzRtRzQ2VTZuT09PVE8zT3RRTS02dHJzSjJwMDVBUmV5V2NCMjB0NVhJcGVWTEt0OV9Bbm13S2szTUd5TEVISjZidWVXeVNiZ1NIblpGbG_SAWBBVV95cUxOdnktMU1BdEVMVV9Qc29Obml5bE1hcDgzSmgxYjZsYzhaMGpCVzZEM0ZjSVJsZzFaZFJQN0swYXNjMXQzcGp1cWxVTjFzSjJBWnF3SWdQU0lHSlk3NWEyaHk?oc=5",
+      "published_at": "Mon, 28 Dec 2026 20:29:47 GMT",
       "publisher": "연합뉴스",
       "discovery_source": "google_news_rss"
     },
@@ -2064,14 +2049,6 @@
       "discovery_source": "google_news_rss"
     },
     {
-      "topic": "dynamic:트럼프",
-      "title": "[속보] 트럼프 \"쿠바 반격은 어리석은 짓…추가 공격은 불필요\"",
-      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBKOHA1azdUcWZSVG1KajNTVzQtNUJiOVRvdGhoMVhycDA2S1B6VmoxbldHcDQzakNVVEFOLXRJby1QQ3ZoaXk5eUpMWU15RlYtSDhiS01pc3ZnR09GREhCUFNYWC1DTFk?oc=5",
-      "published_at": "Mon, 28 Dec 2026 14:59:00 GMT",
-      "publisher": "연합뉴스TV",
-      "discovery_source": "google_news_rss"
-    },
-    {
       "topic": "dynamic:AI",
       "title": "美 11월 상품 무역적자 사상 최대…AI 설비투자 영향",
       "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1UWExqekI2VjV4NE42YkNsV2xYMXFia3NoR1B3d3BldjNXS2x2dmNwb1JqcWFGMXE2Z0NuRVJieWZGeDVWN3AtSk81ZFZ3OVNvQ3pVLXFHai1YTjDSAWBBVV95cUxPcVhQM1Q1dWpVc3RiNWc2aVZmT2JPc0dXZXYzQzdFSkRKM1M5WXJyU1d0TmlIb3JUbGVoRHBfV3ZrMm1uTWdJYWtuSDByekVNb2pHM1NVdWV1cGhLWWlBRnE?oc=5",
@@ -2169,14 +2146,6 @@
     },
     {
       "topic": "dynamic:AI",
-      "title": "AI, 신춘문예 당선에 도움 될까? 7곳 심사위원들이 내린 결론",
-      "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9SbDdUNkhiQ0Y4U1EzVDlZSU0zNXNzOW1fb3lSZzhHb1pOODVsQ01aUnZDSzVBblhycXA2UDNpUGxmVjVMSG5jTnpMT2RJLXRZbmhoa1RTSzZxcGNqVWlnUFVR?oc=5",
-      "published_at": "Mon, 28 Dec 2026 20:00:00 GMT",
-      "publisher": "미주중앙일보",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:AI",
       "title": "‘AI 커닝’ 의혹 관세사 수석, 남편도 경찰 수사…부부가 짰나",
       "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE1EeUFFbkt6T3BSUm5kaHlhdUF6NERNdTI3V2thVmJheGZRdzNnaWpZR2huTHlSYzJEZ1J4bjZvMmF3SmtfZWswLVVSOU4yakFuVVdKdG1Na2R1ZlV6UTdUQXp3aHNwUks1OUxR?oc=5",
       "published_at": "Mon, 28 Dec 2026 17:14:23 GMT",
@@ -2185,18 +2154,18 @@
     },
     {
       "topic": "dynamic:AI",
-      "title": "“AI로 숙제? 사탕뇌 된다”…뇌과학자, 초1 아들에 시킨 게임",
-      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE13Q01Ldk82d3V3RjMtQVZxWm5BWE5MZjNSXzRhUnR4bzZBNzhwSTQ5S2xXTFhHR0dEempRVG8zd1NJaFRrR2FsbUNvVHNzbjF6ajRSRFdn?oc=5",
-      "published_at": "Mon, 28 Dec 2026 19:55:00 GMT",
-      "publisher": "중앙일보",
+      "title": "세상 물들인 ‘인간적 서사’… 최정상에 오른 ‘AI 음악’…",
+      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBLdjMtQjh3dHpITWNrdU5odEZZZ3Z5aUE5Ty1GVlU0X3RxdjZad19lNy1WZXBzOTAtRnlpWVB4NWhmYVY2UWNHRzRzd0pLQldiblNLZHlMM0RGMzlMMk95UUQzUi13ZWxQUkFSM3NEc1JlQ0FKWkHSAWZBVV95cUxNVl84REVVcTFZaTVNR3hrZm1NczJqaHo3MVV3RUNyeW9EY3J2WWE0NFAzX3RCVFpKSDhPS05WbXN3YTZPbjZuVUVDMEdjTjMwdW5YQno1OURKMm43Wmc4RkR4Y2U5cEE?oc=5",
+      "published_at": "Mon, 28 Dec 2026 19:30:00 GMT",
+      "publisher": "동아일보",
       "discovery_source": "google_news_rss"
     },
     {
       "topic": "dynamic:AI",
-      "title": "美中 기술 전쟁, AI 연구-활용까지 확전… 中기업들, 앤스로픽에 “데이터 이용 말라”",
-      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5IdzdJNFZsNmlUWi04M2lqRjc3eTdOaWhyOC1UV1BtUG1rajFDMzdVOVdCQXlPZFJTRzJsYVEzSmg0QklEYklsMkZXLUVKWFA0OGJPNHJ0NHR3ZzR4MGY4V0tWU2plcHE4NjdweklKWUliOGvSAWZBVV95cUxQTlNDZUo0aXNsNEMzcWtPd1J4TXNfTDg3U1RUeGJ3WWVtZkJBRDZweWUyZ09zak5oMUMxVXI5TDVVb0ZZZFV4MnJfa2IxcEI3a19KdFRuWXY2VGdRQXg5bGNfcFU2MUE?oc=5",
-      "published_at": "Mon, 28 Dec 2026 19:30:00 GMT",
-      "publisher": "동아일보",
+      "title": "“AI로 숙제? 사탕뇌 된다”…뇌과학자, 초1 아들에 시킨 게임",
+      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE13Q01Ldk82d3V3RjMtQVZxWm5BWE5MZjNSXzRhUnR4bzZBNzhwSTQ5S2xXTFhHR0dEempRVG8zd1NJaFRrR2FsbUNvVHNzbjF6ajRSRFdn?oc=5",
+      "published_at": "Mon, 28 Dec 2026 19:55:00 GMT",
+      "publisher": "중앙일보",
       "discovery_source": "google_news_rss"
     },
     {
@@ -2219,6 +2188,14 @@
       "topic": "dynamic:AI",
       "title": "‘AI 검색 끄기’ MS 이어 구글도 도입… 韓포털은 감감무소식",
       "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1rbW5NZ0h6LXYwR29GR3dMbnJPczRBRlY3c3lZWEt5UUJJVHh0RWNIMTdZWUhTSjltR2pxYnh4clRkSmV2UkJteEs5WHlaajF3OHBsSC03VnVqRmVvUF9YTUdLUzhncW9xQXM2R05yVkdVX29RWHfSAWZBVV95cUxOOURzSTZoVGp6U2h0YUptaWxLdFJjNkNid0xOTVBPTEVIUVozMzR2SmdQaUhtRmd3Ull0Vk5wV0RmYURUNmI3STczeEQ0S3U0MUlIc1RLaWIxU3d6SFJrZ29IUmpQTVE?oc=5",
+      "published_at": "Mon, 28 Dec 2026 19:30:00 GMT",
+      "publisher": "동아일보",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:AI",
+      "title": "美中 기술 전쟁, AI 연구-활용까지 확전… 中기업들, 앤스로픽에 “데이터 이용 말라”",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5IdzdJNFZsNmlUWi04M2lqRjc3eTdOaWhyOC1UV1BtUG1rajFDMzdVOVdCQXlPZFJTRzJsYVEzSmg0QklEYklsMkZXLUVKWFA0OGJPNHJ0NHR3ZzR4MGY4V0tWU2plcHE4NjdweklKWUliOGvSAWZBVV95cUxQTlNDZUo0aXNsNEMzcWtPd1J4TXNfTDg3U1RUeGJ3WWVtZkJBRDZweWUyZ09zak5oMUMxVXI5TDVVb0ZZZFV4MnJfa2IxcEI3a19KdFRuWXY2VGdRQXg5bGNfcFU2MUE?oc=5",
       "published_at": "Mon, 28 Dec 2026 19:30:00 GMT",
       "publisher": "동아일보",
       "discovery_source": "google_news_rss"
@@ -2249,14 +2226,6 @@
     },
     {
       "topic": "dynamic:공격",
-      "title": "[美 쿠바 공격] \"中 대만 침공 명분 제공할 수도\" 공화 일각 우려",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1BSmdFZTdya2NHMWxpcVZUZ3NqaDBvczJxUzBPRk5ncXRLR293Y1Z2NkdnRnhRM3kwRkVUbnhyVm5pQk1zYTBmSjU0TzZvMF9xR042MFEzR1dSNEnSAWBBVV95cUxQYlVZcTNGbExYRzlFZG52VkJKWXJXZ0hpUlZPN1JXYVBwRWl5V3FfeG00ampQZzg1OXFSSlU5VzEwaS1YNGpWNy1tT2Jsb1E4eFlFNnlHNFd2RGYzelF2T0M?oc=5",
-      "published_at": "Mon, 28 Dec 2026 18:22:47 GMT",
-      "publisher": "연합뉴스",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:공격",
       "title": "[뉴스초점] 트럼프, 결국 쿠바 공격…올해만 3번째 군사 행동",
       "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFA1UHJFVmpPQ2F3ZDVmRmswQnRSZmU1bXNXOWU0WXEwalp4bTRwTFFydkFlVkZ6N19wSlhfbDBJaXppTTBod2ZNZ05ERlZON2YtWF95cGNNdkhqcG1UWTBDYmpSV0RsVFE?oc=5",
       "published_at": "Mon, 28 Dec 2026 13:26:00 GMT",
@@ -2269,6 +2238,14 @@
       "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBVdmd6RlI1VTJ5Z0N5Uno2TTFIQThCaWdKckRBOTBieUNmall0eDlRTkJEY0sxNGpob1NQa1A1U1owT1ozd1dHYmdMS1Q0RDY2ZjVBcXVpQlJqQ3I4R3dodTEwdHFNa3lmMzFTVVB3MjJpLWE4?oc=5",
       "published_at": "Mon, 28 Dec 2026 19:10:38 GMT",
       "publisher": "연합뉴스 한민족센터",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:공격",
+      "title": "[美 쿠바 공격] \"中 대만 침공 명분 제공할 수도\" 공화 일각 우려",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1BSmdFZTdya2NHMWxpcVZUZ3NqaDBvczJxUzBPRk5ncXRLR293Y1Z2NkdnRnhRM3kwRkVUbnhyVm5pQk1zYTBmSjU0TzZvMF9xR042MFEzR1dSNEnSAWBBVV95cUxQYlVZcTNGbExYRzlFZG52VkJKWXJXZ0hpUlZPN1JXYVBwRWl5V3FfeG00ampQZzg1OXFSSlU5VzEwaS1YNGpWNy1tT2Jsb1E4eFlFNnlHNFd2RGYzelF2T0M?oc=5",
+      "published_at": "Mon, 28 Dec 2026 18:22:47 GMT",
+      "publisher": "연합뉴스",
       "discovery_source": "google_news_rss"
     },
     {
@@ -2325,94 +2302,6 @@
       "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1vcFc4aktDdzQyY29lUVA1N1RsaWE3NlV2bTRZOFZwNVg5ejNfWmNjTXNfMDZURTRlNG1aNDlaeDllZFVpMVVGU283VXZlVXdCakZyX21IWWxJaDTSAWBBVV95cUxNN3VHSnQzWXdYLXIwVDhmV2N4d0drWFhLMzJuT2NMRzVGV0hrdUZZVFcyYWJlb3JfM0NBWWRqSTlTVi14QzctUHFFWHUzQm1rTDRpRlV4bE5VRmxNbW9PX1k?oc=5",
       "published_at": "Mon, 28 Dec 2026 15:48:34 GMT",
       "publisher": "연합뉴스",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:공격",
-      "title": "[美 쿠바 공격] 쿠바계 이민2세 루비오 \"변화 시작돼야\" 정권교체 촉구",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9PTUxSRmZDRmwtVDhpd0FkQzh2ZmprTGFaMDJaTGFMRS1LSWZkNGJ1bndfVFlSTDdTSEktY295eERlSUc5WjRXSG5tajVwSVlQb0FRXzd0TW9Ka0nSAWBBVV95cUxOZVBPV3JHaEdzLWNzVXI3a1dQWkxwcFp3cGkteWJKRm05aFRZTWhhelhTbnE1TmZoaERBRkdMLUdwQmVWeHVyZTRvcWdyd1N5T0xyUU8wQWt5bmJ1dld1TmY?oc=5",
-      "published_at": "Mon, 28 Dec 2026 16:27:51 GMT",
-      "publisher": "연합뉴스",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:공격",
-      "title": "[美 쿠바 공격] '좌파 동지' 멕시코·브라질, 美 공습 일제 규탄",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE9XTEJpYU16M1dUU25lQVJrVVRZVEJ0VTY2MF96X1V2M3dGZ2JfUEZOc2ZMRHhGcTRxSW14ZV9ZX0ZjOEFkTndMWTlVYmtaYi1VSF9sMVQ5cndueUnSAWBBVV95cUxQSnBmel85SzM1XzFLQlZCcW9FS0dMSlFlNHVZY2pubDJnNzdqNUQtVzVTWG1GandnWGJoWDVVRC03ZklySHViMnlVckRRREVRT2dHZ1dpa1VDbE02QnVTdGs?oc=5",
-      "published_at": "Mon, 28 Dec 2026 12:56:33 GMT",
-      "publisher": "연합뉴스",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:경고",
-      "title": "“내년 체르노빌급 재앙 가능성”… 노벨상 ‘AI 대부’ 힌턴의 경고",
-      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5Pcy1leXNQVWcyNk1fOEptaE9kX2luVWphb0hPTS01d0RPZ29xLVBXbWV5MmM0eEhqNmlycHpYU3F1cm81N3FmZTVLdllXYnYxZkZleG9KSnFPY2oyOGx1M1V5QVVTTkZuT1pKTzZJYU8zaHF4UHfSAWZBVV95cUxPVUJGMTN5NVJ2aUFTNUlCT2JLeVEwOUlVSUVhMndtYUxQNElnOHdWOUVySzQ1MEtxYVczWXNka1JxcTNHLVZKemNzX2NUZGZ4bUNVU0VnNndKTzExbjJ1bTBITjZvcFE?oc=5",
-      "published_at": "Mon, 28 Dec 2026 19:30:00 GMT",
-      "publisher": "동아일보",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:경고",
-      "title": "美 쿠바 전격 공습‥트럼프 \"추가 공격 가능\" 경고",
-      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9Ed0Y5eDlocFV6RFlJV1R4blVvZ1lqa1BSX05WZUd5aFZwMTdOVHBfZXB4RWk0X1VvTl9OMW9IR3R2bXN4aEJuX243RmExZURnVDc1cV9ra1RESUpEZUU2cmZaQkkyZXBpVlE4V1NLOEpYcms5eHfSAXZBVV95cUxNY2VNT0pzbFZ0aF95ekNxVDZxdlIwMThDY09xQmZqNkxhOXVLS3NlTmdqd3JDUGlWc3Y4Rzh0N28xSUU3SDY5Szl4ZjBOcGI2TUNYbl9OX2hZV3ZmRlBjbHpLOFBabjUtOGd0a0tBdV9hVEFQOVVR?oc=5",
-      "published_at": "Mon, 28 Dec 2026 07:18:43 GMT",
-      "publisher": "MBC 뉴스",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:경고",
-      "title": "트럼프, 쿠바에 \"보복 시도 말라\" 경고...추가 공격 자제 시사",
-      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE5JZkVUOERLbzdHU2NtbUkzZjFJQ0o1R0R4UE40MENzcEFQQmptT3N1SXRSX3R1dG4yd2JXdlBPV2N2WXFiYzJCQUticGhvWTZXUmdLN0R2dHB6NDlOT1E?oc=5",
-      "published_at": "Mon, 28 Dec 2026 16:55:00 GMT",
-      "publisher": "YTN",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:경고",
-      "title": "트럼프 \"쿠바 추가 공격할 생각은 없다\"…보복시 대응 경고",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBHa3M1QVl2dFZyS09FRUxhMUFxU0FlbmZmb0RJUVBMeHlCYzgtc2VVMHRlZGhtV1pjU0JOQ2xKV1Fzakpnd2ZEUUZZYl80ZWR2bEM1bGlyZDNVRUXSAWBBVV95cUxNY0ZrbVRYNklUNzUyVzRxSi1TVW9ucm1tTGJhLUJBd1FYMU5yeG9jSzlUQVh2aE5fNFZuNkJZSnhETkhrWHpibWpRRFJJR0hNYWpLYWJ2Z3FVYVJvOEFYNXI?oc=5",
-      "published_at": "Mon, 28 Dec 2026 09:14:37 GMT",
-      "publisher": "연합뉴스",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:경고",
-      "title": "트럼프 \"쿠바 추가 공격 안해\"…보복시 대응 경고",
-      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFA1X3k5bUR6MU9QMzN1TFExVWhuY3RMaGEweUxxLTNxYXItVkNnSmhWYnd5SGZYRHBMQXVETk8tbXNzVlkwOEpwMkc5alBsTHB1bGVCdWx3VUd1U1V1WlBMYmV4RDMtT1U?oc=5",
-      "published_at": "Mon, 28 Dec 2026 09:27:00 GMT",
-      "publisher": "연합뉴스TV",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:경고",
-      "title": "AI 대부의 경고‥\"내년 체르노빌 같은 재앙 가능성\"",
-      "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9acXZRSmN4SFE5MmtFWnpsRXVLSTZFQUVoZlBrR1RxT0RnOTN6QXFuakJid0xnRmJQam1fVWYyZjJFS0NrVTNEeTRhbGttdTg1cnVxYmtJdkRvZmZSa2xlUTdCdm1kU2ZzZUZDSG9IRVhNWW1GTE41Umdn0gF6QVVfeXFMT2tqeUVDVVc4bjExZFRDSHJKdC1vZHdhNG5MMG9lM09pMUZYTDdibUFtdmVVN3NjaEVGXzN4VV82UERMbERLWWQ1WVJxS0hndk8xUGZEOXh2NzlkbE9Gc3FiMnY2Um81WG1ONnhmMHdLbXZDUUdZWHRGM1E?oc=5",
-      "published_at": "Mon, 28 Dec 2026 08:08:33 GMT",
-      "publisher": "MBC 뉴스",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:달러",
-      "title": "내년 1인당 GDP 5만 달러 '눈앞'...민생 체감은 미흡",
-      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPZzYtX0k0SHgyLWU2RmM5X1JSM2lxTUJDMC1rYk9XYXNFbDRReFpoV0FwLUZsUGpsQ2JZdUdfY3NERnVnNHZDZHhYYk15MkhMU0I2dURrNGhaRnp5WHhEaWpDNUNnX2VoejdzMXFOMEw3V0FLY0lZcDQ3RmZXd3YxcG9UbVpNWWVMSjlDdA?oc=5",
-      "published_at": "Mon, 28 Dec 2026 07:04:23 GMT",
-      "publisher": "YTN 사이언스",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:달러",
-      "title": "원·달러 환율, 1.7원 오른 1335.8원",
-      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNQWlPSTBVUVpLcFZ4SDE2QUJDU1B6UHhhYjktdlItWnNrMlBKYzdKWWtYSF9LSC0wUjJzdE43QUNrc0R6ejlhTDVTV0JGT2lPNGVvZkNTaEYtLVhWVkZUZDVwWndlemo1ektQbl9LekI3eTRXTC12NXk1WjdvWVlOUnJDMWdYZ9IBmgFBVV95cUxQU1FCcWRXMHlrWDltUGhHOHlDcldTLTlXR1dRdUNsRjdyTnF3VTRHNGxoSFB4Vk1ZNnBvZjltMFZvdDBVRkU0WDBmVDVIb2hIS1RwTHA4UjBTUzNBZTFqY3JQUS0zRmdXVVhwT0xhSE9UdjdKWGFDRmdtdlZycUR5SHNnVmdMY3J0QnpoQ2dmTklVSDI5bjd6Y0JB?oc=5",
-      "published_at": "Mon, 28 Dec 2026 06:37:00 GMT",
-      "publisher": "Chosunbiz",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:달러",
-      "title": "국민銀 \"美 쿠바 공습에 배당 역송금까지…달러-원 상승 압력\"",
-      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5yNU5KeEs5a0FRUlFDNlpId2YzbXFHQnJpb3g0Sm9wZ3czejNuRlRMcTZDOXA3V1Z2Qjc2blgtWHVIRDNVSW1odWlfMF9PcDZHcUFTTEZjc0pOa090dWMwYXdMU0pJbmhFN0xIVlVjcko?oc=5",
-      "published_at": "Mon, 28 Dec 2026 12:32:30 GMT",
-      "publisher": "연합인포맥스",
       "discovery_source": "google_news_rss"
     },
     {
@@ -2478,6 +2367,30 @@
       "published_at": "Mon, 28 Dec 2026 15:07:32 GMT",
       "publisher": "연합인포맥스",
       "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:달러",
+      "title": "내년 1인당 GDP 5만 달러 '눈앞'...민생 체감은 미흡",
+      "url": "https://news.google.com/rss/articles/CBMijAFBVV95cUxPZzYtX0k0SHgyLWU2RmM5X1JSM2lxTUJDMC1rYk9XYXNFbDRReFpoV0FwLUZsUGpsQ2JZdUdfY3NERnVnNHZDZHhYYk15MkhMU0I2dURrNGhaRnp5WHhEaWpDNUNnX2VoejdzMXFOMEw3V0FLY0lZcDQ3RmZXd3YxcG9UbVpNWWVMSjlDdA?oc=5",
+      "published_at": "Mon, 28 Dec 2026 07:04:23 GMT",
+      "publisher": "YTN 사이언스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:달러",
+      "title": "원·달러 환율, 1.7원 오른 1335.8원",
+      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxNQWlPSTBVUVpLcFZ4SDE2QUJDU1B6UHhhYjktdlItWnNrMlBKYzdKWWtYSF9LSC0wUjJzdE43QUNrc0R6ejlhTDVTV0JGT2lPNGVvZkNTaEYtLVhWVkZUZDVwWndlemo1ektQbl9LekI3eTRXTC12NXk1WjdvWVlOUnJDMWdYZ9IBmgFBVV95cUxQU1FCcWRXMHlrWDltUGhHOHlDcldTLTlXR1dRdUNsRjdyTnF3VTRHNGxoSFB4Vk1ZNnBvZjltMFZvdDBVRkU0WDBmVDVIb2hIS1RwTHA4UjBTUzNBZTFqY3JQUS0zRmdXVVhwT0xhSE9UdjdKWGFDRmdtdlZycUR5SHNnVmdMY3J0QnpoQ2dmTklVSDI5bjd6Y0JB?oc=5",
+      "published_at": "Mon, 28 Dec 2026 06:37:00 GMT",
+      "publisher": "Chosunbiz",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:달러",
+      "title": "국민銀 \"美 쿠바 공습에 배당 역송금까지…달러-원 상승 압력\"",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE5yNU5KeEs5a0FRUlFDNlpId2YzbXFHQnJpb3g0Sm9wZ3czejNuRlRMcTZDOXA3V1Z2Qjc2blgtWHVIRDNVSW1odWlfMF9PcDZHcUFTTEZjc0pOa090dWMwYXdMU0pJbmhFN0xIVlVjcko?oc=5",
+      "published_at": "Mon, 28 Dec 2026 12:32:30 GMT",
+      "publisher": "연합인포맥스",
+      "discovery_source": "google_news_rss"
     }
   ],
   "handoff_queries": [
@@ -2485,14 +2398,14 @@
     "코스피 코스닥 거래대금 상위 상승률 상위 공시 뉴스",
     "한국 증시 오늘 새 공시 수주 계약 정책 변화",
     "미국 증시 금리 환율 원자재 변화 한국 증시 영향",
-    "쿠바 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응",
     "반도체 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응",
+    "쿠바 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응",
     "트럼프 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응",
     "AI 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응",
     "공격 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응",
-    "경고 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응",
     "규제 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응",
-    "달러 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응"
+    "달러 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응",
+    "경고 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응"
   ],
   "dynamic_query_terms": [
     "쿠바",
@@ -2501,135 +2414,117 @@
     "AI",
     "공격",
     "경고",
-    "달러",
-    "규제"
+    "규제",
+    "달러"
   ],
   "hot_topic_candidates": [
     {
-      "term": "쿠바",
-      "count": 58,
-      "publisher_count": 23,
-      "independent_story_count_estimate": 48,
-      "syndication_ratio_estimate": 0.172,
+      "term": "반도체",
+      "count": 46,
+      "publisher_count": 35,
+      "independent_story_count_estimate": 43,
+      "syndication_ratio_estimate": 0.065,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 53,
-      "delta": 5,
-      "score": 144,
+      "previous_count": 47,
+      "delta": -1,
+      "score": 127,
+      "examples": [
+        "美 쿠바 공습에 반도체 규제까지…산타랠리 제동걸리나[월가 업&다운]",
+        "美 대중 반도체 규제 강화…국내 반도체·장비·AI 업계 셈법 복잡",
+        "AI 데이터센터가 무역적자 키웠다…HBM·반도체 장비주 주목"
+      ],
+      "article_velocity": 0,
+      "hot_score": 245
+    },
+    {
+      "term": "쿠바",
+      "count": 52,
+      "publisher_count": 23,
+      "independent_story_count_estimate": 45,
+      "syndication_ratio_estimate": 0.135,
+      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+      "previous_count": 58,
+      "delta": -6,
+      "score": 127,
       "examples": [
         "美 쿠바 공습에 반도체 규제까지…산타랠리 제동걸리나[월가 업&다운]",
         "트럼프, 쿠바 정밀 타격…방산주에 지정학적 긴장 프리미엄 붙나",
         "트럼프 쿠바 공습 소식에 달러 강세 지속·가상화폐 가격 하락"
       ],
-      "article_velocity": 5,
-      "hot_score": 268
-    },
-    {
-      "term": "반도체",
-      "count": 47,
-      "publisher_count": 35,
-      "independent_story_count_estimate": 44,
-      "syndication_ratio_estimate": 0.064,
-      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 46,
-      "delta": 1,
-      "score": 130,
-      "examples": [
-        "美 쿠바 공습에 반도체 규제까지…산타랠리 제동걸리나[월가 업&다운]",
-        "[주간증시일정] FOMC 의사록·반도체 규제·배당락, 연말 수급과 CES 2027",
-        "美 대중 반도체 규제 강화…국내 반도체·장비·AI 업계 셈법 복잡"
-      ],
-      "article_velocity": 1,
-      "hot_score": 253
+      "article_velocity": 0,
+      "hot_score": 233
     },
     {
       "term": "트럼프",
-      "count": 46,
-      "publisher_count": 27,
-      "independent_story_count_estimate": 37,
-      "syndication_ratio_estimate": 0.196,
+      "count": 41,
+      "publisher_count": 26,
+      "independent_story_count_estimate": 36,
+      "syndication_ratio_estimate": 0.122,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 43,
-      "delta": 3,
-      "score": 122,
+      "previous_count": 46,
+      "delta": -5,
+      "score": 108,
       "examples": [
         "트럼프, 칩통제법 서명 없이 발효 허용 방침…삼성전자·SK하이닉스 촉각",
         "트럼프, 쿠바 정밀 타격…방산주에 지정학적 긴장 프리미엄 붙나",
         "트럼프 쿠바 공습 소식에 달러 강세 지속·가상화폐 가격 하락"
       ],
-      "article_velocity": 3,
-      "hot_score": 223
+      "article_velocity": 0,
+      "hot_score": 201
     },
     {
       "term": "AI",
-      "count": 32,
-      "publisher_count": 27,
-      "independent_story_count_estimate": 32,
+      "count": 31,
+      "publisher_count": 26,
+      "independent_story_count_estimate": 31,
       "syndication_ratio_estimate": 0.0,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 33,
+      "previous_count": 32,
       "delta": -1,
-      "score": 91,
+      "score": 88,
       "examples": [
         "인터엑스 주가 8% 상승…상장 첫날 기관 37만주 매도, 피지컬 AI 성장과 수급 변수",
         "美 대중 반도체 규제 강화…국내 반도체·장비·AI 업계 셈법 복잡",
         "[데이터센터 REPORT ⑥] 엔비디아가 바꾼 산업지도… AI 데이터센터의 새로운 생태계"
       ],
       "article_velocity": 0,
-      "hot_score": 182
+      "hot_score": 176
     },
     {
       "term": "공격",
-      "count": 35,
-      "publisher_count": 16,
-      "independent_story_count_estimate": 31,
-      "syndication_ratio_estimate": 0.114,
+      "count": 31,
+      "publisher_count": 15,
+      "independent_story_count_estimate": 29,
+      "syndication_ratio_estimate": 0.065,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 33,
-      "delta": 2,
-      "score": 88,
+      "previous_count": 35,
+      "delta": -4,
+      "score": 77,
       "examples": [
         "[美 쿠바 공격] 달러 강세·비트코인 3% 넘게 하락…\"안전자산 선호 심리 확산\"",
         "트럼프, 쿠바 공습 후 추가 공격 경고…다우·S&P500·나스닥 약보합권",
         "단돈 30달러에 AI비서를 해커로… 5일간 세계 금융기관 25곳 공격"
       ],
-      "article_velocity": 2,
-      "hot_score": 168
-    },
-    {
-      "term": "경고",
-      "count": 22,
-      "publisher_count": 19,
-      "independent_story_count_estimate": 17,
-      "syndication_ratio_estimate": 0.227,
-      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 23,
-      "delta": -1,
-      "score": 63,
-      "examples": [
-        "靑, 한미회담 관련 허위 내용 확산에 경고... \"반복되면 법적 대응 검토\"",
-        "靑 “한미회담 허위뉴스 엄중 경고…반복하면 법적 대응\"",
-        "청와대, 순방 기자단 간담회 왜곡 지라시 유포에 “엄중 대응” 경고"
-      ],
       "article_velocity": 0,
-      "hot_score": 111
+      "hot_score": 148
     },
     {
       "term": "규제",
-      "count": 18,
-      "publisher_count": 16,
-      "independent_story_count_estimate": 16,
-      "syndication_ratio_estimate": 0.111,
+      "count": 19,
+      "publisher_count": 17,
+      "independent_story_count_estimate": 17,
+      "syndication_ratio_estimate": 0.105,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 17,
+      "previous_count": 18,
       "delta": 1,
-      "score": 53,
+      "score": 56,
       "examples": [
+        "한국지식재산연구원, 특허 해외 이전에도 규제 가능...“기술보호·성과활용 균형 필요”",
         "미국, 외국산 전력설비 규제 본격화…한국 수출 영향은",
-        "[안치홍 칼럼] ①중국이 먼저 밟은 '수수료 규제 3종 세트'… 한국 GA 시장, 구조적 생존위기 맞았다",
-        "[주간증시일정] FOMC 의사록·반도체 규제·배당락, 연말 수급과 CES 2027"
+        "[안치홍 칼럼] ①중국이 먼저 밟은 '수수료 규제 3종 세트'… 한국 GA 시장, 구조적 생존위기 맞았다"
       ],
       "article_velocity": 1,
-      "hot_score": 102
+      "hot_score": 108
     },
     {
       "term": "달러",
@@ -2644,28 +2539,46 @@
       "examples": [
         "트럼프의 '900억 달러' 압박, 40년 전 미일 반도체협정이 떠오른다",
         "[아듀! 2026] K반도체가 쓴 수출 1조 달러 신화…양극화 해소는 '숙제'",
-        "[뉴욕 금가격] 위험회피 속 달러 강세에 하락…1.3%↓"
+        "[뉴욕 금가격] 위험회피 속 달러 강세에 하락…1.3%↓ |"
       ],
       "article_velocity": 0,
       "hot_score": 88
     },
     {
+      "term": "경고",
+      "count": 16,
+      "publisher_count": 16,
+      "independent_story_count_estimate": 14,
+      "syndication_ratio_estimate": 0.125,
+      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+      "previous_count": 22,
+      "delta": -6,
+      "score": 48,
+      "examples": [
+        "靑, 한미회담 관련 허위 내용 확산에 경고... \"반복되면 법적 대응 검토\"",
+        "靑 “한미회담 허위뉴스 엄중 경고…반복하면 법적 대응\"",
+        "청와대, 순방 기자단 간담회 왜곡 지라시 유포에 “엄중 대응” 경고"
+      ],
+      "article_velocity": 0,
+      "hot_score": 90
+    },
+    {
       "term": "공습",
-      "count": 14,
+      "count": 12,
       "publisher_count": 10,
-      "independent_story_count_estimate": 11,
-      "syndication_ratio_estimate": 0.214,
+      "independent_story_count_estimate": 10,
+      "syndication_ratio_estimate": 0.167,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
       "previous_count": 14,
-      "delta": 0,
-      "score": 38,
+      "delta": -2,
+      "score": 34,
       "examples": [
         "트럼프 쿠바 공습 소식에 달러 강세 지속·가상화폐 가격 하락",
         "트럼프 쿠바 공습 소식에 달러강세·가상화폐 가격 하락",
         "트럼프, 쿠바 공습 후 추가 공격 경고…다우·S&P500·나스닥 약보합권"
       ],
       "article_velocity": 0,
-      "hot_score": 67
+      "hot_score": 62
     },
     {
       "term": "공습에",
@@ -2674,33 +2587,15 @@
       "independent_story_count_estimate": 10,
       "syndication_ratio_estimate": 0.231,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 12,
-      "delta": 1,
-      "score": 35,
+      "previous_count": 13,
+      "delta": 0,
+      "score": 34,
       "examples": [
         "美 쿠바 공습에 반도체 규제까지…산타랠리 제동걸리나[월가 업&다운]",
         "미 쿠바 공습에 원·달러 환율 1,340선 돌파",
         "쿠바 공습에 미·중 갈등까지…다시 힘받는 ‘킹달러’"
       ],
-      "article_velocity": 1,
-      "hot_score": 63
-    },
-    {
-      "term": "추가",
-      "count": 11,
-      "publisher_count": 8,
-      "independent_story_count_estimate": 8,
-      "syndication_ratio_estimate": 0.273,
-      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 9,
-      "delta": 2,
-      "score": 32,
-      "examples": [
-        "[도쿄환시] 달러-엔 상승…BOJ 추가 금리인상 신중론",
-        "트럼프, 쿠바 공습 후 추가 공격 경고…다우·S&P500·나스닥 약보합권",
-        "일본은행, 엔화 약세에 인플레 우려 확대…추가 금리 인상 가능성"
-      ],
-      "article_velocity": 2,
+      "article_velocity": 0,
       "hot_score": 59
     },
     {
@@ -2710,16 +2605,34 @@
       "independent_story_count_estimate": 10,
       "syndication_ratio_estimate": 0.0,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 9,
-      "delta": 1,
-      "score": 31,
+      "previous_count": 10,
+      "delta": 0,
+      "score": 30,
       "examples": [
         "트럼프, 칩통제법 서명 없이 발효 허용 방침…삼성전자·SK하이닉스 촉각",
         "트럼프, 대중 반도체 봉쇄법 서명 거부하고도 발효 허용…미중 무역휴전·한국 장비업계 150일 카운트다운",
         "트럼프, “對中 칩 수출통제법 서명 안 해…반도체 보호 권한 이미 있어”"
       ],
-      "article_velocity": 1,
-      "hot_score": 64
+      "article_velocity": 0,
+      "hot_score": 60
+    },
+    {
+      "term": "수출",
+      "count": 10,
+      "publisher_count": 9,
+      "independent_story_count_estimate": 10,
+      "syndication_ratio_estimate": 0.0,
+      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+      "previous_count": 10,
+      "delta": 0,
+      "score": 29,
+      "examples": [
+        "미국, 외국산 전력설비 규제 본격화…한국 수출 영향은",
+        "[아듀! 2026] K반도체가 쓴 수출 1조 달러 신화…양극화 해소는 '숙제'",
+        "D램 수출 526% 급증, SSD 534% 증가…반도체 실적 기대 커졌다"
+      ],
+      "article_velocity": 0,
+      "hot_score": 58
     }
   ],
   "sector_selection": {
