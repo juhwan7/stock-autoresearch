@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2027-01-01T05:22:01.245699+09:00",
+  "generated_at": "2027-01-01T05:31:28.344133+09:00",
   "purpose": "10분 비AI 시장·뉴스 단서 센서. :00/:30 A/B Supervisor의 탐색 힌트이며 사실 확정 엔진이 아님.",
   "source_status": {
     "google_news:kr_market_broad": {
@@ -33,12 +33,14 @@
       "auto_repair": null
     },
     "google_news:kr_energy_power": {
-      "status": "error",
-      "error": "HTTPError"
+      "status": "ok",
+      "count": 1,
+      "auto_repair": "retry_without_when_filter"
     },
     "google_news:kr_bio_health": {
-      "status": "error",
-      "error": "HTTPError"
+      "status": "ok",
+      "count": 8,
+      "auto_repair": null
     },
     "google_news:kr_defense_shipbuilding": {
       "status": "ok",
@@ -71,12 +73,14 @@
       "auto_repair": null
     },
     "google_news:japan_boj_fx": {
-      "status": "error",
-      "error": "HTTPError"
+      "status": "ok",
+      "count": 1,
+      "auto_repair": null
     },
     "google_news:europe_debt_ecb": {
-      "status": "error",
-      "error": "HTTPError"
+      "status": "empty",
+      "count": 0,
+      "auto_repair": "retry_without_when_filter"
     },
     "google_news:global_ai_tech": {
       "status": "empty",
@@ -93,19 +97,19 @@
       "count": 13,
       "term": "트럼프"
     },
-    "google_news:dynamic:AI": {
-      "status": "error",
-      "error": "HTTPError",
-      "term": "AI"
-    },
     "google_news:dynamic:수출": {
       "status": "ok",
       "count": 20,
       "term": "수출"
     },
+    "google_news:dynamic:이란": {
+      "status": "error",
+      "error": "HTTPError",
+      "term": "이란"
+    },
     "google_news:dynamic:관세": {
-      "status": "ok",
-      "count": 20,
+      "status": "error",
+      "error": "HTTPError",
       "term": "관세"
     },
     "google_news:dynamic:달러": {
@@ -113,20 +117,20 @@
       "count": 20,
       "term": "달러"
     },
-    "google_news:dynamic:이란": {
-      "status": "ok",
-      "count": 15,
-      "term": "이란"
-    },
     "google_news:dynamic:규제": {
       "status": "ok",
-      "count": 9,
+      "count": 10,
       "term": "규제"
     },
     "google_news:dynamic:공격": {
       "status": "ok",
       "count": 20,
       "term": "공격"
+    },
+    "google_news:dynamic:AI": {
+      "status": "ok",
+      "count": 20,
+      "term": "AI"
     },
     "naver_news_api": {
       "status": "needs_credentials"
@@ -149,9 +153,9 @@
     }
   },
   "source_summary": {
-    "ok_or_partial": 18,
-    "failed": 6,
-    "degraded": 3
+    "ok_or_partial": 20,
+    "failed": 3,
+    "degraded": 4
   },
   "naver_indices": {
     "KOSPI": "5,177.80",
@@ -163,47 +167,65 @@
     "kr_policy_economy": 30,
     "kr_diplomacy_summit": 16,
     "kr_semiconductor_ai": 9,
+    "kr_energy_power": 1,
+    "kr_bio_health": 7,
     "kr_defense_shipbuilding": 1,
     "global_market": 27,
     "global_diplomacy_summit": 30,
     "us_macro_rates": 2,
     "global_energy_middle_east": 1,
     "us_china_trade_ai": 2,
+    "japan_boj_fx": 1,
     "dynamic:트럼프": 12,
     "dynamic:수출": 16,
-    "dynamic:관세": 7,
-    "dynamic:달러": 3,
-    "dynamic:이란": 6,
+    "dynamic:달러": 4,
     "dynamic:규제": 7,
-    "dynamic:공격": 7
+    "dynamic:공격": 13,
+    "dynamic:AI": 20
   },
   "trending_terms": [
     {
       "term": "트럼프",
-      "count": 48,
-      "publisher_count": 28,
-      "independent_story_count_estimate": 41,
-      "syndication_ratio_estimate": 0.146,
+      "count": 44,
+      "publisher_count": 25,
+      "independent_story_count_estimate": 37,
+      "syndication_ratio_estimate": 0.159,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 45,
-      "delta": 3,
-      "score": 127,
+      "previous_count": 48,
+      "delta": -4,
+      "score": 113,
       "examples": [
         "“두 배 올리겠다” 트럼프 압박 속…외교장관, 알래스카 주지사 만나 “긴밀 소통”",
         "[팩트체크] 李·트럼프 마러라고 회담, 아시아 정상 최초는 아니다",
-        "월드뉴스 | 이 대통령에 “이 사람”...트럼프, 또 ‘나홀로 라이브 쇼’ 30분"
+        "[뉴욕유가] 트럼프 이란 공습 재개 검토에 급등…WTI 5.91%↑"
+      ]
+    },
+    {
+      "term": "AI",
+      "count": 26,
+      "publisher_count": 18,
+      "independent_story_count_estimate": 25,
+      "syndication_ratio_estimate": 0.038,
+      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+      "previous_count": 12,
+      "delta": 14,
+      "score": 84,
+      "examples": [
+        "2027년 국내생산세액공제 신설·지방 R&D 세제 우대… 제조 AI·피지컬 AI 실증 본격화",
+        "오준호 “세계가 아직 정하지 않은 휴머노이드 표준… 한국이 선점할 기회” [규제를 넘어, AI 미래를 열다]",
+        "임준호 “세계가 인정하는 반려동물 비문 인식 기술, 정작 한국에서는 못 쓴다” [규제를 넘어, AI 미래를 열다]"
       ]
     },
     {
       "term": "수출",
-      "count": 20,
-      "publisher_count": 19,
-      "independent_story_count_estimate": 20,
+      "count": 17,
+      "publisher_count": 16,
+      "independent_story_count_estimate": 17,
       "syndication_ratio_estimate": 0.0,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
       "previous_count": 20,
-      "delta": 0,
-      "score": 59,
+      "delta": -3,
+      "score": 50,
       "examples": [
         "체코 원전 기자재 수출 앞둔 국내 기업, EU 환경규제도 챙겨야",
         "국내 바이오 CDMO 규제지원법 오늘 시행…수출 기반 넓힌다",
@@ -212,46 +234,78 @@
     },
     {
       "term": "이란",
-      "count": 21,
+      "count": 19,
       "publisher_count": 10,
-      "independent_story_count_estimate": 18,
-      "syndication_ratio_estimate": 0.143,
+      "independent_story_count_estimate": 16,
+      "syndication_ratio_estimate": 0.158,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 19,
-      "delta": 2,
-      "score": 54,
+      "previous_count": 21,
+      "delta": -2,
+      "score": 48,
       "examples": [
         "미 달러화 강세…이란 타격 검토에 DXY 107선 안착",
         "[뉴욕유가] 트럼프 이란 공습 재개 검토에 급등…WTI 5.91%↑",
-        "국제유가 5%대 폭등…트럼프 이란 재공격 검토에 원유시장 출렁"
+        "뉴욕증시, 美 이란 추가 공격 가능성에 하락 출발…나스닥 0.15%↓"
+      ]
+    },
+    {
+      "term": "신년사",
+      "count": 12,
+      "publisher_count": 9,
+      "independent_story_count_estimate": 12,
+      "syndication_ratio_estimate": 0.0,
+      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+      "previous_count": 0,
+      "delta": 12,
+      "score": 45,
+      "examples": [
+        "[신년사] 한국콜드체인협회 서병륜 회장 “콜드체인업계, 냉매 규제 강화에 대비해 친환경 냉매 전환 서둘러야”",
+        "김종현 한국핀테크산업협회장 “전자금융·지급결제 규제 합리화 추진” [2027 신년사]",
+        "[신년사] 한국핀테크산업협회 “규제 합리화·제도 불확실성 해소 추진”"
+      ]
+    },
+    {
+      "term": "공격",
+      "count": 17,
+      "publisher_count": 9,
+      "independent_story_count_estimate": 13,
+      "syndication_ratio_estimate": 0.235,
+      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+      "previous_count": 16,
+      "delta": 1,
+      "score": 44,
+      "examples": [
+        "뉴욕증시, 美 이란 추가 공격 가능성에 하락 출발…나스닥 0.15%↓",
+        "미국 이란 추가 공격 검토 국제유가 6% 급등…브렌트유 90달러 육박",
+        "\"트럼프, 이란 공격 재개 검토…각료회의 열어\""
       ]
     },
     {
       "term": "관세",
-      "count": 19,
-      "publisher_count": 15,
-      "independent_story_count_estimate": 16,
-      "syndication_ratio_estimate": 0.158,
+      "count": 15,
+      "publisher_count": 13,
+      "independent_story_count_estimate": 12,
+      "syndication_ratio_estimate": 0.2,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 20,
-      "delta": -1,
-      "score": 53,
+      "previous_count": 19,
+      "delta": -4,
+      "score": 43,
       "examples": [
+        "[2026 제약바이오 10대 뉴스] '기술수출·K비만약'에 웃고 '약가 인하·美 관세'에 울고",
         "트럼프, 중국차 미국 판매 금지법 서명…정제구리에는 15% 관세",
-        "트럼프, 정제 구리에 15% 관세...글로벌 가격 급등",
-        "트럼프, 중국산 자동차 美 시장 진입 금지법 서명… 수입 정제 구리에도 관세 15% 부과"
+        "트럼프, 정제 구리에 15% 관세...글로벌 가격 급등"
       ]
     },
     {
       "term": "달러",
-      "count": 15,
-      "publisher_count": 14,
-      "independent_story_count_estimate": 14,
-      "syndication_ratio_estimate": 0.067,
+      "count": 14,
+      "publisher_count": 13,
+      "independent_story_count_estimate": 13,
+      "syndication_ratio_estimate": 0.071,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 17,
-      "delta": -2,
-      "score": 44,
+      "previous_count": 15,
+      "delta": -1,
+      "score": 41,
       "examples": [
         "달러, 연준 추가 금리 인상 전망에 21개월 만에 최고…연간 6% 상승｜Global Money Club",
         "2026년 마지막날 원·달러 환율 1,325.9원 마감",
@@ -269,41 +323,57 @@
       "delta": 0,
       "score": 41,
       "examples": [
+        "GLP-1 비만약 오남용 규제 수정안 마련…에페 포함",
         "[신년사] 한국콜드체인협회 서병륜 회장 “콜드체인업계, 냉매 규제 강화에 대비해 친환경 냉매 전환 서둘러야”",
-        "김종현 한국핀테크산업협회장 “전자금융·지급결제 규제 합리화 추진” [2027 신년사]",
-        "한국앤컴퍼니, 회장실 신설·법무조직 확대…그룹 혁신·규제 대응 강화"
+        "김종현 한국핀테크산업협회장 “전자금융·지급결제 규제 합리화 추진” [2027 신년사]"
       ]
     },
     {
-      "term": "공격",
-      "count": 16,
-      "publisher_count": 8,
-      "independent_story_count_estimate": 12,
-      "syndication_ratio_estimate": 0.25,
+      "term": "세계",
+      "count": 10,
+      "publisher_count": 10,
+      "independent_story_count_estimate": 9,
+      "syndication_ratio_estimate": 0.1,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 16,
-      "delta": 0,
-      "score": 40,
-      "examples": [
-        "미국 이란 추가 공격 검토 국제유가 6% 급등…브렌트유 90달러 육박",
-        "\"트럼프, 이란 공격 재개 검토…각료회의 열어\"",
-        "트럼프 \"이란 공격 여부 아직 결정 안했다\"(상보)"
-      ]
-    },
-    {
-      "term": "AI",
-      "count": 12,
-      "publisher_count": 9,
-      "independent_story_count_estimate": 11,
-      "syndication_ratio_estimate": 0.083,
-      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 28,
-      "delta": -16,
+      "previous_count": 7,
+      "delta": 3,
       "score": 33,
       "examples": [
-        "2027년 국내생산세액공제 신설·지방 R&D 세제 우대… 제조 AI·피지컬 AI 실증 본격화",
-        "오준호 “세계가 아직 정하지 않은 휴머노이드 표준… 한국이 선점할 기회” [규제를 넘어, AI 미래를 열다]",
-        "임준호 “세계가 인정하는 반려동물 비문 인식 기술, 정작 한국에서는 못 쓴다” [규제를 넘어, AI 미래를 열다]"
+        "세계 첫 'CDMO 규제지원법' 시행…바이오 글로벌 생산 허브 도약",
+        "[2027 산업 대전망] ④세계 재무장의 역설…한국 방산, 높아진 수출 문턱 넘을까",
+        "[전망 2027·세계 경제의 새 문법⑤] 美 국채로 달러 빌리는 방식 바뀐다"
+      ]
+    },
+    {
+      "term": "서명",
+      "count": 8,
+      "publisher_count": 6,
+      "independent_story_count_estimate": 5,
+      "syndication_ratio_estimate": 0.375,
+      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+      "previous_count": 0,
+      "delta": 8,
+      "score": 30,
+      "examples": [
+        "트럼프, 중국차 미국 판매 금지법 서명…정제구리에는 15% 관세",
+        "트럼프, 중국산 자동차 美 시장 진입 금지법 서명… 수입 정제 구리에도 관세 15% 부과",
+        "트럼프, 중국차 美판매 금지법 서명…정제구리 관세 15% 부과도"
+      ]
+    },
+    {
+      "term": "CDMO",
+      "count": 7,
+      "publisher_count": 7,
+      "independent_story_count_estimate": 5,
+      "syndication_ratio_estimate": 0.286,
+      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+      "previous_count": 0,
+      "delta": 7,
+      "score": 28,
+      "examples": [
+        "CDMO 규제지원법 31일 시행 … 한국, 글로벌 바이오의약품 생산 허브 도약 추진",
+        "세계 첫 'CDMO 규제지원법' 시행…바이오 글로벌 생산 허브 도약",
+        "국내 바이오 CDMO 규제지원법 오늘 시행…수출 기반 넓힌다"
       ]
     },
     {
@@ -323,67 +393,67 @@
       ]
     },
     {
-      "term": "구리",
-      "count": 9,
-      "publisher_count": 8,
-      "independent_story_count_estimate": 9,
+      "term": "새해",
+      "count": 6,
+      "publisher_count": 6,
+      "independent_story_count_estimate": 6,
       "syndication_ratio_estimate": 0.0,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 9,
-      "delta": 0,
-      "score": 26,
-      "examples": [
-        "뉴욕증시 개장 전 특징주...트럼프 구리 관세에 프리포트맥모란 11% 급등·유가 폭등에 항공·크루즈株↓",
-        "[속보] 트럼프 구리 15% 기습 관세…시세·광산주 폭등",
-        "트럼프, 2027년 1월 1일부터 구리 수입 관세 15% 부과"
-      ]
-    },
-    {
-      "term": "재개",
-      "count": 6,
-      "publisher_count": 4,
-      "independent_story_count_estimate": 3,
-      "syndication_ratio_estimate": 0.5,
-      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
       "previous_count": 0,
       "delta": 6,
-      "score": 22,
+      "score": 24,
       "examples": [
-        "[뉴욕유가] 트럼프 이란 공습 재개 검토에 급등…WTI 5.91%↑",
-        "트럼프, 이란 대규모 폭격 재개 여부에 \"아직 결정 안해\"",
-        "\"트럼프, 이란 공격 재개 검토…각료회의 열어\""
+        "새해 꼭 알아야 할 보건의료 제도…달라지는 혜택과 규제",
+        "북한에 손짓하는 미국, 새해 북미 회담 성사될까",
+        "JP모건 1월 11일 개막…글로벌 바이오 새해 첫 각축전"
       ]
     },
     {
-      "term": "금지법",
+      "term": "바이오",
       "count": 6,
-      "publisher_count": 4,
-      "independent_story_count_estimate": 3,
-      "syndication_ratio_estimate": 0.5,
-      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 0,
-      "delta": 6,
-      "score": 22,
-      "examples": [
-        "트럼프, 중국차 미국 판매 금지법 서명…정제구리에는 15% 관세",
-        "트럼프, 중국산 자동차 美 시장 진입 금지법 서명… 수입 정제 구리에도 관세 15% 부과",
-        "트럼프, 중국차 美판매 금지법 서명…정제구리 관세 15% 부과도"
-      ]
-    },
-    {
-      "term": "최대",
-      "count": 7,
-      "publisher_count": 7,
+      "publisher_count": 6,
       "independent_story_count_estimate": 6,
-      "syndication_ratio_estimate": 0.143,
+      "syndication_ratio_estimate": 0.0,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 7,
-      "delta": 0,
-      "score": 21,
+      "previous_count": 0,
+      "delta": 6,
+      "score": 24,
       "examples": [
-        "새해 401(k) 본인 납입 한도 2만5,500달러…60~63세는 최대 3만7,250달러",
-        "미 달러화, 연간 상승률 11년래 최대…매파 연준 덕",
-        "금·은, 사상 최고가 찍고 연간 17%·39% 폭락…달러 기준 역대 최대 낙폭"
+        "세계 첫 'CDMO 규제지원법' 시행…바이오 글로벌 생산 허브 도약",
+        "국내 바이오 CDMO 규제지원법 오늘 시행…수출 기반 넓힌다",
+        "[2026 제약·바이오 10대 뉴스] 약가 인하에 임상 실패…신약으로 버텼다"
+      ]
+    },
+    {
+      "term": "만에",
+      "count": 6,
+      "publisher_count": 6,
+      "independent_story_count_estimate": 6,
+      "syndication_ratio_estimate": 0.0,
+      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+      "previous_count": 0,
+      "delta": 6,
+      "score": 24,
+      "examples": [
+        "李대통령, 이틀 만에 또 ‘돌멩이’ 인용…김민석 “난 이름부터가 돌멩이”",
+        "달러, 연준 추가 금리 인상 전망에 21개월 만에 최고…연간 6% 상승｜Global Money Club",
+        "원·달러 환율, 7.1원 내린 1325.9원으로 마무리… 2주 만에 최저"
+      ]
+    },
+    {
+      "term": "중국차",
+      "count": 6,
+      "publisher_count": 5,
+      "independent_story_count_estimate": 3,
+      "syndication_ratio_estimate": 0.5,
+      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+      "previous_count": 0,
+      "delta": 6,
+      "score": 23,
+      "examples": [
+        "트럼프, 2042년까지 중국차 美 판매 금지‥중국 \"보호무역\" 반발",
+        "트럼프, 중국차 미국 판매 금지법 서명…정제구리에는 15% 관세",
+        "트럼프, 중국차 美판매 금지법 서명…정제구리 관세 15% 부과도"
       ]
     },
     {
@@ -403,55 +473,7 @@
       ]
     },
     {
-      "term": "세계",
-      "count": 7,
-      "publisher_count": 7,
-      "independent_story_count_estimate": 7,
-      "syndication_ratio_estimate": 0.0,
-      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 10,
-      "delta": -3,
-      "score": 21,
-      "examples": [
-        "세계 첫 'CDMO 규제지원법' 시행…바이오 글로벌 생산 허브 도약",
-        "[2027 산업 대전망] ④세계 재무장의 역설…한국 방산, 높아진 수출 문턱 넘을까",
-        "[전망 2027·세계 경제의 새 문법⑤] 美 국채로 달러 빌리는 방식 바뀐다"
-      ]
-    },
-    {
-      "term": "관세에",
-      "count": 7,
-      "publisher_count": 6,
-      "independent_story_count_estimate": 7,
-      "syndication_ratio_estimate": 0.0,
-      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 6,
-      "delta": 1,
-      "score": 21,
-      "examples": [
-        "트럼프 예상밖 관세에 구릿값 급등…광산주도 강세",
-        "트럼프 관세에 美 구리선물, 한때 18% 급등…방심하다 '허 찔려'",
-        "새해 15%, 내후년엔 30%…트럼프 기습 관세에 시장 '발칵'"
-      ]
-    },
-    {
-      "term": "환율",
-      "count": 5,
-      "publisher_count": 5,
-      "independent_story_count_estimate": 4,
-      "syndication_ratio_estimate": 0.2,
-      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 0,
-      "delta": 5,
-      "score": 20,
-      "examples": [
-        "2026년 마지막날 원·달러 환율 1,325.9원 마감",
-        "원·달러 환율, 7.1원 내린 1325.9원으로 마무리… 2주 만에 최저",
-        "마지막날 원/달러 환율 1,325.9원…올해 상고하저 '출렁'"
-      ]
-    },
-    {
-      "term": "폭등",
+      "term": "위협",
       "count": 5,
       "publisher_count": 5,
       "independent_story_count_estimate": 5,
@@ -461,41 +483,25 @@
       "delta": 5,
       "score": 20,
       "examples": [
-        "퍼실 1위 지켰지만 라비킷 694% 폭등… 세제 시장 지각변동",
-        "국제유가 5%대 폭등…트럼프 이란 재공격 검토에 원유시장 출렁",
-        "[속보] 트럼프 구리 15% 기습 관세…시세·광산주 폭등"
+        "중국 바이오제약 기술수출 올해 1900억달러 육박 … 글로벌 신약개발 주도권 위협",
+        "미국의 대쿠바 공격, 중남미 내 이란의 또 다른 전략적 거점 위협",
+        "이란 외무 \"美 공격 시 지역 전체에 대한 위협…전쟁 철저히 대비 중\""
       ]
     },
     {
-      "term": "정용진",
+      "term": "대응",
       "count": 5,
       "publisher_count": 5,
-      "independent_story_count_estimate": 4,
-      "syndication_ratio_estimate": 0.2,
+      "independent_story_count_estimate": 5,
+      "syndication_ratio_estimate": 0.0,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
       "previous_count": 0,
       "delta": 5,
       "score": 20,
       "examples": [
-        "정용진, 트럼프·머스크 만난다...미국 첨단산업 투자 협력 모색",
-        "정용진, 마러라고서 트럼프·머스크 만난다···미 첨단산업 투자 모색",
-        "정용진 회장, 트럼프 신년 행사 참석…美 첨단산업 투자 논의"
-      ]
-    },
-    {
-      "term": "시행",
-      "count": 5,
-      "publisher_count": 5,
-      "independent_story_count_estimate": 3,
-      "syndication_ratio_estimate": 0.4,
-      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 0,
-      "delta": 5,
-      "score": 20,
-      "examples": [
-        "CDMO 규제지원법 31일 시행 … 한국, 글로벌 바이오의약품 생산 허브 도약 추진",
-        "세계 첫 'CDMO 규제지원법' 시행…바이오 글로벌 생산 허브 도약",
-        "국내 바이오 CDMO 규제지원법 오늘 시행…수출 기반 넓힌다"
+        "한국앤컴퍼니, 회장실 신설·법무조직 확대…그룹 혁신·규제 대응 강화",
+        "우주 바이오헬스 규제 대응 전략",
+        "해양 SMR 안전규제 협력 본격화…한국·IMO 국제기준 대응 나선다"
       ]
     }
   ],
@@ -504,12 +510,12 @@
   "official_web_candidates": [],
   "public_batch_market": {
     "available": false,
-    "generated_at": "2027-01-01T05:21:29.329409+09:00",
+    "generated_at": "2027-01-01T05:31:23.052049+09:00",
     "status": "unavailable",
     "provider": "naver_public",
     "exact_1m_bars": false,
     "amount_method": "cumulative_trading_value_delta",
-    "elapsed_minutes_from_previous": 10.146078683333334,
+    "elapsed_minutes_from_previous": 9.895377333333332,
     "interval_leaders": [],
     "one_minute_samples_available": false,
     "minute_amount_exact": false,
@@ -536,65 +542,169 @@
     "minute_burst_leaders": [],
     "top10_share": null
   },
-  "item_count": 178,
+  "item_count": 201,
   "news_scan_target": 500,
   "query_group_count": 18,
-  "new_item_count": 7,
+  "new_item_count": 37,
   "new_items": [
     {
+      "topic": "kr_policy_economy",
+      "title": "GLP-1 비만약 오남용 규제 수정안 마련…에페 포함",
+      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9jMHJfLU4wRXFkQkJDRDZsUVFFOWNuaTkycl9uaE9acUtQQ2NmWnY1REpsZE1Ea2JzUG9CdWU0YjkzOVE4U1plT2ZnNGowRmFT?oc=5",
+      "published_at": "Thu, 31 Dec 2026 13:25:37 GMT",
+      "publisher": "데일리팜",
+      "discovery_source": "google_news_rss"
+    },
+    {
       "topic": "kr_diplomacy_summit",
-      "title": "월드뉴스 | 이 대통령에 “이 사람”...트럼프, 또 ‘나홀로 라이브 쇼’ 30분",
-      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOUmtlbUVPb2h5SkI2T1A2TnF2eDJ2OTNyakZPY3dOUWR5aGZCY0h4NDcxQmNDVlNpVHpVYVBLWDRHR1hCMTNweGRBaXE0eTR0OWhRZUJZSlZkSHhPRWpTWjlqQUJ0QkRhWWNtd002SGlsRG5YbjdRUmxQelJtQ3hGZmZZODNwU19ueHczTm9BVVMxX2VHcVhLWDZlN3BGczJma3U3ZWp1dnRWLWxf?oc=5",
-      "published_at": "Thu, 31 Dec 2026 13:16:01 GMT",
-      "publisher": "밴쿠버 중앙일보",
+      "title": "李대통령, G20·한미 정상회담 마치고 귀국길…국내 현안 산적",
+      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1BRURWZmUzd3hqU0JROUlsVjk0QkJoTV9TMVBmTFVwLW9GN0pXNGY5MF96SWRILUU1LVJaeGlFUTd0TjJVREcxZjBMVnNwLVJzczdzMnhrZHU1cWF2aTFiZV9BcXZqdUVVc0pEN3RhSjJvcDhuRElGUklRWV8?oc=5",
+      "published_at": "Thu, 31 Dec 2026 09:15:53 GMT",
+      "publisher": "쿠키뉴스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_energy_power",
+      "title": "[거래소 기관] 두산에너빌리티·효성중공업 집중 매수…전력 인프라 투자 확대",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBTUnBIYWZmZ3RlT3F3Mk83MHplY0pjWVdNTjBQc21xY2lsOXV2TWRuSURwLXZ0Qk1nWmkyX3NQTmltZXp6ZlplYUpEQVBMeVhQbTFVTS15UHd5Snhsck5IMy1IUDZmRlJOcUJtdlJFTUUwZUk?oc=5",
+      "published_at": "Tue, 29 Dec 2026 06:58:55 GMT",
+      "publisher": "핀포인트뉴스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_bio_health",
+      "title": "[2026 제약·바이오 10대 뉴스] 약가 인하에 임상 실패…신약으로 버텼다",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1YRmtZZGQyeW1sWlZrRmJianhVT1BYRzc4cElacFMyQzYtcXV2ay1mdVpwNHJsNThTLTVWb1ZMZ1BTZjRrSnpnQnhtZWE4RWx5QVY4N29SUlYyM001WmptV2g4TkpXOHZ3R3pETQ?oc=5",
+      "published_at": "Thu, 31 Dec 2026 08:32:59 GMT",
+      "publisher": "뉴스락",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_bio_health",
+      "title": "국산 비만약·CAR-T 시대 개막 … K바이오 뒤흔든 약가 대수술·첫 전면파업",
+      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBZSnVoaFBScUJkQlNLYVFHd1NfVVR1cDdZbTdGc29GS1RMQ0RRdERjZVQwWGpHSnNJUTd5S1IwaTJUXzV2QmYzQ25JY09xU2hlaWMtVm5PZExQWDdQMGdqN3BCc1VTV1VneEhmSFdWek8xTklzRjYxMjcwWdIBgAFBVV95cUxQdkFheXM4Vm5lbGJ1d3M4cHRPZWI3dzhXZHM1QXRrUkpRRngxZXk2cU5wdndsU1l6dm10b1o4OVc1NkFtTFhhQ0g1V1NhcEpUaFZDQV9ORDJETnRwNDFWREVIU1dYTXpWUHVJNWdsNTBZeUx0cXpFTzNpUW9Uc0VlRA?oc=5",
+      "published_at": "Thu, 31 Dec 2026 02:15:18 GMT",
+      "publisher": "뉴데일리 경제",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_bio_health",
+      "title": "[2026 증시 결산] 실적주 셀트리온만 웃었다…바이오텍은 ‘반토막’",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5DZjc5N1ZNQ1dEd0R1dE5nUXlzcnhfdmtscmdvRG9vWDdvWUNVcFJadmhuRnRfS0ltOVAxVUg4WXZpaVM3MjBoQjRpcU1lbGltYnl4YVpGcUpES1BqUG9TNGlkYUFTNGZmVEVn?oc=5",
+      "published_at": "Thu, 31 Dec 2026 07:33:59 GMT",
+      "publisher": "히트뉴스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_bio_health",
+      "title": "복지부, K-바이오ㆍ백신 7호 및 임상 3상 특화펀드 3886억원 조성 外",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBZNUNHeDRrTFhVckpRbmpTQU15UmxiVUJNQm5TbGZTamg4dzhQYWZFdzZLQ3Etd0Fic0loZkZZUExETkxPVHRpcVhOeVFTdU5fUzdNUFBvSzUtZzhXX3ZmN3NOQ1dybk0?oc=5",
+      "published_at": "Thu, 31 Dec 2026 09:00:06 GMT",
+      "publisher": "의약뉴스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_bio_health",
+      "title": "JP모건 1월 11일 개막…글로벌 바이오 새해 첫 각축전",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBqNGIyRndHSm93cUpGU3hWQ2hDWlVpUEFtcjg4b2gyOTJROUw2MHRCR2lvRmgwdFFFbW1pTm1rVnZNRHo0a2FGV0JmTGMzMThfa21adlZTTGdDeTk4MmlYc3NHYWZ0THJfNW9r?oc=5",
+      "published_at": "Thu, 31 Dec 2026 03:00:00 GMT",
+      "publisher": "메디파나뉴스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_bio_health",
+      "title": "중국 바이오제약 기술수출 올해 1900억달러 육박 … 글로벌 신약개발 주도권 위협",
+      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1NaDNUNVNBRXl0Q042QXVOSWdPTHB3aklnc2NuUmJtRTh3azVLdXJhVUdGZ0g3dUp5dW5wYVZXeXVFUFFUcDcwVG1kTHNKYnJ0NkRHVUtIdjk?oc=5",
+      "published_at": "Wed, 30 Dec 2026 22:55:17 GMT",
+      "publisher": "헬스오",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_bio_health",
+      "title": "[2026 제약바이오 10대 뉴스] '기술수출·K비만약'에 웃고 '약가 인하·美 관세'에 울고",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5waFl4UjR4bk5yUEVGcy1nc3hQTXNuLVRoZDQ4Z2FvdDZENEdyT0NtbUpmZDd2djlTVE5qQTZCamxVVFBmaUlEU1FpWFJwaHNDaldfdG9SOU9tNUdpSmJieVVYZFBZS0Zl?oc=5",
+      "published_at": "Wed, 30 Dec 2026 21:00:00 GMT",
+      "publisher": "www.ebn.co.kr",
       "discovery_source": "google_news_rss"
     },
     {
       "topic": "global_market",
-      "title": "[뉴욕유가] 트럼프 이란 공습 재개 검토에 급등…WTI 5.91%↑",
-      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9OcDVva3VFaURFX21zTnlqZFVqY2lEWkZZYWd0OGZ1QmlpNFRSZ1VQS1JaVlU2bUhHSF80RHZWMm0yNWUxR1d3R0N5c25OellVRlpoMjR6NEhWdUVENkVtYTRWTVo2eHJocHRKTm84U2MzUQ?oc=5",
-      "published_at": "Thu, 31 Dec 2026 20:05:15 GMT",
-      "publisher": "KB Think",
+      "title": "[월가 레이더] 국제유가 7% 급등에 다우 500P 하락…S&P500 연간 상승률 5.9%로 축소",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBWN0tLdl9VVF9MRkg0X2RCSElsTl9pSF9Pdm5ZNkE3bEp1N1J4MmZTdk1YZXFGc0k2S0pFTENkYmJRWThuSFgtYmZFTHlaRXpEckNjTmRhcWtuaVZzbU1n?oc=5",
+      "published_at": "Thu, 31 Dec 2026 20:22:04 GMT",
+      "publisher": "포커스온경제",
       "discovery_source": "google_news_rss"
     },
     {
       "topic": "global_market",
-      "title": "국제유가 5%대 폭등…트럼프 이란 재공격 검토에 원유시장 출렁",
-      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5ObmRHOW81aTgxSXh0bWEyUF80a2FKMi1QRUh5dFdhTHY5dUh6TmFpRTh4cjZjNk5qMzZCc3hPa0R3UXo0djNRSGswaFZybV9KTXMzRGNxM3JPdGhPRUtqLXZqZHR2N2c?oc=5",
-      "published_at": "Thu, 31 Dec 2026 09:55:57 GMT",
-      "publisher": "제민일보",
+      "title": "뉴욕증시, 올해 마지막 거래일 하락세…나스닥 0.57%↓",
+      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBjR3BQZmkwUmdZR3oxYnUzQmROeTMxcXhMaGx1MVVXUUhuSVJmeUNjSWJjcDhOazJtZmZkaUtrYm5FdzFwbC1JZHFVcHA1RFI1?oc=5",
+      "published_at": "Thu, 31 Dec 2026 15:06:18 GMT",
+      "publisher": "블루밍비트",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "global_market",
+      "title": "뉴욕증시, 美 이란 추가 공격 가능성에 하락 출발…나스닥 0.15%↓",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9OcUZ3WFRUSTFKWHd2MlUyY3JhZVZNSWxQNG1Jb3JjbURabjA2UUFYR0N2OEU3elR6RHFVX3QzbEVVNzVoMTZ6aWI2SUJHdkdyaHhTMTlnSWRydkVmTWEzcdIBeEFVX3lxTE5GVXN4amFKT29iZHNyY0VxbkpOdGNidmFFVU1iSnpYY0JDZXdBT2NnWm1VUTVQUHg2cDBEbEpqNW1CQlhQOTBRMFhyZVV2MDdEZC1zQ0JSa3NYek0wQmF1VG8xWUE4X0NWQWxydEM4NXJuNUEyMTlWQg?oc=5",
+      "published_at": "Thu, 31 Dec 2026 15:11:14 GMT",
+      "publisher": "뉴시스",
       "discovery_source": "google_news_rss"
     },
     {
       "topic": "global_diplomacy_summit",
-      "title": "새해 15%, 내후년엔 30%…트럼프 기습 관세에 시장 '발칵'",
-      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9ic2VDS1pJb2V3WmV2T1NaZzdwb0ZoeFpDdnRocS1yb0t2N0g0SHFyTENUczVHNEg5eTJtNmsxWkh5dzllUFJJdHlmTW44aG4yV0QxUkJjUnJGQQ?oc=5",
-      "published_at": "Thu, 31 Dec 2026 08:11:25 GMT",
-      "publisher": "한국경제",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "global_diplomacy_summit",
-      "title": "트럼프 대통령, 자동차 부품 관세 부담 완화 조치 발표",
-      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5VRkdPSEdTeTY3M0RtNllmQ3Rld0g1dmlaT0V6YWVhY2U5Z0hqb1dPcExtRzI3aDFVZEZqQzBGUl9tdW5oa1B2RmV6UmV5MktSWDRBN2NJTzd2Z1JlMlo0?oc=5",
-      "published_at": "Thu, 31 Dec 2026 04:33:16 GMT",
+      "title": "GM, 트럼프 관세에 '비상'…타격 1순위는 한국",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE91MnR4eVoyMjJxV3M0WjVwNmZuVlBnSXBUU3lOTFRSUjdjN0owMkIyR1k5azY1ekEtOHVTZmZKRzljamFBaVh1bkVKSDQ5UmxIbTJGYTRlRDd4dW90NXlj?oc=5",
+      "published_at": "Thu, 31 Dec 2026 02:22:01 GMT",
       "publisher": "다나와 자동차",
       "discovery_source": "google_news_rss"
     },
     {
-      "topic": "dynamic:트럼프",
-      "title": "[뉴욕채권] 마지막날 트럼프發 충격…10년물 금리, 25년만에 5%대 마무리",
-      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE9nUnFRYk9FdmhKZ29ZMkVFcmRRRmZVSEhob2t4bU1uX092ZlM1UXp6ZDE4RGpKdExCckNJZkhhTDFhRFROQUxGeGxwODZ3VXJrNjE4YURfZmJhUEVlMWNNQzB1TnQ4cVpLQ2RuWGc5el9Edw?oc=5",
-      "published_at": "Thu, 31 Dec 2026 20:02:08 GMT",
-      "publisher": "KB Think",
+      "topic": "global_diplomacy_summit",
+      "title": "트럼프, 중국차 美판매금지법 서명…정제구리 관세 15% 부과도",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1aa0tEaWduRWR1a2ZZdExWVFJpRmZhZVZ6cjhUZjN6eDdudjB3YkxqREdTdUlpRmpRVXNKNmt3NnYzMy1QTFhHekFqTG85ZjFVZHNob0ZEamlicTZoWC14RjIxX09JYnliTVE?oc=5",
+      "published_at": "Thu, 31 Dec 2026 07:19:00 GMT",
+      "publisher": "금융소비자뉴스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "japan_boj_fx",
+      "title": "주식은 21% 뛰고 엔화·국채는 뚝…2027년 일본 경제의 두 얼굴",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQQ2JrZEZ5QzE1MUo1WHFoSnpyVHV1aUpSaU9yTUhiSjNNUnhCSGJrM3YtX20wM0k1NU9QWTlGWmNfOWpmdzh1dHBtZWxWaGZSLS1laTFmN0ZOcHZkY1ZSa0JicEJZb0JtTFFmeVRoV3R2Vmpjc2I3dTRQVndIVk9fRw?oc=5",
+      "published_at": "Thu, 31 Dec 2026 05:10:38 GMT",
+      "publisher": "이데일리",
       "discovery_source": "google_news_rss"
     },
     {
       "topic": "dynamic:규제",
-      "title": "2027 신년기획 ‘규제를 넘어, AI 미래를 열다’",
-      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE14cG1RMC0tVG5HQ29PMi1qSGExNmFYTldKc1lNRElweFN2OTcxc0tLaHl1Uk1odU1MZkNybVZEU2oxbEFldWNIdTlOamwwX19USG56NDljNUQ1QzRwLVUtek0tRDJlak5Xd1JLOURUVExVQQ?oc=5",
-      "published_at": "Thu, 31 Dec 2026 11:22:01 GMT",
-      "publisher": "서울신문",
+      "title": "바이오의약품 위탁개발생산(CDMO) 규제지원 본격화…글로벌 경쟁력 높인다",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFB6ZTE5RE9xOTFiTi04aXBqVlpGaEIzcmVEdXk3dzhsa2FmX0NrdTYwVEtqRjlpX1k0bTN5cGljU2d2M1dieGZxSk5TRjRkSjh2RnJzWUpncnNHdXlycFlPYTdlQjNHUFFnTldF?oc=5",
+      "published_at": "Thu, 31 Dec 2026 01:46:43 GMT",
+      "publisher": "헬스경향",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:AI",
+      "title": "AI가 목표 직업까지 가는 길 알려줘…고용24 '잡케어+' 개시",
+      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNbVM3eUp1ZUwyZU1fRG56azZ5YWtaMl9aQTlvTlBZWVVuZ1RabmhqbzFkbEFhVW1NcDBSOUpqMmx5QVdHeFVVclFCMUk3MEdmSVdsWXpnMVJqNmZLbm9FaWh3bUZtS0hEVnp3Nm9Eck5BdjRjUUFBTjFnT2hJVVdmYXJXcEpkLWZaUEE?oc=5",
+      "published_at": "Thu, 31 Dec 2026 14:43:30 GMT",
+      "publisher": "대한민국 정책브리핑",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:AI",
+      "title": "\"2027년 어떨 것 같아?\" AI에 물었더니…‘18개 사건’ 예측",
+      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFA1OHJzZDdnWENVYWJIM0dIbU9VUW9DTDdYX29XTmpUM2NTc3pXMG5qSWVwTjZKcVB4NWc3dEc0RjVnSDd3dWY4cy0wMjMtN0dFMXgxNA?oc=5",
+      "published_at": "Thu, 31 Dec 2026 12:06:00 GMT",
+      "publisher": "JTBC",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:AI",
+      "title": "[신년사] 배경훈 \"한국, 세계적 AI 강국 확고히 자리매김하게 할 것\"",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE12eEVDaWxYbjRjcmFsQmVQc2dadTU4Wm12dm55dWtqWEJYNlZiQTJjN3hLQTktNzB3ZEhabTROeU02UHV1cTZRSzhoTXpBM3lrUHA4V1FpSUxXaTjSAWBBVV95cUxNcm91ZGE5dmtrQmUydGloaGVMY09JWkdqT25YV09UU3JZMm1vYkdtM0d1SmRTVHlHMmFoUndMVkFxcHU2T1BpUjg3dWdCUlQxamZlVTVGS2ZRdzdmSXh5Qmg?oc=5",
+      "published_at": "Thu, 31 Dec 2026 15:00:01 GMT",
+      "publisher": "연합뉴스",
       "discovery_source": "google_news_rss"
     }
   ],
@@ -613,6 +723,14 @@
       "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1qdjR0SmZJUE85d2REWUw3ZXl2NEh5UWg5QWNmWE1YYjFsVUE2dVUzQUxYMUFLQ3pCbk4tR254UjdrenNVZTRDaGpQX3dhR0EtTXM1T0otNG16ZXhyUEdCWHk1MFIwWWYxdWc1QjdXcW5oOE0?oc=5",
       "published_at": "Thu, 31 Dec 2026 14:02:58 GMT",
       "publisher": "데이터투자",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_policy_economy",
+      "title": "GLP-1 비만약 오남용 규제 수정안 마련…에페 포함",
+      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE9jMHJfLU4wRXFkQkJDRDZsUVFFOWNuaTkycl9uaE9acUtQQ2NmWnY1REpsZE1Ea2JzUG9CdWU0YjkzOVE4U1plT2ZnNGowRmFT?oc=5",
+      "published_at": "Thu, 31 Dec 2026 13:25:37 GMT",
+      "publisher": "데일리팜",
       "discovery_source": "google_news_rss"
     },
     {
@@ -681,14 +799,6 @@
     },
     {
       "topic": "kr_policy_economy",
-      "title": "CDMO 규제지원법 31일 시행 … 한국, 글로벌 바이오의약품 생산 허브 도약 추진",
-      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9KMzVqcy03V3pIRzhSTVZkUGhDaFpiSmF1LU9yS1dtSnhKdDhlaTRscTB0enpNdlJzVlZDNW9XRmlCdjE3eUticTNOdmFDNVBJYTY1am9selYwUQ?oc=5",
-      "published_at": "Thu, 31 Dec 2026 01:30:42 GMT",
-      "publisher": "헬스오",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "kr_policy_economy",
       "title": "김성은 주건협 회장 ＂금융·세제 지원해 내년 주택수요 회복＂",
       "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE42bFVuX2FDbkFBVWtpOHBOb3dQOW44V192ekFtbkZYVnRDMkppckozaDdtT1o0Q0hLQWJPRTl6OXdSdldYWjZuT2s2bHVZcEdvcE1xbmdYb1VUMWZScVYyVktMS04zQkVzMHBpQzFHeXRlM1E?oc=5",
       "published_at": "Thu, 31 Dec 2026 04:19:00 GMT",
@@ -697,10 +807,10 @@
     },
     {
       "topic": "kr_policy_economy",
-      "title": "GLP-1 비만약 오남용 규제 수정안 마련…에페 포함",
-      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBLWHZXTWdYMWpyeXJWVmNjRFA0S3hiZGJWQ2ZCdlJ0S1lzU01BQXpHZm0wR0hObWttQTJjblpjNEdWTUlQeTMtUWJwUzZlbHVYaTdXeGNB?oc=5",
-      "published_at": "Wed, 30 Dec 2026 21:00:50 GMT",
-      "publisher": "데일리팜",
+      "title": "CDMO 규제지원법 31일 시행 … 한국, 글로벌 바이오의약품 생산 허브 도약 추진",
+      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9KMzVqcy03V3pIRzhSTVZkUGhDaFpiSmF1LU9yS1dtSnhKdDhlaTRscTB0enpNdlJzVlZDNW9XRmlCdjE3eUticTNOdmFDNVBJYTY1am9selYwUQ?oc=5",
+      "published_at": "Thu, 31 Dec 2026 01:30:42 GMT",
+      "publisher": "헬스오",
       "discovery_source": "google_news_rss"
     },
     {
@@ -889,10 +999,10 @@
     },
     {
       "topic": "kr_diplomacy_summit",
-      "title": "경주·베이징·선전...세 차례 中·韓 정상회담으로 쌓아올린 신뢰와 협력",
-      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBNOHRWc213YS1HSXZPRkdqUG4tYlNHZUEtaUR0Y1hIaldoLWYxYjRBNk5kWEpVazZ2Ry1pVjFFSFg3Ylg0V2JvM0VRUE9hVUtaSVhqVUNn?oc=5",
-      "published_at": "Thu, 31 Dec 2026 00:20:04 GMT",
-      "publisher": "중앙일보",
+      "title": "李대통령, G20·한미 정상회담 마치고 귀국길…국내 현안 산적",
+      "url": "https://news.google.com/rss/articles/CBMifEFVX3lxTE1BRURWZmUzd3hqU0JROUlsVjk0QkJoTV9TMVBmTFVwLW9GN0pXNGY5MF96SWRILUU1LVJaeGlFUTd0TjJVREcxZjBMVnNwLVJzczdzMnhrZHU1cWF2aTFiZV9BcXZqdUVVc0pEN3RhSjJvcDhuRElGUklRWV8?oc=5",
+      "published_at": "Thu, 31 Dec 2026 09:15:53 GMT",
+      "publisher": "쿠키뉴스",
       "discovery_source": "google_news_rss"
     },
     {
@@ -901,6 +1011,14 @@
       "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE0wMDk0bmhwcjljemxjRmNyQU8xVVg5c2R0R2NWbFdiYVB6TTJTRFBkdWYyUllucEZZYTJfR1g4dkd2R2E3c2xWNjRVU0VybG0yeFliVXgzd1ZFUXFvY1R3ZXNqRnZxdW13WGIw?oc=5",
       "published_at": "Thu, 31 Dec 2026 05:17:27 GMT",
       "publisher": "한국부동산뉴스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_diplomacy_summit",
+      "title": "경주·베이징·선전...세 차례 中·韓 정상회담으로 쌓아올린 신뢰와 협력",
+      "url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBNOHRWc213YS1HSXZPRkdqUG4tYlNHZUEtaUR0Y1hIaldoLWYxYjRBNk5kWEpVazZ2Ry1pVjFFSFg3Ylg0V2JvM0VRUE9hVUtaSVhqVUNn?oc=5",
+      "published_at": "Thu, 31 Dec 2026 00:20:04 GMT",
+      "publisher": "중앙일보",
       "discovery_source": "google_news_rss"
     },
     {
@@ -961,14 +1079,6 @@
     },
     {
       "topic": "kr_diplomacy_summit",
-      "title": "월드뉴스 | 이 대통령에 “이 사람”...트럼프, 또 ‘나홀로 라이브 쇼’ 30분",
-      "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOUmtlbUVPb2h5SkI2T1A2TnF2eDJ2OTNyakZPY3dOUWR5aGZCY0h4NDcxQmNDVlNpVHpVYVBLWDRHR1hCMTNweGRBaXE0eTR0OWhRZUJZSlZkSHhPRWpTWjlqQUJ0QkRhWWNtd002SGlsRG5YbjdRUmxQelJtQ3hGZmZZODNwU19ueHczTm9BVVMxX2VHcVhLWDZlN3BGczJma3U3ZWp1dnRWLWxf?oc=5",
-      "published_at": "Thu, 31 Dec 2026 13:16:01 GMT",
-      "publisher": "밴쿠버 중앙일보",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "kr_diplomacy_summit",
       "title": "북한에 손짓하는 미국, 새해 북미 회담 성사될까",
       "url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE1jWmt6a3VOVWZiTzRWcUU5R2FaNzduN0poTzNQaDhuOXhQeWpUQUtjblJVLThCaHFqNGhLRWtuTFhPUEtJOHpyUVpXcXNBMU9kV1JDYlFreEZ2a1I3aWxMZUhB?oc=5",
       "published_at": "Thu, 31 Dec 2026 07:36:26 GMT",
@@ -1009,14 +1119,6 @@
     },
     {
       "topic": "kr_semiconductor_ai",
-      "title": "D램·낸드 가격 상승 공식 '흔들'···삼성전자·SK하이닉스 내년 실적은",
-      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5aN3V1dlRJTm9JWU56cjhGNTNuYzBGWllDaFBaSEhhSC1LY3VsdU1NbTZXTG9scXdUZzhNY04tSXUtc3NfYWswM0Z3d2RZSjVkN3ItVUtoSl9OYXB1V1FoUkpxTXZQRFpreWg1cmlFbVNjd9IBdkFVX3lxTFBINDIwS1U1NDBfS3pKS1FjNUpsUlJ2NFc5RktMWUJHbEstNktOOUtrMmNXT1pvclJWcmlONUg0M3Rya0otVE5Ud0pVSlpWSnQ1bHZ3YUtyQXMwd0I4M2lwMm5TUkRON3JIN0N3QV9PY19tYUhjRGc?oc=5",
-      "published_at": "Thu, 31 Dec 2026 01:32:28 GMT",
-      "publisher": "시사저널e",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "kr_semiconductor_ai",
       "title": "반도체의 몰락? 흔들리는 삼성전자와 SK하이닉스",
       "url": "https://news.google.com/rss/articles/CBMiREFVX3lxTE9PeUs0RTlDWXhqZDI4ckZnZUpob1hKZFpvMnRyMk1jMjdUMHRaU0t2T3V0UUNIU0VNcWVMQ3BYbXRqcDE2?oc=5",
       "published_at": "Thu, 31 Dec 2026 02:46:59 GMT",
@@ -1029,6 +1131,14 @@
       "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE4wUUJCSEF1NGFNTVQ0WmdKRHBqTldUc1RvTktmOGF0aWFBZWxBSHVncHFWakc5MlJMRWhpVC1WT24wVXB0ZUVjUjhRalk4aTVvSWpJQ2pRQXBKcHRFODFES3lvenhiVW9IaWI3aGQ0TEFTUQ?oc=5",
       "published_at": "Thu, 31 Dec 2026 02:00:35 GMT",
       "publisher": "중앙이코노미뉴스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_semiconductor_ai",
+      "title": "D램·낸드 가격 상승 공식 '흔들'···삼성전자·SK하이닉스 내년 실적은",
+      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5aN3V1dlRJTm9JWU56cjhGNTNuYzBGWllDaFBaSEhhSC1LY3VsdU1NbTZXTG9scXdUZzhNY04tSXUtc3NfYWswM0Z3d2RZSjVkN3ItVUtoSl9OYXB1V1FoUkpxTXZQRFpreWg1cmlFbVNjd9IBdkFVX3lxTFBINDIwS1U1NDBfS3pKS1FjNUpsUlJ2NFc5RktMWUJHbEstNktOOUtrMmNXT1pvclJWcmlONUg0M3Rya0otVE5Ud0pVSlpWSnQ1bHZ3YUtyQXMwd0I4M2lwMm5TUkRON3JIN0N3QV9PY19tYUhjRGc?oc=5",
+      "published_at": "Thu, 31 Dec 2026 01:32:28 GMT",
+      "publisher": "시사저널e",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1056,6 +1166,70 @@
       "discovery_source": "google_news_rss"
     },
     {
+      "topic": "kr_energy_power",
+      "title": "[거래소 기관] 두산에너빌리티·효성중공업 집중 매수…전력 인프라 투자 확대",
+      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBTUnBIYWZmZ3RlT3F3Mk83MHplY0pjWVdNTjBQc21xY2lsOXV2TWRuSURwLXZ0Qk1nWmkyX3NQTmltZXp6ZlplYUpEQVBMeVhQbTFVTS15UHd5Snhsck5IMy1IUDZmRlJOcUJtdlJFTUUwZUk?oc=5",
+      "published_at": "Tue, 29 Dec 2026 06:58:55 GMT",
+      "publisher": "핀포인트뉴스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_bio_health",
+      "title": "[2026 제약·바이오 10대 뉴스] 약가 인하에 임상 실패…신약으로 버텼다",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1YRmtZZGQyeW1sWlZrRmJianhVT1BYRzc4cElacFMyQzYtcXV2ay1mdVpwNHJsNThTLTVWb1ZMZ1BTZjRrSnpnQnhtZWE4RWx5QVY4N29SUlYyM001WmptV2g4TkpXOHZ3R3pETQ?oc=5",
+      "published_at": "Thu, 31 Dec 2026 08:32:59 GMT",
+      "publisher": "뉴스락",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_bio_health",
+      "title": "국산 비만약·CAR-T 시대 개막 … K바이오 뒤흔든 약가 대수술·첫 전면파업",
+      "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFBZSnVoaFBScUJkQlNLYVFHd1NfVVR1cDdZbTdGc29GS1RMQ0RRdERjZVQwWGpHSnNJUTd5S1IwaTJUXzV2QmYzQ25JY09xU2hlaWMtVm5PZExQWDdQMGdqN3BCc1VTV1VneEhmSFdWek8xTklzRjYxMjcwWdIBgAFBVV95cUxQdkFheXM4Vm5lbGJ1d3M4cHRPZWI3dzhXZHM1QXRrUkpRRngxZXk2cU5wdndsU1l6dm10b1o4OVc1NkFtTFhhQ0g1V1NhcEpUaFZDQV9ORDJETnRwNDFWREVIU1dYTXpWUHVJNWdsNTBZeUx0cXpFTzNpUW9Uc0VlRA?oc=5",
+      "published_at": "Thu, 31 Dec 2026 02:15:18 GMT",
+      "publisher": "뉴데일리 경제",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_bio_health",
+      "title": "[2026 증시 결산] 실적주 셀트리온만 웃었다…바이오텍은 ‘반토막’",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5DZjc5N1ZNQ1dEd0R1dE5nUXlzcnhfdmtscmdvRG9vWDdvWUNVcFJadmhuRnRfS0ltOVAxVUg4WXZpaVM3MjBoQjRpcU1lbGltYnl4YVpGcUpES1BqUG9TNGlkYUFTNGZmVEVn?oc=5",
+      "published_at": "Thu, 31 Dec 2026 07:33:59 GMT",
+      "publisher": "히트뉴스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_bio_health",
+      "title": "복지부, K-바이오ㆍ백신 7호 및 임상 3상 특화펀드 3886억원 조성 外",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBZNUNHeDRrTFhVckpRbmpTQU15UmxiVUJNQm5TbGZTamg4dzhQYWZFdzZLQ3Etd0Fic0loZkZZUExETkxPVHRpcVhOeVFTdU5fUzdNUFBvSzUtZzhXX3ZmN3NOQ1dybk0?oc=5",
+      "published_at": "Thu, 31 Dec 2026 09:00:06 GMT",
+      "publisher": "의약뉴스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_bio_health",
+      "title": "JP모건 1월 11일 개막…글로벌 바이오 새해 첫 각축전",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBqNGIyRndHSm93cUpGU3hWQ2hDWlVpUEFtcjg4b2gyOTJROUw2MHRCR2lvRmgwdFFFbW1pTm1rVnZNRHo0a2FGV0JmTGMzMThfa21adlZTTGdDeTk4MmlYc3NHYWZ0THJfNW9r?oc=5",
+      "published_at": "Thu, 31 Dec 2026 03:00:00 GMT",
+      "publisher": "메디파나뉴스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_bio_health",
+      "title": "중국 바이오제약 기술수출 올해 1900억달러 육박 … 글로벌 신약개발 주도권 위협",
+      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1NaDNUNVNBRXl0Q042QXVOSWdPTHB3aklnc2NuUmJtRTh3azVLdXJhVUdGZ0g3dUp5dW5wYVZXeXVFUFFUcDcwVG1kTHNKYnJ0NkRHVUtIdjk?oc=5",
+      "published_at": "Wed, 30 Dec 2026 22:55:17 GMT",
+      "publisher": "헬스오",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "kr_bio_health",
+      "title": "[2026 제약바이오 10대 뉴스] '기술수출·K비만약'에 웃고 '약가 인하·美 관세'에 울고",
+      "url": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE5waFl4UjR4bk5yUEVGcy1nc3hQTXNuLVRoZDQ4Z2FvdDZENEdyT0NtbUpmZDd2djlTVE5qQTZCamxVVFBmaUlEU1FpWFJwaHNDaldfdG9SOU9tNUdpSmJieVVYZFBZS0Zl?oc=5",
+      "published_at": "Wed, 30 Dec 2026 21:00:00 GMT",
+      "publisher": "www.ebn.co.kr",
+      "discovery_source": "google_news_rss"
+    },
+    {
       "topic": "kr_defense_shipbuilding",
       "title": "[2027 산업 대전망] ④세계 재무장의 역설…한국 방산, 높아진 수출 문턱 넘을까",
       "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE1yNmtkbzdHbmhPTTdhazNJdkJ5WU5IMEsxX0pLY2hqcTgwd1VrNHVRbHdDUEdKVVhBYUdiamd5SFFoNzB5bW5mamRON2tFQ3lxbEN1bnB2amc4U2dxc0dj?oc=5",
@@ -1069,6 +1243,14 @@
       "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFAyNExEZllUel9ydlo4SkFxSjlpZkFxeFdrcFR5X0prYWZ6S2Y2eElvY3VIVzRCWnN1SHhpTXl1VnY2ZEszS3plWjlrQTRXc0RTeTNmQVM1TDNpX0M3blJnWi1SbjNMT2dCYUxFYlZYZHY?oc=5",
       "published_at": "Thu, 31 Dec 2026 18:59:23 GMT",
       "publisher": "연합인포맥스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "global_market",
+      "title": "[월가 레이더] 국제유가 7% 급등에 다우 500P 하락…S&P500 연간 상승률 5.9%로 축소",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBWN0tLdl9VVF9MRkg0X2RCSElsTl9pSF9Pdm5ZNkE3bEp1N1J4MmZTdk1YZXFGc0k2S0pFTENkYmJRWThuSFgtYmZFTHlaRXpEckNjTmRhcWtuaVZzbU1n?oc=5",
+      "published_at": "Thu, 31 Dec 2026 20:22:04 GMT",
+      "publisher": "포커스온경제",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1097,6 +1279,14 @@
     },
     {
       "topic": "global_market",
+      "title": "미 달러화, 연간 상승률 11년래 최대…매파 연준 덕",
+      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBJUzJOR256SUtYYUdJa3pQLXJHUkNHZGdycjVrRWNpZ19NUHd4TTNqOE9IVUxrUkxpajBqcVhnMWZUVG51NmZ2SEJRMmZtUTdaTDZzSVlnRUVYR25Q?oc=5",
+      "published_at": "Thu, 31 Dec 2026 20:08:00 GMT",
+      "publisher": "뉴스핌",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "global_market",
       "title": "2026년 마지막날 원·달러 환율 1,325.9원 마감",
       "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE1yTjh3ZldkOTVVc0dmc3BZSUtjNFQxNjhJNnVCbi00a0h3S2tkOW9BSU1YUE5vVWJHSUR2aFc1WS1OWXNQYTlPSElkdmg4SEpfaUtwMUl6MnNoVGlJNGRZaWpBcEJ4dEJ0NW92Yzd3?oc=5",
       "published_at": "Thu, 31 Dec 2026 09:51:00 GMT",
@@ -1109,14 +1299,6 @@
       "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBaMTFZYlV0VU5PVERnMTZmUWNKSjA2cm5OZlN3TE1KSTlXRjRWUm9INzNMclhJbHJudktkX1NUN2VDNGFnOURMVTQzV2QzLVhRMlcxdG1xQW12R1NNZzJjMTcxcWY4T0hjczJHR9IBcEFVX3lxTFBoQXRsTnE2WmxhNjlTbWJaaXNLcWlmdk9vVTRaMTBJVEFIeWg3aFp0OU91VUdWQWZtMExHT1U1X0huaWQxcDl4OXJtZHI0amlWcjREQ19Mb0E3VmQxQTk4QUgzbnptbFRRWFZoc2FWRE8?oc=5",
       "published_at": "Thu, 31 Dec 2026 13:21:03 GMT",
       "publisher": "에너지플랫폼뉴스",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "global_market",
-      "title": "미 달러화, 연간 상승률 11년래 최대…매파 연준 덕",
-      "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBJUzJOR256SUtYYUdJa3pQLXJHUkNHZGdycjVrRWNpZ19NUHd4TTNqOE9IVUxrUkxpajBqcVhnMWZUVG51NmZ2SEJRMmZtUTdaTDZzSVlnRUVYR25Q?oc=5",
-      "published_at": "Thu, 31 Dec 2026 20:08:00 GMT",
-      "publisher": "뉴스핌",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1201,6 +1383,14 @@
     },
     {
       "topic": "global_market",
+      "title": "[亞환시] 달러지수 소폭 상승…매파 연준에 장중 107선 웃돌아",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9Ed0ctQlhYZkNfOUpRQ3NhVzRFMWFiTU5pcUVmSGVGYmFoSjRRVHEzOV9PaF9mcFVHaEF6TmQ3U0ZpRl9wbHo0XzB5Xy1JSVZIMUJDU0RzNXBPM0wxZjNYY3hKSlE0YTVCQmNYblBzcXo?oc=5",
+      "published_at": "Thu, 31 Dec 2026 06:21:49 GMT",
+      "publisher": "연합인포맥스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "global_market",
       "title": "금값, 13년 만에 최악의 한 해…인플레·금리 인상에 발목",
       "url": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBhODJRcEQ3eFBPSEVQSl9ORHZMZ1BkeDh5TGhvZjhwbGxhWVVSbEpoUjVFd1dfWWttYlRpNkE2dDREMHRDYi1pZnFpVThZZkFSdHNiWHUxQjBCMzVB?oc=5",
       "published_at": "Thu, 31 Dec 2026 19:49:00 GMT",
@@ -1209,10 +1399,18 @@
     },
     {
       "topic": "global_market",
-      "title": "[亞환시] 달러지수 소폭 상승…매파 연준에 장중 107선 웃돌아",
-      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9Ed0ctQlhYZkNfOUpRQ3NhVzRFMWFiTU5pcUVmSGVGYmFoSjRRVHEzOV9PaF9mcFVHaEF6TmQ3U0ZpRl9wbHo0XzB5Xy1JSVZIMUJDU0RzNXBPM0wxZjNYY3hKSlE0YTVCQmNYblBzcXo?oc=5",
-      "published_at": "Thu, 31 Dec 2026 06:21:49 GMT",
-      "publisher": "연합인포맥스",
+      "title": "뉴욕증시, 올해 마지막 거래일 하락세…나스닥 0.57%↓",
+      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBjR3BQZmkwUmdZR3oxYnUzQmROeTMxcXhMaGx1MVVXUUhuSVJmeUNjSWJjcDhOazJtZmZkaUtrYm5FdzFwbC1JZHFVcHA1RFI1?oc=5",
+      "published_at": "Thu, 31 Dec 2026 15:06:18 GMT",
+      "publisher": "블루밍비트",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "global_market",
+      "title": "뉴욕증시, 美 이란 추가 공격 가능성에 하락 출발…나스닥 0.15%↓",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9OcUZ3WFRUSTFKWHd2MlUyY3JhZVZNSWxQNG1Jb3JjbURabjA2UUFYR0N2OEU3elR6RHFVX3QzbEVVNzVoMTZ6aWI2SUJHdkdyaHhTMTlnSWRydkVmTWEzcdIBeEFVX3lxTE5GVXN4amFKT29iZHNyY0VxbkpOdGNidmFFVU1iSnpYY0JDZXdBT2NnWm1VUTVQUHg2cDBEbEpqNW1CQlhQOTBRMFhyZVV2MDdEZC1zQ0JSa3NYek0wQmF1VG8xWUE4X0NWQWxydEM4NXJuNUEyMTlWQg?oc=5",
+      "published_at": "Thu, 31 Dec 2026 15:11:14 GMT",
+      "publisher": "뉴시스",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1253,30 +1451,6 @@
       "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5CSTJZTG1VcVQyZFptTEZLS2wzaGotOFBwNDNaUU5WSG9IcnJLQWNtNVlBVFVteDg5SmZzMWFFX19NRFktVzZLcDFXSEVVdkZQeTk2Qm56bDB2MGvSAWBBVV95cUxQTzZYT0U1MzBjZGpYbE04T25ZUXNGSEgzbC1pdHZyUE9OTUFiRDhLQkF0RlVvS3gyYjI2dmVRX0ZIbjlmendjMlI1aFMwSjNXdzh4NEprTTBLMVctN1QzV2c?oc=5",
       "published_at": "Thu, 31 Dec 2026 06:32:09 GMT",
       "publisher": "연합뉴스",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "global_market",
-      "title": "[뉴욕환시] 달러 또 강세…DXY, 장중 작년 3월 이후 첫 107선 돌파",
-      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9HaDFPZVltTUEwaTBIc3R3TFNOZGlwNXROeVZPSzFqczc2YWFTd0pXNFZxTm9UcDZDWWowd3pqV0NseXZITWJCcG1jY1RWSVNrS1owWm05SE9hZUNvVy1HTVlFVW9lbkZsQWQ2Y3ZlVDI?oc=5",
-      "published_at": "Wed, 30 Dec 2026 23:29:33 GMT",
-      "publisher": "연합인포맥스",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "global_market",
-      "title": "국내 전기산업, 2027년 수출 215억 달러 전망… 사상 최대 경신 기대",
-      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE5lei15N0ZqQVFjVkJ0VEphQmZUd0QwLUxYSXN2Wmlzb0Fqem9hRFRERGg2MUtDcFJVWlNQaDlaYWFkN2FjZWpOb1FrZ2lVZFhEalUyaERIV01MQU5XMjlhQ09GanBjcUZiUThaWEFHZGtYdw?oc=5",
-      "published_at": "Thu, 31 Dec 2026 04:49:37 GMT",
-      "publisher": "에너지데일리",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "global_market",
-      "title": "국제유가 5%대 폭등…트럼프 이란 재공격 검토에 원유시장 출렁",
-      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5ObmRHOW81aTgxSXh0bWEyUF80a2FKMi1QRUh5dFdhTHY5dUh6TmFpRTh4cjZjNk5qMzZCc3hPa0R3UXo0djNRSGswaFZybV9KTXMzRGNxM3JPdGhPRUtqLXZqZHR2N2c?oc=5",
-      "published_at": "Thu, 31 Dec 2026 09:55:57 GMT",
-      "publisher": "제민일보",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1369,14 +1543,6 @@
     },
     {
       "topic": "global_diplomacy_summit",
-      "title": "트럼프 대통령, 자동차 부품 관세 부담 완화 조치 발표",
-      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5VRkdPSEdTeTY3M0RtNllmQ3Rld0g1dmlaT0V6YWVhY2U5Z0hqb1dPcExtRzI3aDFVZEZqQzBGUl9tdW5oa1B2RmV6UmV5MktSWDRBN2NJTzd2Z1JlMlo0?oc=5",
-      "published_at": "Thu, 31 Dec 2026 04:33:16 GMT",
-      "publisher": "다나와 자동차",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "global_diplomacy_summit",
       "title": "[속보] 트럼프 구리 15% 기습 관세…시세·광산주 폭등",
       "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1qNC1zSlY2U1VjamxTWWhFMW1mVHFvZjRwcmdSTUtmT1hVUnpwQ0tIaDc4cGN5cFFPMkg2MXp6SnJUdGdPVkYwX2RjQUVFbU5mZGJGOURiSml3dGliM0E1WlBUOWp1cnpySkE?oc=5",
       "published_at": "Thu, 31 Dec 2026 13:52:28 GMT",
@@ -1389,6 +1555,14 @@
       "url": "https://news.google.com/rss/articles/CBMirAJBVV95cUxNN2J3T21OaTRkWXkxZGd0N2owSVlmcWRnUmJiRDRhcTZaOFV4YXhzVU1HbGlEdDc1eC16TThvWEdMekVlUkNKRFZRZ2ZjenNYMHdyZjVaaVBqUVlaeUdoT2xvZTZjWnpyWGRBZnAtUHdKci1MU3RwcUhENU9hMGFwSFJvbm1uTHNOZ0FHV3ZlbHFuYTY4UXJkNVN6cjZsMWQ3dkNjNjlybVZmV19UYVJMYkk0ZnhLbmVjLVY2amowaUR2LVZ5M1cxRWYzSGRxakxjSzVuZ2Nsc0pXcUFWTmF4S1loWU5Md25rdVg0T3piRUx1OThQSGtPMWl0Nk03Q09DYUVKVzg5QWk2VW5waFlic2tXVnZpVnBEcGtON2RBSE9uOURMMExvcWFUem0?oc=5",
       "published_at": "Thu, 31 Dec 2026 17:00:00 GMT",
       "publisher": "IDNFinancials",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "global_diplomacy_summit",
+      "title": "“미국으로 보내자” 너도나도 쓸어담더니…트럼프 관세 폭탄에 18% 폭등한 ‘이것’",
+      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5PSHJMcHBwWWtmTGV4YjBCUmdROTAwazg1ME5hWEhxdEo1LWl2Z252NHNDODg0bUNzRF9MM2ZieU5wcW10MkxwME9QYXRMR1NwaHfSAVNBVV95cUxQcUtRc19tX2VBMHo3REtENVJ6SUFYYnpmYnFudUVDazUweGZ2Yk8zbGRRR1RtUS12UzYtYUJxVDV6WWFpQUlaSjAzZmY3cTZGZWpSUQ?oc=5",
+      "published_at": "Thu, 31 Dec 2026 07:42:44 GMT",
+      "publisher": "서울경제",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1433,14 +1607,6 @@
     },
     {
       "topic": "global_diplomacy_summit",
-      "title": "“미국으로 보내자” 너도나도 쓸어담더니…트럼프 관세 폭탄에 18% 폭등한 ‘이것’",
-      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5PSHJMcHBwWWtmTGV4YjBCUmdROTAwazg1ME5hWEhxdEo1LWl2Z252NHNDODg0bUNzRF9MM2ZieU5wcW10MkxwME9QYXRMR1NwaHfSAVNBVV95cUxQcUtRc19tX2VBMHo3REtENVJ6SUFYYnpmYnFudUVDazUweGZ2Yk8zbGRRR1RtUS12UzYtYUJxVDV6WWFpQUlaSjAzZmY3cTZGZWpSUQ?oc=5",
-      "published_at": "Thu, 31 Dec 2026 07:42:44 GMT",
-      "publisher": "서울경제",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "global_diplomacy_summit",
       "title": "막무가내 공습에 관세전쟁까지…트럼프로 뒤덮인 한 해",
       "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxQYXhwVWRETG5HakR4Vl9INnZaR2pIMVlid0MyY2ZJYW1KWXhNcWpNY3pWR1ZFMURwQlRhel9uNFFzS1VOV2t6U3hfSE1Za2ctdGdYeWF0djBXUlJGZDRoYld6eHp5NGR3b0RIc3hrcGRESTFWSHB1bGZKSUpVNC14UjgzUjYzQXl0WVlhVkt3a9IBZkFVX3lxTE5Bako5YzY2RjQ5UC1uQm9zMWMxbGlYUGRsM3A0eTkteDZLc3djSEY0aHhPaDh3Q1pQZ2JnZXgxbURoNUIzaFVwaWpaVTZPSFdJWVpxN1k5WDRkcTlraURfMzRyVEozZw?oc=5",
       "published_at": "Thu, 31 Dec 2026 11:59:07 GMT",
@@ -1473,18 +1639,26 @@
     },
     {
       "topic": "global_diplomacy_summit",
-      "title": "‘새해 전날의 대학살’ 채권시장 급락에 비트코인도 타격…트럼프, 구리 관세 승인·이란 공습 검토",
-      "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxNc0pRaGcxZ0pWb2RKSFJGdFQ3cDA3ZDdkZmkxejhNSWxKRks4VENDVDZxMXRVWmFGVy1QbWplVkQwMXF2X3MtZUpwQms3ZXFib2VQLUpabXQ3TlVreU9xanRLUk1kcTh0aFdLOFloTkxrUDdIQTBrNFNrWTdmUWhkSmFXLXhGMXI2TTN1c0FaemFoQkR0TXJIamxES0FxYTFBeFpzckxNdUlHRmZnQlpRVWdFZjM3UjRJMFVhYkppVW9nXzNsT2Z6UFg5czM5ZjA0ODJjTmFGQy1ua19PblFteUZxMVdlcTlFUVE?oc=5",
-      "published_at": "Thu, 31 Dec 2026 16:08:38 GMT",
-      "publisher": "CoinDesk",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "global_diplomacy_summit",
       "title": "볼보그룹, 미국 트럭 공장 감원 발표… 트럼프 관세 및 수요 감소 영향",
       "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE80TExOQXN6RU9LQ2EyVkxYLUFjRXFTbkh2OS1tWHd2U2FrYnJwdVVEZjN3b1dRWVRSMTQyQTFHR19hRzNiLW00eVphLUQ0aEdoUV9VOTFSM2ViQnJ4TDhZ?oc=5",
       "published_at": "Thu, 31 Dec 2026 05:55:30 GMT",
       "publisher": "다나와 자동차",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "global_diplomacy_summit",
+      "title": "GM, 트럼프 관세에 '비상'…타격 1순위는 한국",
+      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE91MnR4eVoyMjJxV3M0WjVwNmZuVlBnSXBUU3lOTFRSUjdjN0owMkIyR1k5azY1ekEtOHVTZmZKRzljamFBaVh1bkVKSDQ5UmxIbTJGYTRlRDd4dW90NXlj?oc=5",
+      "published_at": "Thu, 31 Dec 2026 02:22:01 GMT",
+      "publisher": "다나와 자동차",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "global_diplomacy_summit",
+      "title": "‘새해 전날의 대학살’ 채권시장 급락에 비트코인도 타격…트럼프, 구리 관세 승인·이란 공습 검토",
+      "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxNc0pRaGcxZ0pWb2RKSFJGdFQ3cDA3ZDdkZmkxejhNSWxKRks4VENDVDZxMXRVWmFGVy1QbWplVkQwMXF2X3MtZUpwQms3ZXFib2VQLUpabXQ3TlVreU9xanRLUk1kcTh0aFdLOFloTkxrUDdIQTBrNFNrWTdmUWhkSmFXLXhGMXI2TTN1c0FaemFoQkR0TXJIamxES0FxYTFBeFpzckxNdUlHRmZnQlpRVWdFZjM3UjRJMFVhYkppVW9nXzNsT2Z6UFg5czM5ZjA0ODJjTmFGQy1ua19PblFteUZxMVdlcTlFUVE?oc=5",
+      "published_at": "Thu, 31 Dec 2026 16:08:38 GMT",
+      "publisher": "CoinDesk",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1505,18 +1679,18 @@
     },
     {
       "topic": "global_diplomacy_summit",
-      "title": "멕시코 상반기 자동차 수출 1.4% 소폭 증가…트럼프 관세 압박 속 6월부터 감소세로 전환",
-      "url": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9wcUFFUFlrX2Zxa1Z0SERTX3lCazNESkVXTDNRWjlFV0lxZFRDWVlEQms0YkFibmlPRlN5d3BmNEVHZzRBdkpTN1Z1UDNDVzhyd2FiWnljMDNfQmZSU0E?oc=5",
-      "published_at": "Thu, 31 Dec 2026 03:49:28 GMT",
-      "publisher": "다나와 자동차",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "global_diplomacy_summit",
       "title": "휴전 앞두고 또 공방…트럼프-푸틴 “1월 아부다비서 평화협상”",
       "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE9oNk1hZG80MjFKZDZNWXJSVERlbG1xMUs5NmMzTnBoOFNZMDJ6dl9VaW9UVExhbUYzNE5Qa2VTSVVDN2lyaXJWcWp6SERSaE5OeGdQRFFTVTFKc0JYX01aQVR5RTZkdw?oc=5",
       "published_at": "Wed, 30 Dec 2026 22:19:00 GMT",
       "publisher": "KBS 뉴스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "global_diplomacy_summit",
+      "title": "트럼프, 중국차 美판매금지법 서명…정제구리 관세 15% 부과도",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1aa0tEaWduRWR1a2ZZdExWVFJpRmZhZVZ6cjhUZjN6eDdudjB3YkxqREdTdUlpRmpRVXNKNmt3NnYzMy1QTFhHekFqTG85ZjFVZHNob0ZEamlicTZoWC14RjIxX09JYnliTVE?oc=5",
+      "published_at": "Thu, 31 Dec 2026 07:19:00 GMT",
+      "publisher": "금융소비자뉴스",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1557,6 +1731,14 @@
       "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE1qWUgzbFYzcE9MYlhEYXRDME5LT2Ria0psZGlSV1dGYWRHQWw0bHVIazZaREx1MXByTE1qaEh0QlhRNm90MkM3VmNvR2dHTl9Cek9pTU5OQnFCSkdiR3o2YmtZYXhNaTJHOGp2eVFCMGNXNUQ0bW9RWnJB?oc=5",
       "published_at": "Thu, 31 Dec 2026 03:32:15 GMT",
       "publisher": "사이언스모니터",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "japan_boj_fx",
+      "title": "주식은 21% 뛰고 엔화·국채는 뚝…2027년 일본 경제의 두 얼굴",
+      "url": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQQ2JrZEZ5QzE1MUo1WHFoSnpyVHV1aUpSaU9yTUhiSjNNUnhCSGJrM3YtX20wM0k1NU9QWTlGWmNfOWpmdzh1dHBtZWxWaGZSLS1laTFmN0ZOcHZkY1ZSa0JicEJZb0JtTFFmeVRoV3R2Vmpjc2I3dTRQVndIVk9fRw?oc=5",
+      "published_at": "Thu, 31 Dec 2026 05:10:38 GMT",
+      "publisher": "이데일리",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1784,62 +1966,6 @@
       "discovery_source": "google_news_rss"
     },
     {
-      "topic": "dynamic:관세",
-      "title": "이란 공격설·관세에 美국채금리 급등…27년만 연말 최고치 전망",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5ub0pFd2hjNzVwd1dvWHdtTkRMZ3puOUU5M2lsaGUySGR2NW43T3lFVWFxNVVBWExhT2ExZkFhMmswZlVwZmJ6OUlReXZ6SHhtR2FFLVdUSThMNEHSAWBBVV95cUxNcjFEcWV4M2NlaEhjZU84Ym5LT2xDRzBzLXZNWm5lVFVYOEpONmxtVW1Od0RneWpha1hFcUpBdExwd3pEelR5UXNBRDc1ektQWl90cUo3eXNQcmQ1N2tpeGQ?oc=5",
-      "published_at": "Thu, 31 Dec 2026 18:46:34 GMT",
-      "publisher": "연합뉴스",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:관세",
-      "title": "美 구리 관세, 정제동 외에 황동·청동도 포함",
-      "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNWGVSR19vLVQ3ZlpjRDZrc1dncFVDaXlwNU51aFRNRzNlRXpqZDdGLTQ5MUJNd0p5aHVUTnktMjRiME9SQzRvMks5NHF1Ny04Z2dDLXlaenR0Njh2SEhVQVFLeFdKNVJpVXd5WjdGT2lzZ2JuSkZBaXgyQ2NvWDYyTGJB?oc=5",
-      "published_at": "Thu, 31 Dec 2026 18:00:00 GMT",
-      "publisher": "글로벌이코노믹",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:관세",
-      "title": "미 국채가 급락…이란 불안·구리 관세에 인플레 우려 재점화",
-      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBzampHUGYtVThfVndIRzNoZXJrZ2hCX2txRXEwVHY5SjVjQUhablkyeEpXTGtfNUxyMnJGaHAwSkhpbzNFSkdFNlBGclUtT2pVUldHdjhxaW0wLWtLNGs2cW02VEJMNDJvRy00dHp0aG4?oc=5",
-      "published_at": "Thu, 31 Dec 2026 15:56:31 GMT",
-      "publisher": "연합인포맥스",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:관세",
-      "title": "트럼프, 수입 정련 구리에 15% 관세…구리값 급등",
-      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE91elJLRlJFaUpZYk4taTEyVDF6VDhFbUZpMC1zZUhCdlhRR2didUQwNDg3NHYyUjNkZFBsekxSWTJ1V1JiRW1KdnU0b0lCeTdCRnhxMUVuNHRwUE5JQmdZ?oc=5",
-      "published_at": "Thu, 31 Dec 2026 17:26:01 GMT",
-      "publisher": "MTN 머니투데이방송",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:관세",
-      "title": "[밴쿠버 조선일보]미국, 정제 구리에도 15% 관세··· 캐나다 수출 비상 | 밴쿠버 뉴스",
-      "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBLbElDTGlZTTRYTklOT3JZdFhvNnhuZTVkbVNXa044THE0NlI4Q0lPdzRDaFJzZDItWG1jTFo1SHgxSkNHb2VaSU1wUUtldm81SnVzclZLMkNTaEZGeW5Wb3FtSXhlRl9JekczVm1UNEQ0ejBiMmx4Vzg5SVhFVW8?oc=5",
-      "published_at": "Thu, 31 Dec 2026 18:06:58 GMT",
-      "publisher": "밴쿠버 조선일보",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:관세",
-      "title": "트럼프, 정제구리 15% 관세…구리 선물 18% 폭등",
-      "url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBlNW9vWmRzdmlWWkFjUTdFWGwtUTBTWU9mb1o0eXBocS1Rc2Q4Nkprb1pmZDFiZVhiQ1pjcTdYLUdxNll2ZDhGRllOb0tPc0EyRnYwYXhUV20?oc=5",
-      "published_at": "Thu, 31 Dec 2026 19:22:06 GMT",
-      "publisher": "블록미디어",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:관세",
-      "title": "中, 내일부터 캐나다산 일부 돼지고기·수산물 추가관세 유예",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE91LXNXODExcmNxN1cwbDR5dWJYRGw0WC1pZE5kRVFXVU5sSExjRzhBNW95c1FBUDJ1V3I1OEdaS1lmTHdCQXdBREFuLWpmczhON0RqLWpNUG5VNTTSAWBBVV95cUxNQU5EXzAya0RmUENvNG1rb3RyaUJjbWZrT2xiT2l2Y2lzVkIwTzdhMHE1NHQ5a3JQcmxRUXl6cGR1QzI0RUg4U2hFMDdCWkNlZzktTXY3MkhYSVF0MXhwaTM?oc=5",
-      "published_at": "Thu, 31 Dec 2026 05:25:47 GMT",
-      "publisher": "연합뉴스",
-      "discovery_source": "google_news_rss"
-    },
-    {
       "topic": "dynamic:달러",
       "title": "[베트남 주간 이슈] 교역 1조 달러 첫 돌파에도 70억 달러 적자…VAT 10% 복귀 속 한국 기업은 조선·발전 투자 확대",
       "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBPU0Q0d0VkRUdVTTk2a0MyQVhHMDcxM2pIMTQ3dlpwc3J3eTB3cTlBZHAyMjlraVk4VlZoYXZUUWc4UV80SW1iVE0xUnZDeG8yamdkdk9ld05pdjBwREtVRFh6ZW1OTUpETDlRUg?oc=5",
@@ -1864,51 +1990,11 @@
       "discovery_source": "google_news_rss"
     },
     {
-      "topic": "dynamic:이란",
-      "title": "미국의 대쿠바 공격, 중남미 내 이란의 또 다른 전략적 거점 위협",
-      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1JODZRandHZjY4NjdEMzE4NEdSRENYQjA2dFhwR0NnSC1ra3p6blMxTGYzZ1h0MXV6OG9JeG1zcnc0c01NcVBMOVNJRE9LRTc10gFTQVVfeXFMTkJTbGVtLU1TWnRnbU5fLWVOcFdYaGUzc2RySVNfVFh6ZWFXeHdCR1JNNW9odjBYOXp4bnJSanUwQ0pkT2NLdU1iVXhybThZNGNFb0k?oc=5",
-      "published_at": "Thu, 31 Dec 2026 19:02:00 GMT",
-      "publisher": "VOA 한국어 홈페이지",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:이란",
-      "title": "쿠바 공격 이틀 만에 다시 이란? \"이르면 며칠 내 공격\"",
-      "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE51QWYzSjdfcjJpb3NOalhyRjNNOU1MSHZ4R3RmOU05Rl9JSFlfZDhUbVFWSEl1OFk2REVrejBjX0VveC1iTXVQaGFEb0ttRGNLc04ySDFhZHlONWs2MUlqdnh0SEJrN2g1TkVxOEU4eENONkpnSmRtY01R0gF6QVVfeXFMTWdZSDV1aWdmUm1acDJyUHR0Ujh0dDFiVHk0Q2x0VlpyclhXTk00aU9DbTRMcnBjU2pwRF85V0wzcUxZOWNwRk5QZHZZaDdwTWViTllyN2J4UEtzc0doLUhaNzk0NkJtbFJQR0RRSVdBdWxMYXJDaHNXZmc?oc=5",
-      "published_at": "Thu, 31 Dec 2026 11:04:52 GMT",
-      "publisher": "MBC 뉴스",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:이란",
-      "title": "\"이스라엘군 경계태세 격상…美와 대이란 연합 공격 계획 준비\"",
-      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9BQ3ViVGlEWW5ReVAwQ0hjbkdkeWx2NVN5Ri1tQ3NBVm1kcXhSMEtrSHlpbHhveS12VEF5VVRFZDlkU05yM1E1N3NVLXNvSlNTazNsOVl2bVVtN1VwNnNNSGF1Y2JCeFk?oc=5",
-      "published_at": "Thu, 31 Dec 2026 14:29:00 GMT",
-      "publisher": "연합뉴스TV",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:이란",
-      "title": "이란 외무 \"美 공격 시 지역 전체에 대한 위협…전쟁 철저히 대비 중\"",
-      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE80RFN2aHExUEtIVFFLN2habVp5NGVJZ2pURDZKVmIyWVowUk1oQWFZX21LSlR4NHdmQzVsVWVZa3RPemZDekc3UXFvSnFYRjZTYmlfZ0V2MGpnZkgwRElxaVFDSVVMZEhBUGxCZDZlcDU?oc=5",
-      "published_at": "Thu, 31 Dec 2026 14:18:08 GMT",
+      "topic": "dynamic:달러",
+      "title": "[뉴욕환시] 달러 또 강세…DXY, 장중 작년 3월 이후 첫 107선 돌파",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9HaDFPZVltTUEwaTBIc3R3TFNOZGlwNXROeVZPSzFqczc2YWFTd0pXNFZxTm9UcDZDWWowd3pqV0NseXZITWJCcG1jY1RWSVNrS1owWm05SE9hZUNvVy1HTVlFVW9lbkZsQWQ2Y3ZlVDI?oc=5",
+      "published_at": "Wed, 30 Dec 2026 23:29:33 GMT",
       "publisher": "연합인포맥스",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:이란",
-      "title": "美 이란 재공격 가능성에…중재국 카타르·오만, 긴장 완화 논의",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1ZZ0xQbFlQZVRvU3ZLVUM5OTcyajhLNnJnR083dUhTT1cxN2w1WGo5d1FZSWl2NlNhRGg3blBRODNjTE8zTC1FZ084RGo1dkpWY0UzOWJYVS1XNmfSAWBBVV95cUxOUDB5SV9oUFVGQTFkY2RYWjdrOTJuRDdkYjNsc1lRZldfejR3RktXVURxRXpnSlpjcHFJbnM4OXgtNkJvbk52RkRsSnk3SlRnbVhBWjBaNVBwUmg2bmpjM3M?oc=5",
-      "published_at": "Thu, 31 Dec 2026 18:30:47 GMT",
-      "publisher": "연합뉴스",
-      "discovery_source": "google_news_rss"
-    },
-    {
-      "topic": "dynamic:이란",
-      "title": "\"이스라엘군 경계태세 격상…美와 대이란 연합 공격 계획 준비\"",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE80NTVLbllSVWFpYllWSG5MZUpGVlFPMEVQdGlWdDgtcVVMTE5LTXpBMUVxdlJUNTJmay1XYVNlSkxmZVBMQlVUcHpzdjQ5cjM2eXhWZ0ZLbllsUUnSAWBBVV95cUxOdTNINmE3RG85TEFQSGgzdUlrNXNXY1c4T2swVzlHb1VfWWpqbTdObEw5SkJfbGZPcVp6MXhOMzNnbXZ1OWpRLUtNYk16djdEUFVycVBuUmNYNGllellZSW8?oc=5",
-      "published_at": "Thu, 31 Dec 2026 13:51:13 GMT",
-      "publisher": "연합뉴스",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1961,10 +2047,10 @@
     },
     {
       "topic": "dynamic:규제",
-      "title": "2027 신년기획 ‘규제를 넘어, AI 미래를 열다’",
-      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE14cG1RMC0tVG5HQ29PMi1qSGExNmFYTldKc1lNRElweFN2OTcxc0tLaHl1Uk1odU1MZkNybVZEU2oxbEFldWNIdTlOamwwX19USG56NDljNUQ1QzRwLVUtek0tRDJlak5Xd1JLOURUVExVQQ?oc=5",
-      "published_at": "Thu, 31 Dec 2026 11:22:01 GMT",
-      "publisher": "서울신문",
+      "title": "바이오의약품 위탁개발생산(CDMO) 규제지원 본격화…글로벌 경쟁력 높인다",
+      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFB6ZTE5RE9xOTFiTi04aXBqVlpGaEIzcmVEdXk3dzhsa2FmX0NrdTYwVEtqRjlpX1k0bTN5cGljU2d2M1dieGZxSk5TRjRkSjh2RnJzWUpncnNHdXlycFlPYTdlQjNHUFFnTldF?oc=5",
+      "published_at": "Thu, 31 Dec 2026 01:46:43 GMT",
+      "publisher": "헬스경향",
       "discovery_source": "google_news_rss"
     },
     {
@@ -1977,10 +2063,26 @@
     },
     {
       "topic": "dynamic:공격",
+      "title": "미국의 대쿠바 공격, 중남미 내 이란의 또 다른 전략적 거점 위협",
+      "url": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1JODZRandHZjY4NjdEMzE4NEdSRENYQjA2dFhwR0NnSC1ra3p6blMxTGYzZ1h0MXV6OG9JeG1zcnc0c01NcVBMOVNJRE9LRTc10gFTQVVfeXFMTkJTbGVtLU1TWnRnbU5fLWVOcFdYaGUzc2RySVNfVFh6ZWFXeHdCR1JNNW9odjBYOXp4bnJSanUwQ0pkT2NLdU1iVXhybThZNGNFb0k?oc=5",
+      "published_at": "Thu, 31 Dec 2026 19:02:00 GMT",
+      "publisher": "VOA 한국어 홈페이지",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:공격",
       "title": "“이스라엘군, 경계 태세 격상···트럼프가 이란 공격 재개하면 동참 가능성”",
       "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9pSTUtRkhPRHVDTkhhOHZWTVBOU2lIQmZrakVWeExHSGxZZG1HeFJEYm5sWUYtejF5aGM3ZE9XOTZXMFhPYnViLW4tWnZNdk9JTzBZdDFZMXRHd9IBX0FVX3lxTFBiUmh4QjE5cWpMcWhzTHBCaEF5amJpQnJPZUxzd1JEUUdQTkhvckpHcExwSVR1SmY2V0t1SG5MWEQtWnZPSjMzTnkzZ0pPRDNackRBS0dON3FKQXZ6NzRF?oc=5",
       "published_at": "Thu, 31 Dec 2026 14:10:00 GMT",
       "publisher": "경향신문",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:공격",
+      "title": "쿠바 공격 이틀 만에 다시 이란? \"이르면 며칠 내 공격\"",
+      "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE51QWYzSjdfcjJpb3NOalhyRjNNOU1MSHZ4R3RmOU05Rl9JSFlfZDhUbVFWSEl1OFk2REVrejBjX0VveC1iTXVQaGFEb0ttRGNLc04ySDFhZHlONWs2MUlqdnh0SEJrN2g1TkVxOEU4eENONkpnSmRtY01R0gF6QVVfeXFMTWdZSDV1aWdmUm1acDJyUHR0Ujh0dDFiVHk0Q2x0VlpyclhXTk00aU9DbTRMcnBjU2pwRF85V0wzcUxZOWNwRk5QZHZZaDdwTWViTllyN2J4UEtzc0doLUhaNzk0NkJtbFJQR0RRSVdBdWxMYXJDaHNXZmc?oc=5",
+      "published_at": "Thu, 31 Dec 2026 11:04:52 GMT",
+      "publisher": "MBC 뉴스",
       "discovery_source": "google_news_rss"
     },
     {
@@ -2001,6 +2103,30 @@
     },
     {
       "topic": "dynamic:공격",
+      "title": "美 이란 재공격 가능성에…중재국 카타르·오만, 긴장 완화 논의",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1ZZ0xQbFlQZVRvU3ZLVUM5OTcyajhLNnJnR083dUhTT1cxN2w1WGo5d1FZSWl2NlNhRGg3blBRODNjTE8zTC1FZ084RGo1dkpWY0UzOWJYVS1XNmfSAWBBVV95cUxOUDB5SV9oUFVGQTFkY2RYWjdrOTJuRDdkYjNsc1lRZldfejR3RktXVURxRXpnSlpjcHFJbnM4OXgtNkJvbk52RkRsSnk3SlRnbVhBWjBaNVBwUmg2bmpjM3M?oc=5",
+      "published_at": "Thu, 31 Dec 2026 18:30:47 GMT",
+      "publisher": "연합뉴스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:공격",
+      "title": "\"이스라엘군 경계태세 격상…美와 대이란 연합 공격 계획 준비\"",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9BQ3ViVGlEWW5ReVAwQ0hjbkdkeWx2NVN5Ri1tQ3NBVm1kcXhSMEtrSHlpbHhveS12VEF5VVRFZDlkU05yM1E1N3NVLXNvSlNTazNsOVl2bVVtN1VwNnNNSGF1Y2JCeFk?oc=5",
+      "published_at": "Thu, 31 Dec 2026 14:29:00 GMT",
+      "publisher": "연합뉴스TV",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:공격",
+      "title": "이란 외무 \"美 공격 시 지역 전체에 대한 위협…전쟁 철저히 대비 중\"",
+      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE80RFN2aHExUEtIVFFLN2habVp5NGVJZ2pURDZKVmIyWVowUk1oQWFZX21LSlR4NHdmQzVsVWVZa3RPemZDekc3UXFvSnFYRjZTYmlfZ0V2MGpnZkgwRElxaVFDSVVMZEhBUGxCZDZlcDU?oc=5",
+      "published_at": "Thu, 31 Dec 2026 14:18:08 GMT",
+      "publisher": "연합인포맥스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:공격",
       "title": "뉴욕타임스 \"트럼프, 이란 대규모 공격 재개 검토‥오늘 각료회의 소집\"",
       "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5Tb1lxLWxJWFdIMmgtbDlkT1ZZM3NXaUxzajhwa0NYbGZwTDBXUHhxMDQtVFhIRHVmdGkwY1Z6WUZUVGdPTUlwSm9sWEV4RE8zeTRkSUo3LWNxX0p5WnhzT0RiSEhBZ0FBanc5UWRUZ19HNnllb2fSAXZBVV95cUxQak95aElQOGhRR1Zzc2ZLNEJQR250ck9WYmVaTEJXQmszMUYycV9OZ1ZPSlRDSmZ0ZXBuZDlIdzB2QmtyUFEzX2tGYkZwbU5kRFZ5a2p5NUxINmNMY0t0blhHclRqM3hpdUNFa3dPa2FhRUcxWEhR?oc=5",
       "published_at": "Thu, 31 Dec 2026 05:38:46 GMT",
@@ -2017,10 +2143,178 @@
     },
     {
       "topic": "dynamic:공격",
+      "title": "\"이스라엘군 경계태세 격상…美와 대이란 연합 공격 계획 준비\"",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE80NTVLbllSVWFpYllWSG5MZUpGVlFPMEVQdGlWdDgtcVVMTE5LTXpBMUVxdlJUNTJmay1XYVNlSkxmZVBMQlVUcHpzdjQ5cjM2eXhWZ0ZLbllsUUnSAWBBVV95cUxOdTNINmE3RG85TEFQSGgzdUlrNXNXY1c4T2swVzlHb1VfWWpqbTdObEw5SkJfbGZPcVp6MXhOMzNnbXZ1OWpRLUtNYk16djdEUFVycVBuUmNYNGllellZSW8?oc=5",
+      "published_at": "Thu, 31 Dec 2026 13:51:13 GMT",
+      "publisher": "연합뉴스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:공격",
       "title": "이란 외무 \"미국 재공격 땐 중동 전체 위협…만반 준비\"",
       "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFA1X3hWNDR1OVJSMDgtNXMxWk9kcDVQTkZGX3NmcFVXV2pqUUwwN01SaHZabnBwTnpNdl9MNFFMR1UybXFSbVZOUzE1ZmNxNjBndk5weWFlcjVnNTTSAWBBVV95cUxOMDV0dlhlT3o3ckFzdF8zRmMyTFUwbWNJdE5PbGZGQ3dUeWk1c0NKeThGNEZYRUJxcG11d0V5Vjdwd3NKTVhNejZIUXR6NG5QbWFmYzA1YUJTZTRoeHpsak8?oc=5",
       "published_at": "Thu, 31 Dec 2026 09:47:43 GMT",
       "publisher": "연합뉴스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:AI",
+      "title": "AI가 목표 직업까지 가는 길 알려줘…고용24 '잡케어+' 개시",
+      "url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNbVM3eUp1ZUwyZU1fRG56azZ5YWtaMl9aQTlvTlBZWVVuZ1RabmhqbzFkbEFhVW1NcDBSOUpqMmx5QVdHeFVVclFCMUk3MEdmSVdsWXpnMVJqNmZLbm9FaWh3bUZtS0hEVnp3Nm9Eck5BdjRjUUFBTjFnT2hJVVdmYXJXcEpkLWZaUEE?oc=5",
+      "published_at": "Thu, 31 Dec 2026 14:43:30 GMT",
+      "publisher": "대한민국 정책브리핑",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:AI",
+      "title": "\"2027년 어떨 것 같아?\" AI에 물었더니…‘18개 사건’ 예측",
+      "url": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFA1OHJzZDdnWENVYWJIM0dIbU9VUW9DTDdYX29XTmpUM2NTc3pXMG5qSWVwTjZKcVB4NWc3dEc0RjVnSDd3dWY4cy0wMjMtN0dFMXgxNA?oc=5",
+      "published_at": "Thu, 31 Dec 2026 12:06:00 GMT",
+      "publisher": "JTBC",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:AI",
+      "title": "[신년사] 배경훈 \"한국, 세계적 AI 강국 확고히 자리매김하게 할 것\"",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE12eEVDaWxYbjRjcmFsQmVQc2dadTU4Wm12dm55dWtqWEJYNlZiQTJjN3hLQTktNzB3ZEhabTROeU02UHV1cTZRSzhoTXpBM3lrUHA4V1FpSUxXaTjSAWBBVV95cUxNcm91ZGE5dmtrQmUydGloaGVMY09JWkdqT25YV09UU3JZMm1vYkdtM0d1SmRTVHlHMmFoUndMVkFxcHU2T1BpUjg3dWdCUlQxamZlVTVGS2ZRdzdmSXh5Qmg?oc=5",
+      "published_at": "Thu, 31 Dec 2026 15:00:01 GMT",
+      "publisher": "연합뉴스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:AI",
+      "title": "배경훈 부총리 \"프론티어 AI 개발 본격 착수…피지컬 AI 세계 1강으로\"",
+      "url": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9vVUpQNEotNjJLZGVNc055djJzdmJFQTZURzBRNHo3T1NwZVRHQWF2UGFJMFBUR05Wa2lSb0hMRDZNYktLYW40UGhQQTZBSnd3SURnd1ZLVGVnNFhvSG9PUg?oc=5",
+      "published_at": "Thu, 31 Dec 2026 15:00:00 GMT",
+      "publisher": "뉴스토마토",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:AI",
+      "title": "해커에 털린 구글…\"이젠 AI가 보안 위협\" 주장도",
+      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9Idy1ORW9CWWhUTWxrMmRLTktzcWJPNHBQbktUb1FwNUl2R05HdjhaNC1LNXpkaHY0d0NmbVNYS2VGSUF5cFlwMGNYdFp3RXBaN08yb2Z3T0VyMGoyWW4tQV9zd3hVS1k?oc=5",
+      "published_at": "Thu, 31 Dec 2026 13:58:00 GMT",
+      "publisher": "연합뉴스TV",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:AI",
+      "title": "“출동해주세요!” 경찰 부르는 AI…진짜야? 가짜야?",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFB4cHJVTDdVR0J5OEJMM2dXdTFlV2sxLWQ0VmRvbnhGTm53UktjbWg5bjc0YTZjbXcyY0tjSEttOW0yMXNKSk5fT0V3WTFCWDQxOGhfNVVKRkZIaVJmcktQNHNUZGE0dw?oc=5",
+      "published_at": "Thu, 31 Dec 2026 12:37:00 GMT",
+      "publisher": "KBS 뉴스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:AI",
+      "title": "[신년사] 배경훈 부총리 “AI에 국가 미래 달려…국민 체감 성과 내겠다”",
+      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE9ib191SFcwMEdzTWkyTFM4UDhUWlltX0ZiMC1YSEpRbklwa25fd1VnM0xZTVhiVkZPSGZkMkZObjMyY3VlRFN1cTFSUjNEZw?oc=5",
+      "published_at": "Thu, 31 Dec 2026 15:00:00 GMT",
+      "publisher": "전자신문",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:AI",
+      "title": "오유경 식약처장 “AI 감시망 구축…마약류 오남용 조기 포착”",
+      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE4zWjdvNm1BTUxLd3o3T25QMWdJMXdFWGhrdG9aM0tVN1ZjZWJMbUxIYUd0WDhXamEzeG9kd2N3aW1fM1lDYUtBMUhzLXVMZ3VQbFpjQUg2LXhGeWtEQ0VLclZiakJoWTdHZ3dHdnFR?oc=5",
+      "published_at": "Thu, 31 Dec 2026 15:00:06 GMT",
+      "publisher": "팜이데일리",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:AI",
+      "title": "30년 전 이건희 회장의 통찰과 AI 혁명 [AI가 바꾸는 세상]",
+      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE44UHlMeUtFQmhEQldBZWFyaWt5Y1BJcHVMOGFWaUVEc09kSnRiY2N1YzhtS2JOUHdZWTZLdjdzU2R0RTZYNHNhVzFtQWVUSFJQWC1GZ0ZZOVBrSGVaMlJBaVB5WW5HR2s0R1p5MEJ30gFzQVVfeXFMT0JqRGQ2azZnR1FYYjVGVDMtdzZVZXRQazFjcERtRWR3b2NzWDdlUTd6Sllrc2VOMUZ3dXUtNENEYXBjNHJOQ0o5MDZuQzl4ZWR6RlEzNFVLX1l0VDg2V0VDSEpQUlhGVTJSeU9kMEtXOTU2SQ?oc=5",
+      "published_at": "Thu, 31 Dec 2026 19:30:00 GMT",
+      "publisher": "한국일보",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:AI",
+      "title": "GIST 김선동 교수, ‘에이전트 AI’ 아마존 연구상",
+      "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5kY0RWbk1uWmxBU1V4VE96UnlBdVdQb3B0UmpMNWVfalZPOXBtV1I4R3M1VDByVDBxWnhzejV0TUtEdzBPek5KN1dvOEFfSGdPUXd1RDZMMWJNSjFvejZ3UEpTYkpHZktwYmM5Nnc1dTdCY2hCQ2l2ZlJDWHlOZ9IBZkFVX3lxTE16T040dmVvTGlpTjNrNEQybjB4TVBOWFZST1pDTHVpY1Y2SXR1a2FieHlYUi1PTnNxcU5iNzFEZWNkZGNhd3UyT1gwTUN5bGtNNFJSb0RSRTVNRzdNTzIzVE9OcmQwdw?oc=5",
+      "published_at": "Thu, 31 Dec 2026 16:40:00 GMT",
+      "publisher": "동아일보",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:AI",
+      "title": "[신년사] 배경훈 부총리 “프론티어 AI 개발 본격 착수…피지컬 AI 세계 1강 도전”",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE5WT1d4YjRHdzFma25LNWNHYmdLSGU4QmpwTVF4NzBIMTFWaC1HYndWbUhuNUluNkpYbDhDLWdtNlA0VkJXb3B2ZUk4eERJcEpCMUlzZGxLUXVzMEpWcXM5dVBrbWM?oc=5",
+      "published_at": "Thu, 31 Dec 2026 15:00:00 GMT",
+      "publisher": "디지털데일리",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:AI",
+      "title": "[신년사] 이승돈 농진청장 “AI 농업 대전환…기술개발 실적보다 농가소득 향상으로 평가받겠다”",
+      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFA0dDY5TGNxN2taNm5namJQVzNlaDZaQ2pLWG55am02SHBTSTNVaUdnb1doZW15TUtXQ19fN2IyRWVHUmlVM0g4a0VlTVR0dDhfcTFCb0Nuc2NhOFVrN0toSW4zTUNHQ0lweFFiSw?oc=5",
+      "published_at": "Thu, 31 Dec 2026 19:26:00 GMT",
+      "publisher": "푸드아이콘",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:AI",
+      "title": "AI가 바꾸는 세상, 미래를 여는 진실 - 박경환 대장장",
+      "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9UWnFoTWZXcTQ0UF9rWm1vdk04SXJza1ppdFZvdlUtQkdGRlVTM2R1MnRSd1VkZjFDVDhCRHNEX1BwMkFkY05fN3hlYy11SHVyUElqYm5PVThYTlBjSll0WHlBdmxkY2V5SlNZRG1td25JckRBWkRB?oc=5",
+      "published_at": "Thu, 31 Dec 2026 19:56:36 GMT",
+      "publisher": "YTN",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:AI",
+      "title": "[신년사]도성훈 인천교육감, '화이부동'…인간 중심 AI 미래교육 실현",
+      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBBaFFVVTVaT0pHbE5Ld2ZkVjhKdmxfakhTSFg1LWo3SUFOOC13dEN5cjJXa0VFdHFiblM3d2RwMlNDNnQ3ZDZ5SzFSSm5IUQ?oc=5",
+      "published_at": "Thu, 31 Dec 2026 18:13:02 GMT",
+      "publisher": "전자신문",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:AI",
+      "title": "새해가 설레는 K반도체 젊은 주역들… \"AI 똑똑해질수록 우리 칩 가치 올라가\"",
+      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5aYnFlTTBuN3R2UXR4Q1h1UU9sTlFuUEhGazFsM25scW5tb2NIbXEwMllXemZEUmZyTnJJY3o5bTJMamxuaFd1SGxhUm1teTVxdmNxTnNsWHJpblVDTzZpNnRjSXh0Ympxb0JSVEx30gFzQVVfeXFMTklpY1FGSTFmWjBRZXR3THBKMFRnQU1PRUxMQm5fSjBzV3hmX2JKTzZtbll6OHY2aHVCSDZkY3lJM1N3a2hyUEtFVkR4RHFQbU50NWFuX3g0TVF2ZDVoYXVrOHJlV1lyU3NiVFlBTFhHRHlZaw?oc=5",
+      "published_at": "Thu, 31 Dec 2026 19:30:00 GMT",
+      "publisher": "한국일보",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:AI",
+      "title": "오유경 식약처장 \"AI 모니터링 센터 구축해 부당광고 감시\"",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE13clZDVVpzN3kzU1ZNRUZhNVJ6RTV6ajd3Si1VTDJqc3I3Sk5EWkxUdENSNWtDVkpmS1ZRbVdGbS1mbzFYNlFqRE9GYTQ2NFRlN0dZOGI4dG92THfSAWBBVV95cUxQNHlwVm03bjZlWDh6elQ1dVVTb3czZ0FnSFlZcWhLZXJqOW42LWxNMHVMMEVlUDc0OFJvWmVhUmRHTkJhblZYQVItWVMzSFlTdjFic1g5VnpyNHRrVEg0Ynk?oc=5",
+      "published_at": "Thu, 31 Dec 2026 15:00:12 GMT",
+      "publisher": "연합뉴스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:AI",
+      "title": "LG전자, CES서 AI 전장 솔루션 ‘온스파이어’ 공개",
+      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5jNFF5czFOWDByZXdobDF1ZThQRkxfeG9VMjJjTUlkQm1kQXp6TUtuTDhrVTc5cXRjcDFvQzdkSTdkYTFsNjNUdG51dGhSQ2pjZHUxbXY2MVEzNTY3Z0h2QmpGQnY3dWp1MDR6QUV0Y1Nlc1JyUXfSAWZBVV95cUxPd0dWbDh1TWJIVnVHU0FNUk9yTm4xWXhEeU5wRWcybEw4a0ViM0NBX0tmUERPNHcyNGZJck1URVhHcDl4dTd0YUZBLUhleXI3SHdyS0QxLXV6OEdmTkg4UF9LSUJndUE?oc=5",
+      "published_at": "Thu, 31 Dec 2026 15:30:00 GMT",
+      "publisher": "동아일보",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:AI",
+      "title": "[신년사]안민석 경기교육감 “대한민국 교육의 새판”…AI 교육 혁신",
+      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE5lOVd6Z01FMWhQZWRrcjBNYjljN01WcFRGTE1EVDhCRG9iSkJkQlg4U2VlZUFPX3YzbHhPdG51VEhIRnhFeXViYjM0R3ZsZw?oc=5",
+      "published_at": "Thu, 31 Dec 2026 17:55:23 GMT",
+      "publisher": "전자신문",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:AI",
+      "title": "시진핑, 신년사서 경제회복력·AI 부각…내년 당대회 결속 강조(종합)",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE96anpuTENucGZfVmh6cUQ4QV9vYTdnYnhLa1daWG53eEF4Vm5aR2NUU0h4MXRBWHphVzhoRXF1THF5OTlkZWMzcGFwNXBNQmVhOUFHTFVUdDNyMXPSAWBBVV95cUxNVnlKenZIWGJxVTdzQkRzUE9zRXhEaGNzMWhXdlhHcmNmZjBWbzdFYnk1c0pEQU9oTDhBUGFTNWt1M2FCck5NUElXQkNQVndsU1lVN2VFQ0szWnBhVjNHTlk?oc=5",
+      "published_at": "Thu, 31 Dec 2026 12:05:59 GMT",
+      "publisher": "연합뉴스",
+      "discovery_source": "google_news_rss"
+    },
+    {
+      "topic": "dynamic:AI",
+      "title": "세계 덮친 ‘AI 둠스데이’ 공포… 해킹 불안에 “현금-식량 챙기자”",
+      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFBtMVloQXJRN1pNVTQtQmRxQkxnbGV6Q3IydC1XajMxLVN0WjRXZnNwS3kyUElvSkYybU5RYlpjaVVtd0FYREZCVlRfZ2c1Ym5fUmhzUHZnN1lCMzF5UjVFbU00T2hTV1E4a2pURm9fSdIBZkFVX3lxTE9UeE9UU1lOVG40UFBvakdfQUVhRk96R09vV0hlME5ScDEtcGx2Qkl3SXRKVlZaWmc4Ul9Bb01xNjE0YjdjMXpYSE56REVXenJsVG1OZVhYU2F1S2NEWlFmU3JkNVZHZw?oc=5",
+      "published_at": "Thu, 31 Dec 2026 16:40:00 GMT",
+      "publisher": "동아일보",
       "discovery_source": "google_news_rss"
     }
   ],
@@ -2030,114 +2324,168 @@
     "한국 증시 오늘 새 공시 수주 계약 정책 변화",
     "미국 증시 금리 환율 원자재 변화 한국 증시 영향",
     "트럼프 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응",
+    "AI 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응",
     "수출 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응",
     "이란 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응",
-    "관세 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응",
-    "달러 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응",
-    "규제 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응",
+    "신년사 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응",
     "공격 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응",
-    "AI 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응"
+    "관세 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응",
+    "달러 한국 증시 관련 기업 공시 수주 실적 거래대금 시장 반응"
   ],
   "dynamic_query_terms": [
     "트럼프",
-    "AI",
     "수출",
+    "이란",
     "관세",
     "달러",
-    "이란",
     "규제",
-    "공격"
+    "공격",
+    "AI"
   ],
   "hot_topic_candidates": [
     {
       "term": "트럼프",
-      "count": 48,
-      "publisher_count": 28,
-      "independent_story_count_estimate": 41,
-      "syndication_ratio_estimate": 0.146,
+      "count": 44,
+      "publisher_count": 25,
+      "independent_story_count_estimate": 37,
+      "syndication_ratio_estimate": 0.159,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 45,
-      "delta": 3,
-      "score": 127,
+      "previous_count": 48,
+      "delta": -4,
+      "score": 113,
       "examples": [
         "“두 배 올리겠다” 트럼프 압박 속…외교장관, 알래스카 주지사 만나 “긴밀 소통”",
         "[팩트체크] 李·트럼프 마러라고 회담, 아시아 정상 최초는 아니다",
-        "월드뉴스 | 이 대통령에 “이 사람”...트럼프, 또 ‘나홀로 라이브 쇼’ 30분"
+        "[뉴욕유가] 트럼프 이란 공습 재개 검토에 급등…WTI 5.91%↑"
       ],
-      "article_velocity": 3,
-      "hot_score": 239
+      "article_velocity": 0,
+      "hot_score": 205
+    },
+    {
+      "term": "AI",
+      "count": 26,
+      "publisher_count": 18,
+      "independent_story_count_estimate": 25,
+      "syndication_ratio_estimate": 0.038,
+      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+      "previous_count": 12,
+      "delta": 14,
+      "score": 84,
+      "examples": [
+        "2027년 국내생산세액공제 신설·지방 R&D 세제 우대… 제조 AI·피지컬 AI 실증 본격화",
+        "오준호 “세계가 아직 정하지 않은 휴머노이드 표준… 한국이 선점할 기회” [규제를 넘어, AI 미래를 열다]",
+        "임준호 “세계가 인정하는 반려동물 비문 인식 기술, 정작 한국에서는 못 쓴다” [규제를 넘어, AI 미래를 열다]"
+      ],
+      "article_velocity": 14,
+      "hot_score": 193
     },
     {
       "term": "수출",
-      "count": 20,
-      "publisher_count": 19,
-      "independent_story_count_estimate": 20,
+      "count": 17,
+      "publisher_count": 16,
+      "independent_story_count_estimate": 17,
       "syndication_ratio_estimate": 0.0,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
       "previous_count": 20,
-      "delta": 0,
-      "score": 59,
+      "delta": -3,
+      "score": 50,
       "examples": [
         "체코 원전 기자재 수출 앞둔 국내 기업, EU 환경규제도 챙겨야",
         "국내 바이오 CDMO 규제지원법 오늘 시행…수출 기반 넓힌다",
         "AI가 바꾼 K반도체…HBM 주도권·역대급 실적에 수출 견인"
       ],
       "article_velocity": 0,
-      "hot_score": 118
+      "hot_score": 100
     },
     {
       "term": "이란",
-      "count": 21,
-      "publisher_count": 10,
-      "independent_story_count_estimate": 18,
-      "syndication_ratio_estimate": 0.143,
-      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 19,
-      "delta": 2,
-      "score": 54,
-      "examples": [
-        "미 달러화 강세…이란 타격 검토에 DXY 107선 안착",
-        "[뉴욕유가] 트럼프 이란 공습 재개 검토에 급등…WTI 5.91%↑",
-        "국제유가 5%대 폭등…트럼프 이란 재공격 검토에 원유시장 출렁"
-      ],
-      "article_velocity": 2,
-      "hot_score": 103
-    },
-    {
-      "term": "관세",
       "count": 19,
-      "publisher_count": 15,
+      "publisher_count": 10,
       "independent_story_count_estimate": 16,
       "syndication_ratio_estimate": 0.158,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 20,
-      "delta": -1,
-      "score": 53,
+      "previous_count": 21,
+      "delta": -2,
+      "score": 48,
       "examples": [
-        "트럼프, 중국차 미국 판매 금지법 서명…정제구리에는 15% 관세",
-        "트럼프, 정제 구리에 15% 관세...글로벌 가격 급등",
-        "트럼프, 중국산 자동차 美 시장 진입 금지법 서명… 수입 정제 구리에도 관세 15% 부과"
+        "미 달러화 강세…이란 타격 검토에 DXY 107선 안착",
+        "[뉴욕유가] 트럼프 이란 공습 재개 검토에 급등…WTI 5.91%↑",
+        "뉴욕증시, 美 이란 추가 공격 가능성에 하락 출발…나스닥 0.15%↓"
       ],
       "article_velocity": 0,
-      "hot_score": 97
+      "hot_score": 87
+    },
+    {
+      "term": "신년사",
+      "count": 12,
+      "publisher_count": 9,
+      "independent_story_count_estimate": 12,
+      "syndication_ratio_estimate": 0.0,
+      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+      "previous_count": 0,
+      "delta": 12,
+      "score": 45,
+      "examples": [
+        "[신년사] 한국콜드체인협회 서병륜 회장 “콜드체인업계, 냉매 규제 강화에 대비해 친환경 냉매 전환 서둘러야”",
+        "김종현 한국핀테크산업협회장 “전자금융·지급결제 규제 합리화 추진” [2027 신년사]",
+        "[신년사] 한국핀테크산업협회 “규제 합리화·제도 불확실성 해소 추진”"
+      ],
+      "article_velocity": 12,
+      "hot_score": 114
+    },
+    {
+      "term": "공격",
+      "count": 17,
+      "publisher_count": 9,
+      "independent_story_count_estimate": 13,
+      "syndication_ratio_estimate": 0.235,
+      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+      "previous_count": 16,
+      "delta": 1,
+      "score": 44,
+      "examples": [
+        "뉴욕증시, 美 이란 추가 공격 가능성에 하락 출발…나스닥 0.15%↓",
+        "미국 이란 추가 공격 검토 국제유가 6% 급등…브렌트유 90달러 육박",
+        "\"트럼프, 이란 공격 재개 검토…각료회의 열어\""
+      ],
+      "article_velocity": 1,
+      "hot_score": 78
+    },
+    {
+      "term": "관세",
+      "count": 15,
+      "publisher_count": 13,
+      "independent_story_count_estimate": 12,
+      "syndication_ratio_estimate": 0.2,
+      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
+      "previous_count": 19,
+      "delta": -4,
+      "score": 43,
+      "examples": [
+        "[2026 제약바이오 10대 뉴스] '기술수출·K비만약'에 웃고 '약가 인하·美 관세'에 울고",
+        "트럼프, 중국차 미국 판매 금지법 서명…정제구리에는 15% 관세",
+        "트럼프, 정제 구리에 15% 관세...글로벌 가격 급등"
+      ],
+      "article_velocity": 0,
+      "hot_score": 77
     },
     {
       "term": "달러",
-      "count": 15,
-      "publisher_count": 14,
-      "independent_story_count_estimate": 14,
-      "syndication_ratio_estimate": 0.067,
+      "count": 14,
+      "publisher_count": 13,
+      "independent_story_count_estimate": 13,
+      "syndication_ratio_estimate": 0.071,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 17,
-      "delta": -2,
-      "score": 44,
+      "previous_count": 15,
+      "delta": -1,
+      "score": 41,
       "examples": [
         "달러, 연준 추가 금리 인상 전망에 21개월 만에 최고…연간 6% 상승｜Global Money Club",
         "2026년 마지막날 원·달러 환율 1,325.9원 마감",
         "2027년 전기산업 수출, 약 215억 달러 달할 것…전력망·AIDC ‘쌍끌이’"
       ],
       "article_velocity": 0,
-      "hot_score": 85
+      "hot_score": 79
     },
     {
       "term": "규제",
@@ -2150,120 +2498,66 @@
       "delta": 0,
       "score": 41,
       "examples": [
+        "GLP-1 비만약 오남용 규제 수정안 마련…에페 포함",
         "[신년사] 한국콜드체인협회 서병륜 회장 “콜드체인업계, 냉매 규제 강화에 대비해 친환경 냉매 전환 서둘러야”",
-        "김종현 한국핀테크산업협회장 “전자금융·지급결제 규제 합리화 추진” [2027 신년사]",
-        "한국앤컴퍼니, 회장실 신설·법무조직 확대…그룹 혁신·규제 대응 강화"
+        "김종현 한국핀테크산업협회장 “전자금융·지급결제 규제 합리화 추진” [2027 신년사]"
       ],
       "article_velocity": 0,
       "hot_score": 82
     },
     {
-      "term": "공격",
-      "count": 16,
-      "publisher_count": 8,
-      "independent_story_count_estimate": 12,
-      "syndication_ratio_estimate": 0.25,
+      "term": "세계",
+      "count": 10,
+      "publisher_count": 10,
+      "independent_story_count_estimate": 9,
+      "syndication_ratio_estimate": 0.1,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 16,
-      "delta": 0,
-      "score": 40,
-      "examples": [
-        "미국 이란 추가 공격 검토 국제유가 6% 급등…브렌트유 90달러 육박",
-        "\"트럼프, 이란 공격 재개 검토…각료회의 열어\"",
-        "트럼프 \"이란 공격 여부 아직 결정 안했다\"(상보)"
-      ],
-      "article_velocity": 0,
-      "hot_score": 68
-    },
-    {
-      "term": "AI",
-      "count": 12,
-      "publisher_count": 9,
-      "independent_story_count_estimate": 11,
-      "syndication_ratio_estimate": 0.083,
-      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 28,
-      "delta": -16,
+      "previous_count": 7,
+      "delta": 3,
       "score": 33,
       "examples": [
-        "2027년 국내생산세액공제 신설·지방 R&D 세제 우대… 제조 AI·피지컬 AI 실증 본격화",
-        "오준호 “세계가 아직 정하지 않은 휴머노이드 표준… 한국이 선점할 기회” [규제를 넘어, AI 미래를 열다]",
-        "임준호 “세계가 인정하는 반려동물 비문 인식 기술, 정작 한국에서는 못 쓴다” [규제를 넘어, AI 미래를 열다]"
+        "세계 첫 'CDMO 규제지원법' 시행…바이오 글로벌 생산 허브 도약",
+        "[2027 산업 대전망] ④세계 재무장의 역설…한국 방산, 높아진 수출 문턱 넘을까",
+        "[전망 2027·세계 경제의 새 문법⑤] 美 국채로 달러 빌리는 방식 바뀐다"
       ],
-      "article_velocity": 0,
-      "hot_score": 63
+      "article_velocity": 3,
+      "hot_score": 69
     },
     {
-      "term": "검토",
-      "count": 10,
-      "publisher_count": 7,
-      "independent_story_count_estimate": 7,
-      "syndication_ratio_estimate": 0.3,
-      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 10,
-      "delta": 0,
-      "score": 27,
-      "examples": [
-        "‘새해 전날의 대학살’ 채권시장 급락에 비트코인도 타격…트럼프, 구리 관세 승인·이란 공습 검토",
-        "미국 이란 추가 공격 검토 국제유가 6% 급등…브렌트유 90달러 육박",
-        "中, 美 반도체 규제에 단계적 보복 검토…\"초기엔 제한적 대응\""
-      ],
-      "article_velocity": 0,
-      "hot_score": 45
-    },
-    {
-      "term": "구리",
-      "count": 9,
-      "publisher_count": 8,
-      "independent_story_count_estimate": 9,
-      "syndication_ratio_estimate": 0.0,
-      "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 9,
-      "delta": 0,
-      "score": 26,
-      "examples": [
-        "뉴욕증시 개장 전 특징주...트럼프 구리 관세에 프리포트맥모란 11% 급등·유가 폭등에 항공·크루즈株↓",
-        "[속보] 트럼프 구리 15% 기습 관세…시세·광산주 폭등",
-        "트럼프, 2027년 1월 1일부터 구리 수입 관세 15% 부과"
-      ],
-      "article_velocity": 0,
-      "hot_score": 52
-    },
-    {
-      "term": "금지법",
-      "count": 6,
-      "publisher_count": 4,
-      "independent_story_count_estimate": 3,
-      "syndication_ratio_estimate": 0.5,
+      "term": "서명",
+      "count": 8,
+      "publisher_count": 6,
+      "independent_story_count_estimate": 5,
+      "syndication_ratio_estimate": 0.375,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
       "previous_count": 0,
-      "delta": 6,
-      "score": 22,
+      "delta": 8,
+      "score": 30,
       "examples": [
         "트럼프, 중국차 미국 판매 금지법 서명…정제구리에는 15% 관세",
         "트럼프, 중국산 자동차 美 시장 진입 금지법 서명… 수입 정제 구리에도 관세 15% 부과",
         "트럼프, 중국차 美판매 금지법 서명…정제구리 관세 15% 부과도"
       ],
-      "article_velocity": 6,
-      "hot_score": 47
+      "article_velocity": 8,
+      "hot_score": 67
     },
     {
-      "term": "최대",
+      "term": "CDMO",
       "count": 7,
       "publisher_count": 7,
-      "independent_story_count_estimate": 6,
-      "syndication_ratio_estimate": 0.143,
+      "independent_story_count_estimate": 5,
+      "syndication_ratio_estimate": 0.286,
       "source_independence_method": "headline_similarity_estimate_not_primary_source_verification",
-      "previous_count": 7,
-      "delta": 0,
-      "score": 21,
+      "previous_count": 0,
+      "delta": 7,
+      "score": 28,
       "examples": [
-        "새해 401(k) 본인 납입 한도 2만5,500달러…60~63세는 최대 3만7,250달러",
-        "미 달러화, 연간 상승률 11년래 최대…매파 연준 덕",
-        "금·은, 사상 최고가 찍고 연간 17%·39% 폭락…달러 기준 역대 최대 낙폭"
+        "CDMO 규제지원법 31일 시행 … 한국, 글로벌 바이오의약품 생산 허브 도약 추진",
+        "세계 첫 'CDMO 규제지원법' 시행…바이오 글로벌 생산 허브 도약",
+        "국내 바이오 CDMO 규제지원법 오늘 시행…수출 기반 넓힌다"
       ],
-      "article_velocity": 0,
-      "hot_score": 39
+      "article_velocity": 7,
+      "hot_score": 64
     }
   ],
   "sector_selection": {
